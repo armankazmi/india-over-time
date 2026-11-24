@@ -1,0 +1,16 @@
+.DS_Store
+.env
+.env.*
+.venv/
+__pycache__/
+*.py[cod]
+node_modules/
+dist/
+.claude/
+.codex/
+.agents/
+ai/
+/data/
+/frontend/src/data/
+/frontend/src/content/public.js
+!.env.example
