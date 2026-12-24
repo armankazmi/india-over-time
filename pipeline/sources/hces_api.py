@@ -1,14 +1,7 @@
-"""API-primary HCES consumption levels and inequality.
+"""Household spending and inequality from the MoSPI API.
 
-The official eSankhyiki HCES endpoint publishes two survey rounds on the
-current design, 2022-23 and 2023-24.  This module archives the exact All-India
-queries for average monthly per-capita consumption expenditure (MPCE) and the
-Gini coefficient, retaining rural/urban and with/without-imputation rows as
-separate observations.
-
-The current rounds are never joined to CES 2011-12.  The API migration makes
-the existing E9 Gini evidence reproducible and adds current household-resource
-context; it does not create a decade-spanning consumption series.
+Covers the 2022-23 and 2023-24 rounds. Do not join them to 2011-12, which used a
+different survey design.
 """
 from __future__ import annotations
 

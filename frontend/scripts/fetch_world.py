@@ -1,8 +1,7 @@
-"""Pull World Bank WDI/WGI and IMF WEO series for the World page.
+"""Download World Bank and IMF series for the world page.
 
-Keeps every current lower-middle-income country, the six named peers, India,
-and the World Bank lower-middle-income aggregate. Values are copied from the
-publishers; nothing is interpolated or averaged here.
+Covers India, the named peers and every lower-middle-income country. Values are
+saved as published.
 """
 from __future__ import annotations
 
@@ -43,17 +42,8 @@ WDI = {
     "GOV_WGI_RQ.SC": ("Regulatory quality", "governance score (0–100)", "governance"),
     "GOV_WGI_VA.SC": ("Voice and accountability", "governance score (0–100)", "governance"),
 
-    # Added 2026-08-21. Section 4 carried two health-and-school measures and two
-    # for air and energy, which is too thin to place India against anyone. Each
-    # of these was checked for all seven named peers before being added; every
-    # one has data for all seven.
-    #
-    # Deliberately left out, with reasons, so the next session does not re-add
-    # them without reading this: SI.POV.GINI, because the World Bank's Gini is
-    # income-based for some countries and consumption-based for others and the
-    # two are not comparable across a peer chart; SE.PRM.CMPT.ZS, which has six
-    # of the seven peers; and SE.COM.DURS, which is a statute rather than an
-    # outcome.
+    # Not added: SI.POV.GINI mixes income and consumption surveys, SE.PRM.CMPT.ZS
+    # lacks one peer, and SE.COM.DURS records a law rather than an outcome.
     "SP.DYN.LE00.IN": ("Life expectancy at birth", "years", "social"),
     "SP.DYN.IMRT.IN": ("Infant mortality", "per 1,000 live births", "social"),
     "SH.DYN.MORT": ("Under-five mortality", "per 1,000 live births", "social"),
@@ -82,38 +72,24 @@ WEO = {
     "GGXWDG_NGDP": ("General government gross debt", "% of GDP", "economy"),
     "GGXCNL_NGDP": ("General government net lending/borrowing", "% of GDP", "economy"),
     "BCA_NGDPD": ("Current account balance", "% of GDP", "economy"),
-    # Added 2026-08-21. All four were already catalogued and tidied and had
-    # never reached the page. `rev` is deliberately last: the datamapper serves
-    # it from a *different* IMF database (see IMF_DATASETS below).
+    # `rev` comes from a different IMF database. See IMF_DATASETS.
     "NGDP_RPCH": ("Real GDP growth", "% a year", "economy"),
     "PCPIPCH": ("CPI inflation, period average", "% a year", "economy"),
     "LUR": ("Unemployment rate (national definition)", "% of labour force", "economy"),
     "rev": ("General government revenue", "% of GDP", "economy"),
 }
 
-# The family label shown on the card. Every code above is fetched from the same
-# datamapper endpoint, but they are not all from the same publication: the API's
-# own metadata files `rev` under the Public Finances in Modern History Database
-# (dataset `FPP`), not the World Economic Outlook. Calling it WEO on the page
-# would attribute it to a publication it does not come from, so the label is
-# taken from the publisher's `dataset` field rather than assumed.
+# DataMapper serves several IMF databases, and `rev` is not from the WEO.
 IMF_DATASETS = {"WEO": "IMF World Economic Outlook"}
 INDICATOR_META = "https://www.imf.org/external/datamapper/api/v1/indicators"
 WDI_META = "https://api.worldbank.org/v2/indicator/{code}?format=json"
 
 
 def wdi_metadata(code: str) -> dict:
-    """The World Bank's own wording for an indicator, or empty if it has none.
-
-    Section 4 renders a definition on every card. A metric added without one
-    is a visibly thinner card than its neighbours, and writing the definition
-    here would put this project's words where the publisher's belong. The
-    governance indicators return blank notes, which is why every field is
-    guarded rather than assumed present.
-    """
+    """Return the World Bank's definition of an indicator, or an empty string."""
     try:
         payload = get_json(WDI_META.format(code=urllib.parse.quote(code, safe=".")))
-    except Exception as exc:  # noqa: BLE001 — metadata is additive, values are not
+    except Exception as exc:  # noqa: BLE001 - definitions are optional
         print(f"  metadata unavailable for {code}: {exc}")
         return {}
     rows = payload[1] if len(payload) > 1 else None
@@ -125,11 +101,7 @@ def wdi_metadata(code: str) -> dict:
         "dataset": ((row.get("source") or {}).get("value") or "").strip() or None,
     }
 
-# Ask for everything and take what comes, rather than encoding a belief about
-# where each publisher's record starts. The World Bank returns nothing before
-# 1960 for any indicator here — checked, not assumed — and the IMF's revenue
-# series reaches 1861. Section 4 shows 2000 onward by default and offers the
-# full record behind a control, so the file has to carry it.
+# Request the full record. The IMF revenue series starts in 1861.
 DATE_RANGE = "1900:2026"
 
 
@@ -144,7 +116,7 @@ def get_json(url: str, attempts: int = 4):
                 time.sleep(2 * (i + 1))
                 continue
             return json.loads(raw)
-        except Exception as exc:  # noqa: BLE001 — retry then raise
+        except Exception as exc:  # noqa: BLE001 - retried, then raised
             last = exc
             time.sleep(2 * (i + 1))
     raise RuntimeError(f"Failed {url}: {last}")
@@ -229,15 +201,10 @@ def fetch_wdi(code: str, keep: set[str], names: dict):
 
 
 def fetch_weo(code: str, keep: set[str]):
-    """Series by country, and the first year that is a projection rather than an
-    outturn.
+    """Return the series by country and the first projected year.
 
-    The datamapper does not flag projections, so the first projected year is
-    inferred as next calendar year — but only for a series that actually
-    reaches it. `rev` comes from a historical database that stops at 2024, and
-    inferring from today's date alone labelled it as carrying projections from
-    2027: a claim about eight years the series does not contain. The value is
-    read from the data, and is null where there is nothing to project.
+    The IMF does not mark projections, so next year is taken as the first one.
+    It is None if the series ends before then.
     """
     payload = get_json(f"https://www.imf.org/external/datamapper/api/v1/{code}")
     values = payload["values"][code]
@@ -267,12 +234,11 @@ def main():
     for code, (name, unit, cluster) in WDI.items():
         print("WDI", code)
         series = fetch_wdi(code, keep_set, names)
-        # country/all omits income aggregates; LMC is filed as XN.
+        # country/all leaves out income groups, so request XN separately.
         encoded = urllib.parse.quote(code, safe=".")
         query = urllib.parse.urlencode({
-            # Not 100: the API returns one row per year in range, nulls
-            # included, so a widened range pushes the oldest years off the
-            # first page and they disappear without an error.
+            # Years without data count towards the page size. If it is too small, the
+            # oldest years are dropped without an error.
             "format": "json", "per_page": "20000", "date": DATE_RANGE,
         })
         agg = get_json(
@@ -295,11 +261,10 @@ def main():
             "publisherMeta": wdi_metadata(code),
         }
         time.sleep(0.4)
-    # One call for every indicator's published metadata, so a definition on the
-    # page is the publisher's own words rather than something written here.
+    # Fetch the publisher's definitions in one call.
     try:
         indicator_meta = get_json(INDICATOR_META).get("indicators", {})
-    except Exception as exc:  # noqa: BLE001 — metadata is additive, values are not
+    except Exception as exc:  # noqa: BLE001 - definitions are optional
         print("indicator metadata unavailable, continuing without it:", exc)
         indicator_meta = {}
     for code, (name, unit, cluster) in WEO.items():
@@ -328,10 +293,7 @@ def main():
     old_metrics = previous.get("metrics", {})
     for code, metric in metrics.items():
         prior = old_metrics.get(code, {})
-        # Held text wins, so an existing card's wording does not churn on every
-        # refresh. Where nothing is held — a metric being added for the first
-        # time — the publisher's own metadata fills the gap instead of the card
-        # rendering without a definition.
+        # Keep existing text so that wording does not change on every refresh.
         published = metric.pop("publisherMeta", {}) or {}
         for key in ("officialName", "definition", "compiledBy", "dataset", "scaleNote", "unitNote"):
             if prior.get(key) and not metric.get(key):

@@ -1,16 +1,5 @@
-// The public spine — NARRATIVE_FRAMEWORK.md §3 (Amendment N1, 2026-07-31).
-// Seven sections, each defined by the comparison it makes. This is the single
-// source of truth for navigation, route validity and section titles.
-//
-// `ready: false` means the section's content is not built yet; it is kept in
-// the spine so the structure is visible and reviewable, but it is not routable
-// and not shown in navigation. Phases 3-7 of
-// ai/plans/2026-07-31-narrative-restructure-plan.md flip these as they land.
-//
-// `children` are routes that belong to a section but are not top-level nav
-// items. Their hashes are unchanged from the pre-restructure site, so every
-// existing deep link (`#economy/E1`, `#twodecades`, `#methodology`) still
-// resolves.
+// Site sections. These drive the navigation, valid routes and titles.
+// `ready: false` hides a section. `children` are routes outside the main menu.
 export const SECTIONS = [
   { id: 'today', number: 1, nav: 'India today', title: 'Where does India stand today?', comparison: 'A current level, with a position anchor. No comparison.', ready: true },
   { id: 'since2005', number: 2, nav: 'Since 2005', title: 'How has India changed since 2005?', comparison: 'A series against its own past.', ready: true },
@@ -27,35 +16,24 @@ export const SECTIONS = [
     comparison: '—', ready: true,
     children: [['gaps', 'The full gap register']],
   },
-  // Not a narrative section: a reference page. It carries no `number` and sits
-  // outside the seven-section spine, but it is top-level navigation because a
-  // reader checking how a figure was produced should not have to find it
-  // inside a section about something else.
+  // Reference page, so it has no section number.
   { id: 'methodology', nav: 'Method & sources', title: 'Methodology and complete source register', comparison: '—', ready: true, reference: true },
-  // Also a reference page, not a spine section (Amendment N8, 2026-08-01). It
-  // publishes long official series that no rule scores, and it is bound by a
-  // contract stricter than any section: it computes nothing over any span,
-  // states no result and no direction, and shows no series a rule reads.
+  // Reference page. It shows published series without calculations or findings.
   { id: 'longrun', nav: 'The long record', title: 'The long record, before this site begins', comparison: '—', ready: true, reference: true },
 ]
 
-// Only section 5 states a verdict (framework §3.1, Amendment N6). Sections 1,
-// 2, 4 and 6 present evidence and link here for judgements.
+// The only section that states findings.
 export const VERDICT_SECTION = 'summary'
 
 const readySections = SECTIONS.filter((section) => section.ready)
 
-// Top-level navigation: the ready sections, in spine order.
+// Main menu.
 export const TABS = readySections.map((section) => [section.id, section.nav])
 
-// Where a reader with no hash lands: section 1, the start of the spine. It was
-// 'summary' (section 5, the domain pages) before 2026-08-01, which dropped a
-// first-time reader into the middle of the argument.
+// Default page.
 export const DEFAULT_ROUTE = readySections[0].id
 
-// Every routable hash: ready sections plus their children. Children of a
-// not-ready section stay routable when they already existed, so no deep link
-// breaks while its landing page is still being built.
+// Valid hashes. Children of a hidden section keep working.
 export const ROUTES = SECTIONS.flatMap((section) => [
   ...(section.ready ? [section.id] : []),
   ...(section.children || []).map(([id]) => id),
@@ -67,36 +45,14 @@ export const SECTION_OF_ROUTE = Object.fromEntries(
     ...(section.children || []).map(([id]) => [id, section.id]),
   ]),
 )
-// Section 1 — level cards (NARRATIVE_FRAMEWORK.md §3.2, Amendment N2).
-//
-// This is the most dangerous section on the site: it is made entirely of
-// levels, and framework §1 exists because a level was once published as though
-// it were an achievement. Every card therefore obeys the same five rules.
-//
-//   1. value, exact date, unit and source, all stated;
-//   2. no verdict, no confidence, no direction word, no tone colour;
-//   3. at least one position anchor, of one of four kinds only —
-//      `own_earliest` (this series' own earlier published observation),
-//      `within_release` (a directly comparable breakdown in the same release),
-//      `peers` (position against the six fixed peers), or
-//      `external` (a published outside reference);
-//   4. never restates a verdict — `question` links to the owner instead;
-//   5. explains, never computes. Every number below already exists in
-//      data/verdicts.json or data/two_decades.json, enforced by
-//      test_level_cards_never_compute;
-//   6. `plain` says, in everyday words, what the measure is about in a
-//      person's life and how the figure is arrived at. Added 2026-08-01: a
-//      label like "interest payments as a share of revenue receipts" is a
-//      correct name and tells a general reader nothing, and a reader who does
-//      not know what a number counts cannot judge the anchor beside it. It
-//      describes the measure, never its size and never its direction — the
-//      same no-verdict rule as every other field here, and the numeric guard
-//      does not read it, so it must carry no figures.
-//
-// A measure with no available anchor cannot appear here. That excludes the two
-// levels this framework was written about — higher-secondary GER (57.9%) and
-// school internet access (53.9%) — because no comparable earlier observation
-// exists for either. The section says so rather than showing them unanchored.
+// Cards for "India today". Each states a value, date, unit and source, and compares
+// it with an anchor:
+//   own_earliest    an earlier value of the same series
+//   within_release  another breakdown in the same release
+//   peers           the six peer countries
+//   external        a published reference value
+// `plain` explains the measure in everyday words, without figures. Cards do not say
+// whether a value is good or bad. `question` links to the finding.
 export const LEVEL_CARDS = [
   {
     id: 'gdp_growth', group: 'Economy', question: 'E1', record: 'series:gdp_2022_23_base',
@@ -213,9 +169,7 @@ export const LEVEL_CARDS = [
       how: 'The selected view uses the publisher’s stated reference period and classifies people as working, seeking work or outside the labour force.',
     },
   },
-  // The unemployment rate is displayed everywhere and scored nowhere. India
-  // Today therefore reads the newest observation the API publishes, while E5
-  // continues to score only its registered annual comparison elsewhere.
+  // Newest published rate. The finding uses the yearly rate instead.
   {
     id: 'unemployment', group: 'Economy', question: 'E5', record: 'series:plfs_current',
     label: 'Unemployment rate, age 15 and above', value: '5.5%', unit: 'of the labour force',
@@ -313,10 +267,7 @@ export const LEVEL_CARDS = [
     asOf: 'NFHS-6 (2023-24)', source: 'National Family Health Survey', sourceId: 'nfhs.key_indicators',
     anchorType: 'own_earliest',
     anchor: 'The same question returned 28.7% of households at NFHS-4 (2015-16).',
-    // The survey publishes all three sectors and the registered rule reads all
-    // three, so each is a complete published reading with its own earlier
-    // round. Nothing is blended and no gap between them is stated here: the
-    // question that owns the judgement makes that comparison.
+    // All three sectors are published. Do not combine them.
     defaultVariant: 'all', variantAriaLabel: 'sector',
     variants: {
       all: {
@@ -382,11 +333,7 @@ export const LEVEL_CARDS = [
       how: 'Compiled by the World Bank on one definition applied to every country, which is what makes the figure comparable with the peer economies beside it.',
     },
   },
-  // Added 2026-08-15 with the health financing and infrastructure layers. Each
-  // draws on one newly ingested series and each has the anchor N2 requires —
-  // the measure's own earlier reading, published by the same compiler on the
-  // same basis. None of them is scored by any rule; the card links to the
-  // question that owns the judgement, as every card here does.
+  // Health financing and infrastructure.
   {
     id: 'govt_health_share', group: 'Health and living conditions', question: 'D6',
     record: 'series:nha_financing',
@@ -435,10 +382,8 @@ export const LEVEL_CARDS = [
     sourceId: 'mohfw.health_facilities',
     anchorType: 'own_earliest',
     anchor: 'The same annual count recorded 23,236 in 2005, and puts the requirement under its own population norm at 30,154.',
-    // Rural and urban only: the publication prints the two separately and no
-    // combined total, and adding them here would be this project computing a
-    // number the publisher does not publish. The urban view is anchored within
-    // its own release for the same reason — the urban count has no 2005 column.
+    // Rural and urban are published without a total, so do not add them. The urban
+    // count has no 2005 figure.
     defaultVariant: 'rural', variantAriaLabel: 'area',
     variants: {
       rural: {
@@ -489,17 +434,8 @@ export const LEVEL_CARDS = [
   },
 ]
 
-// Section 2 — long-run trajectories (NARRATIVE_FRAMEWORK §3, §4.0).
-//
-// Section 2's role for any series is TRAJECTORY: the shape over time and its
-// turning points (§3.1, Amendment N6). It states no verdict and reports no
-// period statistic — those belong to sections 5 and 3 respectively — and it
-// links to the question that owns the judgement.
-//
-// A series appears here only if it has an annual (or regularly published)
-// observation covering BOTH comparison windows. A series that exists only after
-// 2014 has no trajectory to show across the boundary and is excluded; the
-// section says which and why rather than leaving the absence to be inferred.
+// Charts for "Since 2005". A series needs data both before and after 2014. Link to
+// the finding instead of repeating it here.
 export const TRAJECTORIES = [
   {
     id: 'gdp_growth', question: 'E1', title: 'Economic growth',
@@ -538,18 +474,8 @@ export const TRAJECTORIES = [
   },
 ]
 
-// Section 2, the employment and education record (2026-08-01).
-//
-// These panels exist because the site could previously show the labour market
-// only from 2017-18, which is the year PLFS began. MoSPI's own annual reports
-// tabulate the NSS quinquennial rounds — 2004-05, 2009-10, 2011-12 — beside
-// PLFS in one statement, so the pre-2014 side is available and is published
-// here. The comparison is the publisher's; this site did not construct it.
-//
-// Every panel below states the instrument break rather than smoothing it, and
-// states no verdict: whether any of this is good enough is E5's question, and
-// each panel links to it.
-// Section 2 — formal work, tax take, the GDP base change, and two institutions.
+// Work and education. MoSPI's reports print the older NSS rounds next to PLFS.
+// State the change of survey on each panel.
 export const RECORD_EXTRAS = {
   formal: {
     title: 'How much work is formal',
@@ -591,7 +517,7 @@ export const RECORD_EXTRAS = {
   },
 }
 
-// Section 2 — rural pay, government debt, and use of government clinics.
+// Rural pay, government debt and use of government clinics.
 export const WAGE_RECORD = {
   wages: {
     title: 'What a day\u2019s work pays in the countryside',
@@ -619,12 +545,10 @@ export const WAGE_RECORD = {
   },
 }
 
-// Section 2, Economy — the cost of living panels.
+// Cost of living.
 export const PRICE_RECORD = {
-  // The two consumer-price bases, in the order a reader meets them: the closed
-  // 2012 record that reaches back before 2014, then the 2024 record that
-  // carries the latest months. Every panel below names its base, because the
-  // one thing a reader must not do is read a level on one against the other.
+  // 2012 base first, then 2024. Name the base on every panel, because their levels
+  // cannot be compared.
   current: {
     title: 'The latest months, on the new index',
     standfirst: 'MoSPI closed the 2012-base index with December 2025 and started again at 100 in 2024. This is that new index, month by month, for the country as a whole.',
@@ -770,26 +694,11 @@ export const SINCE_2005 = {
   standfirst: 'The long view, one measure at a time. Each chart shows the whole defensible record, so the shape of the run stays visible: a decade average can hide an improvement followed by a decline, a one-time step, or a collapse and a recovery, and these are not the same thing.',
   contextRule: 'Some of these records begin well before 2005. Those years are drawn as a grey dashed line, separate from the measure’s own colour, because they are context and not the subject: this site’s narrative period begins in 2005, and no statistic anywhere is computed over a span starting earlier unless a registered rule already does so.',
   roleRule: 'This section describes shape. It does not say whether a measure passed a test — that is answered by the registered question behind each chart, and every panel links to it.',
-  // Corrected 2026-08-01. This note previously excluded PLFS employment on the
-  // ground that it begins in 2017-18. That was true of the PLFS series and
-  // false of the evidence: MoSPI's own reports carry the NSS quinquennial
-  // rounds back to 2004-05 in the same statements. A note about what the
-  // evidence cannot show is itself a claim about the evidence, and it has to be
-  // corrected when the evidence changes.
   excluded: 'Measures that begin after 2014 are not here, because a trajectory across the 2014 boundary is exactly what they do not have: rural wages and the base-2012 CPI-Combined cost-of-living basket (FY2015 onward), the new-base CPI and IIP current pulse, state GST collections (FY2025 onward), and the survey-round measures published only from 2015-16 — nutrition, learning, household access, health insurance. Those appear under their own questions or as explicitly unscored current context with the comparison the data can actually support. Employment is no longer among them: the labour-force record above now reaches 2004-05, because MoSPI publishes the earlier National Sample Survey rounds alongside PLFS in its own tables. Two health-system records added in August 2026 are also absent, and for two different reasons worth separating: the national health accounts run every year but only from 2013-14, so there is no earlier decade to set beside the later one; and the count of public health facilities and staff reaches back to 2005 but is published as two columns, 2005 and 2024, with nothing in between — drawing a line through that gap would show nineteen years nobody reported. Both are on the health page in full, with the years the publishers actually print.',
 }
 
-// Section 4 — international comparison (NARRATIVE_FRAMEWORK §8 rule 4,
-// Amendment N4). This section DISPLAYS; it does not judge. Every comparison
-// shown here is already computed and published by one of the two rule owners,
-// and is attributed to that owner. An indicator no rule scores may appear only
-// as labelled context with no direction claim attached — building a route is
-// not authorization to invent comparisons.
-//
-// `owner` is 'question' (docs/RUBRICS.md) or 'period' (docs/TWO_DECADES_RUBRICS.md).
-// SH.XPD.GHED.GD.ZS deliberately appears under both: it is the one series both
-// owners read, and showing it twice, attributed, is the clearest demonstration
-// of the firewall this project runs on.
+// Peer comparisons. Each result belongs to a question or a fixed-period
+// comparison, named in `owner`. Show anything else as context, without a direction.
 export const PEER_COMPARISONS = {
   question: [
     { id: 'G3', metric: 'GOV_WGI_RL.SC', title: 'Governance scores against the peer median' },
@@ -820,26 +729,15 @@ export const WORLD = {
   ],
   questionIntro: 'These comparisons come from the registered questions. Each was scored against a rule written down before the answer was known, and each links to the full evidence.',
   periodIntro: 'These comparisons come from the separate two-decade framework, which asks a different question under different rules: did India’s position relative to the same fixed peer group change between FY2005–FY2014 and FY2015–FY2024? Its vocabulary is deliberately different from the questions’ and the two are never mapped onto each other.',
-  // Describes the structure, not the answers. The two owners' actual results
-  // are stated by the owners themselves — D6's on its own card in section 5,
-  // the period label in section 3 — and are not restated here in a third
-  // voice (framework §3.1, Amendment N6).
+  // Describe the layout here, not the results.
   dualOwner: 'Government health spending appears in both lists above, and it is the one series both rule owners read. They ask different things of it: the question owner asks whether India is putting more money in and closing the gap with its peers, and the period owner asks whether India’s position relative to the same peers changed between the two decades. They score different windows under different rules and publish in different vocabularies. Each states its own answer in its own section — the question on its card, the period label in section 3 — and neither is derived from the other. Where they read differently, that is the two rules disagreeing about a genuinely difficult series, not one of them being wrong.',
   contextIntro: 'The underlying series for every indicator held here, including those no rule scores. Read these as context: a line on a chart is not a finding, and nothing on this page assigns a direction to an indicator that no registered rule has tested.',
   unavailable: 'Two peer indicators were candidates for comparison and did not qualify, and are listed rather than quietly dropped. **Government education spending** cannot be compared across the two periods because China has no usable observation in the earlier window at all and Vietnam has seven of ten — comparing anyway would mean silently changing the peer group between periods. **Tax revenue** has five of ten later-window years and only five of the six peers. Both are recorded as *Not sufficiently comparable*, which is a result about the evidence, not about India.',
 }
 
-// Section 6 — variation across states (NARRATIVE_FRAMEWORK §3.1: role is
-// DISPERSION). Amendment N15 adds one source-owned pre/post comparison: ORGI's
-// own average IMR for 2012-14 and 2022-24. The comparison excludes the two
-// legacy geographies that cross reorganisation; nothing is reconstructed.
-// The five NFHS measures remain post-2014 comparisons only.
-//
-// Admitted indicators are those NFHS publishes state-wise in BOTH round 4 and
-// round 6. Health insurance is deliberately absent: RUBRICS Amendment 25
-// prohibits publishing a state comparison for it, because the two official
-// NFHS-5 sources diverge by up to 10.01pp at state level while agreeing to
-// 0.01pp nationally.
+// State comparisons: NFHS measures published for states in both rounds 4 and 6, and
+// ORGI's average infant mortality for 2012-14 and 2022-24. Health insurance is left
+// out because the two NFHS-5 sources differ by up to 10 points for some states.
 export const STATE_INDICATORS = [
   { id: 'stunting', table: 'nfhs_nutrition', question: 'D2', label: 'Children under five who are stunted', unit: '% of children under 5', desirable: 'lower' },
   { id: 'underweight', table: 'nfhs_nutrition', question: 'D2', label: 'Children under five who are underweight', unit: '% of children under 5', desirable: 'lower' },
@@ -859,11 +757,7 @@ export const STATES = {
   role: 'This section shows spread. It states no verdict: whether a measure improved enough is answered by the registered question behind it, linked under each chart.',
   excluded: 'Household health-insurance coverage is not shown here, and its absence is a rule, not an oversight. The two official sources for the NFHS-5 figure agree nationally to within 0.01 percentage points but differ by as much as 10.01 points at state level. Until the publisher explains that, the registered rule scores the national series and prohibits publishing a state comparison.',
   manipur: 'NFHS-6 does not cover Manipur, so it has a 2015-16 value and no current one. It is listed with its earlier value and no change, rather than dropped.',
-  // Rewritten 2026-08-01. The earlier version pointed the reader at an
-  // internal working file by filename. Nothing a reader is asked to act on may
-  // live outside the site: either the site states it, or it is not a public
-  // claim. The counts are read from the published question set rather than
-  // written down, so they cannot go stale the way "twenty-five" had.
+  // Count the questions instead of typing the number.
   matrixTitle: 'What can and cannot be shown by state',
   srsTitle: 'Average infant mortality, before and after 2014',
   srsDescription: 'ORGI’s published averages for 2012-14 and 2022-24, ranked by the later period. Only unchanged geographies enter this comparison; the All-India average is a reference, not a state.',
@@ -873,18 +767,7 @@ export const STATES = {
   matrixBody: 'A global “show me one state” view is still not offered. Two registered questions permit local state comparisons, and one additional SRS outcome has a valid source-owned period comparison; the remaining questions do not have comparable state evidence across their registered boundaries. Per-measure views state their own coverage instead of implying a depth the evidence does not have.',
 }
 
-// Section 7 — what the data can establish, and where it cannot
-// (NARRATIVE_FRAMEWORK §8 rule 5, Amendment N5).
-//
-// This section STATES limits. It does not re-argue findings: if a limit is
-// grave enough to change a result, the change belongs in the owning rubric,
-// not in prose here, or the site publishes two answers to one question.
-//
-// The verdict words below are written out rather than read from RESULT_LABELS.
-// That duplication is deliberate: it keeps the machine guarantee that no
-// section outside 5 can translate a live verdict into public words, while
-// still letting this section explain the vocabulary — which framework §2
-// requires it to do.
+// Limits of the data. Explain them here and keep findings in the domain pages.
 export const EVIDENCE = {
   eyebrow: 'Section 7',
   title: 'Where the evidence is incomplete',
@@ -953,14 +836,7 @@ export const EVIDENCE = {
   },
 }
 
-// Public names for the entries in the acquisition register.
-//
-// The register keys on machine ids, and rendering those with underscores
-// swapped for spaces produced labels like "Pmjay Secc Empanelment" and "Upi
-// Volume" — the id showing through a CSS text-transform, not a name. Each
-// entry now says what is actually missing, in the words a reader would use.
-// `test_every_gap_has_a_public_label` fails if a register entry has no label,
-// so a new gap cannot quietly fall back to its slug.
+// Names for missing data. Every entry in the register needs one.
 export const GAP_LABELS = {
   nas_quarterly_sectoral: 'Quarterly sector-by-sector national accounts',
   cpi_core: 'Core inflation, excluding food and fuel',
@@ -999,20 +875,9 @@ export const GAP_LABELS = {
   health_dynamics_text_layer: 'Health facilities and staff, in a machine-readable form',
 }
 
-// NARRATIVE_FRAMEWORK Amendment N17 — descriptive financial records on section 1.
-//
-// These are Reserve Bank tables that no registered question scores, so none of
-// them may be a LEVEL_CARD: N2 requires a card to link to the question that
-// owns its judgement, and there is no such question. They are a distinct card
-// type, flagged as context wherever they appear.
-//
-// N17 is stricter than N13 in the one place it can afford to be. N13 waived
-// N2's position anchor because most survey measures have no comparable earlier
-// round. Every measure here has decades of its own past, so the anchor is
-// required, not waived.
-//
-// Nothing below is computed in this layer. The trade balance is derived in
-// pipeline/sources/rbi_subscription.py and exported; this file quotes it.
+// RBI records shown as context on "India today". No finding uses them, so they are
+// not LEVEL_CARDS. Each needs an earlier value to compare with. The trade balance
+// comes from the pipeline.
 export const FINANCE_CONTEXT = {
   label: 'Reserve Bank record · descriptive context',
   footer: 'A published Reserve Bank record, shown so the page can say where India stands today. No registered question scores it, and it is evidence for no finding on this site.',
@@ -1111,34 +976,15 @@ export const INDIA_TODAY = {
   eyebrow: 'Section 1',
   title: 'Where does India stand today?',
   standfirst: 'The most recent published value for a set of national measures, each with the date it refers to and the source that published it. These are levels, not results: a level says where something stands, not whether it improved, and nothing on this page is a judgement.',
-  // `{count}` and `{groups}` are filled from LEVEL_CARDS at render time, so the
-  // page cannot claim a number of measures it no longer carries. Rewritten
-  // 2026-08-02: the three notes opened with two rules about what this section
-  // refuses to do, before the reader had seen a single measure. The refusals are
-  // still here — they are the §3.2 contract — but they now come after a
-  // description of what is actually on the page.
+  // {count} and {groups} are filled in from LEVEL_CARDS.
   contentsNote: '{count} measures across {groups} areas of national life. Each card gives the latest value published for that measure even when a source has changed design, plus its exact date, source and a plain description of what it counts.',
   anchorNote: 'Every card in the numbered sections below is placed: it sits beside the same measure earlier in its own series, a comparable breakdown within the same release, India’s position against the six peer economies, or a published external reference. The survey measures at the foot of the page are the exception, and they are set apart and labelled for that reason — the survey did not word most of them the same way twice, so there is nothing honest to place them against.',
   judgementNote: 'Nothing on this page traces a measure over time or says whether it improved — that is deliberate. How a measure has moved since 2005 is section 2, and whether the evidence supports a conclusion about it belongs to the registered question behind each card. Both are one link away.',
 }
 
-// The long record — the second reference page (Amendment N8, 2026-08-01).
-//
-// Four series from the Reserve Bank's Handbook that reach far further back than
-// this site's narrative period and that no registered rule reads. They were
-// ingested, catalogued and displayed nowhere.
-//
-// The contract is the reason this page is allowed to exist at all. It computes
-// NOTHING — no average, no growth rate, no ratio, no peak or trough, not even
-// over the span it shows. Every figure is RBI's published value for that year.
-// It makes no directional claim: no measure here is called rising, falling,
-// high or low. And it shows no series any rule scores, so no evidence appears
-// on the site in two voices. `test_the_long_record_computes_nothing` enforces
-// all three.
-//
-// `note` is the only interpretive field, and it is restricted to what a reader
-// needs in order to read the axis at all — what the measure counts, and where
-// the series is discontinuous. It never characterises the shape of the line.
+// Long RBI series that no finding uses. Show published values only, without
+// averages, growth rates or descriptions of the trend. Use `note` for what the
+// measure counts and where the series breaks.
 export const LONG_RECORD = {
   eyebrow: 'Reference',
   title: 'The long record, before this site begins',
@@ -1186,19 +1032,10 @@ export const LONG_RECORD = {
   closing: 'If you want to know whether any of this got better or worse, this is not the page that answers it. The site’s findings, each with the rule it was tested against, are in By domain.',
 }
 
-// Method & sources — the reference page outside the seven-section spine.
-//
-// Reviewed 2026-08-01 against a simple test: can a reader who lands here work
-// out what every element of a question card means? Four could not. The five
-// result words were listed as four (the fifth, added under Amendment 26, was
-// never added here). Confidence was shown on every card and defined nowhere.
-// The counter-metric — the single most unusual thing this site does — was
-// unexplained. And the evidence panel's "6 of 8 required evidence · 2 of 2
-// critical inputs" was machinery with no key. All four are below.
+// Methods and sources. Explain every label used on a question card.
 export const METHOD = {
   resultsIntro: 'Five words, and no others. Each is the output of a rule written down before the answer was known, and each says something about the evidence rather than about a government.',
-  // Keyed by the stored result value so this cannot fall out of step with
-  // RESULT_LABELS or with the set of values the analysis can produce.
+  // Keyed by the stored result value.
   resultMeanings: {
     Supported: 'The registered numerical condition was met. It does not mean the level is good — a measure can improve and still sit far from where it should be.',
     'Partially supported': 'The parts of the rule disagreed. Most rules here are conjunctive: they ask two or three things at once, and this is what it is called when the answers differ.',
@@ -1520,8 +1357,7 @@ export const PUBLIC_HEADLINE_LABELS = {
   G3: 'Governance dimensions where India’s decade-average shift met or exceeded the peer median',
 }
 
-// Concise conclusions for the Overview register. These restate the registered
-// finding and its binding qualification; they do not define or alter verdicts.
+// Short findings for the overview. Keep them consistent with the full findings.
 export const OVERVIEW_CONCLUSIONS = {
   E1: 'Post-2014 growth was marginally faster only when the two COVID-disrupted years are excluded; including them makes the later average slower.',
   E2: 'The investment share rose sharply and all four assessed deficit targets were met, although interest costs still absorb a large share of revenue.',
@@ -1553,8 +1389,7 @@ export const OVERVIEW_CONCLUSIONS = {
   R1: 'Air-pollution exposure worsened while the peer median improved, and India’s level remains about eleven times the WHO guideline.',
 }
 
-// Two Decades in Data — public copy. The section compares two fixed ten-year
-// periods without naming governments; see docs/TWO_DECADES_REVIEW.md.
+// Text for the fixed-period comparison.
 export const TWO_DECADES_LABELS = {
   'Later period higher': 'Later period higher',
   'Earlier period higher': 'Earlier period higher',
@@ -1566,12 +1401,9 @@ export const TWO_DECADES_LABELS = {
 export const TWO_DECADES_INTRO = {
   title: 'Before and after 2014',
   standfirst: 'This section compares national outcomes over two fixed ten-year periods: FY2005–FY2014 and FY2015–FY2024. FY2025 and FY2026 observations are shown as recent updates where available but are not included in the fixed-period comparison — the later period is not given the advantage of an extra year, and an incomplete year is not a decade.',
-  // NARRATIVE_FRAMEWORK §7: this statement appears prominently near the start of
-  // the section, not buried in methodology. Section 3 is where a before/after
-  // spine most invites post hoc ergo propter hoc, so it is where the rule earns
-  // its place.
+  // Keep this near the top of the section.
   interpret2014: 'We compare periods before and after 2014 because it is a clear governing boundary. The results describe what changed during each period; they do not establish that the government in office caused every change. The commodity cycle, demonetisation (2016), GST (2017) and the pandemic (2020) all fall inside the later period.',
-  // Framework §3 requires this disclaimer to travel with the counts.
+  // Always show this with the counts.
   countsNote: 'Counts summarize the direction of individual measures. They do not represent a weighted rating of either period.',
   noScore: 'There is no overall score, and no period is declared better overall. Metrics are not weighted and pillars are not added up. Instead, each measure carries its own bottom line: which decade did better on that measure alone, worked out from which period was higher and which direction is desirable for that measure.',
   covid: 'The COVID years FY2021 and FY2022 fall entirely inside the later period. Every fiscal-year measure is therefore shown twice: once using all ten years, and once excluding those two. The first is the published result. Where the second would change the answer, the card says so — those years are never quietly dropped.',
@@ -1595,10 +1427,7 @@ export const ENVIRONMENT_PAGE = {
 export const TWO_DECADES_TEASER = {
   eyebrow: 'A separate comparison',
   title: 'Before and after 2014',
-  // Retained when the teaser shrank on 2026-07-31. The section became part of
-  // the spine and no longer needs selling from here, but this sentence is a
-  // contract, not copy: TWO_DECADES_RUBRICS forbids a composite, and a link
-  // labelled only "compare the decades" invites the reader to expect one.
+  // The method does not allow a combined score, so keep this sentence.
   noScore: 'No overall score is produced and no period is declared better overall. Each measure carries its own bottom line; nothing is weighted or added up.',
   cta: 'Open section 3',
 }
@@ -1611,9 +1440,7 @@ export const TWO_DECADES_GROUPS = [
   ['peers', 'Compared with peers', 'Whether India moved differently from a fixed group of comparator economies.'],
 ]
 
-// WGI presentation copy. The analytical fields remain in data/two_decades.json;
-// this map changes only how each already-computed annual pattern is explained.
-// Keeping it in one shared data structure prevents six bespoke card layouts.
+// Text for the governance indicators.
 export const WGI_PRESENTATION = {
   'wgi_CC.SC': {
     order: 3,
@@ -1659,9 +1486,7 @@ export const WGI_PRESENTATION = {
   },
 }
 
-// Plain-language explainers, one per admitted metric. Presentation copy only:
-// they describe what each measure is and never restate or reinterpret the
-// computed label (docs/TWO_DECADES_RUBRICS.md owns the rules).
+// What each measure is. Do not restate results here.
 export const TWO_DECADES_EXPLAINERS = {
   real_gdp_growth: 'GDP is the total value of everything India produces in a year. This measures how fast that total grew, after stripping out the effect of rising prices. Faster growth generally means more jobs and rising incomes.',
   real_per_capita_gdp_growth: 'This is economic growth per person: how fast the average Indian’s share of the economy grew, adjusted for both price rises and population growth. It sits closer to living standards than total GDP does.',
@@ -1695,10 +1520,7 @@ export const TWO_DECADES_GROUP_OF = {
   capex_share: 'public_finance', cpi_iw_inflation: 'prices',
 }
 
-// Framework §2.1–2.2. One public reading per Tier 1 question, reconciling the
-// two independent rule owners without blending them. Every number here must
-// already exist in a published owner output — `test_public_readings_never_compute`
-// fails the build otherwise. Nothing in this file computes anything.
+// One reading per main question. Use only figures already in the prepared data.
 export const PUBLIC_READINGS = {
   E1: {
     headline: 'India’s underlying growth pace after 2014 was close to the preceding decade, but the decade as actually experienced was slower. Which of those is “the answer” depends on whether the pandemic years are counted.',
@@ -1926,19 +1748,13 @@ export const PUBLIC_READINGS = {
   },
 }
 
-// NARRATIVE_FRAMEWORK §5.5. The applied result of the headline-selection rule.
-// This set is not editorial preference: `test_headline_selection_rule` re-checks
-// every representation rule in §5.2 against live verdict data, so the set cannot
-// drift into favouring a tone. The other ten questions are supporting analyses —
-// reachable everywhere, never deleted or hidden.
+// Questions on the overview. The others are supporting analyses.
 export const HEADLINE_QUESTIONS = ['E1', 'E2', 'E5', 'E6', 'E9', 'D1', 'D2', 'D3c', 'D4', 'D5', 'D7', 'D8', 'G1', 'R1', 'S1']
 
-// §5.2's "household or citizen outcome" criterion, declared so the rule can be
-// tested rather than asserted.
+// Questions about outcomes for households or citizens.
 export const CITIZEN_OUTCOME_QUESTIONS = ['E4', 'E5', 'E6', 'E9', 'E11', 'E12', 'D1', 'D2', 'D3a', 'D3c', 'D4', 'D5', 'D7', 'D8', 'R1']
 
-// NARRATIVE_FRAMEWORK §4. Every card declares which kind of comparison it makes,
-// so a reader is never left to assume two decade averages where there are none.
+// Kind of comparison each question makes.
 export const COMPARISON_TYPES = {
   E1: 'two_equal_periods', E2: 'two_equal_periods', E7: 'two_equal_periods',
   E10: 'two_equal_periods', G3: 'two_equal_periods', R1: 'two_equal_periods',
@@ -1967,11 +1783,8 @@ export const COMPARISON_TYPE_LABELS = {
   },
 }
 
-// NARRATIVE_FRAMEWORK §4.1. Programmes created after 2014 have no pre-2014
-// counterpart, so they get a different card entirely rather than a forced
-// before/after frame. Sections that cannot be filled from held data state their
-// absence explicitly — they are never omitted, because a silent gap reads as a
-// finding of "nothing to report".
+// Programmes that started after 2014 have no earlier period to compare. State what
+// is missing instead of leaving it out.
 export const SINCE_LAUNCH = {
   S2: {
     programme: 'PM-KISAN',
@@ -1997,16 +1810,7 @@ export const SINCE_LAUNCH = {
   },
 }
 
-// Held survey evidence, embedded — framework Amendments N12 and N13.
-//
-// Routing is by the publisher's own topic group, never by indicator. Every
-// published group must appear here exactly once; a test fails if the survey
-// adds one we have not placed.
-//
-// The buckets are named for what the measures ARE. An earlier version filed all
-// seventeen groups under "health", which was simply wrong: spousal violence,
-// bank accounts, land ownership, schooling and internet use are not health
-// measures, and calling them that misdescribes both them and the survey.
+// Survey topics, grouped as the publisher groups them. List every topic once.
 export const SURVEY_BUCKETS = [
   {
     id: 'health',
@@ -2064,25 +1868,23 @@ export const SURVEY_BUCKETS = [
   },
 ]
 
-// The survey prints its blood-sugar and blood-pressure block twice under
-// one-word headings, "Women" and "Men". Those headings are the only thing
-// telling the two sets of figures apart, so they are kept — but shown with the
-// subject they head, because a topic called "Men" tells a reader nothing.
+// The survey uses "Women" and "Men" as headings for blood sugar and blood
+// pressure, so add the subject.
 export const SURVEY_GROUP_TITLES = {
   Women: 'Blood sugar and blood pressure — women',
   Men: 'Blood sugar and blood pressure — men',
 }
 
-// An area the survey itself no longer fills.
+// The survey no longer covers this area.
 export const SURVEY_DROPPED = 'NFHS-6 also drops measures the previous round carried: all four cancer-screening indicators, anaemia, knowledge of HIV/AIDS, and the survey’s own infant and child mortality rates. They are held here for rounds 4 and 5 and are not shown as a current level, because there is no current level to show.'
 
 export const SURVEY_CONTEXT = {
-  // The one fixed form of words N12 rule 5 requires, on every module.
+  // Shown on every survey block.
   label: 'Broader NFHS evidence — shown for context, not used in this finding.',
   source: 'https://www.nfhsiips.in/nfhsuser/index.php',
   sourceLabel: 'NFHS-6 fact sheets, IIPS',
   seriesId: 'nfhs.key_indicators',
-  // Said once per page, not once per module.
+  // Shown once per page.
   howToRead: 'Every figure is the survey’s own, for the round named on it. Where the survey used the same words in an earlier round, that round’s figure is shown too — as a second published number, never as a change worked out from the pair. Nothing here is a before-and-after-2014 comparison: the earliest round is NFHS-4, fieldwork 2015-16.',
   sectorAria: 'Rural or urban',
   smallSample: 'Small sample: the survey flags this figure as resting on few cases.',
@@ -2090,12 +1892,10 @@ export const SURVEY_CONTEXT = {
   collapse: 'Hide',
 }
 
-// Held administrative health-system records, embedded as context on the Social
-// page (framework Amendment N14). Two publications, two ministries, two
-// vintages, and each block states its own — a single "as of" line covering both
-// would be wrong about one of them.
+// Health system records, shown as context. The two publications have different
+// dates, so state each one.
 export const HEALTH_SYSTEM_CONTEXT = {
-  // The one fixed form of words N14 requires, on every module.
+  // Shown on every block.
   label: 'Official health-system records — shown for context, not used in any finding here.',
   expand: 'Show',
   collapse: 'Hide',
@@ -2107,18 +1907,10 @@ export const HEALTH_SYSTEM_CONTEXT = {
     seriesId: 'nha.financing_indicators',
     howToRead: 'The National Health Accounts are the government’s own annual accounting of every rupee spent on health in India — public, private and household. Each figure below is the published estimate for the round named on it, and no change between rounds is worked out here. The series starts in 2013-14, so it can show a path since then and cannot be a before-and-after-2014 comparison.',
     parallelSeries: 'The share of the economy going into public health also appears above, in the question about health spending. That comparison uses an internationally harmonised series so that India can be set beside other countries; these accounts are India’s own, on a financial year rather than a calendar year, and the two put the figure in slightly different places. Both are published as their compilers report them and neither is derived from the other.',
-    // How current this is, stated before anything is shown. These accounts are
-    // slow by design and a reader who does not know that reads a three-year-old
-    // figure as a stale one. Both dates verified against the publisher on
-    // 2026-08-15: PIB announced this edition on 27 May 2026, and it is the
-    // tenth and latest in the series.
+    // Checked on 15 August 2026: this is the latest edition, announced on 27 May 2026.
     vintage: 'This is the most recent edition, and it covers the financial year April 2022 to March 2023. That gap is normal for these accounts rather than a sign of neglect: they reconcile budgets, insurance claims, company accounts and household surveys across the Union government, every state and the private sector before publishing, and the last four editions have each appeared about three years after the year they describe — this one in May 2026, the two before it in September 2024, and the one before those in April 2023. Nothing more recent has been published.',
     topics: [
-      // Each question is its own heading with its own chart. Two earlier
-      // builds are superseded and both were the same mistake in different
-      // clothes: grouping the publisher's indicators by their unit, and then
-      // hiding seven questions behind one selector. A reader arrives with a
-      // question, not with a denominator.
+      // One heading and chart per question.
       {
         id: 'who-pays',
         title: 'Who pays for health care in India?',
@@ -2215,10 +2007,7 @@ export const HEALTH_SYSTEM_CONTEXT = {
   },
 }
 
-// The accounts write in acronyms — THE, GHE, CHE, GGE, OOPE — and the labels
-// this project quotes verbatim carry them. The quote stays exact, because a
-// reader checking a figure against the report needs the report's own wording;
-// the expansion is printed beside it instead of replacing it.
+// Meanings of the acronyms in the publisher's labels.
 export const FINANCING_ACRONYMS = {
   THE: 'total health expenditure — everything spent on health in India, by governments, households and insurers together',
   GHE: 'government health expenditure — the part of that paid from public budgets',
@@ -2228,11 +2017,7 @@ export const FINANCING_ACRONYMS = {
   CGHE: 'current government health expenditure — public spending on running the system that year',
 }
 
-// A short reader-facing name for each measure, for the selector and the chart
-// heading. The publisher's own label is longer and more precise ("Government
-// Health Expenditure (GHE) as a percent of THE") and is printed under every
-// chart, so nothing is renamed away — but a dropdown of twenty-word acronym
-// strings is a dropdown nobody reads.
+// Short names for menus and headings. The publisher's label appears under the chart.
 export const FINANCING_SHORT = {
   ghe_pct_the: 'Government',
   oope_pct_the: 'Households, paid at the point of care',
@@ -2261,11 +2046,7 @@ export const FINANCING_SHORT = {
   pharmaceutical_pct_che: 'Medicines',
 }
 
-// One plain sentence for every health-accounts measure, because the publisher's
-// own label is a correct name and an explanation to nobody: "GHE as a percent of
-// GGE" tells a reader nothing they did not already know. Each says what the
-// measure counts and, where the denominator does the work, what it is measured
-// against. None of them says whether the number is high, low or moving.
+// What each measure counts, in one sentence. Do not say whether it is high or low.
 export const FINANCING_PLAIN = {
   ghe_pct_the: 'Of every rupee spent on health care in India — by governments, households, employers and insurers together — the part that came from the public purse.',
   oope_pct_the: 'The part of the country’s health bill that people paid themselves when they were treated — cash at a counter, not a tax, a premium or a scheme.',
@@ -2296,15 +2077,8 @@ export const FINANCING_PLAIN = {
 
 export const HEALTH_AREA_LABELS = { rural: 'Rural', urban: 'Urban', all: 'All areas' }
 
-// A published table shown on section 1 as descriptive context, on the same
-// terms as the survey levels below it (Amendment N13): no anchor, no
-// judgement, no direction word, and every figure the publisher's own.
-//
-// The area columns are the publication's own classifications and are **not
-// added together anywhere** — tribal areas are reported in their own right and
-// overlap the rural count, and the hospital and medical-college rows are
-// national totals the publication does not split by area at all. Both facts
-// are stated on the page rather than left for a reader to assume.
+// Published table, shown as context. Do not add the areas together: tribal areas
+// overlap with rural ones, and some rows are national totals.
 export const HEALTH_FACILITIES_TODAY = {
   eyebrow: 'Descriptive context',
   title: 'The public health system, as it was counted',
@@ -2327,9 +2101,7 @@ export const HEALTH_FACILITIES_TODAY = {
   linkLabel: 'See these counts against 2005, and the staffing beside them',
 }
 
-// Section 1 — descriptive current survey levels (Amendment N13). Not
-// `level_card`s: they carry no position anchor, and N2's anchor rule is
-// unchanged for the cards that are.
+// Latest survey values, shown as context without an anchor.
 export const SURVEY_TODAY = {
   eyebrow: 'Descriptive context',
   title: 'What the household survey measured',

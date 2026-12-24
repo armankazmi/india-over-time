@@ -146,10 +146,8 @@ function rbiNumber(value, decimals) {
   })
 }
 
-// Number(null) is 0 and Number('') is 0, so a missing observation would pass a
-// bare Number.isFinite check and be drawn, summarised and formatted as a real
-// zero. RBI publishes no inflation for the first twelve months of a rebased
-// CPI; those months are absent, not zero, and must stay absent everywhere.
+// Number(null) and Number('') are 0, so a plain Number.isFinite check would
+// draw a missing value as zero.
 function rbiNum(raw) {
   if (raw == null || raw === '') return null
   const value = Number(raw)
@@ -180,8 +178,7 @@ function rbiFacetLabel(facet, value) {
   return facet.optionLabels?.[value] || RBI_METRIC_LABELS[value] || value
 }
 
-// Options come from the rows the publisher actually delivered, so a cut that
-// is absent from a table never appears as a dead control.
+// Offer only the options that have rows.
 function rbiOptions(rows, key) {
   return [...new Set(rows.map((row) => row[key]))].filter((value) => value != null)
 }
@@ -325,17 +322,15 @@ function RbiExplorerPage({ page, onPage }) {
     : fullRows.filter((row) => rbiYear(row[dataset.x]) > newestYear - Number(span))
   const tableRows = [...rows].reverse()
   const scale = measure.scale || 1
-  // Latest and previous are the last two rows that actually carry this measure,
-  // not the last two rows of the table: a row can exist with the measure absent.
+  // A row can exist without this measure, so skip rows that lack it.
   const reported = fullRows.filter((row) => rbiNum(row[measure.key]) != null)
   const latest = reported.at(-1)
   const previous = reported.at(-2)
   const change = latest && previous
     ? (rbiNum(latest[measure.key]) - rbiNum(previous[measure.key])) * scale
     : null
-  // Keep row and value together. Locating the extreme by indexOf on a filtered
-  // list and then reading that index out of the unfiltered rows returns a
-  // different row whenever anything has been filtered out.
+  // Keep each row with its value. An index into the filtered list does not match
+  // the unfiltered rows.
   const shown = rows
     .map((row) => ({ row, value: rbiNum(row[measure.key]) }))
     .filter((item) => item.value != null)
@@ -1116,23 +1111,15 @@ function MeasureCanvas({ item, education, onEducation }) {
   return null
 }
 
-// One question, one chart, one measure at a time — the form Amendment N14
-// arrived at after three worse ones. Every measure under a panel shares a
-// denominator, so switching the control never silently changes what the axis
-// means, and the unit is read from the selected measure rather than from the
-// panel.
+// Shows one measure at a time. Each measure carries its own unit.
 function GroupCanvas({ item }) {
   const { rows, measures, sexes, dimensions, orders, order, omit = [] } = item.series
   const [measureKey, setMeasure] = useState(measures[0][0])
   const [sexKey, setSex] = useState('person')
   const [dimensionKey, setDimension] = useState(dimensions ? dimensions[0][0] : null)
 
-  // Every control is *derived* rather than trusted, because the panels share
-  // this component and React runs an effect only after the render that follows
-  // a switch. Reading the raw state directly meant that for one frame after
-  // moving to the shares panel, `dimension` still held the previous panel's
-  // null and `orders[null]` threw. Falling back to the first valid option
-  // makes the first frame correct instead of merely non-fatal.
+  // Panels share this component, so on the first render after a switch the state
+  // still belongs to the previous panel. Fall back to the first valid option.
   const valid = (list, key) => list.some(([candidate]) => candidate === key)
   const active = valid(measures, measureKey) ? measures.find(([k]) => k === measureKey) : measures[0]
   const dimension = dimensions
@@ -1142,15 +1129,11 @@ function GroupCanvas({ item }) {
 
   const names = (orders ? orders[dimension] : order).filter(([key]) => !omit.includes(key))
   const shown = rows.filter((row) => row.metric === active[0]
-    // Panels without a sex control are the publisher's persons rows. Matching
-    // on 'person' is not a default here, it is the filter: the social-group
-    // shares are published for men, women and persons alike, and without this
-    // all three land on one key and the chart silently keeps whichever was last.
+    // Panels without a sex control still have rows for men, women and persons.
+    // Without this filter they overwrite each other under one key.
     && row.sex === sex
     && (dimension ? row.group_type === dimension : true))
-  // Rounds come from the rows actually present, never from a fixed list: the
-  // religious participation series carries 2017-18 and the other two measures
-  // do not, so a shared list would draw an empty column on two of three.
+  // Rounds differ between measures, so take them from the rows.
   const years = [...new Set(shown.map((row) => row.round))].sort()
   const groups = names
     .map(([key, label]) => ({
@@ -1201,10 +1184,7 @@ function GroupCanvas({ item }) {
   )
 }
 
-// Measures published a handful of times, years apart, in units that do not
-// share an axis. Bars, never lines: a line between two readings a decade apart
-// draws the nine years in between, which nobody reported. The model hands over
-// a finished spec, so this only picks one and renders it.
+// Bars, because a line would suggest values for the years between surveys.
 function FactCanvas({ item }) {
   const { measures } = item.series
   const [pickKey, setPick] = useState(measures[0][0])
@@ -1235,9 +1215,7 @@ function FactCanvas({ item }) {
   )
 }
 
-// Two views of one wage in two units, so the unit travels with the view rather
-// than sitting in the panel heading. The real view carries output per person
-// for scale; see the panel's caveat for why that comparison is not exact.
+// The two views use different units, so each view sets its own.
 function WageCanvas({ item }) {
   const { nominal, real, views, nominalKeys, realKeys } = item.series
   const [viewKey, setView] = useState(views[0][0])
@@ -1245,9 +1223,8 @@ function WageCanvas({ item }) {
   const isReal = view[0] === 'real'
   const keys = isReal ? realKeys : nominalKeys
 
-  // Reshaped for the axis only. The nominal table is long (one row per
-  // occupation per year) and the real table is wide, so they are unpacked
-  // differently — but in both cases the value written is the value read.
+  // The nominal table has a row per occupation and year. The real table has a
+  // column per measure.
   const drawn = isReal
     ? real.flatMap((row) => keys
       .filter(([key]) => row[key] != null)
@@ -1282,9 +1259,7 @@ function WageCanvas({ item }) {
   )
 }
 
-// Two publishers counting two different governments. One at a time, always,
-// because a single axis would show the gap between "the Union" and "the Union
-// and the states" as though the two were disagreeing about one number.
+// The two publishers cover different governments, so never share an axis.
 function DebtCanvas({ item }) {
   const { union, general, views } = item.series
   const [viewKey, setView] = useState(views[0][0])
@@ -1295,9 +1270,8 @@ function DebtCanvas({ item }) {
       round: `FY${row.fy}`, round_end_year: row.fy,
       category: 'union', value: row.union_debt_pct_gdp, instrument: 'RBI',
     }))
-    // The forecast years are their own series, so the reader sees where the
-    // record stops and the publisher's expectation starts. The last reported
-    // year appears in both so the lines meet rather than leaving a false gap.
+    // Forecasts are a separate series. The last reported year is in both so that the
+    // lines meet.
     : general.flatMap((row) => {
       const reported = general.filter((other) => !other.projection)
       const lastReported = reported[reported.length - 1]?.year
@@ -1332,10 +1306,8 @@ function DebtCanvas({ item }) {
   )
 }
 
-// Two questions on two different denominators. The headline is out of all
-// households; the reasons are out of only those who stay away, a group that is
-// itself shrinking, and they are a multiple-response question — so they are
-// never stacked and never share an axis with the headline.
+// The headline covers all households. The reasons cover only households that stay
+// away and allow several answers, so do not stack them or share an axis.
 function ClinicCanvas({ item }) {
   const { rows, views, reasons, rounds } = item.series
   const [viewKey, setView] = useState(views[0][0])
@@ -1376,22 +1348,8 @@ function ClinicCanvas({ item }) {
   )
 }
 
-// An index chart, not a rate chart: how far prices have travelled since the
-// base year rather than how fast they were moving. The baseline series is
-// always drawn; where a panel offers options the reader adds exactly one to
-// it, because five sub-indices against a four-colour palette is unreadable and
-// the question a reader actually has is whether one thing outran the rest.
-// Every price panel carries the base it is drawn on, read from the export's own
-// description of that base rather than typed here. Two consumer-price records
-// run side by side on this page — 2012=100 to December 2025, 2024=100 from
-// January 2025 — and a reader who cannot see which one they are looking at will
-// compare a level on one with a level on the other.
-//
-// There is no "rebased to" line any more, and there is no rebasing to describe:
-// the panels below draw the published index on the published base. The earlier
-// version divided each series by its own 2014-15 value, which put two base
-// years on one screen and left the banner explaining a transformation instead
-// of a source.
+// Price index chart. The general index is always drawn, and the reader can add one
+// other. The base year label comes from the data because two bases are on the page.
 const MONTH_ABBREV = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
   'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 
@@ -1404,9 +1362,7 @@ function BaseBanner({ base }) {
   )
 }
 
-// The base-2012 panels. Each line is one published series, found by the sector
-// and measure its entry names; the only work done here is looking a row up by
-// date and handing it to the axis.
+// Base 2012 panels.
 function PriceCanvas({ item }) {
   const { rows, baseline, options, views, base } = item.series
   const [pickKey, setPick] = useState(options.length ? options[0][0] : null)
@@ -1425,9 +1381,7 @@ function PriceCanvas({ item }) {
       row.sector === sector && row.measure === measure))
     .map((row) => row.date))].sort()
 
-  // Reshaped so the existing line chart can draw it: the month becomes the
-  // axis category and each published series becomes a line. Every value is the
-  // one already in the export; nothing is rebased or combined here.
+  // One row per month, with a column per series.
   const drawn = dates.map((date) => {
     const point = { date, label: `${MONTH_ABBREV[Number(date.slice(5)) - 1]} ${date.slice(0, 4)}` }
     for (const [key, , sector, measure] of shown) {
@@ -1476,10 +1430,8 @@ function PriceCanvas({ item }) {
   )
 }
 
-// One state's whole published run. The state list is read off the rows of the
-// selected base rather than written down, because the two bases do not carry
-// the same list: Ladakh exists only on the 2024 base, and the 2012 base still
-// prints Dadra & Nagar Haveli and Daman & Diu separately.
+// Take the states from the rows: the two bases list different states and
+// territories.
 function StatePriceCanvas({ item }) {
   const { legacy, current, bases, views } = item.series
   const [baseKey, setBase] = useState(bases[0][0])
@@ -1536,9 +1488,8 @@ function StatePriceCanvas({ item }) {
   )
 }
 
-// The base-2024 record. Separate component, not a mode of PriceCanvas: this one
-// is monthly rather than annual, carries the publisher's own inflation rate as
-// well as a level, and must never share an axis with the panel above it.
+// Base 2024 is monthly and includes the published inflation rate. Do not share an
+// axis with base 2012.
 function NewBasePriceCanvas({ item }) {
   const { rows, divisions, views, sectors, base } = item.series
   const [divisionKey, setDivision] = useState(divisions[0][0])
@@ -1549,8 +1500,8 @@ function NewBasePriceCanvas({ item }) {
   const view = valid(views, viewKey) ? views.find(([key]) => key === viewKey) : views[0]
   const sector = valid(sectors, sectorKey) ? sectorKey : sectors[0][0]
 
-  // Selection and relabelling only. The index and the year-on-year rate are
-  // both the publisher's own columns; nothing here derives one from the other.
+  // The index and the rate are both published columns. Do not derive one from the
+  // other.
   const shown = rows
     .filter((row) => row.division === division && row.sector === sector)
     .map((row) => ({
@@ -1603,10 +1554,7 @@ function NewBasePriceCanvas({ item }) {
   )
 }
 
-// The two survey years are six years apart and nothing was surveyed in
-// between, so they are two charts rather than one line with a long flat
-// stretch through years nobody measured. Within a year the four quarters are
-// contiguous and are drawn as a run.
+// The two survey years are six years apart, so draw them as separate charts.
 function EarningsCanvas({ item }) {
   const { rows, measures, sectors, quarters, rounds, labels } = item.series
   const [measureKey, setMeasure] = useState(measures[0][0])
@@ -1615,9 +1563,7 @@ function EarningsCanvas({ item }) {
   const measure = valid(measures, measureKey) ? measures.find(([k]) => k === measureKey) : measures[0]
   const sector = valid(sectors, sectorKey) ? sectorKey : sectors[0][0]
 
-  // Reshaped, not computed: the quarter becomes the axis category and the sex
-  // becomes the series, so the existing round chart can draw it. No value is
-  // derived, combined or rescaled on the way through.
+  // One row per quarter, with a column per sex.
   const forRound = (round) => rows
     .filter((row) => row.metric === measure[0] && row.sector === sector && row.round === round)
     .map((row) => {
@@ -1664,9 +1610,7 @@ function EarningsCanvas({ item }) {
   )
 }
 
-// Eight kinds of work will not fit a four-colour palette; drawn together they
-// reuse each colour twice and stop being readable. The reader picks one kind
-// instead, and sees women and men within it across the whole run.
+// Eight kinds of work are too many for the palette, so show one at a time.
 function IndustryCanvas({ item }) {
   const { rows, labels, sectors, rounds, sexes, unit } = item.series
   const keys = Object.keys(labels)
@@ -2034,11 +1978,7 @@ function WorldPage({ page, onPage }) {
     [listFilter, present],
   )
   const drawn = selected.filter((iso) => present.some((row) => row.iso === iso))
-  // Each measure runs back as far as its own publisher goes and no further:
-  // 1961 for World Bank GDP growth, 1980 for the IMF series, 1996 for the
-  // governance scores, 1861 for India's government revenue. Nothing is clipped
-  // to a year they share, because a common floor would throw away most of the
-  // record to make the measures look alike.
+  // Each measure starts where its publisher's record starts.
   const spanned = useMemo(() => {
     if (span === 'full') return item
     const series = {}
@@ -2259,10 +2199,8 @@ function StatesPage({ page, onPage }) {
   const [mapNote, setMapNote] = useState(null)
   const [month, setMonth] = useState(null)
   const baseItem = items.find((row) => row.id === activeId) || items[0]
-  // Measures published every month offer every month, not two of them. The map
-  // can only colour one number per shape, so the month control is how the whole
-  // record is reachable; the earlier vintage stays the first month the source
-  // ever published, which is what the comparison is against.
+  // The map shows one month at a time. The earlier value defaults to the first
+  // published month.
   const months = baseItem.months || null
   const activeMonth = months
     ? (months.some(([id]) => id === month) ? month : months[0][0])

@@ -1,7 +1,6 @@
-"""Compute fixed-period comparisons under docs/TWO_DECADES_RUBRICS.md.
+"""Compare two fixed ten-year periods.
 
-This module reads the tidy inputs and writes data/two_decades.json. Question
-verdicts and their registry belong to the separate analysis in hypotheses.py.
+Reads data/tidy and writes data/two_decades.json.
 """
 from __future__ import annotations
 
@@ -18,18 +17,14 @@ OUT = ROOT / "data" / "two_decades.json"
 
 EARLIER = list(range(2005, 2015))
 LATER = list(range(2015, 2025))
-COVID = (2021, 2022)          # §4 - both fall inside the later window
-RECENT_UPDATE = (2025, 2026)  # §1 - displayed separately, never scored
-MIN_COVERAGE = 8              # §Amendment 3 - of 10 years, in each window
+COVID = (2021, 2022)          # both in the later period
+RECENT_UPDATE = (2025, 2026)  # shown but not scored
+MIN_COVERAGE = 8              # of the 10 years in each period
 PEERS = ("CHN", "IDN", "VNM", "BGD", "BRA", "ZAF")
 
-# §3 materiality bands, by unit.
+# Smallest change that counts, by unit.
 BANDS = {"pp_per_year": 0.5, "pp_of_gdp": 0.5, "pp": 0.5, "index_points": 2.0}
 
-
-# --------------------------------------------------------------------------- #
-# statistics (§2)
-# --------------------------------------------------------------------------- #
 
 def _geomean_growth(rates: list[float]) -> float:
     """Geometric mean of annual growth rates, as a percentage."""
@@ -99,10 +94,6 @@ def _window(series: dict[int, float], years: list[int]) -> dict[int, float]:
     return {y: series[y] for y in years if y in series and series[y] is not None}
 
 
-# --------------------------------------------------------------------------- #
-# labels (§3)
-# --------------------------------------------------------------------------- #
-
 def _label(delta: float | None, unit: str) -> str:
     if delta is None:
         return "Not sufficiently comparable"
@@ -112,8 +103,7 @@ def _label(delta: float | None, unit: str) -> str:
 
 
 def _family_label(labels: list[str]) -> str:
-    """Two-thirds rule: a family takes a direction only when at least two thirds
-    of its indicators share it; otherwise it is Mixed across indicators."""
+    """Return a direction if at least two thirds of the indicators share it."""
     usable = [x for x in labels if x != "Not sufficiently comparable"]
     if not usable:
         return "Not sufficiently comparable"
@@ -123,15 +113,12 @@ def _family_label(labels: list[str]) -> str:
     return "Mixed across indicators"
 
 
-# --------------------------------------------------------------------------- #
-# metric assembly
-# --------------------------------------------------------------------------- #
-
 def _fixed_period(series: dict[int, float], stat, unit: str, basis: str,
                   covid_sensitive: bool = True) -> dict:
-    """Both windows, the delta, the label, and - for FY metrics - the ex-COVID
-    sensitivity result required by §4. Returns None-valued fields when either
-    window falls below the registered minimum coverage."""
+    """Compare the two periods, with and without the COVID years for fiscal data.
+
+    Values are None if either period has too few years of data.
+    """
     e, l = _window(series, EARLIER), _window(series, LATER)
     out = {
         "earlier": {"statistic": None, "n_years": len(e), "years": sorted(e)},
@@ -177,10 +164,7 @@ def _metric(mid, name, series, *, stat, unit, basis, classification,
     rec["recent_update"] = [{"period": f"{basis}{y}", "value": round(v, 2)}
                             for y, v in sorted(recent.items())]
     rec["recent_update_assessment"] = _latest_movement(series, basis, desirable)
-    # The framework requires each card to show the observations behind its
-    # summaries, so the underlying annual values travel with the statistic.
-    # Window membership is carried per observation - the reader can see which
-    # years are scored and which are recent-update context.
+    # Keep the yearly values so that readers can check the summary.
     rec["observations"] = [
         {"period": f"{basis}{y}", "value": round(series[y], 2),
          "window": ("earlier" if y in EARLIER else "later" if y in LATER
@@ -196,10 +180,9 @@ def _metric(mid, name, series, *, stat, unit, basis, classification,
 
 def _latest_movement(series: dict[int, float], basis: str,
                      desirable: str | None) -> dict | None:
-    """Describe the latest two available values when one is post-window.
+    """Describe the change between the latest two values.
 
-    Amendment 9 deliberately calls this a movement, not a trend: two points
-    establish direction only. Missing years are never filled.
+    Two points show a movement, not a trend. Missing years stay missing.
     """
     available = sorted(
         (int(year), float(value))
@@ -230,10 +213,6 @@ def _latest_movement(series: dict[int, float], basis: str,
     }
 
 
-# --------------------------------------------------------------------------- #
-# sources
-# --------------------------------------------------------------------------- #
-
 def _hbs(table: str, item: str) -> dict[int, float]:
     df = pd.read_parquet(TIDY / "rbi_hbs_fy.parquet")
     s = df[(df.table == table) & (df.item == item)]
@@ -252,11 +231,10 @@ def _real_gdp_growth() -> dict[int, float]:
 
 
 def _per_capita_gdp_growth() -> dict[int, float]:
-    """Constant 2011-12-price per-capita GDP, then annual growth rates.
+    """Return yearly growth in GDP per person at 2011-12 prices.
 
-    §5.2: joins the backseries item (to FY2012) with HBS_T2 (FY2013+), latest
-    vintage per year, and reads BOTH item encodings - FY2013 exists only under
-    the backtick spelling, which is why Phase A mistook it for a gap.
+    Joins the back-series (to FY2012) with HBS Table 2 (from FY2013). FY2013
+    appears only under the item name spelled with a backtick.
     """
     nas = pd.read_parquet(TIDY / "mospi_nas_fy.parquet")
     back = nas[(nas.statement == "S2")
@@ -270,22 +248,17 @@ def _per_capita_gdp_growth() -> dict[int, float]:
             for fy in sorted(levels) if fy - 1 in levels}
 
 
-# Amendment 4(a). CPI-IW is not a continuous index: it resets at these fiscal
-# years (1982=100 -> 2001=100, then 2001=100 -> 2016=100). Inflation across a
-# base change is undefined without an official linking factor, which this
-# project does not have and will not invent, so the transition rates are
-# omitted. One reset falls in each window, so the loss is symmetric.
+# CPI-IW changes base in these fiscal years (1982 to 2001, then 2001 to 2016).
+# Inflation across a change needs an official linking factor, so leave it out.
 CPI_IW_BASE_RESETS = (2006, 2021)
 
-# Amendment 4(b). RBI's notes to Table 92: capital expenditure for 2002-03 to
-# 2004-05 includes NSSF repayments, and 2007-08 includes an allocation for the
-# transfer of the RBI's SBI stake. Within the comparison span that is FY2005 and
-# FY2008 - accounting transfers, not investment, both in the earlier window.
+# RBI Table 92 notes: capital expenditure includes NSSF repayments up to 2004-05
+# and the transfer of RBI's stake in SBI in 2007-08. Neither is investment.
 CAPEX_ONE_OFF_YEARS = (2005, 2008)
 
 
 def _cpi_iw_inflation() -> dict[int, float]:
-    """Annual inflation computed only within a continuous base segment."""
+    """Return yearly inflation, leaving out years when the base changed."""
     idx = _hbs("cpi_annual", "IW")
     return {fy: (idx[fy] / idx[fy - 1] - 1) * 100
             for fy in sorted(idx)
@@ -296,10 +269,6 @@ def _ratio(num_tbl, num_item, den_tbl, den_item) -> dict[int, float]:
     n, d = _hbs(num_tbl, num_item), _hbs(den_tbl, den_item)
     return {fy: n[fy] / d[fy] * 100 for fy in sorted(n) if fy in d and d[fy]}
 
-
-# --------------------------------------------------------------------------- #
-# peer comparison (§2, Amendment 3)
-# --------------------------------------------------------------------------- #
 
 PEER_INDICATORS = [
     ("NY.GDP.MKTP.KD.ZG", "higher"), ("FP.CPI.TOTL.ZG", "lower"),
@@ -354,8 +323,7 @@ def _peer_metric(metrics: dict, mid: str, desirable: str | None) -> dict:
             "years": sorted(_window(india, years)),
         }
     rec["earlier"], rec["later"] = windows["earlier"], windows["later"]
-    # Observations behind the summaries: India's own level and the peer-group
-    # median level, year by year, so the card can show what the changes are made of.
+    # Yearly values for India and the peer median.
     peer_level_maps = list(peer_maps.values())
     rec["observations"] = []
     for y in sorted(set(EARLIER) | set(LATER)):
@@ -373,7 +341,7 @@ def _peer_metric(metrics: dict, mid: str, desirable: str | None) -> dict:
     else:
         rec["delta"] = round(b - a, 2)
         rec["label"] = _label(b - a, "pp")
-    # Recent-update observations, held outside the windows like every other metric.
+    # Shown separately and not scored.
     peer_maps_recent = peer_level_maps
     rec["recent_update"] = []
     for y in RECENT_UPDATE:
@@ -405,10 +373,7 @@ def _wgi_metric(metrics: dict, mid: str) -> dict:
                   unit="index_points", basis="CY", classification="Directly comparable",
                   desirable="higher", sources=[m.get("series_id", mid)])
 
-    # Amendments 7-8: the annual point estimate, its published 90% interval,
-    # and the underlying source count travel together. The annual intervals
-    # remain annual: no confidence interval for a dashboard-calculated decade
-    # mean is inferred.
+    # The confidence intervals are yearly. Do not derive one for a ten-year mean.
     rec["observations"] = [
         {"period": f"CY{year}", "value": round(float(row[1]), 2),
          "lower": round(float(row[2]), 2), "upper": round(float(row[3]), 2),
@@ -521,12 +486,8 @@ def _wgi_metric(metrics: dict, mid: str) -> dict:
     return rec
 
 
-# --------------------------------------------------------------------------- #
-# build
-# --------------------------------------------------------------------------- #
-
 def _ratios_with_endpoints(rec: dict, series: dict[int, float]) -> dict:
-    """§2 requires ratio metrics to publish start-to-end change as well as the mean."""
+    """Add the start-to-end change to ratio measures."""
     for tag, years in (("earlier", EARLIER), ("later", LATER)):
         w = _window(series, years)
         if len(w) >= MIN_COVERAGE:
@@ -540,7 +501,7 @@ def _ratios_with_endpoints(rec: dict, series: dict[int, float]) -> dict:
 def compute() -> dict:
     metrics: list[dict] = []
 
-    # --- growth series (§2: geometric mean annual growth) ---
+    # Growth: geometric mean per year.
     metrics.append(_metric(
         "real_gdp_growth", "Real GDP growth", _real_gdp_growth(),
         stat=_geomean_growth, unit="pp_per_year", basis="FY",
@@ -557,7 +518,7 @@ def compute() -> dict:
                "with HBS Table 2 (FY2013+), latest vintage per year. Both item encodings are "
                "read: FY2013 exists only under the second one."]))
 
-    # --- rates and ratios (§2: ten-year mean and start-to-end change) ---
+    # Rates and ratios: ten-year mean and start-to-end change.
     for mid, name, item in [
         ("fiscal_deficit_pct_gdp", "Union gross fiscal deficit", "Gross Fiscal Deficit"),
         ("revenue_deficit_pct_gdp", "Union revenue deficit", "Revenue Deficit"),
@@ -599,7 +560,7 @@ def compute() -> dict:
                          "average. The primary result keeps them as officially recorded; the "
                          "sensitivity below excludes them (Amendment 4b)."])
     rec = _ratios_with_endpoints(rec, s)
-    # Documented-one-off sensitivity, same pattern §4 requires for COVID.
+    # Also compare without the one-off accounting transfers.
     e_ex = {y: v for y, v in _window(s, EARLIER).items() if y not in CAPEX_ONE_OFF_YEARS}
     l_ex = _window(s, LATER)
     if len(e_ex) >= MIN_COVERAGE and len(l_ex) >= MIN_COVERAGE:
@@ -616,7 +577,7 @@ def compute() -> dict:
         rec["label_changes_excluding_one_offs"] = label_ex != rec["label"]
     metrics.append(rec)
 
-    # --- inflation (§2: mean, median and volatility) ---
+    # Inflation: mean, median and volatility.
     infl = _cpi_iw_inflation()
     rec = _metric("cpi_iw_inflation", "Inflation, CPI for industrial workers", infl,
                   stat=_mean, unit="pp", basis="FY", classification="Directly comparable",
@@ -632,16 +593,14 @@ def compute() -> dict:
             rec[tag]["volatility_stdev"] = round(_stdev(vals), 2)
     metrics.append(rec)
 
-    # --- index scores and peers (CY) ---
+    # Index scores and peers, by calendar year.
     bench = json.loads((ROOT / "data" / "benchmarks.json").read_text())["metrics"]
     wgi = [_wgi_metric(bench, mid) for mid in bench if mid.startswith("GOV_WGI")]
     peers = [_peer_metric(bench, mid, d) for mid, d in PEER_INDICATORS if mid in bench]
     metrics.extend(wgi + peers)
 
-    # Amendment 5: a family label is published only when every indicator shares one
-    # stated desirable direction. WGI qualifies (all higher-is-better); the peer set
-    # does not - rolling opposite-signed meanings into one direction would be the
-    # composite score the framework forbids.
+    # Give a group one direction only if a higher value means the same for every
+    # indicator. That holds for WGI but not for the peer indicators.
     families = [
         {"id": "wgi", "name": "Worldwide Governance Indicators (six dimensions)",
          "rule": "two-thirds of indicators must share a direction",

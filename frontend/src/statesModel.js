@@ -27,17 +27,12 @@ function gstDates(basis) {
 const GST_BASIS = 'incl_cess'
 const GST_SPAN = gstDates(GST_BASIS)
 
-// The two consumer-price bases, described by the export rather than by this
-// file. The state price items below read their labels and periods from here, so
-// the vintage a reader sees is always the vintage that was exported.
+// Base labels and periods come from the data.
 const CPI_BASES = dashboard.cpi_bases || {}
 const CPI_LEGACY_ROWS = dashboard.series.cpi_state_monthly_legacy || []
 const CPI_CURRENT_STATE_ROWS = (dashboard.series.cpi_2024_states || [])
   .filter((row) => row.sector === 'Combined')
-// Every published month is offered, not two of them. The map draws one month
-// at a time because a choropleth can only carry one number per shape; the
-// control below the map is how the reader moves through the record, and the
-// earlier vintage is the first month the base ever published.
+// Offer every published month.
 const CPI_LEGACY_LATEST = (CPI_BASES.legacy || {}).latest
 const CPI_LEGACY_FIRST = (CPI_BASES.legacy || {}).first
 const CPI_CURRENT_LATEST = (CPI_BASES.current || {}).latest
@@ -52,9 +47,7 @@ const monthLabel = (date) => (date
   : '')
 const CPI_LEGACY_MONTHS = monthsOf(CPI_LEGACY_ROWS, 'index')
   .map((date) => [date, monthLabel(date)])
-// The base-2024 map shows the publisher's year-on-year figure, which exists
-// only from January 2026. Months carrying a level and no rate are not offered,
-// because there is nothing to colour the map with.
+// Yearly rates on the 2024 base start in January 2026. Skip months without one.
 const CPI_CURRENT_MONTHS = monthsOf(CPI_CURRENT_STATE_ROWS, 'inflation_yoy')
   .map((date) => [date, monthLabel(date)])
 
@@ -485,7 +478,7 @@ const MAP_ALIASES = {
   'dadra-and-nagar-haveli': 'dadra-and-nagar-haveli-and-daman-and-diu',
   'daman-and-diu': 'dadra-and-nagar-haveli-and-daman-and-diu',
   'dadra-and-nagar-haveli-and-daman-and-d': 'dadra-and-nagar-haveli-and-daman-and-diu',
-  // The base-2024 CPI prints this one with a leading article.
+  // The base 2024 CPI prints this name with "The" in front.
   'the-dadra-and-nagar-haveli-and-daman-and-diu': 'dadra-and-nagar-haveli-and-daman-and-diu',
 }
 
@@ -685,8 +678,6 @@ function nfhsReading(item) {
   }
 }
 
-// Two published months of one published column. Nothing is averaged, rebased
-// or converted here; the map draws the index MOSPI printed.
 function cpiLevelReading(month) {
   const latestDate = month || CPI_LEGACY_LATEST
   const by = new Map()

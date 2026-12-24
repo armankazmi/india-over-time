@@ -1,7 +1,6 @@
-"""Fetch IMF WEO benchmarks and projections from DataMapper.
+"""IMF World Economic Outlook series from DataMapper.
 
-DataMapper does not supply the WEO edition name. Record the retrieval date
-and retain the publisher's projection flags.
+DataMapper does not name the edition, so record the date fetched.
 """
 from __future__ import annotations
 
@@ -13,7 +12,7 @@ import pandas as pd
 import requests
 
 from .. import catalog
-from .wdi import COUNTRIES  # same peer set; LMIC aggregate "XN" absent in IMF data
+from .wdi import COUNTRIES  # XN is not in the IMF data
 
 RAW_DIR = catalog.ROOT / "data" / "raw" / "weo"
 TIDY_PATH = catalog.ROOT / "data" / "tidy" / "benchmarks_weo.parquet"

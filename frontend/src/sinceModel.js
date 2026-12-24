@@ -23,9 +23,7 @@ export const EDUCATION_LABELS = {
   not_literate: 'Not literate', literate_up_to_primary: 'Up to primary',
   middle: 'Middle', secondary_and_above: 'Secondary and above',
 }
-// Bar specs are built here rather than in the component. Reshaping a table for
-// an axis is the model's job; the component that draws it should not have to
-// know that GST is two readings and the salaried share is seven.
+// Chart settings for each measure.
 function barsByYear(rows, key, label, unit, { fyKey = 'fy', prefix = 'FY' } = {}) {
   return {
     unit,
@@ -36,9 +34,7 @@ function barsByYear(rows, key, label, unit, { fyKey = 'fy', prefix = 'FY' } = {}
   }
 }
 
-// Three counts of formal work in three different units, so each is its own
-// chart. They are never added: two count registrations and one is a share of
-// all workers.
+// These counts use different units, so never add them.
 function formalSpecs() {
   const rows = dashboard.series.formalization || []
   const of = (metric) => rows.filter((row) => row.metric === metric).sort((a, b) => a.fy - b.fy)
@@ -57,9 +53,7 @@ function formalSpecs() {
 
 function courtSpecs() {
   const rows = dashboard.series.institutional_capacity || []
-  // `comparable: false` is the source's own flag. Police vacancies carry it and
-  // have one reading, so they are excluded rather than charted alone beside two
-  // measures that do have a later figure.
+  // The source marks police vacancies as not comparable, and they have one reading.
   const of = (metric) => rows.filter((row) => row.metric === metric && row.comparable)
   const spec = (metric, label, unit, format = (value) => value) => ({
     unit,
@@ -102,7 +96,6 @@ function baseChangeSpec() {
   }
 }
 
-// Two views of the same wage, in different units, so each states its own.
 export const WAGE_VIEWS = [
   ['nominal', 'In rupees', '\u20b9 a day'],
   ['real', 'After price rises', '2014-15 = 100'],
@@ -117,14 +110,14 @@ export const WAGE_REAL = [
   ['pc_gdp_real', 'Output per person'],
 ]
 
-// Keep RBI Centre debt and IMF general government debt on separate axes.
+// RBI Centre debt and IMF general government debt cover different governments, so
+// keep them on separate axes.
 export const DEBT_VIEWS = [
   ['union', 'The Centre only', 'Reserve Bank of India'],
   ['general', 'Centre and states', 'IMF World Economic Outlook'],
 ]
 
-// The reasons are a multiple-response question on a shrinking base, so they are
-// never a stacked share and never sit on the headline's axis.
+// Households could give several reasons, so do not stack them.
 export const CLINIC_VIEWS = [
   ['use', 'How many stay away'],
   ['reasons', 'Why they stay away'],
@@ -138,12 +131,8 @@ export const CLINIC_REASONS = [
 ]
 export const CLINIC_ROUNDS = ['NFHS-3', 'NFHS-4', 'NFHS-5']
 
-// Keep rent separate because it is published for urban areas only.
-//
-// Every entry is [key, label, sector, measure]. The key exists only so the
-// chart can name a line; the sector and measure are how the published row is
-// found. No value is averaged, rebased or otherwise altered on the way to the
-// axis: what is drawn is the index MOSPI printed for that month.
+// Each entry is [key, label, sector, measure]. Rent is separate because it is
+// published for urban areas only.
 export const PRICE_BASELINE = [['general', 'All prices', 'Combined', 'general']]
 export const PRICE_ESSENTIALS = [
   ['food', 'Food', 'Combined', 'food'],
@@ -151,25 +140,22 @@ export const PRICE_ESSENTIALS = [
   ['health', 'Health care', 'Combined', 'health'],
   ['education', 'Schooling and fees', 'Combined', 'education'],
 ]
-// Rent is urban-only in the price index; there is no village figure to set
-// beside it, and none is invented.
+// Rent is published for urban areas only.
 export const PRICE_PLACES = [
   ['rural_general', 'Villages', 'Rural', 'general'],
   ['urban_general', 'Towns and cities', 'Urban', 'general'],
   ['urban_housing', 'Rent, towns and cities', 'Urban', 'housing'],
 ]
-// Index levels and year-on-year rates use separate columns from MoSPI.
+// The index and the yearly rate are separate MoSPI columns.
 export const PRICE_VIEWS = [
   ['index', 'Index level', null],
   ['inflation_yoy', 'Year on year', '% from a year earlier'],
 ]
 
-// The two consumer-price bases as the export describes them. Base labels and
-// spans are read from here and never typed into a panel by hand, so a base year
-// on screen always matches the rows drawn under it.
+// Base labels and dates come from the data so that they match the rows drawn.
 export const CPI_BASES = dashboard.cpi_bases || {}
 
-// List the general index before the COICOP divisions.
+// General index first, then the COICOP divisions.
 const CPI_DIVISION_SHORT = {
   '01': 'Food and drink',
   '02': 'Paan and tobacco',
@@ -211,29 +197,23 @@ export const CPI_SECTORS = [
   ['Urban', 'Towns and cities'],
 ]
 
-// Three different things paid in three different ways: a monthly wage, a daily
-// rate, and thirty days' takings. Each carries its own unit, so each is its own
-// chart rather than three lines sharing an axis.
+// Monthly pay, daily pay and 30-day earnings use different units, so each gets its
+// own chart.
 export const EARNINGS_MEASURES = [
   ['regular_wage_monthly', 'Salaried work', '₹ a month'],
   ['casual_daily', 'Casual work', '₹ a day'],
   ['self_employment_monthly', 'Self-employed', '₹ over 30 days'],
 ]
-// Villages and towns only. The combined figure is published for 2023-24 alone,
-// so offering it would give one of the two charts nothing to draw.
+// The combined figure exists only for 2023-24.
 export const EARNINGS_SECTORS = [['rural', 'Villages'], ['urban', 'Towns and cities']]
 export const EARNINGS_SEXES = { female: 'Women', male: 'Men', person: 'All workers' }
-// The survey year runs July to June, so its quarters are these four in this
-// order. Both rounds use the same four, which is what lets them sit side by
-// side without either being relabelled.
+// The survey year runs from July to June.
 export const EARNINGS_QUARTERS = [['Q3', 'Jul–Sep'], ['Q4', 'Oct–Dec'],
   ['Q1', 'Jan–Mar'], ['Q2', 'Apr–Jun']]
 export const EARNINGS_ROUNDS = [['2017-18', 'July 2017 – June 2018'],
   ['2023-24', 'July 2023 – June 2024']]
 
-// The survey's own eight broad divisions, named for what they are rather than
-// by their NIC code. Eight lines will not fit a four-colour palette, so the
-// reader picks one division and sees women and men within it.
+// Broad industry divisions from the survey.
 export const INDUSTRY_LABELS = {
   agriculture: 'Farming, forestry and fishing',
   mining_quarrying: 'Mining and quarrying',
@@ -244,16 +224,13 @@ export const INDUSTRY_LABELS = {
   transport_storage_communications: 'Transport, storage and communications',
   other_services: 'Other services',
 }
-// Rural and urban only, and male and female only. The combined column and the
-// persons column exist for 2021-22 onward and nowhere earlier, so offering
-// either would silently cut this run from twelve rounds to three.
+// Combined and persons figures start in 2021-22, so leave them out to keep all 12
+// rounds.
 export const INDUSTRY_ROUNDS = ['1977-78', '1983', '1987-88', '1993-94', '1999-2000',
   '2004-05', '2009-10', '2011-12', '2017-18', '2021-22', '2022-23', '2023-24']
 export const INDUSTRY_SECTORS = [['rural', 'Villages'], ['urban', 'Towns and cities']]
 
-// The publisher's own group names, in the order the reports print them. The
-// closing `all` row is MoSPI's own residual-inclusive figure, not a total this
-// site derives, so it is labelled for what it is wherever it appears.
+// In the order the reports use. `all` is MoSPI's own figure, not a sum.
 export const SOCIAL_GROUP_ORDER = [
   ['scheduled_tribe', 'Scheduled Tribe'],
   ['scheduled_caste', 'Scheduled Caste'],
@@ -268,8 +245,7 @@ export const RELIGIOUS_GROUP_ORDER = [
   ['sikhism', 'Sikhism'],
   ['all', 'All groups'],
 ]
-// One measure at a time, each with its own denominator, so switching never
-// silently changes what the axis means.
+// Each measure has its own denominator, so show one at a time.
 export const GROUP_MEASURES = [
   ['lfpr', 'In the job market', '% of people'],
   ['wpr', 'In work', '% of people'],
@@ -301,9 +277,7 @@ function plfsRows(table, filters) {
   )
 }
 
-// All-India (rural and urban together) is the only cut shown; the sector detail
-// stays in the tidy table. Filtering here rather than in the panel keeps the
-// sector claim in one place, next to the copy that states it.
+// All-India only.
 function groupRows(groupType, metrics) {
   return (dashboard.series.plfs_social_groups || []).filter(
     (row) => row.group_type === groupType
@@ -325,11 +299,7 @@ const TREND_HOW = {
 }
 
 
-// Phase 2 of the RBI measure expansion. Each of these reshapes published rows
-// into one row per year with a column per line — the shape LongRecordLines
-// wants. Reshaping is not computing: no value here is added, averaged, rebased
-// or turned into a share, and every number reaching the axis is the Reserve
-// Bank's own for that year.
+// One row per year, with a column per line. Values are not changed.
 function wideByYear(rows, { keyOf, valueOf = (row) => row.value, yearKey = 'fy' }) {
   const byYear = new Map()
   for (const row of rows) {
@@ -347,8 +317,7 @@ const CREDIT_SECTORS = [
   ['Personal loans', 'Personal loans'],
 ]
 
-// The publisher's four population groups, kept in its own order from the
-// smallest settlements to the largest.
+// From the smallest settlements to the largest.
 const GROUP_LINES = [
   ['Rural', 'Rural'],
   ['Semi-urban', 'Semi-urban'],
@@ -363,14 +332,11 @@ const TRADE_LINES = [
   ['imports_oil', 'Oil imports'],
 ]
 
-// Five lines open the chart because five is what a reader can follow at a
-// glance, and which five is the publisher's own ranking of its latest reported
-// year rather than an editorial pick. Every other commodity is one control away.
+// Start with the five largest commodities in the latest reported year.
 const TOP_EXPORTS = 5
 
-// Every ranked commodity, in the publisher's order. This list is also the
-// colour order: a commodity's hue comes from its place here, so adding or
-// removing a line never repaints the ones already drawn.
+// In the publisher's order. A commodity's colour comes from its place here, so it
+// stays the same when lines are added or removed.
 function exportLines() {
   const rows = dashboard.series.rbi_exports_commodity || []
   const named = new Map()
@@ -672,8 +638,7 @@ export const SINCE_ITEMS = [
       dimensions: [['social', 'Social group'], ['religious', 'Religious group']],
       orders: { social: SOCIAL_GROUP_ORDER, religious: RELIGIOUS_GROUP_ORDER },
       measures: [['population_share', 'Share of the population', '% of people']],
-      // The published `all` row is 100 at every round. Drawing it would add a
-      // bar four times the height of every other and say nothing.
+      // The `all` row is always 100, so leave it out.
       omit: ['all'],
     },
   },

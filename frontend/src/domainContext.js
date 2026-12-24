@@ -5,11 +5,9 @@ import {
   HEALTH_SYSTEM_CONTEXT,
 } from './content/public.js'
 
-// Extra series that sit on By domain as context, not as registered questions.
-// Placement: a run of years → Since 2005; a latest figure only → India today;
-// a state panel → Across states (already mapped where the export holds one).
-// Not placed: indexed “latest vs earlier” ratios, D7 insurance by state,
-// facility change-since-2005 percentages, or any splice across a survey break.
+// Extra series shown as context, not used in findings. Series with many years go
+// to "Since 2005", latest figures to "India today" and state tables to "Across
+// states". Do not join series across a survey break.
 
 const CONTEXT = HEALTH_SYSTEM_CONTEXT.label
 const NHA_START = 'The National Health Accounts begin in 2013-14, so this run cannot be a before-and-after-2014 comparison.'

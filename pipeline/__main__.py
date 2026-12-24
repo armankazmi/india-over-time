@@ -1,8 +1,8 @@
-"""Run the full ingestion pipeline: fetch → tidy → register for every source
-module listed in pipeline.sources.MODULES, then validate the catalog.
+"""Run the source adapters and check the catalog.
 
-Usage:  python -m pipeline [module ...]
-        (with no arguments, runs all modules)
+    python -m pipeline [module ...]
+
+Runs every adapter if no module is given.
 """
 from __future__ import annotations
 

@@ -1,9 +1,6 @@
-"""World Bank WDI + WGI: international benchmarking series (docs/SCOPE.md §4)
-and Pillar-4 governance indicators (G3).
+"""World Bank development and governance indicators.
 
-India + six named peers + the lower-middle-income aggregate (XN), annual,
-CY. The API reports its own `lastupdated` vintage, which becomes the
-catalog's last_updated field.
+Covers India, six peers and the lower-middle-income average (XN), by calendar year.
 """
 from __future__ import annotations
 
@@ -31,7 +28,7 @@ COUNTRIES = {
     "XN": "Lower middle income (average)",
 }
 
-# indicator code -> (short name, unit, extra caveats)
+# code: (name, unit, extra caveats)
 INDICATORS = {
     "NY.GDP.MKTP.KD.ZG": ("GDP growth", "% y/y, constant prices", []),
     "FP.CPI.TOTL.ZG": ("CPI inflation", "% y/y", []),
@@ -73,9 +70,7 @@ _WGI_CAVEATS = [
     "are stored beside each point estimate.",
 ]
 
-# WGI six dimensions: 0-100 governance score, with lower/upper 90% CI bounds
-# and number of underlying sources fetched alongside and pivoted into the same
-# tidy rows.
+# Governance scores from 0 to 100, with 90% confidence bounds and source counts.
 WGI = {
     "GOV_WGI_CC.SC": "WGI: Control of Corruption",
     "GOV_WGI_GE.SC": "WGI: Government Effectiveness",
@@ -87,7 +82,7 @@ WGI = {
 for _code, _name in WGI.items():
     INDICATORS[_code] = (_name, "governance score 0-100", _WGI_CAVEATS)
     for _suffix in ("_LB", "_UB"):
-        # bounds fetched but not separately cataloged; folded into the .SC series
+        # Stored with the .SC series, not catalogued separately.
         INDICATORS[_code + _suffix] = (_name + f" ({_suffix[1:]})", "governance score 0-100", [])
     _source_code = _code.removesuffix(".SC") + ".SR"
     INDICATORS[_source_code] = (_name + " (number of sources)", "count", [])
@@ -101,7 +96,7 @@ def _raw_path(code: str) -> Path:
 
 
 def _get_with_retry(url: str, params: dict, attempts: int = 4) -> requests.Response:
-    """The WB API intermittently returns 400/5xx 'Request Error' pages; retry."""
+    """Fetch a URL, retrying because the API sometimes returns errors."""
     last = None
     for i in range(attempts):
         resp = requests.get(url, params=params, timeout=60)
@@ -157,7 +152,7 @@ def tidy() -> None:
             raise RuntimeError(f"WDI {code}: no observations parsed — format drift?")
         frames.append(df)
     out = pd.concat(frames, ignore_index=True)
-    # Fold WGI confidence bounds and source counts into their parent .SC rows.
+    # Add the bounds and source counts to the .SC rows.
     is_ancillary = out["indicator"].str.endswith(("_LB", "_UB", ".SR"))
     ancillary = out[is_ancillary].copy()
     out = out[~is_ancillary].copy()
@@ -171,7 +166,7 @@ def tidy() -> None:
     sources = sources.rename(columns={"value": "source_count"})[
         ["iso3", "year", "indicator", "source_count"]]
     out = out.merge(sources, on=["iso3", "year", "indicator"], how="left")
-    # Schema assertions: fail loudly on drift.
+    # Stop if the format has changed.
     assert set(out.columns) == {
         "iso3", "country", "year", "indicator", "value",
         "value_lb", "value_ub", "source_count"}
@@ -186,12 +181,10 @@ def tidy() -> None:
 def register() -> None:
     for code, (name, unit, extra_caveats) in INDICATORS.items():
         if code.endswith(("_LB", "_UB", ".SR")):
-            continue  # ancillary WGI fields live inside their parent .SC series
+            continue  # stored with the .SC series
         meta, _ = _load_raw(code)
         doc = json.loads(_raw_path(code).read_text())
         is_wgi = code.startswith("GOV_WGI_")
-        # Fifth pillar (Environment, Infrastructure and Resilience), authorized
-        # 2026-07-21; see docs/SCOPE.md §9.
         is_environment = code in ENVIRONMENT_CODES
         catalog.register({
             "series_id": f"wdi.{code}",
