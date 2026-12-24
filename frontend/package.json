@@ -13,6 +13,7 @@
     "node": ">=18"
   },
   "dependencies": {
+    "@vercel/analytics": "^2.0.1",
     "echarts": "^6.1.0",
     "react": "^18.3.0",
     "react-dom": "^18.3.0"

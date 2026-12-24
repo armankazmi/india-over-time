@@ -6,10 +6,11 @@ international peers and findings tied to documented decision rules. The
 published dashboard shows source dates, gaps and breaks in comparability.
 [Visit the live dashboard](https://indiaovertime.com).
 
-This source edition includes the React and ECharts interface, selected Python
+This repository builds the published dashboard. It includes the React and
+ECharts interface, the prepared data and text the site displays, selected Python
 source adapters, and code for assembling benchmarks and comparing periods.
-It runs locally with a synthetic chart. The published dashboard uses a separate
-data build. See the [architecture and data guide](docs/ARCHITECTURE.md).
+The full data pipeline is maintained separately. See the
+[architecture and data guide](docs/ARCHITECTURE.md).
 
 ## Local development
 

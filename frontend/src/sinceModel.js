@@ -292,6 +292,7 @@ export const API_EDUCATION_LABELS = {
   secondary_and_above: 'Secondary and above',
 }
 
+const fiscal = dashboard.series.centre_fiscal_long || []
 const r1 = dashboard.verdicts.find((row) => row.id === 'R1')
 
 function plfsRows(table, filters) {
@@ -324,7 +325,65 @@ const TREND_HOW = {
 }
 
 
-// Reshape RBI observations for charting without changing their values.
+// Phase 2 of the RBI measure expansion. Each of these reshapes published rows
+// into one row per year with a column per line — the shape LongRecordLines
+// wants. Reshaping is not computing: no value here is added, averaged, rebased
+// or turned into a share, and every number reaching the axis is the Reserve
+// Bank's own for that year.
+function wideByYear(rows, { keyOf, valueOf = (row) => row.value, yearKey = 'fy' }) {
+  const byYear = new Map()
+  for (const row of rows) {
+    const year = row[yearKey]
+    if (!byYear.has(year)) byYear.set(year, { [yearKey]: year })
+    byYear.get(year)[keyOf(row)] = valueOf(row)
+  }
+  return [...byYear.values()].sort((a, b) => a[yearKey] - b[yearKey])
+}
+
+const CREDIT_SECTORS = [
+  ['Agriculture and allied', 'Agriculture and allied'],
+  ['Industry', 'Industry'],
+  ['Services', 'Services'],
+  ['Personal loans', 'Personal loans'],
+]
+
+// The publisher's four population groups, kept in its own order from the
+// smallest settlements to the largest.
+const GROUP_LINES = [
+  ['Rural', 'Rural'],
+  ['Semi-urban', 'Semi-urban'],
+  ['Urban', 'Urban'],
+  ['Metropolitan', 'Metropolitan'],
+]
+
+const TRADE_LINES = [
+  ['exports_non_oil', 'Non-oil exports'],
+  ['imports_non_oil', 'Non-oil imports'],
+  ['exports_oil', 'Oil exports'],
+  ['imports_oil', 'Oil imports'],
+]
+
+// Five lines open the chart because five is what a reader can follow at a
+// glance, and which five is the publisher's own ranking of its latest reported
+// year rather than an editorial pick. Every other commodity is one control away.
+const TOP_EXPORTS = 5
+
+// Every ranked commodity, in the publisher's order. This list is also the
+// colour order: a commodity's hue comes from its place here, so adding or
+// removing a line never repaints the ones already drawn.
+function exportLines() {
+  const rows = dashboard.series.rbi_exports_commodity || []
+  const named = new Map()
+  for (const row of rows) {
+    if (row.rank != null) named.set(row.commodity, row.rank)
+  }
+  return [...named.entries()].sort((a, b) => a[1] - b[1]).map(([name]) => [name, name])
+}
+
+function topExportLines() {
+  return exportLines().slice(0, TOP_EXPORTS)
+}
+
 function trend(id, domainId, cluster, series) {
   const copy = trajectoryById[id]
   return {
@@ -357,6 +416,103 @@ export const SINCE_ITEMS = [
   trend('gdp_growth', 'economy', 'Output', {
     rows: dashboard.series.gdp_growth, xKey: 'fy', yKey: 'growth_pct', unit: '% a year', basis: 'FY',
   }),
+  trend('capex_share', 'economy', 'Public finance', {
+    rows: fiscal, xKey: 'fy', yKey: 'capex_share_pct', unit: '% of total expenditure', basis: 'FY',
+  }),
+  trend('interest_to_revenue', 'economy', 'Public finance', {
+    rows: fiscal, xKey: 'fy', yKey: 'interest_to_revenue_pct', unit: '% of revenue receipts', basis: 'FY',
+  }),
+  trend('direct_tax_share', 'economy', 'Public finance', {
+    rows: fiscal, xKey: 'fy', yKey: 'direct_tax_share_pct', unit: '% of net tax revenue', basis: 'FY',
+  }),
+  {
+    id: 'gross_npa_ratio', domainId: 'economy', cluster: 'Banking system',
+    short: 'Bad-loan ratio', title: 'Gross non-performing assets of scheduled commercial banks',
+    what: 'The share of scheduled commercial banks’ gross advances classified as non-performing.',
+    how: 'RBI Handbook Table 50, the all-scheduled-commercial-bank panel at end-March. Table 50 publishes six bank-group panels; they are different populations and are not combined here. The per-group panels are in the RBI data explorer.',
+    shape: 'The record opens at 15.7% in FY1997, falls through the 2000s to 2.2% by FY2008, climbs to a peak of 11.2% in FY2018, and returns to 2.2% by FY2025.',
+    caveat: 'A lower reported ratio can reflect recoveries, write-offs, loan growth and classification practice. It is not by itself a measure of credit quality for new lending.',
+    kind: 'trend',
+    series: { rows: (dashboard.series.rbi_asset_quality || []).filter((row) => row.bank_group === 'Scheduled Commercial Banks' && row.metric === 'gross_npa_ratio'), xKey: 'fy', yKey: 'value', unit: '% of gross advances', basis: 'FY' },
+  },
+  {
+    id: 'credit_deployment', domainId: 'economy', cluster: 'Banking system',
+    short: 'Where bank credit goes', title: 'Where the banks lend',
+    what: 'How much of the banking system’s outstanding credit sits with farming, with industry, with services and with households.',
+    how: 'RBI Handbook Table 168, the amount outstanding on the last reporting date of each financial year. The publisher’s Priority Sector line is a memo that re-counts lending already inside these four sectors, so it is not shown and never added to them. Amounts are in rupees of the day and are not adjusted for inflation.',
+    shape: 'Industry is the largest of the four throughout. Personal loans begin third, behind services, and by FY2021 have passed services to become the second largest; agriculture is the smallest in every year.',
+    caveat: 'The Reserve Bank stopped extending this table after December 2020, so the record ends there. It is also a stock outstanding, not new lending in the year, and it covers the select banks the publisher surveys rather than every lender.',
+    kind: 'lines',
+    series: {
+      rows: wideByYear(dashboard.series.rbi_credit_deployment || [], {
+        keyOf: (row) => row.sector, valueOf: (row) => row.value_rupees_crore,
+      }),
+      xKey: 'fy', lines: CREDIT_SECTORS, unit: '₹ crore outstanding', gridLeft: 76,
+    },
+  },
+  {
+    id: 'population_group_credit', domainId: 'economy', cluster: 'Banking system',
+    short: 'Villages to metros', title: 'Bank lending, from villages to metros',
+    what: 'How much the banks have lent in rural areas, in small towns, in cities and in the four metropolitan centres.',
+    how: 'RBI Handbook Table 47, credit outstanding by the publisher’s own four population groups. Drawn on a logarithmic axis because the metropolitan figure is orders of magnitude larger than the rural one, and on a straight axis the other three lines would be flat against the bottom. Amounts are in rupees of the day.',
+    shape: 'All four groups rise across the record, and the gap between metropolitan lending and the rest is wider at the end than at the start.',
+    caveat: 'This is where the lending is booked, which is the branch’s location, not where the borrower lives or where the money is spent. The classification of a place can also change as it grows.',
+    kind: 'lines',
+    series: {
+      rows: wideByYear((dashboard.series.rbi_population_banking || [])
+        .filter((row) => row.measure === 'credit'), {
+        keyOf: (row) => row.population_group, valueOf: (row) => row.amount_rupees_crore,
+      }),
+      xKey: 'fy', lines: GROUP_LINES, unit: '₹ crore outstanding', log: true, gridLeft: 76,
+    },
+  },
+  {
+    id: 'bank_branches', domainId: 'economy', cluster: 'Banking system',
+    short: 'The spread of branches', title: 'Where the bank branches are',
+    what: 'How many branches the scheduled commercial banks run in rural areas, small towns, cities and the metros.',
+    how: 'RBI Handbook Table 52, a count of branches by the publisher’s four population groups. A count of buildings, not of the people served by them or of what those branches do.',
+    shape: 'Semi-urban branches are the largest group in FY1969 and FY1970. Rural branches overtake them in FY1971 and are the largest in every year after that, reaching 57,154 by FY2026 against 47,740 semi-urban.',
+    caveat: 'A branch count says nothing about access by digital or business-correspondent channels, which have carried much of the growth in banking reach since 2010. A place can also move between population groups as it grows, which moves branches between the lines without any branch opening or closing.',
+    kind: 'lines',
+    series: {
+      rows: wideByYear(dashboard.series.rbi_bank_branches || [], {
+        keyOf: (row) => row.population_group, valueOf: (row) => row.branches,
+      }),
+      xKey: 'fy', lines: GROUP_LINES, unit: 'branches',
+    },
+  },
+  {
+    id: 'oil_and_trade', domainId: 'economy', cluster: 'Trade and the world',
+    short: 'Oil and the trade bill', title: 'Oil and the rest of the trade bill',
+    what: 'What India sold abroad and what it bought, with the oil part of each separated from everything else.',
+    how: 'RBI Handbook Table 193, monthly merchandise trade totalled to the financial year at the export step, and only for years the publisher has reported all twelve months of. Goods only — services, which India sells more of than it buys, are not counted here.',
+    shape: 'Non-oil imports are the largest of the four lines in every year. Both import lines sit above their matching export line throughout, so the goods trade is in deficit across the whole record.',
+    caveat: 'Merchandise alone is not the external balance. India runs a services surplus that this chart cannot show, so the gap between the import and export lines overstates what the country as a whole owes abroad.',
+    kind: 'lines',
+    series: {
+      rows: wideByYear(dashboard.series.rbi_trade_annual || [], {
+        keyOf: (row) => `${row.flow}_${row.split}`, valueOf: (row) => row.value_usd_mn,
+      }).filter((row) => row.exports_oil != null),
+      xKey: 'fy', lines: TRADE_LINES, unit: 'US$ million', gridLeft: 70,
+    },
+  },
+  {
+    id: 'exports_commodity', domainId: 'economy', cluster: 'Trade and the world',
+    short: 'What India sells abroad', title: 'The biggest things India sells abroad',
+    what: 'The export categories that earned India the most in the latest year the Reserve Bank reports, traced back across the record.',
+    how: 'RBI Handbook Table 113. The chart opens on the publisher’s five largest categories by its own figures for its latest reported year — a mechanical ranking, not an editorial pick — and every other ranked category can be added from the control above it. Eight lines at once is the most the chart will separate by colour. The publisher’s own residual category is not a commodity and is neither ranked nor drawn; it and the remaining categories are held in the data.',
+    shape: 'Engineering goods are the largest category in every year except FY2013, when petroleum products were briefly larger. Electronic goods sit outside the five in FY2010 and are third by FY2026; gems and jewellery fall out of the five over the same span.',
+    caveat: 'These are the publisher’s own commodity groupings, and their boundaries have not always meant the same thing. FY2026 is provisional. Values are in dollars of the day and are not adjusted for inflation.',
+    kind: 'lines',
+    series: {
+      rows: wideByYear((dashboard.series.rbi_exports_commodity || [])
+        .filter((row) => row.rank != null), {
+        keyOf: (row) => row.commodity, valueOf: (row) => row.value_usd_mn,
+      }),
+      xKey: 'fy', lines: topExportLines(), unit: 'US$ million', gridLeft: 70,
+      picker: { label: 'Add a category', options: exportLines() },
+    },
+  },
   trend('imr', 'health', 'Survival', {
     rows: dashboard.series.srs_vitals.filter((row) => row.metric === 'infant_mortality_rate' && row.sex === 'total'),
     xKey: 'end_year', yKey: 'value', unit: 'per 1,000 live births', basis: 'CY',
