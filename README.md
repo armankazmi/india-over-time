@@ -30,6 +30,7 @@ The [setup guide](docs/SETUP.md) covers the data tools, checks and common proble
 | [Setup](docs/SETUP.md) | Run the site, data tools and checks |
 | [Contributing](CONTRIBUTING.md) | Take a change from an issue to the live site |
 | [Architecture and data](docs/ARCHITECTURE.md) | See how a number reaches the page |
+| [Data schedule](docs/DATA_SCHEDULE.md) | See when each series is updated |
 | [Glossary](docs/GLOSSARY.md) | Look up statistical terms and abbreviations |
 | [Decisions](docs/decisions/README.md) | Find out why something works the way it does |
 | [Agent instructions](AGENTS.md) | Work on the project with a coding agent |

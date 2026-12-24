@@ -39,6 +39,18 @@ the ignored `data/` directory. For international frontend series,
 and writes `frontend/src/data/worldSeries.json`, which is committed. Keep
 publisher downloads local.
 
+## Update schedule
+
+`pipeline/schedule.toml` records how often each series is released, when the next
+update is expected, and which period the site holds. The [data schedule](DATA_SCHEDULE.md)
+is generated from it. To see what is overdue, run this from the repository root:
+
+```sh
+python3 -m pipeline.schedule
+```
+
+It reads only the schedule, so it needs Python 3.11 or later but no other packages.
+
 ## Prepared data
 
 The dashboard reads these committed inputs from the production data build.
