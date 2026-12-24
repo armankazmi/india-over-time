@@ -7,7 +7,6 @@ from __future__ import annotations
 
 import hashlib
 import json
-import os
 from datetime import date, datetime, timezone
 from pathlib import Path
 
@@ -15,7 +14,7 @@ import pandas as pd
 import requests
 
 from .. import catalog
-from ._mospi import open_session
+from ._mospi import open_session, refreshing
 
 
 API = "https://api.mospi.gov.in/api/hces/getHcesRecords"
@@ -85,7 +84,7 @@ def fetch() -> None:
     RAW_DIR.mkdir(parents=True, exist_ok=True)
     session = open_session()
     manifest = {}
-    refresh = os.getenv("MOSPI_HCES_REFRESH") == "1"
+    refresh = refreshing()
     for spec in _specs():
         path = _raw_path(spec)
         expected = _params(spec)

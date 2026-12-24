@@ -88,7 +88,7 @@ for _code, _name in WGI.items():
     INDICATORS[_source_code] = (_name + " (number of sources)", "count", [])
 
 API = "https://api.worldbank.org/v2/country/{countries}/indicator/{code}"
-DATE_RANGE = "2000:2026"
+DATE_RANGE = f"2000:{date.today().year}"
 
 
 def _raw_path(code: str) -> Path:

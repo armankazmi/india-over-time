@@ -16,7 +16,21 @@ TABLES = {
     "rbi-core-cpi": ("rbi_core_cpi",),
     "rbi-trade-payments": ("rbi_upi",),
     "mospi-cpi-2012": ("cpi",),
+    "mospi-iip": ("iip_current",),
+    "mospi-plfs-monthly": ("plfs_current",),
 }
+MONTHS = [
+    "January", "February", "March", "April", "May", "June", "July",
+    "August", "September", "October", "November", "December",
+]
+
+
+def month(row):
+    if "date" in row:
+        return row["date"]
+    if row.get("frequency") != "monthly":
+        return ""
+    return f"{row['year']:.0f}-{MONTHS.index(row['month']) + 1:02d}"
 
 
 def release(**changes):
@@ -45,7 +59,7 @@ class ScheduleFileTests(unittest.TestCase):
         for name, tables in TABLES.items():
             for table in tables:
                 with self.subTest(release=name, table=table):
-                    latest = max(row["date"] for row in self.dashboard["series"][table])
+                    latest = max(month(row) for row in self.dashboard["series"][table])
                     self.assertEqual(holds[name], latest)
 
     def test_held_balance_of_payments_quarter_matches_the_site_data(self):
@@ -98,6 +112,7 @@ class ValidationTests(unittest.TestCase):
             "unknown frequency": {"frequency": "fortnightly"},
             "unknown method": {"method": "guess"},
             "misspelled field": {"grace_dayz": 3},
+            "automatic without an adapter": {"method": "automatic"},
             "missing timing": {"timing": None},
             "no series": {"series": []},
             "no due date": {"lag_days": None},

@@ -3,6 +3,7 @@ import {
   PRICE_RECORD, RECORD_EXTRAS, SINCE_2005, TRAJECTORIES, WAGE_RECORD, WORK_RECORD,
 } from './content/public.js'
 import { contextSinceItems } from './domainContext.js'
+import { describePrices } from './explanations.js'
 
 const SURVEY_ROUNDS = ['2004-05', '2009-10', '2011-12', '2017-18', '2021-22', '2022-23', '2023-24']
 const UNEMPLOYMENT_ROUNDS = ['1972-73', '1977-78', '1983', '1987-88', '1993-94', '1999-2000',
@@ -655,6 +656,7 @@ export const SINCE_ITEMS = [
   {
     id: 'prices-current', domainId: 'economy', cluster: 'Prices and collections',
     short: 'The latest months', ...PRICE_RECORD.current, kind: 'prices-current',
+    shape: describePrices(dashboard.series.cpi_2024_national),
     series: {
       rows: dashboard.series.cpi_2024_national || [],
       divisions: CPI_DIVISIONS, views: CPI_VIEWS, sectors: CPI_SECTORS,

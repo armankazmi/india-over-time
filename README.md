@@ -6,11 +6,9 @@ international peers and findings tied to documented decision rules. The
 published dashboard shows source dates, gaps and breaks in comparability.
 [Visit the live dashboard](https://indiaovertime.com).
 
-This repository builds the published dashboard. It includes the React and
-ECharts interface, the prepared data and text the site displays, selected Python
-source adapters, and code for assembling benchmarks and comparing periods.
-The full data pipeline is maintained separately. See the
-[architecture and data guide](docs/ARCHITECTURE.md).
+This repository contains the whole project: the Python pipeline that collects
+official figures, the rules that turn them into findings, the prepared data, and
+the React and ECharts site. See the [architecture and data guide](docs/ARCHITECTURE.md).
 
 ## Run it locally
 
@@ -31,6 +29,7 @@ The [setup guide](docs/SETUP.md) covers the data tools, checks and common proble
 | [Contributing](CONTRIBUTING.md) | Take a change from an issue to the live site |
 | [Architecture and data](docs/ARCHITECTURE.md) | See how a number reaches the page |
 | [Data schedule](docs/DATA_SCHEDULE.md) | See when each series is updated |
+| [Findings](docs/FINDINGS.md) | Read the rule behind each finding |
 | [Glossary](docs/GLOSSARY.md) | Look up statistical terms and abbreviations |
 | [Decisions](docs/decisions/README.md) | Find out why something works the way it does |
 | [Agent instructions](AGENTS.md) | Work on the project with a coding agent |

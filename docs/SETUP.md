@@ -26,7 +26,7 @@ On Ubuntu, install `python3-venv` first if the first command fails:
 sudo apt install python3-venv
 ```
 
-The MoSPI adapter can read an optional `MOSPI_API_TOKEN` from your shell. See [the environment template](../.env.example).
+No keys are needed. To refresh series, see [the architecture guide](ARCHITECTURE.md#refresh-a-series).
 
 ## Run the checks
 
@@ -55,5 +55,6 @@ GitHub runs the same checks on every pull request.
 | --- | --- |
 | `Port 4173 is already in use` | Stop the other preview server, then run the tests again |
 | `Chromium distribution 'chrome' is not found` | Install Google Chrome |
+| `too many 429 error responses` | The publisher is limiting requests. Wait a few minutes, then run the update again |
 | Tests show an old version of the page | Run the build again before the tests |
 | A `_vercel/insights` request fails locally | Ignore it. Vercel serves that script only on the live site |

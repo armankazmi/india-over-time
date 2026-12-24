@@ -439,12 +439,10 @@ def build() -> dict:
     cpi_2024_back["date"] = (cpi_2024_back.year.astype(str) + "-"
                              + cpi_2024_back.month_number.astype(int).astype(str).str.zfill(2))
     cpi_2024_back = cpi_2024_back.sort_values(["sector", "year", "month_number"])
-    cpi_2024_national = cpi_2024[cpi_2024.state.eq("All India")
-                                 & cpi_2024.level.eq("division")].sort_values(
+    cpi_2024_national = cpi_2024[cpi_2024.state.eq("All India")].sort_values(
         ["sector", "division_code", "year", "month_number"], na_position="first")
     cpi_2024_states = cpi_2024[
         ~cpi_2024.state.eq("All India") & cpi_2024.division.eq("CPI (General)")
-        & cpi_2024.level.eq("division")
     ].sort_values(["state", "sector", "year", "month_number"])
     latest_2024 = cpi_2024_national[
         cpi_2024_national.sector.eq("Combined")

@@ -1,9 +1,8 @@
 """Selected RBI tables, read from files placed in data/raw/rbi_subscription/."""
 from __future__ import annotations
 
-import hashlib
-import json
 import re
+from datetime import date as calendar_date
 from pathlib import Path
 
 import pandas as pd
@@ -11,9 +10,7 @@ import pandas as pd
 from .. import catalog
 
 RAW_DIR = catalog.ROOT / "data" / "raw" / "rbi_subscription"
-MANIFEST = catalog.ROOT / "data" / "manifests" / "rbi_subscription" / "2026-08-16.json"
 TIDY_DIR = catalog.ROOT / "data" / "tidy"
-EDITION = "RBI tables dated 16 Aug 2026"
 
 PATHS = {
     "inventory": TIDY_DIR / "rbi_subscription_inventory.parquet",
@@ -66,30 +63,33 @@ BANK_GROUPS = {
 }
 
 
-def _manifest() -> dict:
-    return json.loads(MANIFEST.read_text())
+def _path(family: str, number: str) -> Path | None:
+    """Return the supplied file for a table, or None if it was not supplied."""
+    found = [
+        path for path in RAW_DIR.rglob("*.xlsx")
+        if re.match(rf"\s*{family} Table No\. {number}\b", path.name)
+    ]
+    if len(found) > 1:
+        raise ValueError(f"{family} table {number} was supplied more than once")
+    return found[0] if found else None
 
 
-def _entry(family: str, number: str) -> dict:
-    matches = [row for row in _manifest()["tables"]
-               if row["family"] == family and row["number"] == number]
-    assert len(matches) == 1, f"{family} {number}: expected one manifest row"
-    return matches[0]
-
-
-def _path(family: str, number: str) -> Path:
-    return RAW_DIR / _entry(family, number)["file"]
+def _supplied() -> dict[str, list[tuple[str, str]]]:
+    """Return the tables that can be built from the supplied files."""
+    needed: dict[str, list[tuple[str, str]]] = {}
+    for (family, number), name in TABLES.items():
+        output = "fiscal" if name.startswith("fiscal_") and name != "fiscal_ratios" else name
+        needed.setdefault(output, []).append((family, number))
+    return {
+        output: files for output, files in needed.items()
+        if all(_path(*file) for file in files)
+    }
 
 
 def fetch() -> None:
-    """Prove the local delivery is exactly the reviewed edition."""
-    manifest = _manifest()
-    assert len(manifest["tables"]) == 242
-    for row in manifest["tables"]:
-        path = RAW_DIR / row["file"]
-        assert path.exists(), f"missing RBI subscription file: {row['file']}"
-        digest = hashlib.sha256(path.read_bytes()).hexdigest()
-        assert digest == row["sha256"], f"changed RBI subscription file: {row['file']}"
+    """Check that there are files to read. RBI tables cannot be downloaded by script."""
+    if not _supplied():
+        raise FileNotFoundError(f"Put the RBI Excel files in {RAW_DIR}")
 
 
 def _grid(family: str, number: str, sheet=0) -> pd.DataFrame:
@@ -170,8 +170,8 @@ def _asset_quality() -> pd.DataFrame:
         ["bank_group", "metric", "fy"]).reset_index(drop=True)
     scb = out.query("bank_group == 'Scheduled Commercial Banks' "
                     "and metric == 'gross_npa_ratio'")
-    assert (scb.fy.min(), scb.fy.max()) == (1997, 2025)
-    assert len(scb) == scb.fy.nunique() == 29
+    assert scb.fy.min() == 1997 and scb.fy.max() >= 2025
+    assert len(scb) == scb.fy.nunique() >= 29
     assert round(scb.query("fy == 2025").value.iloc[0], 5) == 2.21926
     assert set(out.bank_group) == set(BANK_GROUPS.values())
     return out
@@ -222,7 +222,7 @@ def _bank_growth() -> pd.DataFrame:
             if value is not None:
                 rows.append({"fy": fy, "item": item, "growth_pct": value})
     out = pd.DataFrame(rows).sort_values(["fy", "item"]).reset_index(drop=True)
-    assert out.fy.max() == 2026 and out.fy.min() == 1952
+    assert out.fy.max() >= 2026 and out.fy.min() == 1952
     assert round(out.query("fy == 2025 and item == 'bank_credit'"
                            ).growth_pct.iloc[0], 6) == 11.025988
     return out
@@ -243,7 +243,7 @@ def _foreign_investment() -> pd.DataFrame:
             if value is not None:
                 rows.append({"fy": fy, "item": item, "value_usd_mn": value})
     out = pd.DataFrame(rows).sort_values(["fy", "item"]).reset_index(drop=True)
-    assert (out.fy.min(), out.fy.max()) == (1991, 2023)
+    assert out.fy.min() == 1991 and out.fy.max() >= 2023
     return out
 
 
@@ -298,7 +298,7 @@ def _merchandise_trade() -> pd.DataFrame:
         "value_usd_mn": wide.exports - wide.imports})
     out = pd.concat([frame, totals, balance], ignore_index=True).sort_values(
         ["fy", "flow", "split"]).reset_index(drop=True)
-    assert out.fy.max() == 2027 and out.fy.min() == 1998
+    assert out.fy.max() >= 2027 and out.fy.min() == 1998
     assert set(out.flow) == {"exports", "imports", "balance"}
     parts = frame.groupby(["fy", "month", "flow"]).split.nunique()
     totalled = out.query("split == 'total' and flow != 'balance'")
@@ -346,7 +346,7 @@ def _credit_deployment() -> pd.DataFrame:
     out["fy_end"] = out.date == last
     out = out.sort_values(["fy", "date", "sector"]).reset_index(drop=True)
     assert set(out.sector) == set(wanted.values())
-    assert (out.fy.min(), out.fy.max()) == (2008, 2021)
+    assert out.fy.min() == 2008 and out.fy.max() >= 2021
     return out
 
 
@@ -373,7 +373,7 @@ def _population_group_banking() -> pd.DataFrame:
         ["measure", "fy", "population_group"]).reset_index(drop=True)
     assert set(out.measure) == {"deposits", "credit"}
     assert set(out.population_group) == set(POPULATION_GROUPS)
-    assert (out.fy.min(), out.fy.max()) == (1980, 2026)
+    assert out.fy.min() == 1980 and out.fy.max() >= 2026
     metro = out.query("measure == 'deposits' and population_group == 'Metropolitan' and fy == 2026")
     assert round(metro.amount_rupees_crore.iloc[0], 4) == 13869866.9557
     return out
@@ -395,7 +395,7 @@ def _bank_branches() -> pd.DataFrame:
                              "branches": int(value)})
     out = pd.DataFrame(rows).sort_values(
         ["fy", "population_group"]).reset_index(drop=True)
-    assert (out.fy.min(), out.fy.max()) == (1969, 2026)
+    assert out.fy.min() == 1969 and out.fy.max() >= 2026
     assert out.query("fy == 2026 and population_group == 'Rural'").branches.iloc[0] == 57154
     return out
 
@@ -426,7 +426,7 @@ def _exports_commodity() -> pd.DataFrame:
         latest.drop(["Total Exports", "Other Commodities"])
         .rank(ascending=False, method="first")).astype("Int64")
     out = out.sort_values(["fy", "rank"]).reset_index(drop=True)
-    assert (out.fy.min(), out.fy.max()) == (2010, 2026)
+    assert out.fy.min() == 2010 and out.fy.max() >= 2026
     assert out.query("fy == 2010 and commodity == 'Tea'").value_usd_mn.iloc[0] == 620.43
     for residual in ("Total Exports", "Other Commodities"):
         assert out.query("commodity == @residual")["rank"].isna().all(), residual
@@ -449,7 +449,7 @@ def _core_cpi() -> pd.DataFrame:
                              "status": str(grid.iat[i, 2]).strip(), "base": "2024=100"})
     out = pd.DataFrame(rows).sort_values(["date", "sector"]).reset_index(drop=True)
     latest = out.query("sector == 'Combined'").iloc[-1]
-    assert latest.date == "2026-06" and latest.inflation_yoy == 3.89
+    assert latest.date >= "2026-06"
     return out
 
 
@@ -467,7 +467,7 @@ def _upi() -> pd.DataFrame:
             rows.append({"date": date.strftime("%Y-%m"), "volume_lakh": volume,
                          "value_rupees_crore": value, "format": "New Format"})
     out = pd.DataFrame(rows).sort_values("date").reset_index(drop=True)
-    assert out.iloc[0].date == "2019-11" and out.iloc[-1].date == "2026-05"
+    assert out.iloc[0].date == "2019-11" and out.iloc[-1].date >= "2026-05"
     return out
 
 
@@ -486,7 +486,7 @@ def _bop() -> pd.DataFrame:
                 rows.append({"period": period, "current_account_usd_mn": current,
                              "overall_balance_usd_mn": overall})
     out = pd.DataFrame(rows).drop_duplicates("period").sort_values("period").reset_index(drop=True)
-    assert out.iloc[0].period == "1990-91:Q1" and out.iloc[-1].period == "2025-26:Q4"
+    assert out.iloc[0].period == "1990-91:Q1" and out.iloc[-1].period >= "2025-26:Q4"
     return out
 
 
@@ -505,7 +505,7 @@ def _state_income() -> pd.DataFrame:
                 rows.append({"fy": fy, "state": state, "value_rupees": value,
                              "price_basis": "current prices", "base": "2011-12"})
     out = pd.DataFrame(rows).sort_values(["fy", "state"]).reset_index(drop=True)
-    assert out.fy.min() == 2012 and out.fy.max() == 2026
+    assert out.fy.min() == 2012 and out.fy.max() >= 2026
     return out
 
 
@@ -518,7 +518,7 @@ def _policy() -> pd.DataFrame:
         if pd.notna(date) and value is not None:
             rows.append({"date": date.strftime("%Y-%m-%d"), "policy_repo_rate": value})
     out = pd.DataFrame(rows).sort_values("date").reset_index(drop=True)
-    assert out.iloc[-1].date == "2026-08-07" and out.iloc[-1].policy_repo_rate == 5.25
+    assert out.date.is_unique
     return out
 
 
@@ -531,29 +531,25 @@ def _reserves() -> pd.DataFrame:
         if pd.notna(date) and usd is not None:
             rows.append({"date": date.strftime("%Y-%m-%d"), "total_usd_mn": usd})
     out = pd.DataFrame(rows).sort_values("date").reset_index(drop=True)
-    assert out.iloc[-1].date == "2026-08-07" and out.iloc[-1].total_usd_mn == 707001.7
+    assert out.date.is_unique
     return out
 
 
+BUILDERS = {
+    "fiscal": _fiscal, "asset_quality": _asset_quality, "fiscal_ratios": _fiscal_ratios,
+    "bank_growth": _bank_growth, "foreign_investment": _foreign_investment,
+    "merchandise_trade": _merchandise_trade, "credit_deployment": _credit_deployment,
+    "population_group_banking": _population_group_banking, "bank_branches": _bank_branches,
+    "exports_commodity": _exports_commodity, "core_cpi": _core_cpi, "upi": _upi, "bop": _bop,
+    "state_income": _state_income, "policy": _policy, "reserves": _reserves,
+}
+
+
 def tidy() -> None:
-    manifest = _manifest()
-    inventory = pd.DataFrame([{**row, "title": _clean_title(row["title"]),
-                               "sheets": json.dumps(row["sheets"])}
-                              for row in manifest["tables"]])
-    outputs = {
-        "inventory": inventory, "fiscal": _fiscal(), "asset_quality": _asset_quality(),
-        "fiscal_ratios": _fiscal_ratios(), "bank_growth": _bank_growth(),
-        "foreign_investment": _foreign_investment(),
-        "merchandise_trade": _merchandise_trade(),
-        "credit_deployment": _credit_deployment(),
-        "population_group_banking": _population_group_banking(),
-        "bank_branches": _bank_branches(),
-        "exports_commodity": _exports_commodity(),
-        "core_cpi": _core_cpi(), "upi": _upi(), "bop": _bop(),
-        "state_income": _state_income(), "policy": _policy(), "reserves": _reserves(),
-    }
+    """Rebuild the tables whose files were supplied, and leave the others as they are."""
     TIDY_DIR.mkdir(parents=True, exist_ok=True)
-    for name, frame in outputs.items():
+    for name in _supplied():
+        frame = BUILDERS[name]()
         assert not frame.empty, name
         frame.to_parquet(PATHS[name], index=False)
 
@@ -579,16 +575,21 @@ SERIES = {
 
 
 def register() -> None:
+    supplied = _supplied()
+    today = calendar_date.today()
     for series_id, (name, unit, basis, frequency, coverage) in SERIES.items():
+        if series_id.removeprefix("rbi_subscription.") not in supplied:
+            continue
         catalog.register({
             "series_id": series_id, "name": name, "pillar": "economy",
             "source": "Reserve Bank of India DBIE/CIMS subscription",
             "source_class": "national-accounts-rbi",
             "source_url": "https://data.rbi.org.in/DBIE/",
-            "access_date": "2026-08-16", "last_updated": EDITION,
-            "reporting_lag": "Varies by table; edition reaches August 2026",
+            "access_date": today.isoformat(),
+            "last_updated": f"RBI tables read on {today.day} {today:%b %Y}",
+            "reporting_lag": "Varies by table",
             "coverage": coverage,
-            "revision_policy": "RBI revisions are compared by the local refresh gate before publication",
+            "revision_policy": "Revisions are compared with the published values before they are used",
             "evidence_strength": 5,
             "caveats": ["Updated from RBI files by hand; it cannot be downloaded on a schedule.",
                         "Frequencies and format generations remain separate."],

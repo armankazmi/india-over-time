@@ -2,9 +2,10 @@
 
 | Directory | Contents |
 | --- | --- |
-| `pipeline/` | Source adapters for World Bank WDI and WGI, IMF World Economic Outlook, and MoSPI Household Consumption Expenditure Survey. Adapters record provenance, normalize local inputs and register series metadata. |
-| `analysis/` | Peer benchmark assembly and the fixed-period comparison, including coverage checks and sensitivity calculations. |
-| `frontend/` | React interface, data models, ECharts components and a script for preparing international series. |
+| `pipeline/` | One adapter per source, the update schedule and the command that refreshes series. |
+| `data/` | Cleaned tables, the series catalogue and the calculated results. |
+| `analysis/` | The findings, their rules, the peer benchmarks and the fixed-period comparison. |
+| `frontend/` | React interface, data models, ECharts components and the scripts that write the site data. |
 | `tests/` | Offline Python checks of the calculations, adapters and prepared data. |
 | `frontend/tests/` | Browser tests that open every page of the built site. |
 
@@ -22,7 +23,14 @@ Take India's GDP growth on the "India & the world" page:
 4. `frontend/src/worldModel.js` selects the rows for the page, and `Chart.jsx` draws them.
 5. Merging to `main` makes Vercel build and publish the site.
 
-Most Indian series arrive through `dashboard.json` instead. The pipeline that produces it is maintained separately, so this repository cannot rebuild that file yet. `frontend/src/headlines.js` picks the figures for the "India today" cards from it, and a test fails if one is typed into the page text.
+Most Indian series take a longer route, through `dashboard.json`:
+
+1. An adapter in `pipeline/sources/` downloads the publisher's figures to `data/raw/`, which Git ignores.
+2. The adapter writes a cleaned table to `data/tidy/` and describes the series in `data/catalog.json`.
+3. `python -m analysis` recalculates the [findings](FINDINGS.md) and the fixed-period comparison.
+4. `frontend/scripts/export_data.py` combines the tables and results into `dashboard.json`.
+
+The tests repeat steps 3 and 4 and fail if a committed file differs. `frontend/src/headlines.js` picks the figures for the "India today" cards from it, and a test fails if one is typed into the page text.
 
 ## Figures in the page text
 
@@ -31,10 +39,9 @@ figures. Check these when you refresh a series:
 
 | Text | Goes out of date | Plan |
 | --- | --- | --- |
-| `PRICE_RECORD.current` and `WORK_RECORD.latest` in `public.js` | Every month | Take the figures from the data before the next price or labour refresh |
 | `WAGE_RECORD` and `RECORD_EXTRAS` in `public.js`, and the chart descriptions in `sinceModel.js` | When a yearly table is updated | Review with each yearly update |
 | Clinic descriptions in `todayModel.js`, and `HEALTH_FACILITIES_TODAY` and `HEALTH_SYSTEM_CONTEXT` in `public.js` | With a new edition of the health reports | Review with each edition |
-| `PUBLIC_CONTENT` in `public.js` | When a finding is recalculated | Check against the results once the pipeline is in this repository |
+| `PUBLIC_CONTENT` in `public.js` | When a finding is recalculated | Check against `data/verdicts.json` |
 | `SINCE_LAUNCH` in `public.js` | When a scheme publishes new figures | Review with each update |
 | The rest of `PRICE_RECORD` and `WORK_RECORD` in `public.js` | Rarely, because they describe closed series or past survey rounds | Leave as they are |
 | `PUBLIC_READINGS` in `public.js` | Not shown on any page | Remove it, or use it |
@@ -42,14 +49,11 @@ figures. Check these when you refresh a series:
 ## Data inputs
 
 The prepared results, editorial text and map geometry that the site displays are
-committed under `frontend/src/`. Publisher files and curated tables are held
-outside this repository. Values sourced from the Reserve Bank of India’s Weekly
-Statistical Supplement are updated from RBI weekly reports.
+committed under `frontend/src/`, and the cleaned tables under `data/`. Files as
+downloaded from a publisher stay out of the repository. The Reserve Bank of India
+tables are read from Excel files that the maintainer supplies.
 
-After checking the relevant publisher terms, run an included adapter from the
-repository root with `.venv/bin/python -m pipeline wdi`, or specify `weo` or
-`hces_api` in its place. The adapters contact their publishers and write under
-the ignored `data/` directory. For international frontend series,
+For international frontend series,
 `.venv/bin/python frontend/scripts/fetch_world.py` contacts the World Bank and IMF
 and writes `frontend/src/data/worldSeries.json`, which is committed. Keep
 publisher downloads local.
@@ -66,9 +70,21 @@ python3 -m pipeline.schedule
 
 It reads only the schedule, so it needs Python 3.11 or later but no other packages.
 
+## Refresh a series
+
+```sh
+.venv/bin/python -m pipeline.update --due        # every overdue automatic release
+.venv/bin/python -m pipeline.update mospi-cpi    # one release, by its id in schedule.toml
+```
+
+The command downloads the figures, rebuilds everything that depends on them and
+prints the old and new values for the pull request. It puts a release back as it was
+if the download fails, a figure disappears or a finding would change, because those
+need a person to look first.
+
 ## Prepared data
 
-The dashboard reads these committed inputs from the production data build.
+The site reads these committed files.
 
 | Path | Contents |
 | --- | --- |

@@ -3,6 +3,7 @@
 #
 #   frequency     daily, weekly, monthly, quarterly, yearly, irregular or ended
 #   method        automatic (adapter), supplied (files from the maintainer) or manual
+#   adapters      modules in pipeline/sources that download an automatic release
 #   holds         newest period or edition on the site
 #   lag_days      days from the end of a period to its release. `holds` must be a
 #                 date, a month (2026-07) or a calendar quarter (2026-Q1)
@@ -43,7 +44,8 @@ id = "mospi-cpi"
 title = "Consumer Price Index, base 2024"
 frequency = "monthly"
 method = "automatic"
-holds = "2026-07"
+adapters = ["mospi_cpi_2024", "mospi_current_pulse"]
+holds = "2026-11"
 lag_days = 12
 grace_days = 3
 timing = "12th of the next month, from the MoSPI release calendar"
@@ -55,7 +57,8 @@ id = "mospi-plfs-monthly"
 title = "Labour Force Survey monthly bulletin"
 frequency = "monthly"
 method = "automatic"
-holds = "2026-06"
+adapters = ["plfs_api"]
+holds = "2026-11"
 lag_days = 15
 grace_days = 3
 timing = "15th of the next month, from the MoSPI release calendar"
@@ -67,7 +70,8 @@ id = "mospi-iip"
 title = "Index of Industrial Production, base 2022-23"
 frequency = "monthly"
 method = "automatic"
-holds = "2026-06"
+adapters = ["mospi_current_pulse"]
+holds = "2026-10"
 lag_days = 28
 grace_days = 4
 timing = "28th of the next month, from the MoSPI release calendar"
@@ -115,6 +119,7 @@ id = "world-bank-wdi"
 title = "World Development Indicators"
 frequency = "quarterly"
 method = "automatic"
+adapters = ["wdi"]
 holds = "Update of 13 July 2026"
 next_release = 2026-10-08
 grace_days = 14
@@ -131,6 +136,7 @@ id = "imf-weo"
 title = "World Economic Outlook"
 frequency = "quarterly"
 method = "automatic"
+adapters = ["weo"]
 holds = "As served on 19 July 2026"
 next_release = 2026-10-13
 grace_days = 14
@@ -284,6 +290,7 @@ id = "world-bank-wgi"
 title = "Worldwide Governance Indicators"
 frequency = "yearly"
 method = "automatic"
+adapters = ["wdi"]
 holds = "Update of 18 March 2026"
 next_release = 2026-09-25
 grace_days = 14
@@ -298,10 +305,10 @@ series = [
 id = "plfs-yearly-api"
 title = "Labour Force Survey yearly results, from the MoSPI service"
 frequency = "yearly"
-method = "automatic"
+method = "manual"
 holds = "2023-24"
 check_by = 2026-12-31
-timing = "The 2025 report is out and the 2026 report is due on 25 March 2027. The survey was redesigned in January 2025, so first check whether they can continue these series"
+timing = "The service no longer returns yearly results. The 2025 report is out and the 2026 report is due on 25 March 2027. The survey was redesigned in January 2025, so first check whether they can continue these series"
 url = "https://api.mospi.gov.in/api/plfs/getData"
 series = ["mospi.plfs_api_education", "mospi.plfs_employment", "mospi.plfs_regular_wage"]
 
@@ -412,6 +419,7 @@ id = "hces"
 title = "Household Consumption Expenditure Survey"
 frequency = "irregular"
 method = "automatic"
+adapters = ["hces_api"]
 holds = "2023-24"
 check_by = 2027-03-31
 timing = "Survey rounds. None is listed in the MoSPI release calendar for 2026-27"
@@ -472,6 +480,7 @@ id = "mospi-cpi-2012"
 title = "Consumer Price Index, base 2012"
 frequency = "ended"
 method = "automatic"
+adapters = ["mospi_cpi"]
 holds = "2025-12"
 timing = "December 2025 was the last month before the 2024 base replaced it"
 url = "https://api.mospi.gov.in/"

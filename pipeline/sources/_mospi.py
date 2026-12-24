@@ -2,10 +2,14 @@
 
 import os
 import ssl
+import time
 
 import requests
 from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
+
+
+PAUSE = 0.3  # seconds between requests, to stay under the limit of the API
 
 
 class _LegacyTLSAdapter(HTTPAdapter):
@@ -17,10 +21,19 @@ class _LegacyTLSAdapter(HTTPAdapter):
         kwargs["ssl_context"] = context
         return super().init_poolmanager(*args, **kwargs)
 
+    def send(self, *args, **kwargs):
+        time.sleep(PAUSE)
+        return super().send(*args, **kwargs)
+
+
+def refreshing() -> bool:
+    """Whether to download again instead of reusing saved files."""
+    return os.getenv("PIPELINE_REFRESH") == "1"
+
 
 def open_session(token_variable: str = "MOSPI_API_TOKEN") -> requests.Session:
     retry = Retry(
-        total=3, backoff_factor=0.6, status_forcelist=[429, 500, 502, 503, 504]
+        total=5, backoff_factor=2, status_forcelist=[429, 500, 502, 503, 504]
     )
     session = requests.Session()
     session.mount("https://", _LegacyTLSAdapter(max_retries=retry))

@@ -521,15 +521,14 @@ export const PRICE_RECORD = {
   current: {
     title: 'The latest months, on the new index',
     standfirst: 'MoSPI closed the 2012-base index with December 2025 and started again at 100 in 2024. This is that new index, month by month, for the country as a whole.',
-    what: 'Where prices stand now and how fast they are rising, on the index the publisher is currently issuing. The level is set to 100 across 2024, so 107.94 means prices are about 8 per cent above that year’s average. The inflation view is the publisher’s own year-on-year figure.',
+    what: 'Where prices stand now and how fast they are rising, on the index the publisher is currently issuing. The level is set to 100 across 2024. The inflation view is the publisher’s own year-on-year figure.',
     how: 'All-India, villages and towns together, as published. Choose a division to see it instead of the general index. The divisions are the publisher’s COICOP-2018 groupings, which are not the 2012 base’s groups under new names — housing and fuel share one division here, and health excludes some of what the old base called medical care. That regrouping is why the publisher’s own back series stops at prices as a whole: there is no category to carry back to.',
     note: 'MoSPI does carry the older record onto this base — a linked back series for 2013 to 2024, built from the two indices’ overlap in 2025 — but only for prices as a whole. There is no linked history for any division, so every category line here starts in January 2025. Year-on-year figures start later still, in January 2026, once a matching month a year earlier existed on this basket.',
-    shape: 'The general index reads 107.94 in July 2026, 4.45 per cent above July 2025. Food and beverages is above that at 109.10 and 5.24 per cent. The fastest-rising division by far is personal care, social protection and miscellaneous goods and services, at 123.51 and 14.77 per cent. Health is the slowest of the large divisions, at 104.75 and 1.34 per cent, and information and communication has barely moved, at 104.26 and 0.63 per cent.',
-    caveat: 'A new base is a new basket and new weights, so a division rising quickly here is not evidence that the same spending rose more slowly before. Eighteen months is also a short record: one month’s reading is provisional and is revised in the next release.',
+    caveat: 'A new base is a new basket and new weights, so a division rising quickly here is not evidence that the same spending rose more slowly before. The record is also short, and one month’s reading is provisional and is revised in the next release.',
   },
   byState: {
     title: 'One state, month by month',
-    standfirst: 'The whole published run for a single state, on whichever of the two indices you choose. Thirteen years on the closed 2012 base, or nineteen months on the current 2024 base.',
+    standfirst: 'The whole published run for a single state, on whichever of the two indices you choose. Thirteen years on the closed 2012 base, or the months since January 2025 on the current 2024 base.',
     what: 'How prices moved in one state, month by month, rather than as a national average. The index view is the level the publisher prints; the year-on-year view is its own inflation figure for that state.',
     how: 'All-sector combined for the state, exactly as published. The two bases are two separate runs and are never drawn as one line: choosing a base changes which record you are looking at, and the banner above the chart says which.',
     note: 'The 2012-base run counts from 2012 = 100 and is not rebased here, so a level of 200 means prices roughly doubled since 2012 in that state. The 2024-base run counts from 2024 = 100. A level on one says nothing about a level on the other, and the publisher’s linked back series covers all-India only — there is no linked state history.',
@@ -653,7 +652,7 @@ export const WORK_RECORD = {
   latest: {
     title: 'The redesigned PLFS record beginning in 2025',
     what: 'The survey moved to a calendar-year design in 2025 and began publishing monthly participation, work and unemployment measures. These observations are current evidence, but they are a separate series rather than the next point on the July–June annual record above.',
-    note: 'The 2025 annual figures use usual status; the monthly readings use current weekly status and now run through June 2026. They are labelled separately, are not joined to 2023-24 and do not change any registered finding.',
+    note: 'The 2025 annual figures use usual status; the monthly readings use current weekly status. They are labelled separately, are not joined to 2023-24 and do not change any registered finding.',
   },
 }
 

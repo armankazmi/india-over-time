@@ -6,17 +6,14 @@ from __future__ import annotations
 
 import hashlib
 import json
-import os
-import ssl
 from datetime import date, datetime, timezone
 from pathlib import Path
 
 import pandas as pd
 import requests
-from requests.adapters import HTTPAdapter
-from urllib3.util.retry import Retry
 
 from .. import catalog
+from ._mospi import open_session, refreshing
 
 
 CPI_API = "https://api.mospi.gov.in/api/cpi/getCPIData"
@@ -35,29 +32,9 @@ MONTHS = {
 }
 
 
-class _LegacyTLSAdapter(HTTPAdapter):
-    def init_poolmanager(self, *args, **kwargs):
-        context = ssl.create_default_context()
-        context.options |= getattr(ssl, "OP_LEGACY_SERVER_CONNECT", 0x4)
-        kwargs["ssl_context"] = context
-        return super().init_poolmanager(*args, **kwargs)
-
-
-def _session() -> requests.Session:
-    retry = Retry(total=3, backoff_factor=0.6,
-                  status_forcelist=[429, 500, 502, 503, 504])
-    session = requests.Session()
-    session.mount("https://", _LegacyTLSAdapter(max_retries=retry))
-    session.headers["User-Agent"] = "India-Since-2005 evidence pipeline"
-    token = os.getenv("MOSPI_API_TOKEN")
-    if token:
-        session.headers["Authorization"] = token
-    return session
-
-
 def _specs() -> list[dict]:
     specs = []
-    for year in (2025, 2026):
+    for year in range(2025, date.today().year + 1):
         specs.append({
             "id": f"cpi_current_{year}", "kind": "cpi", "url": CPI_API,
             "params": {
@@ -66,7 +43,7 @@ def _specs() -> list[dict]:
                 "limit": 100, "Format": "JSON",
             },
         })
-    for year in (2023, 2024, 2025, 2026):
+    for year in range(2023, date.today().year + 1):
         specs.append({
             "id": f"iip_monthly_{year}", "kind": "iip_monthly",
             "url": IIP_MONTHLY_API,
@@ -125,9 +102,9 @@ def _fetch_one(session: requests.Session, spec: dict) -> dict:
 
 def fetch() -> None:
     RAW_DIR.mkdir(parents=True, exist_ok=True)
-    session = _session()
+    session = open_session()
     manifest = {}
-    refresh = os.getenv("MOSPI_CURRENT_REFRESH") == "1"
+    refresh = refreshing()
     for spec in _specs():
         path = _raw_path(spec)
         stale = path.exists() and (
@@ -190,11 +167,6 @@ def _cpi_frame() -> pd.DataFrame:
         observed = sorted(group.month_number)
         if observed != list(range(min(observed), max(observed) + 1)):
             raise ValueError(f"CPI 2024 current has a monthly hole in {year}: {observed}")
-    if frame.iloc[-1][["year", "month_number"]].tolist() != [2026, 7]:
-        raise ValueError("CPI current no longer ends in July 2026; review public readings")
-    latest = frame.iloc[-1]
-    if (latest["index"], latest["growth_yoy"]) != (107.94, 4.45):
-        raise ValueError("CPI July 2026 fixed-value check failed")
     return frame
 
 
@@ -236,13 +208,6 @@ def _iip_frame() -> pd.DataFrame:
         observed = sorted(group.month_number.astype(int))
         if observed != list(range(min(observed), max(observed) + 1)):
             raise ValueError(f"IIP current has a monthly hole in {year}: {observed}")
-    latest = monthly.iloc[-1]
-    if (int(latest.year), int(latest.month_number), latest["index"], latest["growth_yoy"]) != (
-            2026, 6, 123.1, 7.3):
-        raise ValueError("IIP June 2026 fixed-value check failed")
-    annual = frame[frame.frequency == "annual"].set_index("period")
-    if (annual.loc["2025-26", "index"], annual.loc["2025-26", "growth_yoy"]) != (117.7, 4.3):
-        raise ValueError("IIP FY2026 fixed-value check failed")
     return frame.sort_values(["frequency", "period", "month_number"], na_position="last")
 
 
@@ -255,12 +220,17 @@ def tidy() -> None:
 def register() -> None:
     manifest = json.loads(MANIFEST.read_text())
     access = max(row["access_date"] for row in manifest.values())
+    cpi = pd.read_parquet(CPI_TIDY).sort_values(["year", "month_number"]).iloc[-1]
+    iip = pd.read_parquet(IIP_TIDY)
+    iip_month = iip[iip.frequency.eq("monthly")].sort_values(["year", "month_number"]).iloc[-1]
+    iip_label = f"{iip_month.month} {int(iip_month.year)}"
+    iip_year = iip[iip.frequency.eq("annual")].period.max()
     catalog.register({
         "series_id": "mospi.cpi_2024_current",
         "name": "CPI headline current series (base 2024=100)",
         "pillar": "economy", "source": "MoSPI CPI API (eSankhyiki)",
         "source_class": "national-accounts-rbi", "source_url": CPI_API,
-        "access_date": access, "last_updated": "July 2026 (provisional)",
+        "access_date": access, "last_updated": f"{cpi.month} {cpi.year} (provisional)",
         "reporting_lag": "~2 weeks after the reference month",
         "coverage": "national",
         "revision_policy": "Latest month provisional; preceding month finalized in the next release",
@@ -279,7 +249,7 @@ def register() -> None:
         "name": "Index of Industrial Production current series (base 2022-23=100)",
         "pillar": "economy", "source": "MoSPI IIP API (eSankhyiki)",
         "source_class": "national-accounts-rbi", "source_url": IIP_MONTHLY_API,
-        "access_date": access, "last_updated": "June 2026 quick estimate; FY2025-26 annual",
+        "access_date": access, "last_updated": f"{iip_label} quick estimate; FY{iip_year} annual",
         "reporting_lag": "~4 weeks after the reference month",
         "coverage": "national",
         "revision_policy": "Monthly quick estimate followed by revisions; API snapshots are content-hashed",
@@ -288,7 +258,7 @@ def register() -> None:
             "Held as current unscored evidence; no registered rule reads this series.",
             "Base 2022-23=100 changes the item basket, weights and sectoral coverage; this current pulse is not spliced into an older IIP series.",
             "Monthly IIP levels are seasonal and should be read against the same month a year earlier; the public chart therefore emphasizes the API's published year-on-year growth rate.",
-            "The API does not expose a per-row revision-status field. June 2026 is labelled as the quick estimate; the annual toggle identifies the API's FY2025-26 observation without inferring a status.",
+            f"The API does not expose a per-row revision-status field. {iip_label} is labelled as the quick estimate; the annual toggle identifies the API's FY{iip_year} observation without inferring a status.",
         ],
         "unit": "index (2022-23=100) / % y/y", "fy_or_cy": "FY",
         "frequency": "monthly", "reconstructed": False,
