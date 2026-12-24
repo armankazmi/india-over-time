@@ -1,7 +1,6 @@
 import payload from './data/worldSeries.json'
 
 export const WORLD_COPY = {
-  eyebrow: 'Section 4 · India and the world',
   title: 'India and the world',
   standfirst: 'India, the six named comparison economies and the lower-middle-income average start on the chart. Use All or LMIC to filter the country list, then add anyone you want. Chart is the default. Play is optional. A line is not a finding.',
   peers: 'The named comparison group is India, China, Indonesia, Vietnam, Bangladesh, Brazil, South Africa, and the World Bank lower-middle-income average. Those six peers were fixed in advance; adding other countries here is for looking, not for substituting that group.',
@@ -64,6 +63,17 @@ const SHORT = {
   'SH.H2O.BASW.ZS': 'Drinking water',
   'SH.STA.BASS.ZS': 'Sanitation',
   'SP.URB.TOTL.IN.ZS': 'Living in towns',
+  'SE.TER.ENRR': 'College enrolment',
+  'SP.DYN.TFRT.IN': 'Births per woman',
+  'SH.TBS.INCD': 'Tuberculosis',
+  'AG.YLD.CREL.KG': 'Cereal yield',
+  'GB.XPD.RSDV.GD.ZS': 'Research spending',
+  'BX.TRF.PWKR.DT.GD.ZS': 'Money sent home',
+  'AG.LND.FRST.ZS': 'Forest area',
+  'EG.CFT.ACCS.ZS': 'Clean cooking',
+  'FX.OWN.TOTL.ZS': 'Bank accounts',
+  'SG.GEN.PARL.ZS': 'Women in parliament',
+  'VC.IHR.PSRC.P5': 'Homicides',
 }
 
 // Default range. The full record is available through a control.
@@ -110,6 +120,11 @@ function cleanText(text) {
     .replace(/[\u0096\u0097\u2013]/g, '–')
     .replace(/\s+/g, ' ')
     .trim()
+}
+
+export function findMeasure(id) {
+  const metric = payload.metrics[id]
+  return metric ? { id, domain: metric.cluster } : null
 }
 
 export function worldItemsFor(domainId) {

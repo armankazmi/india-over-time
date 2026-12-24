@@ -56,20 +56,32 @@ WDI = {
     "SH.STA.STNT.ZS": ("Child stunting", "% of children under five", "social"),
     "SE.ADT.LITR.ZS": ("Adult literacy", "% of people aged 15+", "social"),
     "SE.SEC.ENRR": ("Secondary school enrolment", "% gross", "social"),
+    "SE.TER.ENRR": ("College and university enrolment", "% gross", "social"),
+    "SP.DYN.TFRT.IN": ("Fertility rate", "births per woman", "social"),
+    "SH.TBS.INCD": ("New tuberculosis cases", "per 100,000 people", "social"),
 
     "NY.GDP.PCAP.KD": ("Output per person", "constant 2015 US$", "economy"),
     "NE.GDI.TOTL.ZS": ("Investment", "% of GDP", "economy"),
     "NE.EXP.GNFS.ZS": ("Exports", "% of GDP", "economy"),
     "SL.TLF.CACT.FE.ZS": ("Female labour-force participation", "% of women aged 15+", "economy"),
     "IT.NET.USER.ZS": ("People using the internet", "% of population", "economy"),
+    "AG.YLD.CREL.KG": ("Cereal yield", "kg per hectare", "economy"),
+    "GB.XPD.RSDV.GD.ZS": ("Research and development spending", "% of GDP", "economy"),
+    "BX.TRF.PWKR.DT.GD.ZS": ("Money sent home from abroad", "% of GDP", "economy"),
 
     "EN.GHG.CO2.PC.CE.AR5": ("Carbon dioxide per person", "tonnes a year", "environment"),
     "EG.USE.PCAP.KG.OE": ("Energy use per person", "kg of oil equivalent", "environment"),
+    "AG.LND.FRST.ZS": ("Forest area", "% of land area", "environment"),
 
     "EG.ELC.ACCS.ZS": ("Access to electricity", "% of population", "living"),
     "SH.H2O.BASW.ZS": ("Basic drinking water", "% of population", "living"),
     "SH.STA.BASS.ZS": ("Basic sanitation", "% of population", "living"),
+    "EG.CFT.ACCS.ZS": ("Clean fuels for cooking", "% of population", "living"),
+    "FX.OWN.TOTL.ZS": ("Adults with a bank or mobile-money account", "% of people aged 15+", "living"),
     "SP.URB.TOTL.IN.ZS": ("People living in towns and cities", "% of population", "living"),
+
+    "SG.GEN.PARL.ZS": ("Women in the national parliament", "% of seats", "governance"),
+    "VC.IHR.PSRC.P5": ("Homicides", "per 100,000 people", "governance"),
 }
 
 WEO = {
