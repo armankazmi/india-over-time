@@ -1,0 +1,5 @@
+target-version = "py311"
+
+[lint]
+# Syntax errors, undefined names and unused code. Formatting is not enforced yet.
+select = ["E9", "F"]

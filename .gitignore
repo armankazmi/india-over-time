@@ -12,3 +12,10 @@ dist/
 ai/
 /data/
 !.env.example
+
+# Local working notes, such as ISSUES.local.md
+*.local.md
+
+# Test output
+/frontend/test-results/
+/frontend/playwright-report/
