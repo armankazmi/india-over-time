@@ -30,6 +30,7 @@ DATA = catalog.ROOT / "data"
 SITE_DATA = catalog.ROOT / "frontend" / "src" / "data" / "dashboard.json"
 WORLD_DATA = SITE_DATA.with_name("worldSeries.json")
 OVERVIEW_DATA = SITE_DATA.with_name("overview.json")
+PAGE_DATA = [SITE_DATA.with_name(name) for name in ("measurePages.json", "study.json")]
 # Number columns that say what a figure is about.
 NUMBERED_LABELS = {
     "year", "month", "month_number", "fy", "end_year", "round_end_year", "round",
@@ -214,11 +215,12 @@ def _update(group: list[dict]) -> None:
     if world := adapters & {"wdi", "wgi", "weo"}:
         _run("frontend/scripts/fetch_world.py", *world)
     _run("frontend/scripts/export_overview.py")
+    _run("frontend/scripts/export_pages.py")
 
 
 def update(group: list[dict], accept_findings: bool = False) -> dict:
     """Update releases that share an adapter. Put everything back if a person needs to look first."""
-    saved_files = [SITE_DATA, WORLD_DATA, OVERVIEW_DATA, schedule.SCHEDULE_PATH, schedule.DOCS_PATH]
+    saved_files = [SITE_DATA, WORLD_DATA, OVERVIEW_DATA, *PAGE_DATA, schedule.SCHEDULE_PATH, schedule.DOCS_PATH]
     saved_files += [path for path in DATA.glob("*.json")]
     with tempfile.TemporaryDirectory() as folder:
         backup = Path(folder)

@@ -4,7 +4,7 @@ import { formatNumber, formatValue, unitText } from './dashboardModel.js'
 
 const COLOUR = '#155f45'
 
-export default function MeasureChart({ measure }) {
+export default function MeasureChart({ measure, fromZero = false }) {
   const option = useMemo(() => {
     const points = measure.runs.flat()
     const labels = new Map(points.map(([when, label]) => [when, label]))
@@ -30,7 +30,7 @@ export default function MeasureChart({ measure }) {
       yAxis: {
         ...axis,
         type: 'value',
-        scale: true,
+        scale: !fromZero,
         splitLine: { lineStyle: { ...axis.splitLine.lineStyle, type: 'solid' } },
         axisLabel: {
           ...axis.axisLabel,
@@ -48,6 +48,6 @@ export default function MeasureChart({ measure }) {
         connectNulls: false,
       })),
     }
-  }, [measure])
+  }, [measure, fromZero])
   return <EChart option={option} height={280} />
 }

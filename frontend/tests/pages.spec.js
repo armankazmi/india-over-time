@@ -58,9 +58,9 @@ test('the navigation lists every tested page', async ({ page }) => {
 
 test('a measure has its own address', async ({ page }) => {
   await page.goto('/')
-  await page.getByRole('link', { name: /^Infant deaths/ }).click()
-  await expect(page).toHaveURL(/\/measure\/infant-deaths$/)
-  const dialog = page.getByRole('dialog', { name: 'Infant deaths' })
+  await page.getByRole('link', { name: /^Life expectancy/ }).click()
+  await expect(page).toHaveURL(/\/measure\/life-expectancy$/)
+  const dialog = page.getByRole('dialog', { name: 'Life expectancy' })
   await expect.poll(() => dialog.locator('canvas').first().evaluate(isPainted)).toBe(true)
   await dialog.getByText(/published figures/).click()
   await expect(dialog.getByRole('row')).not.toHaveCount(1)
@@ -69,6 +69,25 @@ test('a measure has its own address', async ({ page }) => {
   await page.goto('/measure/electricity')
   await page.getByRole('link', { name: 'Compare with other countries' }).click()
   await expect(page.locator('main')).toContainText('Access to electricity')
+})
+
+test('infant deaths opens as a full page', async ({ page }) => {
+  await page.goto('/')
+  await page.getByRole('link', { name: /^Infant deaths/ }).click()
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Infant deaths')
+  await expect(page.getByRole('heading', { name: 'How is it calculated?' })).toBeVisible()
+  await expect.poll(() => page.locator('.chart-host canvas').first().evaluate(isPainted)).toBe(true)
+  await page.getByRole('link', { name: 'All measures' }).click()
+  await expect(page).toHaveURL(/\/$/)
+})
+
+test('the growth chapter compares the years the reader chooses', async ({ page }) => {
+  await page.goto('/study/economic-growth')
+  const result = page.locator('.way-result')
+  await expect(result).toContainText('slower after 2014')
+  await page.getByRole('button', { name: 'Leave out the COVID years' }).click()
+  await expect(result).toContainText('faster after 2014')
+  await expect.poll(() => page.locator('.chart-host canvas').first().evaluate(isPainted)).toBe(true)
 })
 
 test('a topic shows only its own measures', async ({ page }) => {

@@ -35,6 +35,11 @@ The dashboard page reads only `overview.json`, a small file that
 calculates how much each measure changed. The larger files load when a reader opens a
 page that needs them.
 
+A full measure page, such as `/measure/infant-deaths`, and a study chapter, such as
+`/study/economic-growth`, read `measurePages.json` and `study.json`.
+`frontend/scripts/export_pages.py` prepares both and does their calculations. A test fails
+if new data no longer supports the short answer in a chapter, so that its text is reviewed.
+
 The tests repeat steps 3 and 4 and fail if a committed file differs. `frontend/src/headlines.js` picks the figures for the "India today" cards from it, and a test fails if one is typed into the page text.
 
 ## Add a measure to the dashboard
@@ -120,6 +125,8 @@ The site reads these committed files.
 | --- | --- |
 | `frontend/src/data/dashboard.json` | Prepared readings, comparison results, and source metadata |
 | `frontend/src/data/worldSeries.json` | International time series |
+| `frontend/src/data/overview.json` | The dashboard measures |
+| `frontend/src/data/measurePages.json`, `frontend/src/data/study.json` | Figures for full measure pages and study chapters |
 | `frontend/src/content/public.js` | Editorial copy and presentation metadata |
 | `frontend/src/indiaStates.js` | State outlines for the map |
 

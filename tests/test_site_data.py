@@ -84,5 +84,38 @@ class OverviewTests(unittest.TestCase):
         self.assertIsNone(self.script.change(yearly[-1:], 1, False))
 
 
+
+class PageTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        sys.path.insert(0, str(ROOT / "frontend" / "scripts"))
+        import export_pages
+        cls.script = export_pages
+        cls.dashboard = load("dashboard.json")
+
+    def test_the_pages_match_the_data_they_are_built_from(self):
+        built = self.script.build()
+        self.assertEqual(built["measures"], load("measurePages.json"))
+        self.assertEqual(built["study"], load("study.json"))
+
+    def test_growth_averages_agree_with_the_finding(self):
+        finding = next(row for row in self.dashboard["verdicts"] if row["id"] == "E1")["statistics"]
+        every_year, without_covid, _ = load("study.json")["economic-growth"]["ways"]
+        self.assertEqual(every_year["before"], round(finding["pre2014_geomean_pct"], 1))
+        self.assertEqual(every_year["after"], round(finding["post2014_geomean_incl_all_pct"], 1))
+        self.assertEqual(without_covid["after"], round(finding["post2014_geomean_ex_covid_pct"], 1))
+
+    def test_the_short_answer_on_growth_still_holds(self):
+        every_year, *without_crises = load("study.json")["economic-growth"]["ways"]
+        self.assertLessEqual(every_year["gap"], -0.5)
+        for way in without_crises:
+            self.assertLess(abs(way["gap"]), 0.5)
+
+    def test_states_with_three_year_averages_are_left_out(self):
+        states = [name for name, _ in load("measurePages.json")["infant-deaths"]["states"]]
+        self.assertIn("Kerala", states)
+        self.assertNotIn("Himachal Pradesh", states)
+
+
 if __name__ == "__main__":
     unittest.main()
