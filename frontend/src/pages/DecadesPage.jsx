@@ -108,7 +108,7 @@ export default function DecadesPage() {
               {domain.id === 'governance' && (
                 <>
                   <p className="rule-card-note">
-                    Published decade averages: {WGI_DIRECTION_COUNTS.higher} higher · {WGI_DIRECTION_COUNTS.similar} broadly similar · {WGI_DIRECTION_COUNTS.lower} lower. These are counts, not a composite governance score. The admitted World Bank series currently ends in 2024.
+                    Published decade averages: {WGI_DIRECTION_COUNTS.higher} higher · {WGI_DIRECTION_COUNTS.similar} broadly similar · {WGI_DIRECTION_COUNTS.lower} lower. These are counts, not a composite governance score. The comparison ends in 2024, and any later score is shown only as a recent update.
                   </p>
                   <div className="glance-wrap">
                     <table className="glance">

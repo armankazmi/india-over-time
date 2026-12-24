@@ -279,7 +279,7 @@ export const CHAPTERS = [
     topic: 'How government works',
     title: 'Does government work better than before 2014?',
     cover: { figure: 'scores', rows: ['Government Effectiveness', 'Voice and Accountability'], caption: 'World Bank scores, from 0 to 100' },
-    short: 'In some ways. India’s scores rose for services and stability. They fell for the rule of law and for people’s say in government.',
+    short: 'In some ways. India’s scores rose for services and stability. The score for people’s say in government fell, and the rule of law slipped a little.',
     parts: [
       {
         finding: 'G3',
@@ -291,7 +291,7 @@ export const CHAPTERS = [
           { key: 'changes', title: 'How much the average changed', note: '“Typical” is the middle of China, Indonesia, Viet Nam, Bangladesh, Brazil and South Africa.' },
         ],
         rule: 'Yes needs India’s change to be at least as good as the typical country’s on four of the six scores.',
-        caution: 'These scores are built from opinions and carry a wide margin of error. The World Bank has revised them since we took these figures. We have not used the new ones yet, and they could change the answer.',
+        caution: 'These scores are built from opinions and carry a wide margin of error. From 2014 to 2024, only the fall in Voice and Accountability is larger than that margin. The World Bank also revises past scores.',
       },
       {
         finding: 'G1',

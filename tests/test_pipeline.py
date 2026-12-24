@@ -32,6 +32,16 @@ class PipelineTests(unittest.TestCase):
         result = as_json(two_decades.compute())
         self.assertEqual(result["metrics"], expected["metrics"])
 
+    def test_the_2014_to_2024_governance_change_stops_at_2024(self):
+        findings = {row["id"]: row for row in read("data/verdicts.json")["hypotheses"]}
+        compared = {row["id"]: row for row in read("data/two_decades.json")["metrics"]}
+        for code, scores in findings["G3"]["statistics"]["indicators"].items():
+            years = compared[f"wgi_{code.removeprefix('GOV_WGI_')}"]["anchor_uncertainty"]
+            self.assertEqual(years["later"]["year"], 2024)
+            self.assertAlmostEqual(
+                scores["anchor_2014_2024"]["india_change"],
+                years["later"]["score"] - years["earlier"]["score"], delta=0.011)
+
     def test_site_data_is_built_from_the_tables(self):
         path = catalog.ROOT / "frontend/scripts/export_data.py"
         spec = importlib.util.spec_from_file_location("export_data", path)

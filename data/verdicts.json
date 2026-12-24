@@ -1849,18 +1849,18 @@
     "indicators": {
      "GOV_WGI_CC.SC": {
       "name": "Control of Corruption",
-      "india_earlier_decade_average": 40.07,
-      "india_later_decade_average": 42.27,
-      "india_decade_shift": 2.2,
-      "peer_median_decade_shift": 1.51,
+      "india_earlier_decade_average": 40.28,
+      "india_later_decade_average": 42.37,
+      "india_decade_shift": 2.09,
+      "peer_median_decade_shift": 1.43,
       "india_ge_peer_median_decade_shift": true,
       "peer_country_decade_shifts": {
-       "CHN": 10.66,
-       "IDN": 6.36,
-       "VNM": 2.3,
-       "BGD": 0.73,
-       "BRA": -6.14,
-       "ZAF": -4.09
+       "CHN": 10.61,
+       "IDN": 6.31,
+       "VNM": 2.11,
+       "BGD": 0.75,
+       "BRA": -5.95,
+       "ZAF": -4.06
       },
       "annual_coverage": {
        "earlier": {
@@ -1883,15 +1883,15 @@
        }
       },
       "anchor_2014_2024": {
-       "india_change": 2.4,
+       "india_change": 2.35,
        "india_change_interval_90": [
-        -8.02,
-        12.82
-       ],
-       "peer_median_change": 1.95,
-       "peer_median_change_interval_90": [
-        -8.86,
+        -8.07,
         12.76
+       ],
+       "peer_median_change": 1.62,
+       "peer_median_change_interval_90": [
+        -9.2,
+        12.44
        ],
        "india_ge_peer_median_point_estimate": true,
        "india_robustly_ge_peer_median": false
@@ -1899,18 +1899,18 @@
      },
      "GOV_WGI_GE.SC": {
       "name": "Government Effectiveness",
-      "india_earlier_decade_average": 49.55,
-      "india_later_decade_average": 58.9,
-      "india_decade_shift": 9.35,
-      "peer_median_decade_shift": 5.34,
+      "india_earlier_decade_average": 53.19,
+      "india_later_decade_average": 62.07,
+      "india_decade_shift": 8.88,
+      "peer_median_decade_shift": 5.12,
       "india_ge_peer_median_decade_shift": true,
       "peer_country_decade_shifts": {
-       "CHN": 14.99,
-       "IDN": 9.73,
-       "VNM": 6.39,
-       "BGD": 4.3,
-       "BRA": -0.32,
-       "ZAF": -5.28
+       "CHN": 13.72,
+       "IDN": 10.71,
+       "VNM": 5.43,
+       "BGD": 4.81,
+       "BRA": -1.82,
+       "ZAF": -5.02
       },
       "annual_coverage": {
        "earlier": {
@@ -1933,15 +1933,15 @@
        }
       },
       "anchor_2014_2024": {
-       "india_change": 8.13,
+       "india_change": 7.28,
        "india_change_interval_90": [
-        -5.66,
-        21.92
+        -7.07,
+        21.63
        ],
-       "peer_median_change": -3.04,
+       "peer_median_change": -3.28,
        "peer_median_change_interval_90": [
-        -17.35,
-        11.26
+        -18.07,
+        11.51
        ],
        "india_ge_peer_median_point_estimate": true,
        "india_robustly_ge_peer_median": false
@@ -1949,18 +1949,18 @@
      },
      "GOV_WGI_PV.SC": {
       "name": "Political Stability",
-      "india_earlier_decade_average": 49.78,
-      "india_later_decade_average": 53.87,
-      "india_decade_shift": 4.09,
-      "peer_median_decade_shift": 1.21,
+      "india_earlier_decade_average": 49.56,
+      "india_later_decade_average": 53.47,
+      "india_decade_shift": 3.91,
+      "peer_median_decade_shift": 1.29,
       "india_ge_peer_median_decade_shift": true,
       "peer_country_decade_shifts": {
-       "CHN": 4.51,
-       "IDN": 3.4,
-       "VNM": -0.97,
-       "BGD": 6.0,
-       "BRA": -6.03,
-       "ZAF": -6.85
+       "CHN": 4.69,
+       "IDN": 3.3,
+       "VNM": -0.71,
+       "BGD": 5.72,
+       "BRA": -5.97,
+       "ZAF": -6.89
       },
       "annual_coverage": {
        "earlier": {
@@ -1983,15 +1983,15 @@
        }
       },
       "anchor_2014_2024": {
-       "india_change": 0.54,
+       "india_change": 1.88,
        "india_change_interval_90": [
-        -12.39,
-        13.48
+        -11.58,
+        15.33
        ],
-       "peer_median_change": -4.3,
+       "peer_median_change": -3.19,
        "peer_median_change_interval_90": [
-        -17.25,
-        8.66
+        -16.66,
+        10.28
        ],
        "india_ge_peer_median_point_estimate": true,
        "india_robustly_ge_peer_median": false
@@ -1999,18 +1999,18 @@
      },
      "GOV_WGI_RL.SC": {
       "name": "Rule of Law",
-      "india_earlier_decade_average": 57.89,
-      "india_later_decade_average": 55.61,
-      "india_decade_shift": -2.28,
-      "peer_median_decade_shift": 1.09,
+      "india_earlier_decade_average": 59.46,
+      "india_later_decade_average": 57.6,
+      "india_decade_shift": -1.86,
+      "peer_median_decade_shift": 1.23,
       "india_ge_peer_median_decade_shift": false,
       "peer_country_decade_shifts": {
-       "CHN": 2.84,
-       "IDN": 5.36,
-       "VNM": 4.43,
-       "BGD": -0.66,
-       "BRA": -3.01,
-       "ZAF": -1.38
+       "CHN": 2.8,
+       "IDN": 5.13,
+       "VNM": 3.76,
+       "BGD": -0.34,
+       "BRA": -2.48,
+       "ZAF": -0.95
       },
       "annual_coverage": {
        "earlier": {
@@ -2033,15 +2033,15 @@
        }
       },
       "anchor_2014_2024": {
-       "india_change": 2.18,
+       "india_change": 2.72,
        "india_change_interval_90": [
-        -5.86,
-        10.21
+        -5.28,
+        10.73
        ],
-       "peer_median_change": 0.5,
+       "peer_median_change": 0.84,
        "peer_median_change_interval_90": [
-        -7.63,
-        8.63
+        -7.33,
+        8.97
        ],
        "india_ge_peer_median_point_estimate": true,
        "india_robustly_ge_peer_median": false
@@ -2049,18 +2049,18 @@
      },
      "GOV_WGI_RQ.SC": {
       "name": "Regulatory Quality",
-      "india_earlier_decade_average": 50.39,
-      "india_later_decade_average": 52.21,
-      "india_decade_shift": 1.82,
-      "peer_median_decade_shift": 0.94,
+      "india_earlier_decade_average": 49.85,
+      "india_later_decade_average": 52.32,
+      "india_decade_shift": 2.47,
+      "peer_median_decade_shift": 1.28,
       "india_ge_peer_median_decade_shift": true,
       "peer_country_decade_shifts": {
-       "CHN": 1.28,
-       "IDN": 4.88,
-       "VNM": 3.42,
-       "BGD": 0.61,
-       "BRA": -4.25,
-       "ZAF": -8.57
+       "CHN": 1.71,
+       "IDN": 5.37,
+       "VNM": 3.71,
+       "BGD": 0.86,
+       "BRA": -4.88,
+       "ZAF": -8.74
       },
       "annual_coverage": {
        "earlier": {
@@ -2083,15 +2083,15 @@
        }
       },
       "anchor_2014_2024": {
-       "india_change": 4.49,
+       "india_change": 5.31,
        "india_change_interval_90": [
-        -4.98,
-        13.96
+        -5.1,
+        15.72
        ],
-       "peer_median_change": 0.35,
+       "peer_median_change": -0.13,
        "peer_median_change_interval_90": [
-        -9.37,
-        10.07
+        -10.78,
+        10.52
        ],
        "india_ge_peer_median_point_estimate": true,
        "india_robustly_ge_peer_median": false
@@ -2099,18 +2099,18 @@
      },
      "GOV_WGI_VA.SC": {
       "name": "Voice and Accountability",
-      "india_earlier_decade_average": 64.04,
-      "india_later_decade_average": 58.27,
-      "india_decade_shift": -5.77,
-      "peer_median_decade_shift": -1.0,
+      "india_earlier_decade_average": 67.27,
+      "india_later_decade_average": 60.86,
+      "india_decade_shift": -6.41,
+      "peer_median_decade_shift": -0.81,
       "india_ge_peer_median_decade_shift": false,
       "peer_country_decade_shifts": {
-       "CHN": -1.16,
-       "IDN": 0.48,
-       "VNM": 2.56,
-       "BGD": -8.6,
-       "BRA": -5.0,
-       "ZAF": -0.85
+       "CHN": -0.83,
+       "IDN": -0.27,
+       "VNM": 1.17,
+       "BGD": -8.88,
+       "BRA": -5.59,
+       "ZAF": -0.79
       },
       "annual_coverage": {
        "earlier": {
@@ -2133,15 +2133,15 @@
        }
       },
       "anchor_2014_2024": {
-       "india_change": -6.02,
+       "india_change": -8.98,
        "india_change_interval_90": [
-        -14.52,
-        2.49
+        -17.78,
+        -0.18
        ],
-       "peer_median_change": -2.48,
+       "peer_median_change": -3.53,
        "peer_median_change_interval_90": [
-        -10.63,
-        5.67
+        -12.39,
+        5.33
        ],
        "india_ge_peer_median_point_estimate": false,
        "india_robustly_ge_peer_median": false

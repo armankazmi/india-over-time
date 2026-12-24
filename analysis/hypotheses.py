@@ -2196,9 +2196,9 @@ def g2() -> dict:
 def g3() -> dict:
     wdi = pd.read_parquet(TIDY / "benchmarks_wdi.parquet")
     wgi = wdi[wdi.indicator.str.startswith("GOV_WGI")]
-    latest = int(wgi.year.max())
     earlier_years = list(range(2005, 2015))
     later_years = list(range(2015, 2025))
+    latest = later_years[-1]
     countries = ["IND", *PEERS]
     indicator_names = {
         "GOV_WGI_CC.SC": "Control of Corruption",
