@@ -65,7 +65,7 @@ The [setup guide](docs/SETUP.md) explains how to create `.venv` and fix common p
 - Do not add divider comments or leave code commented out.
 - Apply the same rules to docstrings, commit messages and pull requests.
 
-## Code review rules
+## Code Review Rules
 
 Flag these in a review:
 
