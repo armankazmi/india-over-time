@@ -30,6 +30,7 @@ India Over Time is a public dashboard of official statistics about India. Reader
 | `frontend/src/content/public.js` | Page text. It also holds headline values typed by hand (see below) |
 | `frontend/src/data/` | Prepared data. Generated, so never edit it by hand |
 | `pipeline/`, `analysis/` | Source adapters and comparisons |
+| `pipeline/schedule.toml` | When each series is updated, and the period the site holds |
 | `tests/`, `frontend/tests/` | Python and browser tests |
 
 Read the [architecture guide](docs/ARCHITECTURE.md) before changing how data moves, and check [past decisions](docs/decisions/README.md) before reversing one.
@@ -38,6 +39,7 @@ Read the [architecture guide](docs/ARCHITECTURE.md) before changing how data mov
 
 - Headline cards in `public.js` (`LEVEL_CARDS` and `FINANCE_RECORDS`) hold typed values and dates. Refreshing `dashboard.json` does not change them, so check both.
 - `dashboard.json` and `worldSeries.json` are about 4 MB each, on a single line. Query them with a script instead of printing them.
+- After refreshing a series, or adding one, update `pipeline/schedule.toml` and run `python3 -m pipeline.schedule --write-docs`. The tests fail if the schedule and the data disagree.
 - This repository cannot regenerate `dashboard.json` yet. Part of the pipeline is maintained separately.
 - The hidden RBI page is not linked from the navigation, so the browser tests do not open it.
 
