@@ -4,6 +4,7 @@ import { defineConfig } from '@playwright/test'
 // Uses the installed Google Chrome instead of downloading a browser.
 export default defineConfig({
   testDir: './tests',
+  testMatch: '*.spec.js',
   fullyParallel: true,
   forbidOnly: Boolean(process.env.CI),
   reporter: 'list',

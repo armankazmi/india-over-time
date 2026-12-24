@@ -1,7 +1,6 @@
 import dashboard from './data/dashboard.json'
 
 export const RBI_COPY = {
-  eyebrow: 'RBI data explorer',
   title: 'Explore the Reserve Bank data',
   standfirst: 'Seven financial and monetary records that sit behind the headline pages. Choose a series, a measure and a cut, then read the published observations or take the rows away as a CSV.',
 }

@@ -7,3 +7,6 @@ Copy the format of an existing record and give it the next number. When a decisi
 | Number | Decision |
 | --- | --- |
 | [0001](0001-commit-prepared-data.md) | Commit the prepared site data to Git |
+| [0002](0002-propose-data-updates.md) | Propose data updates and let a person publish them |
+| [0003](0003-keep-forecasts-out-of-results.md) | Show forecasts, but keep them out of results |
+| [0004](0004-measure-pages-and-study.md) | Give each measure a page and move the findings into a study |

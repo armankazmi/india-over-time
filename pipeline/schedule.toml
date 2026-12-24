@@ -3,6 +3,8 @@
 #
 #   frequency     daily, weekly, monthly, quarterly, yearly, irregular or ended
 #   method        automatic (adapter), supplied (files from the maintainer) or manual
+#   adapters      modules in pipeline/sources that download the release, or read the
+#                 files supplied for it
 #   holds         newest period or edition on the site
 #   lag_days      days from the end of a period to its release. `holds` must be a
 #                 date, a month (2026-07) or a calendar quarter (2026-Q1)
@@ -15,27 +17,42 @@
 # After a change, run `python3 -m pipeline.schedule --write-docs`.
 
 [[release]]
-id = "rbi-weekly"
-title = "RBI Weekly Statistical Supplement"
+id = "rbi-reserves"
+title = "RBI weekly table of foreign exchange reserves"
 frequency = "weekly"
 method = "supplied"
+adapters = ["rbi_subscription"]
+holds = "2026-11-20"
+lag_days = 7
+grace_days = 7
+timing = "Dated Fridays, with figures for the Friday before"
+url = "https://www.rbi.org.in/Scripts/WSSView.aspx"
+series = ["rbi_subscription.reserves"]
+
+[[release]]
+id = "rbi-policy-rate"
+title = "RBI weekly table of policy rates"
+frequency = "weekly"
+method = "supplied"
+adapters = ["rbi_subscription"]
 holds = "2026-08-07"
 lag_days = 7
 grace_days = 7
 timing = "Dated Fridays, with figures for the Friday before"
 url = "https://www.rbi.org.in/Scripts/WSSView.aspx"
-series = ["rbi_subscription.policy", "rbi_subscription.reserves"]
+series = ["rbi_subscription.policy"]
 
 [[release]]
 id = "gst-monthly"
 title = "GST gross and net collections"
 frequency = "monthly"
-method = "manual"
-holds = "2026-05"
+method = "automatic"
+adapters = ["gst"]
+holds = "2026-11"
 lag_days = 1
 grace_days = 3
 timing = "Published on the 1st of the next month"
-url = "https://tutorial.gst.gov.in/downloads/news/"
+url = "https://www.gst.gov.in/newsandupdates/"
 series = ["gst.monthly_gross", "gst.state_monthly_gross"]
 
 [[release]]
@@ -43,7 +60,8 @@ id = "mospi-cpi"
 title = "Consumer Price Index, base 2024"
 frequency = "monthly"
 method = "automatic"
-holds = "2026-07"
+adapters = ["mospi_cpi_2024", "mospi_current_pulse"]
+holds = "2026-11"
 lag_days = 12
 grace_days = 3
 timing = "12th of the next month, from the MoSPI release calendar"
@@ -55,7 +73,8 @@ id = "mospi-plfs-monthly"
 title = "Labour Force Survey monthly bulletin"
 frequency = "monthly"
 method = "automatic"
-holds = "2026-06"
+adapters = ["plfs_api"]
+holds = "2026-11"
 lag_days = 15
 grace_days = 3
 timing = "15th of the next month, from the MoSPI release calendar"
@@ -67,7 +86,8 @@ id = "mospi-iip"
 title = "Index of Industrial Production, base 2022-23"
 frequency = "monthly"
 method = "automatic"
-holds = "2026-06"
+adapters = ["mospi_current_pulse"]
+holds = "2026-10"
 lag_days = 28
 grace_days = 4
 timing = "28th of the next month, from the MoSPI release calendar"
@@ -79,6 +99,7 @@ id = "rbi-core-cpi"
 title = "RBI table of inflation excluding food and fuel"
 frequency = "monthly"
 method = "supplied"
+adapters = ["rbi_subscription"]
 holds = "2026-06"
 lag_days = 47
 grace_days = 7
@@ -91,6 +112,7 @@ id = "rbi-trade-payments"
 title = "RBI tables of merchandise trade and UPI payments"
 frequency = "monthly"
 method = "supplied"
+adapters = ["rbi_subscription"]
 holds = "2026-05"
 lag_days = 77
 grace_days = 7
@@ -103,6 +125,7 @@ id = "rbi-balance-of-payments"
 title = "Balance of payments"
 frequency = "quarterly"
 method = "supplied"
+adapters = ["rbi_subscription"]
 holds = "2026-Q1"
 lag_days = 92
 grace_days = 7
@@ -115,8 +138,9 @@ id = "world-bank-wdi"
 title = "World Development Indicators"
 frequency = "quarterly"
 method = "automatic"
-holds = "Update of 13 July 2026"
-next_release = 2026-10-08
+adapters = ["wdi"]
+holds = "Update of 16 December 2026"
+next_release = 2027-01-08
 grace_days = 14
 timing = "Updated in April, July, October and December, from the World Bank release notes. The values are yearly"
 url = "https://api.worldbank.org/v2/sources/2"
@@ -131,8 +155,9 @@ id = "imf-weo"
 title = "World Economic Outlook"
 frequency = "quarterly"
 method = "automatic"
-holds = "As served on 19 July 2026"
-next_release = 2026-10-13
+adapters = ["weo"]
+holds = "As served on 25 December 2026"
+next_release = 2027-01-13
 grace_days = 14
 timing = "Editions in April and October, updates in January and July. The values are yearly"
 url = "https://www.imf.org/external/datamapper/api/v1/"
@@ -191,6 +216,7 @@ id = "rbi-yearly-tables"
 title = "RBI yearly banking, trade, fiscal and state income tables"
 frequency = "yearly"
 method = "supplied"
+adapters = ["rbi_subscription"]
 holds = "Files supplied on 16 August 2026"
 next_release = 2027-08-31
 grace_days = 30
@@ -248,10 +274,20 @@ id = "udise"
 title = "UDISE+ school census"
 frequency = "yearly"
 method = "manual"
+holds = "2025-26"
+next_release = 2027-07-07
+grace_days = 30
+timing = "The 2025-26 report came out on 7 July 2026. Set the new press release in udise.py"
+url = "https://udiseplus.gov.in/#/en/page/publications"
+series = ["udise.national_trends"]
+
+[[release]]
+id = "udise-higher-secondary"
+title = "UDISE+ higher secondary enrolment"
+frequency = "ended"
+method = "manual"
 holds = "2023-24"
-next_release = 2026-07-07
-grace_days = 14
-timing = "The 2025-26 report came out on 7 July 2026"
+timing = "Later reports count Classes 9 to 12 as one stage"
 url = "https://dashboard.udiseplus.gov.in/"
 series = ["udise.school_education"]
 
@@ -284,8 +320,9 @@ id = "world-bank-wgi"
 title = "Worldwide Governance Indicators"
 frequency = "yearly"
 method = "automatic"
-holds = "Update of 18 March 2026"
-next_release = 2026-09-25
+adapters = ["wgi"]
+holds = "Update of 25 September 2026"
+next_release = 2027-09-25
 grace_days = 14
 timing = "The World Bank service reports an update on 25 September 2026"
 url = "https://api.worldbank.org/v2/sources/3"
@@ -298,10 +335,10 @@ series = [
 id = "plfs-yearly-api"
 title = "Labour Force Survey yearly results, from the MoSPI service"
 frequency = "yearly"
-method = "automatic"
+method = "manual"
 holds = "2023-24"
 check_by = 2026-12-31
-timing = "The 2025 report is out and the 2026 report is due on 25 March 2027. The survey was redesigned in January 2025, so first check whether they can continue these series"
+timing = "The service no longer returns yearly results. The 2025 report is out and the 2026 report is due on 25 March 2027. The survey was redesigned in January 2025, so first check whether they can continue these series"
 url = "https://api.mospi.gov.in/api/plfs/getData"
 series = ["mospi.plfs_api_education", "mospi.plfs_employment", "mospi.plfs_regular_wage"]
 
@@ -412,6 +449,7 @@ id = "hces"
 title = "Household Consumption Expenditure Survey"
 frequency = "irregular"
 method = "automatic"
+adapters = ["hces_api"]
 holds = "2023-24"
 check_by = 2027-03-31
 timing = "Survey rounds. None is listed in the MoSPI release calendar for 2026-27"
@@ -472,6 +510,7 @@ id = "mospi-cpi-2012"
 title = "Consumer Price Index, base 2012"
 frequency = "ended"
 method = "automatic"
+adapters = ["mospi_cpi"]
 holds = "2025-12"
 timing = "December 2025 was the last month before the 2024 base replaced it"
 url = "https://api.mospi.gov.in/"

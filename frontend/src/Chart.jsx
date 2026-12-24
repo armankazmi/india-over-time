@@ -13,14 +13,14 @@ const INK = '#18201c'
 const WINDOWS = { earlier: [2005, 2014], later: [2015, 2024] }
 const REDESIGN = ' '
 
-const axis = {
+export const axis = {
   axisLine: { lineStyle: { color: LINE } },
   axisTick: { show: false },
   axisLabel: { color: MUTED, fontSize: 11 },
   splitLine: { lineStyle: { color: LINE, type: 'dashed' } },
 }
 
-const tooltip = {
+export const tooltip = {
   trigger: 'axis',
   confine: true,
   backgroundColor: '#fffefa',

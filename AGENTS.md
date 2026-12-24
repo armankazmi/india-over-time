@@ -9,6 +9,7 @@ India Over Time is a public dashboard of official statistics about India. Reader
 - Do not overwrite a published value silently. List the old value, the new value and the source in the pull request.
 - Do not join series that have different base years, survey designs or boundaries, unless the publisher provides the link.
 - Compute in Python and display the result in the frontend. Do not add statistical calculations to React components.
+- Show and mark forecasts, but never use them in a finding, comparison or label.
 - Describe what a number shows. Do not credit or blame a government, party or person for it.
 
 ## Ask the maintainer first
@@ -24,12 +25,21 @@ India Over Time is a public dashboard of official statistics about India. Reader
 
 | Path | Contents |
 | --- | --- |
-| `frontend/src/App.jsx` | All pages and their layout |
+| `frontend/src/routes.js` | The address and menu label of each page |
+| `frontend/src/pages/` | One file per page. `layout.jsx` holds the menu and page frame |
+| `frontend/scripts/export_overview.py` | The dashboard measures: wording, unit, series and change |
+| `frontend/scripts/export_pages.py`, `study_chapters.py` | The figures on measure pages and study chapters |
 | `frontend/src/*Model.js` | Turns prepared data into what each page shows |
 | `frontend/src/Chart.jsx` | Charts, using ECharts |
-| `frontend/src/content/public.js` | Page text. It also holds headline values typed by hand (see below) |
+| `frontend/src/headlines.js` | Picks the figures on the "India today" cards from the data |
+| `frontend/src/content/` | Page text: `measures.js`, `study.js`, and `public.js` for the other pages |
 | `frontend/src/data/` | Prepared data. Generated, so never edit it by hand |
-| `pipeline/`, `analysis/` | Source adapters and comparisons |
+| `pipeline/sources/` | One adapter per source |
+| `pipeline/update.py` | Refreshes series and reports what changed |
+| `analysis/` | Findings, their rules and the comparisons |
+| `data/` | Cleaned tables and calculated results. Generated, so never edit it by hand |
+| `docs/DATA_SOURCES.md` | Publishers, their reuse terms and how to add one |
+| `docs/MAINTAINING.md` | Reviewing data updates, publishing and undoing |
 | `pipeline/schedule.toml` | When each series is updated, and the period the site holds |
 | `tests/`, `frontend/tests/` | Python and browser tests |
 
@@ -37,10 +47,10 @@ Read the [architecture guide](docs/ARCHITECTURE.md) before changing how data mov
 
 ## Known traps
 
-- Headline cards in `public.js` (`LEVEL_CARDS` and `FINANCE_RECORDS`) hold typed values and dates. Refreshing `dashboard.json` does not change them, so check both.
-- `dashboard.json` and `worldSeries.json` are about 4 MB each, on a single line. Query them with a script instead of printing them.
-- After refreshing a series, or adding one, update `pipeline/schedule.toml` and run `python3 -m pipeline.schedule --write-docs`. The tests fail if the schedule and the data disagree.
-- This repository cannot regenerate `dashboard.json` yet. Part of the pipeline is maintained separately.
+- Some explanations in the page text contain figures that a refresh does not change. Check the [list](docs/ARCHITECTURE.md#figures-in-the-page-text) when you update a series.
+- `dashboard.json` and `worldSeries.json` are about 5 MB each, on a single line. Query them with a script instead of printing them.
+- `pipeline.update` updates the schedule for monthly releases. For any other series, update `pipeline/schedule.toml` and run `python3 -m pipeline.schedule --write-docs`. The tests fail if the schedule and the data disagree.
+- Reserve Bank of India tables come only from files the maintainer supplies. Do not download them by script.
 - The hidden RBI page is not linked from the navigation, so the browser tests do not open it.
 
 ## Commands
@@ -50,7 +60,9 @@ npm --prefix frontend ci              # install
 npm --prefix frontend run dev         # run the site
 npm --prefix frontend run lint
 npm --prefix frontend run build
-npm --prefix frontend test            # tests the build, so build first
+npm --prefix frontend test            # card and browser tests, so build first
+.venv/bin/python -m pipeline.schedule # show what is overdue
+.venv/bin/python -m pipeline.update --due
 .venv/bin/python -m ruff check .
 .venv/bin/python -m unittest discover -s tests
 ```

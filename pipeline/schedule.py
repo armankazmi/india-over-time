@@ -22,7 +22,7 @@ FREQUENCIES = ("daily", "weekly", "monthly", "quarterly", "yearly", "irregular",
 METHODS = ("automatic", "supplied", "manual")
 TEXT_FIELDS = ("id", "title", "frequency", "method", "holds", "timing", "url")
 DUE_FIELDS = {"lag_days": int, "next_release": date, "check_by": date}
-KNOWN_FIELDS = {*TEXT_FIELDS, *DUE_FIELDS, "grace_days", "series"}
+KNOWN_FIELDS = {*TEXT_FIELDS, *DUE_FIELDS, "adapters", "grace_days", "series"}
 
 
 class ScheduleError(ValueError):
@@ -78,6 +78,10 @@ def validate(release: dict) -> None:
         raise ScheduleError(f"{name}: frequency must be one of {FREQUENCIES}")
     if release["method"] not in METHODS:
         raise ScheduleError(f"{name}: method must be one of {METHODS}")
+    if release["method"] == "automatic" and "adapters" not in release:
+        raise ScheduleError(f"{name}: automatic releases need adapters")
+    if release["method"] == "manual" and "adapters" in release:
+        raise ScheduleError(f"{name}: manual releases cannot have adapters")
     if not release.get("series"):
         raise ScheduleError(f"{name}: series is empty")
     due_fields = [field for field in DUE_FIELDS if field in release]

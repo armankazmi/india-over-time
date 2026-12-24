@@ -1,0 +1,5684 @@
+{
+ "generated": "2026-12-25",
+ "rules": "docs/FINDINGS.md",
+ "framework": "docs/FINDINGS.md",
+ "periods": {
+  "earlier": {
+   "label": "FY2005-FY2014",
+   "years": [
+    2005,
+    2006,
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014
+   ]
+  },
+  "later": {
+   "label": "FY2015-FY2024",
+   "years": [
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+   ]
+  },
+  "recent_update_excluded": [
+   2025,
+   2026
+  ],
+  "covid_years_in_later_window": [
+   2021,
+   2022
+  ]
+ },
+ "rules_summary": {
+  "minimum_coverage_years_per_window": 8,
+  "materiality_bands": {
+   "pp_per_year": 0.5,
+   "pp_of_gdp": 0.5,
+   "pp": 0.5,
+   "index_points": 2.0
+  },
+  "peer_group": [
+   "CHN",
+   "IDN",
+   "VNM",
+   "BGD",
+   "BRA",
+   "ZAF"
+  ],
+  "no_composite_score": "This section publishes no overall score. Metrics are not weighted and pillars are not aggregated.",
+  "higher_is_not_better": "Each metric states its desirable direction independently of its comparison label.",
+  "recent_update_movement": "When a post-2024 value exists, compare the latest two available observations and classify direction against the metric's desirable direction. This is not a fitted trend and does not alter the fixed-period result."
+ },
+ "metrics": [
+  {
+   "id": "real_gdp_growth",
+   "name": "Real GDP growth",
+   "basis": "FY",
+   "unit": "pp_per_year",
+   "classification": "Directly comparable",
+   "desirable_direction": "higher",
+   "source_series": [
+    "mospi_nas.gdp_long_stitched"
+   ],
+   "earlier": {
+    "statistic": 6.8,
+    "n_years": 10,
+    "years": [
+     2005,
+     2006,
+     2007,
+     2008,
+     2009,
+     2010,
+     2011,
+     2012,
+     2013,
+     2014
+    ]
+   },
+   "later": {
+    "statistic": 6.06,
+    "n_years": 10,
+    "years": [
+     2015,
+     2016,
+     2017,
+     2018,
+     2019,
+     2020,
+     2021,
+     2022,
+     2023,
+     2024
+    ]
+   },
+   "delta": -0.74,
+   "label": "Earlier period higher",
+   "sensitivity_ex_covid": {
+    "excluded_years": [
+     "FY2021",
+     "FY2022"
+    ],
+    "later_statistic": 7.19,
+    "delta": 0.39,
+    "label": "Broadly similar",
+    "n_years": 8
+   },
+   "label_changes_ex_covid": true,
+   "recent_update": [
+    {
+     "period": "FY2025",
+     "value": 6.49
+    }
+   ],
+   "recent_update_assessment": {
+    "from": {
+     "period": "FY2024",
+     "value": 9.19
+    },
+    "to": {
+     "period": "FY2025",
+     "value": 6.49
+    },
+    "change": -2.7,
+    "classification": "Declining",
+    "desirable_direction": "higher",
+    "method": "latest_two_available_observations",
+    "is_fitted_trend": false,
+    "changes_fixed_period_result": false
+   },
+   "observations": [
+    {
+     "period": "FY2005",
+     "value": 7.92,
+     "window": "earlier"
+    },
+    {
+     "period": "FY2006",
+     "value": 7.92,
+     "window": "earlier"
+    },
+    {
+     "period": "FY2007",
+     "value": 8.06,
+     "window": "earlier"
+    },
+    {
+     "period": "FY2008",
+     "value": 7.66,
+     "window": "earlier"
+    },
+    {
+     "period": "FY2009",
+     "value": 3.09,
+     "window": "earlier"
+    },
+    {
+     "period": "FY2010",
+     "value": 7.86,
+     "window": "earlier"
+    },
+    {
+     "period": "FY2011",
+     "value": 8.5,
+     "window": "earlier"
+    },
+    {
+     "period": "FY2012",
+     "value": 5.24,
+     "window": "earlier"
+    },
+    {
+     "period": "FY2013",
+     "value": 5.46,
+     "window": "earlier"
+    },
+    {
+     "period": "FY2014",
+     "value": 6.39,
+     "window": "earlier"
+    },
+    {
+     "period": "FY2015",
+     "value": 7.41,
+     "window": "later"
+    },
+    {
+     "period": "FY2016",
+     "value": 8.0,
+     "window": "later"
+    },
+    {
+     "period": "FY2017",
+     "value": 8.26,
+     "window": "later"
+    },
+    {
+     "period": "FY2018",
+     "value": 6.8,
+     "window": "later"
+    },
+    {
+     "period": "FY2019",
+     "value": 6.45,
+     "window": "later"
+    },
+    {
+     "period": "FY2020",
+     "value": 3.87,
+     "window": "later"
+    },
+    {
+     "period": "FY2021",
+     "value": -5.78,
+     "window": "later"
+    },
+    {
+     "period": "FY2022",
+     "value": 9.69,
+     "window": "later"
+    },
+    {
+     "period": "FY2023",
+     "value": 7.61,
+     "window": "later"
+    },
+    {
+     "period": "FY2024",
+     "value": 9.19,
+     "window": "later"
+    },
+    {
+     "period": "FY2025",
+     "value": 6.49,
+     "window": "recent_update"
+    }
+   ],
+   "notes": [
+    "A growth rate, so it may cross the 2011-12 to 2022-23 base transition under the splice rule registered for E1. No constant-price level is joined."
+   ]
+  },
+  {
+   "id": "real_per_capita_gdp_growth",
+   "name": "Real per-capita GDP growth",
+   "basis": "FY",
+   "unit": "pp_per_year",
+   "classification": "Comparable with a documented official bridge",
+   "desirable_direction": "higher",
+   "source_series": [
+    "mospi_nas.backseries_key_aggregates"
+   ],
+   "earlier": {
+    "statistic": 5.16,
+    "n_years": 10,
+    "years": [
+     2005,
+     2006,
+     2007,
+     2008,
+     2009,
+     2010,
+     2011,
+     2012,
+     2013,
+     2014
+    ]
+   },
+   "later": {
+    "statistic": 4.91,
+    "n_years": 10,
+    "years": [
+     2015,
+     2016,
+     2017,
+     2018,
+     2019,
+     2020,
+     2021,
+     2022,
+     2023,
+     2024
+    ]
+   },
+   "delta": -0.25,
+   "label": "Broadly similar",
+   "sensitivity_ex_covid": {
+    "excluded_years": [
+     "FY2021",
+     "FY2022"
+    ],
+    "later_statistic": 6.01,
+    "delta": 0.85,
+    "label": "Later period higher",
+    "n_years": 8
+   },
+   "label_changes_ex_covid": true,
+   "recent_update": [
+    {
+     "period": "FY2025",
+     "value": 5.51
+    }
+   ],
+   "recent_update_assessment": {
+    "from": {
+     "period": "FY2024",
+     "value": 8.24
+    },
+    "to": {
+     "period": "FY2025",
+     "value": 5.51
+    },
+    "change": -2.73,
+    "classification": "Declining",
+    "desirable_direction": "higher",
+    "method": "latest_two_available_observations",
+    "is_fitted_trend": false,
+    "changes_fixed_period_result": false
+   },
+   "observations": [
+    {
+     "period": "FY2005",
+     "value": 6.24,
+     "window": "earlier"
+    },
+    {
+     "period": "FY2006",
+     "value": 6.26,
+     "window": "earlier"
+    },
+    {
+     "period": "FY2007",
+     "value": 6.52,
+     "window": "earlier"
+    },
+    {
+     "period": "FY2008",
+     "value": 6.15,
+     "window": "earlier"
+    },
+    {
+     "period": "FY2009",
+     "value": 1.66,
+     "window": "earlier"
+    },
+    {
+     "period": "FY2010",
+     "value": 6.39,
+     "window": "earlier"
+    },
+    {
+     "period": "FY2011",
+     "value": 7.03,
+     "window": "earlier"
+    },
+    {
+     "period": "FY2012",
+     "value": 2.31,
+     "window": "earlier"
+    },
+    {
+     "period": "FY2013",
+     "value": 4.18,
+     "window": "earlier"
+    },
+    {
+     "period": "FY2014",
+     "value": 5.03,
+     "window": "earlier"
+    },
+    {
+     "period": "FY2015",
+     "value": 6.05,
+     "window": "later"
+    },
+    {
+     "period": "FY2016",
+     "value": 6.65,
+     "window": "later"
+    },
+    {
+     "period": "FY2017",
+     "value": 6.92,
+     "window": "later"
+    },
+    {
+     "period": "FY2018",
+     "value": 5.58,
+     "window": "later"
+    },
+    {
+     "period": "FY2019",
+     "value": 5.41,
+     "window": "later"
+    },
+    {
+     "period": "FY2020",
+     "value": 2.79,
+     "window": "later"
+    },
+    {
+     "period": "FY2021",
+     "value": -6.78,
+     "window": "later"
+    },
+    {
+     "period": "FY2022",
+     "value": 8.63,
+     "window": "later"
+    },
+    {
+     "period": "FY2023",
+     "value": 6.5,
+     "window": "later"
+    },
+    {
+     "period": "FY2024",
+     "value": 8.24,
+     "window": "later"
+    },
+    {
+     "period": "FY2025",
+     "value": 5.51,
+     "window": "recent_update"
+    }
+   ],
+   "notes": [
+    "Constant 2011-12 prices throughout, joining the backseries item (to FY2012) with HBS Table 2 (FY2013+), latest vintage per year. Both item encodings are read: FY2013 exists only under the second one."
+   ]
+  },
+  {
+   "id": "fiscal_deficit_pct_gdp",
+   "name": "Union gross fiscal deficit (% of GDP)",
+   "basis": "FY",
+   "unit": "pp_of_gdp",
+   "classification": "Comparable with a documented official bridge",
+   "desirable_direction": "lower",
+   "source_series": [
+    "rbi_hbs.centre_fiscal_ratios"
+   ],
+   "earlier": {
+    "statistic": 4.63,
+    "n_years": 10,
+    "years": [
+     2005,
+     2006,
+     2007,
+     2008,
+     2009,
+     2010,
+     2011,
+     2012,
+     2013,
+     2014
+    ],
+    "start": 3.88,
+    "end": 4.48,
+    "start_to_end_change": 0.6
+   },
+   "later": {
+    "statistic": 5.08,
+    "n_years": 10,
+    "years": [
+     2015,
+     2016,
+     2017,
+     2018,
+     2019,
+     2020,
+     2021,
+     2022,
+     2023,
+     2024
+    ],
+    "start": 4.1,
+    "end": 5.49,
+    "start_to_end_change": 1.39
+   },
+   "delta": 0.45,
+   "label": "Broadly similar",
+   "sensitivity_ex_covid": {
+    "excluded_years": [
+     "FY2021",
+     "FY2022"
+    ],
+    "later_statistic": 4.37,
+    "delta": -0.26,
+    "label": "Broadly similar",
+    "n_years": 8
+   },
+   "label_changes_ex_covid": false,
+   "recent_update": [
+    {
+     "period": "FY2025",
+     "value": 4.75
+    },
+    {
+     "period": "FY2026",
+     "value": 4.4
+    }
+   ],
+   "recent_update_assessment": {
+    "from": {
+     "period": "FY2025",
+     "value": 4.75
+    },
+    "to": {
+     "period": "FY2026",
+     "value": 4.4
+    },
+    "change": -0.35,
+    "classification": "Improving",
+    "desirable_direction": "lower",
+    "method": "latest_two_available_observations",
+    "is_fitted_trend": false,
+    "changes_fixed_period_result": false
+   },
+   "observations": [
+    {
+     "period": "FY2005",
+     "value": 3.88,
+     "window": "earlier"
+    },
+    {
+     "period": "FY2006",
+     "value": 3.96,
+     "window": "earlier"
+    },
+    {
+     "period": "FY2007",
+     "value": 3.32,
+     "window": "earlier"
+    },
+    {
+     "period": "FY2008",
+     "value": 2.54,
+     "window": "earlier"
+    },
+    {
+     "period": "FY2009",
+     "value": 5.99,
+     "window": "earlier"
+    },
+    {
+     "period": "FY2010",
+     "value": 6.46,
+     "window": "earlier"
+    },
+    {
+     "period": "FY2011",
+     "value": 4.8,
+     "window": "earlier"
+    },
+    {
+     "period": "FY2012",
+     "value": 5.91,
+     "window": "earlier"
+    },
+    {
+     "period": "FY2013",
+     "value": 4.93,
+     "window": "earlier"
+    },
+    {
+     "period": "FY2014",
+     "value": 4.48,
+     "window": "earlier"
+    },
+    {
+     "period": "FY2015",
+     "value": 4.1,
+     "window": "later"
+    },
+    {
+     "period": "FY2016",
+     "value": 3.87,
+     "window": "later"
+    },
+    {
+     "period": "FY2017",
+     "value": 3.48,
+     "window": "later"
+    },
+    {
+     "period": "FY2018",
+     "value": 3.46,
+     "window": "later"
+    },
+    {
+     "period": "FY2019",
+     "value": 3.44,
+     "window": "later"
+    },
+    {
+     "period": "FY2020",
+     "value": 4.65,
+     "window": "later"
+    },
+    {
+     "period": "FY2021",
+     "value": 9.16,
+     "window": "later"
+    },
+    {
+     "period": "FY2022",
+     "value": 6.71,
+     "window": "later"
+    },
+    {
+     "period": "FY2023",
+     "value": 6.45,
+     "window": "later"
+    },
+    {
+     "period": "FY2024",
+     "value": 5.49,
+     "window": "later"
+    },
+    {
+     "period": "FY2025",
+     "value": 4.75,
+     "window": "recent_update"
+    },
+    {
+     "period": "FY2026",
+     "value": 4.4,
+     "window": "recent_update"
+    }
+   ],
+   "notes": [
+    "RBI's published ratio. Each year uses the GDP measure current when it was published, so the series spans successive base revisions - the 2004-05 to 2011-12 revision falls between the two windows. Comparable with contemporaneous official reporting; the cross-window comparison is bridged, not direct."
+   ]
+  },
+  {
+   "id": "revenue_deficit_pct_gdp",
+   "name": "Union revenue deficit (% of GDP)",
+   "basis": "FY",
+   "unit": "pp_of_gdp",
+   "classification": "Comparable with a documented official bridge",
+   "desirable_direction": "lower",
+   "source_series": [
+    "rbi_hbs.centre_fiscal_ratios"
+   ],
+   "earlier": {
+    "statistic": 3.22,
+    "n_years": 10,
+    "years": [
+     2005,
+     2006,
+     2007,
+     2008,
+     2009,
+     2010,
+     2011,
+     2012,
+     2013,
+     2014
+    ],
+    "start": 2.42,
+    "end": 3.18,
+    "start_to_end_change": 0.76
+   },
+   "later": {
+    "statistic": 3.4,
+    "n_years": 10,
+    "years": [
+     2015,
+     2016,
+     2017,
+     2018,
+     2019,
+     2020,
+     2021,
+     2022,
+     2023,
+     2024
+    ],
+    "start": 2.93,
+    "end": 2.54,
+    "start_to_end_change": -0.39
+   },
+   "delta": 0.18,
+   "label": "Broadly similar",
+   "sensitivity_ex_covid": {
+    "excluded_years": [
+     "FY2021",
+     "FY2022"
+    ],
+    "later_statistic": 2.79,
+    "delta": -0.43,
+    "label": "Broadly similar",
+    "n_years": 8
+   },
+   "label_changes_ex_covid": false,
+   "recent_update": [
+    {
+     "period": "FY2025",
+     "value": 1.84
+    },
+    {
+     "period": "FY2026",
+     "value": 1.47
+    }
+   ],
+   "recent_update_assessment": {
+    "from": {
+     "period": "FY2025",
+     "value": 1.84
+    },
+    "to": {
+     "period": "FY2026",
+     "value": 1.47
+    },
+    "change": -0.37,
+    "classification": "Improving",
+    "desirable_direction": "lower",
+    "method": "latest_two_available_observations",
+    "is_fitted_trend": false,
+    "changes_fixed_period_result": false
+   },
+   "observations": [
+    {
+     "period": "FY2005",
+     "value": 2.42,
+     "window": "earlier"
+    },
+    {
+     "period": "FY2006",
+     "value": 2.5,
+     "window": "earlier"
+    },
+    {
+     "period": "FY2007",
+     "value": 1.87,
+     "window": "earlier"
+    },
+    {
+     "period": "FY2008",
+     "value": 1.05,
+     "window": "earlier"
+    },
+    {
+     "period": "FY2009",
+     "value": 4.5,
+     "window": "earlier"
+    },
+    {
+     "period": "FY2010",
+     "value": 5.23,
+     "window": "earlier"
+    },
+    {
+     "period": "FY2011",
+     "value": 3.24,
+     "window": "earlier"
+    },
+    {
+     "period": "FY2012",
+     "value": 4.51,
+     "window": "earlier"
+    },
+    {
+     "period": "FY2013",
+     "value": 3.66,
+     "window": "earlier"
+    },
+    {
+     "period": "FY2014",
+     "value": 3.18,
+     "window": "earlier"
+    },
+    {
+     "period": "FY2015",
+     "value": 2.93,
+     "window": "later"
+    },
+    {
+     "period": "FY2016",
+     "value": 2.49,
+     "window": "later"
+    },
+    {
+     "period": "FY2017",
+     "value": 2.06,
+     "window": "later"
+    },
+    {
+     "period": "FY2018",
+     "value": 2.6,
+     "window": "later"
+    },
+    {
+     "period": "FY2019",
+     "value": 2.4,
+     "window": "later"
+    },
+    {
+     "period": "FY2020",
+     "value": 3.32,
+     "window": "later"
+    },
+    {
+     "period": "FY2021",
+     "value": 7.3,
+     "window": "later"
+    },
+    {
+     "period": "FY2022",
+     "value": 4.37,
+     "window": "later"
+    },
+    {
+     "period": "FY2023",
+     "value": 3.97,
+     "window": "later"
+    },
+    {
+     "period": "FY2024",
+     "value": 2.54,
+     "window": "later"
+    },
+    {
+     "period": "FY2025",
+     "value": 1.84,
+     "window": "recent_update"
+    },
+    {
+     "period": "FY2026",
+     "value": 1.47,
+     "window": "recent_update"
+    }
+   ],
+   "notes": [
+    "RBI's published ratio. Each year uses the GDP measure current when it was published, so the series spans successive base revisions - the 2004-05 to 2011-12 revision falls between the two windows. Comparable with contemporaneous official reporting; the cross-window comparison is bridged, not direct."
+   ]
+  },
+  {
+   "id": "primary_deficit_pct_gdp",
+   "name": "Union gross primary deficit (% of GDP)",
+   "basis": "FY",
+   "unit": "pp_of_gdp",
+   "classification": "Comparable with a documented official bridge",
+   "desirable_direction": "lower",
+   "source_series": [
+    "rbi_hbs.centre_fiscal_ratios"
+   ],
+   "earlier": {
+    "statistic": 1.25,
+    "n_years": 10,
+    "years": [
+     2005,
+     2006,
+     2007,
+     2008,
+     2009,
+     2010,
+     2011,
+     2012,
+     2013,
+     2014
+    ],
+    "start": -0.04,
+    "end": 1.14,
+    "start_to_end_change": 1.18
+   },
+   "later": {
+    "statistic": 1.82,
+    "n_years": 10,
+    "years": [
+     2015,
+     2016,
+     2017,
+     2018,
+     2019,
+     2020,
+     2021,
+     2022,
+     2023,
+     2024
+    ],
+    "start": 0.87,
+    "end": 1.96,
+    "start_to_end_change": 1.09
+   },
+   "delta": 0.57,
+   "label": "Later period higher",
+   "sensitivity_ex_covid": {
+    "excluded_years": [
+     "FY2021",
+     "FY2022"
+    ],
+    "later_statistic": 1.15,
+    "delta": -0.1,
+    "label": "Broadly similar",
+    "n_years": 8
+   },
+   "label_changes_ex_covid": true,
+   "recent_update": [
+    {
+     "period": "FY2025",
+     "value": 1.31
+    },
+    {
+     "period": "FY2026",
+     "value": 0.82
+    }
+   ],
+   "recent_update_assessment": {
+    "from": {
+     "period": "FY2025",
+     "value": 1.31
+    },
+    "to": {
+     "period": "FY2026",
+     "value": 0.82
+    },
+    "change": -0.49,
+    "classification": "Improving",
+    "desirable_direction": "lower",
+    "method": "latest_two_available_observations",
+    "is_fitted_trend": false,
+    "changes_fixed_period_result": false
+   },
+   "observations": [
+    {
+     "period": "FY2005",
+     "value": -0.04,
+     "window": "earlier"
+    },
+    {
+     "period": "FY2006",
+     "value": 0.37,
+     "window": "earlier"
+    },
+    {
+     "period": "FY2007",
+     "value": -0.18,
+     "window": "earlier"
+    },
+    {
+     "period": "FY2008",
+     "value": -0.88,
+     "window": "earlier"
+    },
+    {
+     "period": "FY2009",
+     "value": 2.57,
+     "window": "earlier"
+    },
+    {
+     "period": "FY2010",
+     "value": 3.17,
+     "window": "earlier"
+    },
+    {
+     "period": "FY2011",
+     "value": 1.79,
+     "window": "earlier"
+    },
+    {
+     "period": "FY2012",
+     "value": 2.78,
+     "window": "earlier"
+    },
+    {
+     "period": "FY2013",
+     "value": 1.78,
+     "window": "earlier"
+    },
+    {
+     "period": "FY2014",
+     "value": 1.14,
+     "window": "earlier"
+    },
+    {
+     "period": "FY2015",
+     "value": 0.87,
+     "window": "later"
+    },
+    {
+     "period": "FY2016",
+     "value": 0.66,
+     "window": "later"
+    },
+    {
+     "period": "FY2017",
+     "value": 0.36,
+     "window": "later"
+    },
+    {
+     "period": "FY2018",
+     "value": 0.36,
+     "window": "later"
+    },
+    {
+     "period": "FY2019",
+     "value": 0.35,
+     "window": "later"
+    },
+    {
+     "period": "FY2020",
+     "value": 1.6,
+     "window": "later"
+    },
+    {
+     "period": "FY2021",
+     "value": 5.73,
+     "window": "later"
+    },
+    {
+     "period": "FY2022",
+     "value": 3.3,
+     "window": "later"
+    },
+    {
+     "period": "FY2023",
+     "value": 3.0,
+     "window": "later"
+    },
+    {
+     "period": "FY2024",
+     "value": 1.96,
+     "window": "later"
+    },
+    {
+     "period": "FY2025",
+     "value": 1.31,
+     "window": "recent_update"
+    },
+    {
+     "period": "FY2026",
+     "value": 0.82,
+     "window": "recent_update"
+    }
+   ],
+   "notes": [
+    "RBI's published ratio. Each year uses the GDP measure current when it was published, so the series spans successive base revisions - the 2004-05 to 2011-12 revision falls between the two windows. Comparable with contemporaneous official reporting; the cross-window comparison is bridged, not direct."
+   ]
+  },
+  {
+   "id": "interest_to_revenue",
+   "name": "Interest payments as % of revenue receipts",
+   "basis": "FY",
+   "unit": "pp",
+   "classification": "Directly comparable",
+   "desirable_direction": "lower",
+   "source_series": [
+    "rbi_subscription.fiscal"
+   ],
+   "earlier": {
+    "statistic": 35.72,
+    "n_years": 10,
+    "years": [
+     2005,
+     2006,
+     2007,
+     2008,
+     2009,
+     2010,
+     2011,
+     2012,
+     2013,
+     2014
+    ],
+    "start": 41.48,
+    "end": 36.88,
+    "start_to_end_change": -4.6
+   },
+   "later": {
+    "statistic": 37.59,
+    "n_years": 10,
+    "years": [
+     2015,
+     2016,
+     2017,
+     2018,
+     2019,
+     2020,
+     2021,
+     2022,
+     2023,
+     2024
+    ],
+    "start": 36.54,
+    "end": 38.98,
+    "start_to_end_change": 2.44
+   },
+   "delta": 1.87,
+   "label": "Later period higher",
+   "sensitivity_ex_covid": {
+    "excluded_years": [
+     "FY2021",
+     "FY2022"
+    ],
+    "later_statistic": 37.14,
+    "delta": 1.43,
+    "label": "Later period higher",
+    "n_years": 8
+   },
+   "label_changes_ex_covid": false,
+   "recent_update": [
+    {
+     "period": "FY2025",
+     "value": 36.74
+    }
+   ],
+   "recent_update_assessment": {
+    "from": {
+     "period": "FY2024",
+     "value": 38.98
+    },
+    "to": {
+     "period": "FY2025",
+     "value": 36.74
+    },
+    "change": -2.24,
+    "classification": "Improving",
+    "desirable_direction": "lower",
+    "method": "latest_two_available_observations",
+    "is_fitted_trend": false,
+    "changes_fixed_period_result": false
+   },
+   "observations": [
+    {
+     "period": "FY2005",
+     "value": 41.48,
+     "window": "earlier"
+    },
+    {
+     "period": "FY2006",
+     "value": 38.21,
+     "window": "earlier"
+    },
+    {
+     "period": "FY2007",
+     "value": 34.59,
+     "window": "earlier"
+    },
+    {
+     "period": "FY2008",
+     "value": 31.56,
+     "window": "earlier"
+    },
+    {
+     "period": "FY2009",
+     "value": 35.58,
+     "window": "earlier"
+    },
+    {
+     "period": "FY2010",
+     "value": 37.2,
+     "window": "earlier"
+    },
+    {
+     "period": "FY2011",
+     "value": 29.68,
+     "window": "earlier"
+    },
+    {
+     "period": "FY2012",
+     "value": 36.35,
+     "window": "earlier"
+    },
+    {
+     "period": "FY2013",
+     "value": 35.62,
+     "window": "earlier"
+    },
+    {
+     "period": "FY2014",
+     "value": 36.88,
+     "window": "earlier"
+    },
+    {
+     "period": "FY2015",
+     "value": 36.54,
+     "window": "later"
+    },
+    {
+     "period": "FY2016",
+     "value": 36.96,
+     "window": "later"
+    },
+    {
+     "period": "FY2017",
+     "value": 34.98,
+     "window": "later"
+    },
+    {
+     "period": "FY2018",
+     "value": 36.85,
+     "window": "later"
+    },
+    {
+     "period": "FY2019",
+     "value": 37.52,
+     "window": "later"
+    },
+    {
+     "period": "FY2020",
+     "value": 36.34,
+     "window": "later"
+    },
+    {
+     "period": "FY2021",
+     "value": 41.61,
+     "window": "later"
+    },
+    {
+     "period": "FY2022",
+     "value": 37.12,
+     "window": "later"
+    },
+    {
+     "period": "FY2023",
+     "value": 38.96,
+     "window": "later"
+    },
+    {
+     "period": "FY2024",
+     "value": 38.98,
+     "window": "later"
+    },
+    {
+     "period": "FY2025",
+     "value": 36.74,
+     "window": "recent_update"
+    }
+   ],
+   "notes": [
+    "A ratio of two rupee aggregates, so no GDP denominator is involved and no base revision touches it."
+   ]
+  },
+  {
+   "id": "capex_share",
+   "name": "Capital expenditure as % of total expenditure",
+   "basis": "FY",
+   "unit": "pp",
+   "classification": "Directly comparable",
+   "desirable_direction": "higher",
+   "source_series": [
+    "rbi_subscription.fiscal"
+   ],
+   "earlier": {
+    "statistic": 12.93,
+    "n_years": 10,
+    "years": [
+     2005,
+     2006,
+     2007,
+     2008,
+     2009,
+     2010,
+     2011,
+     2012,
+     2013,
+     2014
+    ],
+    "start": 17.45,
+    "end": 12.03,
+    "start_to_end_change": -5.42
+   },
+   "later": {
+    "statistic": 14.52,
+    "n_years": 10,
+    "years": [
+     2015,
+     2016,
+     2017,
+     2018,
+     2019,
+     2020,
+     2021,
+     2022,
+     2023,
+     2024
+    ],
+    "start": 11.82,
+    "end": 21.36,
+    "start_to_end_change": 9.54
+   },
+   "delta": 1.6,
+   "label": "Later period higher",
+   "sensitivity_ex_covid": {
+    "excluded_years": [
+     "FY2021",
+     "FY2022"
+    ],
+    "later_statistic": 14.68,
+    "delta": 1.76,
+    "label": "Later period higher",
+    "n_years": 8
+   },
+   "label_changes_ex_covid": false,
+   "recent_update": [
+    {
+     "period": "FY2025",
+     "value": 22.61
+    }
+   ],
+   "recent_update_assessment": {
+    "from": {
+     "period": "FY2024",
+     "value": 21.36
+    },
+    "to": {
+     "period": "FY2025",
+     "value": 22.61
+    },
+    "change": 1.25,
+    "classification": "Improving",
+    "desirable_direction": "higher",
+    "method": "latest_two_available_observations",
+    "is_fitted_trend": false,
+    "changes_fixed_period_result": false
+   },
+   "observations": [
+    {
+     "period": "FY2005",
+     "value": 17.45,
+     "window": "earlier"
+    },
+    {
+     "period": "FY2006",
+     "value": 13.12,
+     "window": "earlier"
+    },
+    {
+     "period": "FY2007",
+     "value": 11.79,
+     "window": "earlier"
+    },
+    {
+     "period": "FY2008",
+     "value": 16.59,
+     "window": "earlier"
+    },
+    {
+     "period": "FY2009",
+     "value": 10.2,
+     "window": "earlier"
+    },
+    {
+     "period": "FY2010",
+     "value": 11.0,
+     "window": "earlier"
+    },
+    {
+     "period": "FY2011",
+     "value": 13.08,
+     "window": "earlier"
+    },
+    {
+     "period": "FY2012",
+     "value": 12.16,
+     "window": "earlier"
+    },
+    {
+     "period": "FY2013",
+     "value": 11.83,
+     "window": "earlier"
+    },
+    {
+     "period": "FY2014",
+     "value": 12.03,
+     "window": "earlier"
+    },
+    {
+     "period": "FY2015",
+     "value": 11.82,
+     "window": "later"
+    },
+    {
+     "period": "FY2016",
+     "value": 14.13,
+     "window": "later"
+    },
+    {
+     "period": "FY2017",
+     "value": 14.41,
+     "window": "later"
+    },
+    {
+     "period": "FY2018",
+     "value": 12.28,
+     "window": "later"
+    },
+    {
+     "period": "FY2019",
+     "value": 13.29,
+     "window": "later"
+    },
+    {
+     "period": "FY2020",
+     "value": 12.5,
+     "window": "later"
+    },
+    {
+     "period": "FY2021",
+     "value": 12.15,
+     "window": "later"
+    },
+    {
+     "period": "FY2022",
+     "value": 15.63,
+     "window": "later"
+    },
+    {
+     "period": "FY2023",
+     "value": 17.65,
+     "window": "later"
+    },
+    {
+     "period": "FY2024",
+     "value": 21.36,
+     "window": "later"
+    },
+    {
+     "period": "FY2025",
+     "value": 22.61,
+     "window": "recent_update"
+    }
+   ],
+   "notes": [
+    "A ratio of two rupee aggregates; no GDP denominator involved.",
+    "RBI's notes to Table 92 record one-off items inside the earlier window: NSSF repayments up to FY2005, and an allocation in FY2008 for the transfer of the Reserve Bank's SBI stake. Both are accounting transfers rather than public investment, and both raise the earlier window's average. The primary result keeps them as officially recorded; the sensitivity below excludes them (Amendment 4b)."
+   ],
+   "sensitivity_documented_one_offs": {
+    "excluded_years": [
+     "FY2005",
+     "FY2008"
+    ],
+    "reason": "NSSF repayments (to FY2005) and the FY2008 RBI/SBI stake transfer, per RBI's own notes to Table 92",
+    "earlier_statistic": 11.9,
+    "later_statistic": 14.52,
+    "delta": 2.62,
+    "label": "Later period higher",
+    "n_years_earlier": 8
+   },
+   "label_changes_excluding_one_offs": false
+  },
+  {
+   "id": "cpi_iw_inflation",
+   "name": "Inflation, CPI for industrial workers",
+   "basis": "FY",
+   "unit": "pp",
+   "classification": "Directly comparable",
+   "desirable_direction": "lower",
+   "source_series": [
+    "rbi_hbs.cpi_annual"
+   ],
+   "earlier": {
+    "statistic": 8.61,
+    "n_years": 9,
+    "years": [
+     2005,
+     2007,
+     2008,
+     2009,
+     2010,
+     2011,
+     2012,
+     2013,
+     2014
+    ],
+    "median": 9.02,
+    "volatility_stdev": 2.39
+   },
+   "later": {
+    "statistic": 5.37,
+    "n_years": 9,
+    "years": [
+     2015,
+     2016,
+     2017,
+     2018,
+     2019,
+     2020,
+     2022,
+     2023,
+     2024
+    ],
+    "median": 5.58,
+    "volatility_stdev": 1.25
+   },
+   "delta": -3.23,
+   "label": "Earlier period higher",
+   "sensitivity_ex_covid": {
+    "excluded_years": [
+     "FY2021",
+     "FY2022"
+    ],
+    "later_statistic": 5.41,
+    "delta": -3.2,
+    "label": "Earlier period higher",
+    "n_years": 8
+   },
+   "label_changes_ex_covid": false,
+   "recent_update": [
+    {
+     "period": "FY2025",
+     "value": 3.62
+    }
+   ],
+   "recent_update_assessment": {
+    "from": {
+     "period": "FY2024",
+     "value": 5.34
+    },
+    "to": {
+     "period": "FY2025",
+     "value": 3.62
+    },
+    "change": -1.72,
+    "classification": "Improving",
+    "desirable_direction": "lower",
+    "method": "latest_two_available_observations",
+    "is_fitted_trend": false,
+    "changes_fixed_period_result": false
+   },
+   "observations": [
+    {
+     "period": "FY2005",
+     "value": 4.0,
+     "window": "earlier"
+    },
+    {
+     "period": "FY2007",
+     "value": 6.84,
+     "window": "earlier"
+    },
+    {
+     "period": "FY2008",
+     "value": 6.4,
+     "window": "earlier"
+    },
+    {
+     "period": "FY2009",
+     "value": 9.02,
+     "window": "earlier"
+    },
+    {
+     "period": "FY2010",
+     "value": 12.41,
+     "window": "earlier"
+    },
+    {
+     "period": "FY2011",
+     "value": 10.43,
+     "window": "earlier"
+    },
+    {
+     "period": "FY2012",
+     "value": 8.33,
+     "window": "earlier"
+    },
+    {
+     "period": "FY2013",
+     "value": 10.26,
+     "window": "earlier"
+    },
+    {
+     "period": "FY2014",
+     "value": 9.77,
+     "window": "earlier"
+    },
+    {
+     "period": "FY2015",
+     "value": 6.36,
+     "window": "later"
+    },
+    {
+     "period": "FY2016",
+     "value": 5.58,
+     "window": "later"
+    },
+    {
+     "period": "FY2017",
+     "value": 4.15,
+     "window": "later"
+    },
+    {
+     "period": "FY2018",
+     "value": 2.9,
+     "window": "later"
+    },
+    {
+     "period": "FY2019",
+     "value": 5.63,
+     "window": "later"
+    },
+    {
+     "period": "FY2020",
+     "value": 7.67,
+     "window": "later"
+    },
+    {
+     "period": "FY2022",
+     "value": 5.08,
+     "window": "later"
+    },
+    {
+     "period": "FY2023",
+     "value": 5.65,
+     "window": "later"
+    },
+    {
+     "period": "FY2024",
+     "value": 5.34,
+     "window": "later"
+    },
+    {
+     "period": "FY2025",
+     "value": 3.62,
+     "window": "recent_update"
+    }
+   ],
+   "notes": [
+    "CPI-IW is the only consistent measure spanning both windows. It is an industrial-worker basket, NOT the CPI-Combined headline: no CPI-C observation exists before 2012, so CPI-C cannot support this comparison."
+   ]
+  },
+  {
+   "id": "wgi_CC.SC",
+   "name": "WGI: Control of Corruption",
+   "basis": "CY",
+   "unit": "index_points",
+   "classification": "Directly comparable",
+   "desirable_direction": "higher",
+   "source_series": [
+    "wdi.GOV_WGI_CC.SC"
+   ],
+   "earlier": {
+    "statistic": 40.28,
+    "n_years": 10,
+    "years": [
+     2005,
+     2006,
+     2007,
+     2008,
+     2009,
+     2010,
+     2011,
+     2012,
+     2013,
+     2014
+    ],
+    "endpoints": {
+     "first_year": 2005,
+     "first": 39.76,
+     "last_year": 2014,
+     "last": 39.69
+    },
+    "trend": {
+     "slope_points_per_year": -0.39,
+     "fitted_change_points": -3.51,
+     "direction": "Declining"
+    },
+    "observed_annual_variation": {
+     "sample_stdev": 1.79,
+     "mean_abs_year_to_year_change": 1.35
+    },
+    "median": 40.25,
+    "annual_uncertainty": {
+     "average_interval_width": 10.91,
+     "interval": "annual 90% confidence interval"
+    },
+    "source_coverage": {
+     "average": 12.0,
+     "minimum": 10,
+     "maximum": 13
+    }
+   },
+   "later": {
+    "statistic": 42.38,
+    "n_years": 10,
+    "years": [
+     2015,
+     2016,
+     2017,
+     2018,
+     2019,
+     2020,
+     2021,
+     2022,
+     2023,
+     2024
+    ],
+    "endpoints": {
+     "first_year": 2015,
+     "first": 41.07,
+     "last_year": 2024,
+     "last": 42.03
+    },
+    "trend": {
+     "slope_points_per_year": -0.09,
+     "fitted_change_points": -0.81,
+     "direction": "Mostly flat"
+    },
+    "observed_annual_variation": {
+     "sample_stdev": 1.0,
+     "mean_abs_year_to_year_change": 0.66
+    },
+    "median": 42.14,
+    "annual_uncertainty": {
+     "average_interval_width": 10.46,
+     "interval": "annual 90% confidence interval"
+    },
+    "source_coverage": {
+     "average": 12.1,
+     "minimum": 11,
+     "maximum": 13
+    }
+   },
+   "delta": 2.1,
+   "label": "Later period higher",
+   "recent_update": [
+    {
+     "period": "CY2025",
+     "value": 42.41
+    }
+   ],
+   "recent_update_assessment": {
+    "from": {
+     "period": "CY2024",
+     "value": 42.03
+    },
+    "to": {
+     "period": "CY2025",
+     "value": 42.41
+    },
+    "change": 0.38,
+    "classification": "Improving",
+    "desirable_direction": "higher",
+    "method": "latest_two_available_observations",
+    "is_fitted_trend": false,
+    "changes_fixed_period_result": false
+   },
+   "observations": [
+    {
+     "period": "CY2005",
+     "value": 39.76,
+     "lower": 34.03,
+     "upper": 45.49,
+     "source_count": 10,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2006",
+     "value": 43.38,
+     "lower": 37.72,
+     "upper": 49.03,
+     "source_count": 12,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2007",
+     "value": 41.44,
+     "lower": 35.79,
+     "upper": 47.09,
+     "source_count": 12,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2008",
+     "value": 42.08,
+     "lower": 36.43,
+     "upper": 47.74,
+     "source_count": 12,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2009",
+     "value": 41.07,
+     "lower": 35.42,
+     "upper": 46.73,
+     "source_count": 12,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2010",
+     "value": 40.74,
+     "lower": 35.09,
+     "upper": 46.4,
+     "source_count": 12,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2011",
+     "value": 38.16,
+     "lower": 33.04,
+     "upper": 43.29,
+     "source_count": 13,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2012",
+     "value": 37.89,
+     "lower": 32.77,
+     "upper": 43.01,
+     "source_count": 13,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2013",
+     "value": 38.55,
+     "lower": 33.4,
+     "upper": 43.71,
+     "source_count": 12,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2014",
+     "value": 39.69,
+     "lower": 34.53,
+     "upper": 44.84,
+     "source_count": 12,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2015",
+     "value": 41.07,
+     "lower": 35.91,
+     "upper": 46.22,
+     "source_count": 12,
+     "window": "later"
+    },
+    {
+     "period": "CY2016",
+     "value": 42.26,
+     "lower": 37.1,
+     "upper": 47.41,
+     "source_count": 12,
+     "window": "later"
+    },
+    {
+     "period": "CY2017",
+     "value": 43.5,
+     "lower": 38.34,
+     "upper": 48.65,
+     "source_count": 12,
+     "window": "later"
+    },
+    {
+     "period": "CY2018",
+     "value": 43.79,
+     "lower": 38.49,
+     "upper": 49.09,
+     "source_count": 11,
+     "window": "later"
+    },
+    {
+     "period": "CY2019",
+     "value": 43.58,
+     "lower": 38.31,
+     "upper": 48.86,
+     "source_count": 12,
+     "window": "later"
+    },
+    {
+     "period": "CY2020",
+     "value": 42.86,
+     "lower": 37.59,
+     "upper": 48.13,
+     "source_count": 12,
+     "window": "later"
+    },
+    {
+     "period": "CY2021",
+     "value": 41.93,
+     "lower": 36.66,
+     "upper": 47.2,
+     "source_count": 12,
+     "window": "later"
+    },
+    {
+     "period": "CY2022",
+     "value": 41.45,
+     "lower": 36.22,
+     "upper": 46.68,
+     "source_count": 13,
+     "window": "later"
+    },
+    {
+     "period": "CY2023",
+     "value": 41.28,
+     "lower": 36.05,
+     "upper": 46.5,
+     "source_count": 13,
+     "window": "later"
+    },
+    {
+     "period": "CY2024",
+     "value": 42.03,
+     "lower": 36.77,
+     "upper": 47.29,
+     "source_count": 12,
+     "window": "later"
+    }
+   ],
+   "median_delta": 1.89,
+   "direction_classification": "Modestly higher",
+   "consistency": {
+    "later_years_above_earlier_mean": 10,
+    "later_years_below_earlier_mean": 0,
+    "later_years_equal_earlier_mean": 0,
+    "later_years_above_earlier_maximum": 3,
+    "classification": "Consistently higher",
+    "is_significance_test": false
+   },
+   "three_year_endpoint_comparison": {
+    "baseline_years": [
+     2005,
+     2006,
+     2007
+    ],
+    "baseline_mean": 41.53,
+    "recent_years": [
+     2022,
+     2023,
+     2024
+    ],
+    "recent_mean": 41.59,
+    "delta": 0.06,
+    "is_formal_statistical_test": false
+   },
+   "anchor_uncertainty": {
+    "earlier": {
+     "year": 2014,
+     "score": 39.69,
+     "lower": 34.53,
+     "upper": 44.84
+    },
+    "later": {
+     "year": 2024,
+     "score": 42.03,
+     "lower": 36.77,
+     "upper": 47.29
+    },
+    "intervals_overlap": true,
+    "classification": "Overlapping annual uncertainty",
+    "interpretation": "The 2024 point estimate was higher, but the published 2014 and 2024 annual 90% intervals overlap; WGI does not establish a meaningful difference between those anchor-year estimates.",
+    "method": "published_annual_2014_vs_2024_interval_overlap",
+    "is_decade_mean_confidence_interval": false
+   },
+   "overall_interpretation": "The published score was modestly higher in CY2015–24 and consistently higher across its annual observations. The 2024 point estimate was higher, but the published 2014 and 2024 annual 90% intervals overlap; WGI does not establish a meaningful difference between those anchor-year estimates.",
+   "uncertainty_qualification": "The shaded area is the World Bank's published 90% confidence interval around each annual governance score. It represents uncertainty in that country-year estimate; it is not the range of observed outcomes and is not a confidence interval for either decade average."
+  },
+  {
+   "id": "wgi_GE.SC",
+   "name": "WGI: Government Effectiveness",
+   "basis": "CY",
+   "unit": "index_points",
+   "classification": "Directly comparable",
+   "desirable_direction": "higher",
+   "source_series": [
+    "wdi.GOV_WGI_GE.SC"
+   ],
+   "earlier": {
+    "statistic": 53.19,
+    "n_years": 10,
+    "years": [
+     2005,
+     2006,
+     2007,
+     2008,
+     2009,
+     2010,
+     2011,
+     2012,
+     2013,
+     2014
+    ],
+    "endpoints": {
+     "first_year": 2005,
+     "first": 48.66,
+     "last_year": 2014,
+     "last": 55.46
+    },
+    "trend": {
+     "slope_points_per_year": 0.67,
+     "fitted_change_points": 6.06,
+     "direction": "Improving"
+    },
+    "observed_annual_variation": {
+     "sample_stdev": 2.37,
+     "mean_abs_year_to_year_change": 0.89
+    },
+    "median": 54.39,
+    "annual_uncertainty": {
+     "average_interval_width": 14.37,
+     "interval": "annual 90% confidence interval"
+    },
+    "source_coverage": {
+     "average": 8.9,
+     "minimum": 8,
+     "maximum": 9
+    }
+   },
+   "later": {
+    "statistic": 62.07,
+    "n_years": 10,
+    "years": [
+     2015,
+     2016,
+     2017,
+     2018,
+     2019,
+     2020,
+     2021,
+     2022,
+     2023,
+     2024
+    ],
+    "endpoints": {
+     "first_year": 2015,
+     "first": 62.18,
+     "last_year": 2024,
+     "last": 62.74
+    },
+    "trend": {
+     "slope_points_per_year": -0.01,
+     "fitted_change_points": -0.12,
+     "direction": "Mostly flat"
+    },
+    "observed_annual_variation": {
+     "sample_stdev": 1.23,
+     "mean_abs_year_to_year_change": 1.21
+    },
+    "median": 62.09,
+    "annual_uncertainty": {
+     "average_interval_width": 14.6,
+     "interval": "annual 90% confidence interval"
+    },
+    "source_coverage": {
+     "average": 9.4,
+     "minimum": 8,
+     "maximum": 11
+    }
+   },
+   "delta": 8.89,
+   "label": "Later period higher",
+   "recent_update": [
+    {
+     "period": "CY2025",
+     "value": 62.62
+    }
+   ],
+   "recent_update_assessment": {
+    "from": {
+     "period": "CY2024",
+     "value": 62.74
+    },
+    "to": {
+     "period": "CY2025",
+     "value": 62.62
+    },
+    "change": -0.12,
+    "classification": "Declining",
+    "desirable_direction": "higher",
+    "method": "latest_two_available_observations",
+    "is_fitted_trend": false,
+    "changes_fixed_period_result": false
+   },
+   "observations": [
+    {
+     "period": "CY2005",
+     "value": 48.66,
+     "lower": 41.42,
+     "upper": 55.9,
+     "source_count": 8,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2006",
+     "value": 49.65,
+     "lower": 42.47,
+     "upper": 56.82,
+     "source_count": 9,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2007",
+     "value": 51.64,
+     "lower": 44.47,
+     "upper": 58.82,
+     "source_count": 9,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2008",
+     "value": 53.63,
+     "lower": 46.46,
+     "upper": 60.81,
+     "source_count": 9,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2009",
+     "value": 54.84,
+     "lower": 47.66,
+     "upper": 62.01,
+     "source_count": 9,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2010",
+     "value": 54.66,
+     "lower": 47.48,
+     "upper": 61.83,
+     "source_count": 9,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2011",
+     "value": 54.54,
+     "lower": 47.37,
+     "upper": 61.72,
+     "source_count": 9,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2012",
+     "value": 54.25,
+     "lower": 47.08,
+     "upper": 61.43,
+     "source_count": 9,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2013",
+     "value": 54.54,
+     "lower": 47.36,
+     "upper": 61.72,
+     "source_count": 9,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2014",
+     "value": 55.46,
+     "lower": 48.28,
+     "upper": 62.64,
+     "source_count": 9,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2015",
+     "value": 62.18,
+     "lower": 55.0,
+     "upper": 69.35,
+     "source_count": 9,
+     "window": "later"
+    },
+    {
+     "period": "CY2016",
+     "value": 62.01,
+     "lower": 54.83,
+     "upper": 69.19,
+     "source_count": 9,
+     "window": "later"
+    },
+    {
+     "period": "CY2017",
+     "value": 61.03,
+     "lower": 53.85,
+     "upper": 68.21,
+     "source_count": 9,
+     "window": "later"
+    },
+    {
+     "period": "CY2018",
+     "value": 63.64,
+     "lower": 56.15,
+     "upper": 71.14,
+     "source_count": 8,
+     "window": "later"
+    },
+    {
+     "period": "CY2019",
+     "value": 63.71,
+     "lower": 56.21,
+     "upper": 71.2,
+     "source_count": 9,
+     "window": "later"
+    },
+    {
+     "period": "CY2020",
+     "value": 61.65,
+     "lower": 54.16,
+     "upper": 69.14,
+     "source_count": 9,
+     "window": "later"
+    },
+    {
+     "period": "CY2021",
+     "value": 59.69,
+     "lower": 52.19,
+     "upper": 67.18,
+     "source_count": 9,
+     "window": "later"
+    },
+    {
+     "period": "CY2022",
+     "value": 61.33,
+     "lower": 54.16,
+     "upper": 68.5,
+     "source_count": 11,
+     "window": "later"
+    },
+    {
+     "period": "CY2023",
+     "value": 62.75,
+     "lower": 55.58,
+     "upper": 69.92,
+     "source_count": 11,
+     "window": "later"
+    },
+    {
+     "period": "CY2024",
+     "value": 62.74,
+     "lower": 55.57,
+     "upper": 69.91,
+     "source_count": 10,
+     "window": "later"
+    }
+   ],
+   "median_delta": 7.7,
+   "direction_classification": "Notably higher",
+   "consistency": {
+    "later_years_above_earlier_mean": 10,
+    "later_years_below_earlier_mean": 0,
+    "later_years_equal_earlier_mean": 0,
+    "later_years_above_earlier_maximum": 10,
+    "classification": "Consistently higher",
+    "is_significance_test": false
+   },
+   "three_year_endpoint_comparison": {
+    "baseline_years": [
+     2005,
+     2006,
+     2007
+    ],
+    "baseline_mean": 49.98,
+    "recent_years": [
+     2022,
+     2023,
+     2024
+    ],
+    "recent_mean": 62.27,
+    "delta": 12.29,
+    "is_formal_statistical_test": false
+   },
+   "anchor_uncertainty": {
+    "earlier": {
+     "year": 2014,
+     "score": 55.46,
+     "lower": 48.28,
+     "upper": 62.64
+    },
+    "later": {
+     "year": 2024,
+     "score": 62.74,
+     "lower": 55.57,
+     "upper": 69.91
+    },
+    "intervals_overlap": true,
+    "classification": "Overlapping annual uncertainty",
+    "interpretation": "The 2024 point estimate was higher, but the published 2014 and 2024 annual 90% intervals overlap; WGI does not establish a meaningful difference between those anchor-year estimates.",
+    "method": "published_annual_2014_vs_2024_interval_overlap",
+    "is_decade_mean_confidence_interval": false
+   },
+   "overall_interpretation": "The published score was notably higher in CY2015–24 and consistently higher across its annual observations. The 2024 point estimate was higher, but the published 2014 and 2024 annual 90% intervals overlap; WGI does not establish a meaningful difference between those anchor-year estimates.",
+   "uncertainty_qualification": "The shaded area is the World Bank's published 90% confidence interval around each annual governance score. It represents uncertainty in that country-year estimate; it is not the range of observed outcomes and is not a confidence interval for either decade average."
+  },
+  {
+   "id": "wgi_PV.SC",
+   "name": "WGI: Political Stability",
+   "basis": "CY",
+   "unit": "index_points",
+   "classification": "Directly comparable",
+   "desirable_direction": "higher",
+   "source_series": [
+    "wdi.GOV_WGI_PV.SC"
+   ],
+   "earlier": {
+    "statistic": 49.56,
+    "n_years": 10,
+    "years": [
+     2005,
+     2006,
+     2007,
+     2008,
+     2009,
+     2010,
+     2011,
+     2012,
+     2013,
+     2014
+    ],
+    "endpoints": {
+     "first_year": 2005,
+     "first": 50.97,
+     "last_year": 2014,
+     "last": 51.36
+    },
+    "trend": {
+     "slope_points_per_year": -0.53,
+     "fitted_change_points": -4.78,
+     "direction": "Declining"
+    },
+    "observed_annual_variation": {
+     "sample_stdev": 2.69,
+     "mean_abs_year_to_year_change": 1.65
+    },
+    "median": 50.5,
+    "annual_uncertainty": {
+     "average_interval_width": 13.86,
+     "interval": "annual 90% confidence interval"
+    },
+    "source_coverage": {
+     "average": 9.4,
+     "minimum": 9,
+     "maximum": 10
+    }
+   },
+   "later": {
+    "statistic": 53.47,
+    "n_years": 10,
+    "years": [
+     2015,
+     2016,
+     2017,
+     2018,
+     2019,
+     2020,
+     2021,
+     2022,
+     2023,
+     2024
+    ],
+    "endpoints": {
+     "first_year": 2015,
+     "first": 52.39,
+     "last_year": 2024,
+     "last": 53.24
+    },
+    "trend": {
+     "slope_points_per_year": -0.13,
+     "fitted_change_points": -1.19,
+     "direction": "Mostly flat"
+    },
+    "observed_annual_variation": {
+     "sample_stdev": 1.46,
+     "mean_abs_year_to_year_change": 1.82
+    },
+    "median": 53.08,
+    "annual_uncertainty": {
+     "average_interval_width": 13.38,
+     "interval": "annual 90% confidence interval"
+    },
+    "source_coverage": {
+     "average": 10.6,
+     "minimum": 10,
+     "maximum": 12
+    }
+   },
+   "delta": 3.91,
+   "label": "Later period higher",
+   "recent_update": [
+    {
+     "period": "CY2025",
+     "value": 54.96
+    }
+   ],
+   "recent_update_assessment": {
+    "from": {
+     "period": "CY2024",
+     "value": 53.24
+    },
+    "to": {
+     "period": "CY2025",
+     "value": 54.96
+    },
+    "change": 1.72,
+    "classification": "Improving",
+    "desirable_direction": "higher",
+    "method": "latest_two_available_observations",
+    "is_fitted_trend": false,
+    "changes_fixed_period_result": false
+   },
+   "observations": [
+    {
+     "period": "CY2005",
+     "value": 50.97,
+     "lower": 43.99,
+     "upper": 57.95,
+     "source_count": 9,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2006",
+     "value": 51.64,
+     "lower": 44.66,
+     "upper": 58.63,
+     "source_count": 9,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2007",
+     "value": 51.76,
+     "lower": 44.78,
+     "upper": 58.74,
+     "source_count": 9,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2008",
+     "value": 52.66,
+     "lower": 45.67,
+     "upper": 59.64,
+     "source_count": 9,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2009",
+     "value": 50.04,
+     "lower": 43.06,
+     "upper": 57.02,
+     "source_count": 9,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2010",
+     "value": 49.62,
+     "lower": 42.63,
+     "upper": 56.6,
+     "source_count": 9,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2011",
+     "value": 45.85,
+     "lower": 39.0,
+     "upper": 52.7,
+     "source_count": 10,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2012",
+     "value": 46.09,
+     "lower": 39.24,
+     "upper": 52.95,
+     "source_count": 10,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2013",
+     "value": 45.65,
+     "lower": 38.8,
+     "upper": 52.5,
+     "source_count": 10,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2014",
+     "value": 51.36,
+     "lower": 44.51,
+     "upper": 58.21,
+     "source_count": 10,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2015",
+     "value": 52.39,
+     "lower": 45.53,
+     "upper": 59.24,
+     "source_count": 10,
+     "window": "later"
+    },
+    {
+     "period": "CY2016",
+     "value": 52.92,
+     "lower": 46.07,
+     "upper": 59.77,
+     "source_count": 10,
+     "window": "later"
+    },
+    {
+     "period": "CY2017",
+     "value": 55.74,
+     "lower": 48.89,
+     "upper": 62.59,
+     "source_count": 10,
+     "window": "later"
+    },
+    {
+     "period": "CY2018",
+     "value": 53.95,
+     "lower": 47.1,
+     "upper": 60.8,
+     "source_count": 10,
+     "window": "later"
+    },
+    {
+     "period": "CY2019",
+     "value": 55.31,
+     "lower": 48.46,
+     "upper": 62.16,
+     "source_count": 10,
+     "window": "later"
+    },
+    {
+     "period": "CY2020",
+     "value": 52.92,
+     "lower": 46.44,
+     "upper": 59.41,
+     "source_count": 11,
+     "window": "later"
+    },
+    {
+     "period": "CY2021",
+     "value": 54.81,
+     "lower": 48.33,
+     "upper": 61.3,
+     "source_count": 11,
+     "window": "later"
+    },
+    {
+     "period": "CY2022",
+     "value": 52.19,
+     "lower": 45.74,
+     "upper": 58.64,
+     "source_count": 12,
+     "window": "later"
+    },
+    {
+     "period": "CY2023",
+     "value": 51.22,
+     "lower": 44.62,
+     "upper": 57.83,
+     "source_count": 11,
+     "window": "later"
+    },
+    {
+     "period": "CY2024",
+     "value": 53.24,
+     "lower": 46.64,
+     "upper": 59.84,
+     "source_count": 11,
+     "window": "later"
+    }
+   ],
+   "median_delta": 2.58,
+   "direction_classification": "Modestly higher",
+   "consistency": {
+    "later_years_above_earlier_mean": 10,
+    "later_years_below_earlier_mean": 0,
+    "later_years_equal_earlier_mean": 0,
+    "later_years_above_earlier_maximum": 7,
+    "classification": "Consistently higher",
+    "is_significance_test": false
+   },
+   "three_year_endpoint_comparison": {
+    "baseline_years": [
+     2005,
+     2006,
+     2007
+    ],
+    "baseline_mean": 51.46,
+    "recent_years": [
+     2022,
+     2023,
+     2024
+    ],
+    "recent_mean": 52.22,
+    "delta": 0.76,
+    "is_formal_statistical_test": false
+   },
+   "anchor_uncertainty": {
+    "earlier": {
+     "year": 2014,
+     "score": 51.36,
+     "lower": 44.51,
+     "upper": 58.21
+    },
+    "later": {
+     "year": 2024,
+     "score": 53.24,
+     "lower": 46.64,
+     "upper": 59.84
+    },
+    "intervals_overlap": true,
+    "classification": "Overlapping annual uncertainty",
+    "interpretation": "The 2024 point estimate was higher, but the published 2014 and 2024 annual 90% intervals overlap; WGI does not establish a meaningful difference between those anchor-year estimates.",
+    "method": "published_annual_2014_vs_2024_interval_overlap",
+    "is_decade_mean_confidence_interval": false
+   },
+   "overall_interpretation": "The published score was modestly higher in CY2015–24 and consistently higher across its annual observations. The 2024 point estimate was higher, but the published 2014 and 2024 annual 90% intervals overlap; WGI does not establish a meaningful difference between those anchor-year estimates.",
+   "uncertainty_qualification": "The shaded area is the World Bank's published 90% confidence interval around each annual governance score. It represents uncertainty in that country-year estimate; it is not the range of observed outcomes and is not a confidence interval for either decade average."
+  },
+  {
+   "id": "wgi_RL.SC",
+   "name": "WGI: Rule of Law",
+   "basis": "CY",
+   "unit": "index_points",
+   "classification": "Directly comparable",
+   "desirable_direction": "higher",
+   "source_series": [
+    "wdi.GOV_WGI_RL.SC"
+   ],
+   "earlier": {
+    "statistic": 59.46,
+    "n_years": 10,
+    "years": [
+     2005,
+     2006,
+     2007,
+     2008,
+     2009,
+     2010,
+     2011,
+     2012,
+     2013,
+     2014
+    ],
+    "endpoints": {
+     "first_year": 2005,
+     "first": 61.18,
+     "last_year": 2014,
+     "last": 55.7
+    },
+    "trend": {
+     "slope_points_per_year": -0.72,
+     "fitted_change_points": -6.51,
+     "direction": "Declining"
+    },
+    "observed_annual_variation": {
+     "sample_stdev": 2.33,
+     "mean_abs_year_to_year_change": 0.85
+    },
+    "median": 60.28,
+    "annual_uncertainty": {
+     "average_interval_width": 8.39,
+     "interval": "annual 90% confidence interval"
+    },
+    "source_coverage": {
+     "average": 14.0,
+     "minimum": 12,
+     "maximum": 15
+    }
+   },
+   "later": {
+    "statistic": 57.6,
+    "n_years": 10,
+    "years": [
+     2015,
+     2016,
+     2017,
+     2018,
+     2019,
+     2020,
+     2021,
+     2022,
+     2023,
+     2024
+    ],
+    "endpoints": {
+     "first_year": 2015,
+     "first": 56.37,
+     "last_year": 2024,
+     "last": 58.43
+    },
+    "trend": {
+     "slope_points_per_year": 0.05,
+     "fitted_change_points": 0.42,
+     "direction": "Mostly flat"
+    },
+    "observed_annual_variation": {
+     "sample_stdev": 0.93,
+     "mean_abs_year_to_year_change": 0.91
+    },
+    "median": 57.57,
+    "annual_uncertainty": {
+     "average_interval_width": 8.13,
+     "interval": "annual 90% confidence interval"
+    },
+    "source_coverage": {
+     "average": 13.7,
+     "minimum": 12,
+     "maximum": 15
+    }
+   },
+   "delta": -1.86,
+   "label": "Broadly similar",
+   "recent_update": [
+    {
+     "period": "CY2025",
+     "value": 56.51
+    }
+   ],
+   "recent_update_assessment": {
+    "from": {
+     "period": "CY2024",
+     "value": 58.43
+    },
+    "to": {
+     "period": "CY2025",
+     "value": 56.51
+    },
+    "change": -1.92,
+    "classification": "Declining",
+    "desirable_direction": "higher",
+    "method": "latest_two_available_observations",
+    "is_fitted_trend": false,
+    "changes_fixed_period_result": false
+   },
+   "observations": [
+    {
+     "period": "CY2005",
+     "value": 61.18,
+     "lower": 56.67,
+     "upper": 65.69,
+     "source_count": 12,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2006",
+     "value": 62.05,
+     "lower": 57.65,
+     "upper": 66.46,
+     "source_count": 14,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2007",
+     "value": 61.71,
+     "lower": 57.31,
+     "upper": 66.12,
+     "source_count": 14,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2008",
+     "value": 61.16,
+     "lower": 56.75,
+     "upper": 65.56,
+     "source_count": 14,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2009",
+     "value": 60.96,
+     "lower": 56.56,
+     "upper": 65.36,
+     "source_count": 14,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2010",
+     "value": 59.61,
+     "lower": 55.21,
+     "upper": 64.01,
+     "source_count": 14,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2011",
+     "value": 58.62,
+     "lower": 54.79,
+     "upper": 62.45,
+     "source_count": 15,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2012",
+     "value": 56.7,
+     "lower": 52.87,
+     "upper": 60.53,
+     "source_count": 15,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2013",
+     "value": 56.91,
+     "lower": 53.02,
+     "upper": 60.8,
+     "source_count": 14,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2014",
+     "value": 55.7,
+     "lower": 51.81,
+     "upper": 59.59,
+     "source_count": 14,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2015",
+     "value": 56.37,
+     "lower": 52.47,
+     "upper": 60.26,
+     "source_count": 14,
+     "window": "later"
+    },
+    {
+     "period": "CY2016",
+     "value": 57.29,
+     "lower": 53.39,
+     "upper": 61.18,
+     "source_count": 14,
+     "window": "later"
+    },
+    {
+     "period": "CY2017",
+     "value": 58.11,
+     "lower": 54.21,
+     "upper": 62.0,
+     "source_count": 14,
+     "window": "later"
+    },
+    {
+     "period": "CY2018",
+     "value": 58.97,
+     "lower": 54.85,
+     "upper": 63.09,
+     "source_count": 12,
+     "window": "later"
+    },
+    {
+     "period": "CY2019",
+     "value": 58.37,
+     "lower": 54.25,
+     "upper": 62.49,
+     "source_count": 13,
+     "window": "later"
+    },
+    {
+     "period": "CY2020",
+     "value": 57.35,
+     "lower": 53.14,
+     "upper": 61.56,
+     "source_count": 13,
+     "window": "later"
+    },
+    {
+     "period": "CY2021",
+     "value": 55.98,
+     "lower": 51.77,
+     "upper": 60.19,
+     "source_count": 13,
+     "window": "later"
+    },
+    {
+     "period": "CY2022",
+     "value": 57.61,
+     "lower": 53.5,
+     "upper": 61.72,
+     "source_count": 15,
+     "window": "later"
+    },
+    {
+     "period": "CY2023",
+     "value": 57.53,
+     "lower": 53.42,
+     "upper": 61.64,
+     "source_count": 15,
+     "window": "later"
+    },
+    {
+     "period": "CY2024",
+     "value": 58.43,
+     "lower": 54.32,
+     "upper": 62.53,
+     "source_count": 14,
+     "window": "later"
+    }
+   ],
+   "median_delta": -2.71,
+   "direction_classification": "Broadly similar",
+   "consistency": {
+    "later_years_above_earlier_mean": 0,
+    "later_years_below_earlier_mean": 10,
+    "later_years_equal_earlier_mean": 0,
+    "later_years_above_earlier_maximum": 0,
+    "classification": "Consistently lower",
+    "is_significance_test": false
+   },
+   "three_year_endpoint_comparison": {
+    "baseline_years": [
+     2005,
+     2006,
+     2007
+    ],
+    "baseline_mean": 61.65,
+    "recent_years": [
+     2022,
+     2023,
+     2024
+    ],
+    "recent_mean": 57.86,
+    "delta": -3.79,
+    "is_formal_statistical_test": false
+   },
+   "anchor_uncertainty": {
+    "earlier": {
+     "year": 2014,
+     "score": 55.7,
+     "lower": 51.81,
+     "upper": 59.59
+    },
+    "later": {
+     "year": 2024,
+     "score": 58.43,
+     "lower": 54.32,
+     "upper": 62.53
+    },
+    "intervals_overlap": true,
+    "classification": "Overlapping annual uncertainty",
+    "interpretation": "The 2024 point estimate was higher, but the published 2014 and 2024 annual 90% intervals overlap; WGI does not establish a meaningful difference between those anchor-year estimates.",
+    "method": "published_annual_2014_vs_2024_interval_overlap",
+    "is_decade_mean_confidence_interval": false
+   },
+   "overall_interpretation": "The published score was broadly similar in CY2015–24 and consistently lower across its annual observations. The 2024 point estimate was higher, but the published 2014 and 2024 annual 90% intervals overlap; WGI does not establish a meaningful difference between those anchor-year estimates.",
+   "uncertainty_qualification": "The shaded area is the World Bank's published 90% confidence interval around each annual governance score. It represents uncertainty in that country-year estimate; it is not the range of observed outcomes and is not a confidence interval for either decade average."
+  },
+  {
+   "id": "wgi_RQ.SC",
+   "name": "WGI: Regulatory Quality",
+   "basis": "CY",
+   "unit": "index_points",
+   "classification": "Directly comparable",
+   "desirable_direction": "higher",
+   "source_series": [
+    "wdi.GOV_WGI_RQ.SC"
+   ],
+   "earlier": {
+    "statistic": 49.85,
+    "n_years": 10,
+    "years": [
+     2005,
+     2006,
+     2007,
+     2008,
+     2009,
+     2010,
+     2011,
+     2012,
+     2013,
+     2014
+    ],
+    "endpoints": {
+     "first_year": 2005,
+     "first": 51.56,
+     "last_year": 2014,
+     "last": 48.64
+    },
+    "trend": {
+     "slope_points_per_year": -0.35,
+     "fitted_change_points": -3.16,
+     "direction": "Declining"
+    },
+    "observed_annual_variation": {
+     "sample_stdev": 1.12,
+     "mean_abs_year_to_year_change": 0.51
+    },
+    "median": 49.84,
+    "annual_uncertainty": {
+     "average_interval_width": 10.38,
+     "interval": "annual 90% confidence interval"
+    },
+    "source_coverage": {
+     "average": 9.4,
+     "minimum": 9,
+     "maximum": 10
+    }
+   },
+   "later": {
+    "statistic": 52.32,
+    "n_years": 10,
+    "years": [
+     2015,
+     2016,
+     2017,
+     2018,
+     2019,
+     2020,
+     2021,
+     2022,
+     2023,
+     2024
+    ],
+    "endpoints": {
+     "first_year": 2015,
+     "first": 49.43,
+     "last_year": 2024,
+     "last": 53.95
+    },
+    "trend": {
+     "slope_points_per_year": 0.42,
+     "fitted_change_points": 3.78,
+     "direction": "Improving"
+    },
+    "observed_annual_variation": {
+     "sample_stdev": 1.43,
+     "mean_abs_year_to_year_change": 0.86
+    },
+    "median": 52.45,
+    "annual_uncertainty": {
+     "average_interval_width": 10.56,
+     "interval": "annual 90% confidence interval"
+    },
+    "source_coverage": {
+     "average": 9.6,
+     "minimum": 9,
+     "maximum": 10
+    }
+   },
+   "delta": 2.47,
+   "label": "Later period higher",
+   "recent_update": [
+    {
+     "period": "CY2025",
+     "value": 52.58
+    }
+   ],
+   "recent_update_assessment": {
+    "from": {
+     "period": "CY2024",
+     "value": 53.95
+    },
+    "to": {
+     "period": "CY2025",
+     "value": 52.58
+    },
+    "change": -1.37,
+    "classification": "Declining",
+    "desirable_direction": "higher",
+    "method": "latest_two_available_observations",
+    "is_fitted_trend": false,
+    "changes_fixed_period_result": false
+   },
+   "observations": [
+    {
+     "period": "CY2005",
+     "value": 51.56,
+     "lower": 46.26,
+     "upper": 56.87,
+     "source_count": 9,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2006",
+     "value": 51.15,
+     "lower": 45.85,
+     "upper": 56.46,
+     "source_count": 9,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2007",
+     "value": 50.85,
+     "lower": 45.55,
+     "upper": 56.16,
+     "source_count": 9,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2008",
+     "value": 49.81,
+     "lower": 44.51,
+     "upper": 55.12,
+     "source_count": 9,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2009",
+     "value": 50.44,
+     "lower": 45.13,
+     "upper": 55.74,
+     "source_count": 9,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2010",
+     "value": 49.86,
+     "lower": 44.56,
+     "upper": 55.17,
+     "source_count": 9,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2011",
+     "value": 48.91,
+     "lower": 43.89,
+     "upper": 53.93,
+     "source_count": 10,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2012",
+     "value": 48.53,
+     "lower": 43.51,
+     "upper": 53.55,
+     "source_count": 10,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2013",
+     "value": 48.75,
+     "lower": 43.74,
+     "upper": 53.77,
+     "source_count": 10,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2014",
+     "value": 48.64,
+     "lower": 43.62,
+     "upper": 53.66,
+     "source_count": 10,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2015",
+     "value": 49.43,
+     "lower": 44.41,
+     "upper": 54.45,
+     "source_count": 10,
+     "window": "later"
+    },
+    {
+     "period": "CY2016",
+     "value": 50.79,
+     "lower": 45.77,
+     "upper": 55.81,
+     "source_count": 10,
+     "window": "later"
+    },
+    {
+     "period": "CY2017",
+     "value": 51.5,
+     "lower": 46.49,
+     "upper": 56.52,
+     "source_count": 10,
+     "window": "later"
+    },
+    {
+     "period": "CY2018",
+     "value": 52.26,
+     "lower": 46.87,
+     "upper": 57.65,
+     "source_count": 9,
+     "window": "later"
+    },
+    {
+     "period": "CY2019",
+     "value": 53.22,
+     "lower": 47.82,
+     "upper": 58.61,
+     "source_count": 9,
+     "window": "later"
+    },
+    {
+     "period": "CY2020",
+     "value": 52.65,
+     "lower": 47.26,
+     "upper": 58.05,
+     "source_count": 9,
+     "window": "later"
+    },
+    {
+     "period": "CY2021",
+     "value": 52.26,
+     "lower": 46.87,
+     "upper": 57.65,
+     "source_count": 9,
+     "window": "later"
+    },
+    {
+     "period": "CY2022",
+     "value": 53.9,
+     "lower": 48.52,
+     "upper": 59.29,
+     "source_count": 10,
+     "window": "later"
+    },
+    {
+     "period": "CY2023",
+     "value": 53.25,
+     "lower": 47.87,
+     "upper": 58.64,
+     "source_count": 10,
+     "window": "later"
+    },
+    {
+     "period": "CY2024",
+     "value": 53.95,
+     "lower": 48.56,
+     "upper": 59.34,
+     "source_count": 10,
+     "window": "later"
+    }
+   ],
+   "median_delta": 2.61,
+   "direction_classification": "Modestly higher",
+   "consistency": {
+    "later_years_above_earlier_mean": 9,
+    "later_years_below_earlier_mean": 1,
+    "later_years_equal_earlier_mean": 0,
+    "later_years_above_earlier_maximum": 7,
+    "classification": "Consistently higher",
+    "is_significance_test": false
+   },
+   "three_year_endpoint_comparison": {
+    "baseline_years": [
+     2005,
+     2006,
+     2007
+    ],
+    "baseline_mean": 51.19,
+    "recent_years": [
+     2022,
+     2023,
+     2024
+    ],
+    "recent_mean": 53.7,
+    "delta": 2.51,
+    "is_formal_statistical_test": false
+   },
+   "anchor_uncertainty": {
+    "earlier": {
+     "year": 2014,
+     "score": 48.64,
+     "lower": 43.62,
+     "upper": 53.66
+    },
+    "later": {
+     "year": 2024,
+     "score": 53.95,
+     "lower": 48.56,
+     "upper": 59.34
+    },
+    "intervals_overlap": true,
+    "classification": "Overlapping annual uncertainty",
+    "interpretation": "The 2024 point estimate was higher, but the published 2014 and 2024 annual 90% intervals overlap; WGI does not establish a meaningful difference between those anchor-year estimates.",
+    "method": "published_annual_2014_vs_2024_interval_overlap",
+    "is_decade_mean_confidence_interval": false
+   },
+   "overall_interpretation": "The published score was modestly higher in CY2015–24 and consistently higher across its annual observations. The 2024 point estimate was higher, but the published 2014 and 2024 annual 90% intervals overlap; WGI does not establish a meaningful difference between those anchor-year estimates.",
+   "uncertainty_qualification": "The shaded area is the World Bank's published 90% confidence interval around each annual governance score. It represents uncertainty in that country-year estimate; it is not the range of observed outcomes and is not a confidence interval for either decade average."
+  },
+  {
+   "id": "wgi_VA.SC",
+   "name": "WGI: Voice and Accountability",
+   "basis": "CY",
+   "unit": "index_points",
+   "classification": "Directly comparable",
+   "desirable_direction": "higher",
+   "source_series": [
+    "wdi.GOV_WGI_VA.SC"
+   ],
+   "earlier": {
+    "statistic": 67.27,
+    "n_years": 10,
+    "years": [
+     2005,
+     2006,
+     2007,
+     2008,
+     2009,
+     2010,
+     2011,
+     2012,
+     2013,
+     2014
+    ],
+    "endpoints": {
+     "first_year": 2005,
+     "first": 67.42,
+     "last_year": 2014,
+     "last": 65.65
+    },
+    "trend": {
+     "slope_points_per_year": -0.32,
+     "fitted_change_points": -2.91,
+     "direction": "Declining"
+    },
+    "observed_annual_variation": {
+     "sample_stdev": 1.22,
+     "mean_abs_year_to_year_change": 0.73
+    },
+    "median": 67.27,
+    "annual_uncertainty": {
+     "average_interval_width": 8.78,
+     "interval": "annual 90% confidence interval"
+    },
+    "source_coverage": {
+     "average": 15.0,
+     "minimum": 13,
+     "maximum": 16
+    }
+   },
+   "later": {
+    "statistic": 60.86,
+    "n_years": 10,
+    "years": [
+     2015,
+     2016,
+     2017,
+     2018,
+     2019,
+     2020,
+     2021,
+     2022,
+     2023,
+     2024
+    ],
+    "endpoints": {
+     "first_year": 2015,
+     "first": 65.85,
+     "last_year": 2024,
+     "last": 56.67
+    },
+    "trend": {
+     "slope_points_per_year": -1.29,
+     "fitted_change_points": -11.62,
+     "direction": "Declining"
+    },
+    "observed_annual_variation": {
+     "sample_stdev": 4.06,
+     "mean_abs_year_to_year_change": 1.17
+    },
+    "median": 61.12,
+    "annual_uncertainty": {
+     "average_interval_width": 8.9,
+     "interval": "annual 90% confidence interval"
+    },
+    "source_coverage": {
+     "average": 13.2,
+     "minimum": 11,
+     "maximum": 15
+    }
+   },
+   "delta": -6.41,
+   "label": "Earlier period higher",
+   "recent_update": [
+    {
+     "period": "CY2025",
+     "value": 54.93
+    }
+   ],
+   "recent_update_assessment": {
+    "from": {
+     "period": "CY2024",
+     "value": 56.67
+    },
+    "to": {
+     "period": "CY2025",
+     "value": 54.93
+    },
+    "change": -1.74,
+    "classification": "Declining",
+    "desirable_direction": "higher",
+    "method": "latest_two_available_observations",
+    "is_fitted_trend": false,
+    "changes_fixed_period_result": false
+   },
+   "observations": [
+    {
+     "period": "CY2005",
+     "value": 67.42,
+     "lower": 62.73,
+     "upper": 72.11,
+     "source_count": 13,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2006",
+     "value": 68.5,
+     "lower": 64.03,
+     "upper": 72.98,
+     "source_count": 15,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2007",
+     "value": 68.36,
+     "lower": 63.88,
+     "upper": 72.83,
+     "source_count": 15,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2008",
+     "value": 68.87,
+     "lower": 64.4,
+     "upper": 73.34,
+     "source_count": 15,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2009",
+     "value": 68.31,
+     "lower": 63.84,
+     "upper": 72.79,
+     "source_count": 15,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2010",
+     "value": 67.11,
+     "lower": 62.64,
+     "upper": 71.59,
+     "source_count": 15,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2011",
+     "value": 66.67,
+     "lower": 62.54,
+     "upper": 70.79,
+     "source_count": 16,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2012",
+     "value": 65.5,
+     "lower": 61.37,
+     "upper": 69.63,
+     "source_count": 16,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2013",
+     "value": 66.31,
+     "lower": 62.02,
+     "upper": 70.61,
+     "source_count": 15,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2014",
+     "value": 65.65,
+     "lower": 61.36,
+     "upper": 69.94,
+     "source_count": 15,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2015",
+     "value": 65.85,
+     "lower": 61.56,
+     "upper": 70.15,
+     "source_count": 15,
+     "window": "later"
+    },
+    {
+     "period": "CY2016",
+     "value": 65.59,
+     "lower": 61.3,
+     "upper": 69.88,
+     "source_count": 15,
+     "window": "later"
+    },
+    {
+     "period": "CY2017",
+     "value": 64.55,
+     "lower": 60.26,
+     "upper": 68.84,
+     "source_count": 15,
+     "window": "later"
+    },
+    {
+     "period": "CY2018",
+     "value": 64.15,
+     "lower": 59.55,
+     "upper": 68.75,
+     "source_count": 12,
+     "window": "later"
+    },
+    {
+     "period": "CY2019",
+     "value": 62.02,
+     "lower": 57.42,
+     "upper": 66.61,
+     "source_count": 13,
+     "window": "later"
+    },
+    {
+     "period": "CY2020",
+     "value": 60.23,
+     "lower": 55.76,
+     "upper": 64.7,
+     "source_count": 13,
+     "window": "later"
+    },
+    {
+     "period": "CY2021",
+     "value": 56.94,
+     "lower": 52.47,
+     "upper": 61.41,
+     "source_count": 13,
+     "window": "later"
+    },
+    {
+     "period": "CY2022",
+     "value": 56.61,
+     "lower": 52.14,
+     "upper": 61.08,
+     "source_count": 13,
+     "window": "later"
+    },
+    {
+     "period": "CY2023",
+     "value": 55.98,
+     "lower": 51.48,
+     "upper": 60.48,
+     "source_count": 12,
+     "window": "later"
+    },
+    {
+     "period": "CY2024",
+     "value": 56.67,
+     "lower": 52.17,
+     "upper": 61.18,
+     "source_count": 11,
+     "window": "later"
+    }
+   ],
+   "median_delta": -6.15,
+   "direction_classification": "Notably lower",
+   "consistency": {
+    "later_years_above_earlier_mean": 0,
+    "later_years_below_earlier_mean": 10,
+    "later_years_equal_earlier_mean": 0,
+    "later_years_above_earlier_maximum": 0,
+    "classification": "Consistently lower",
+    "is_significance_test": false
+   },
+   "three_year_endpoint_comparison": {
+    "baseline_years": [
+     2005,
+     2006,
+     2007
+    ],
+    "baseline_mean": 68.09,
+    "recent_years": [
+     2022,
+     2023,
+     2024
+    ],
+    "recent_mean": 56.42,
+    "delta": -11.67,
+    "is_formal_statistical_test": false
+   },
+   "anchor_uncertainty": {
+    "earlier": {
+     "year": 2014,
+     "score": 65.65,
+     "lower": 61.36,
+     "upper": 69.94
+    },
+    "later": {
+     "year": 2024,
+     "score": 56.67,
+     "lower": 52.17,
+     "upper": 61.18
+    },
+    "intervals_overlap": false,
+    "classification": "Clear annual separation",
+    "interpretation": "The 2024 point estimate was lower, and the published 2014 and 2024 annual 90% intervals do not overlap, supporting a meaningful difference between those anchor-year estimates under WGI guidance.",
+    "method": "published_annual_2014_vs_2024_interval_overlap",
+    "is_decade_mean_confidence_interval": false
+   },
+   "overall_interpretation": "The published score was notably lower in CY2015–24 and consistently lower across its annual observations. The 2024 point estimate was lower, and the published 2014 and 2024 annual 90% intervals do not overlap, supporting a meaningful difference between those anchor-year estimates under WGI guidance.",
+   "uncertainty_qualification": "The shaded area is the World Bank's published 90% confidence interval around each annual governance score. It represents uncertainty in that country-year estimate; it is not the range of observed outcomes and is not a confidence interval for either decade average."
+  },
+  {
+   "id": "peer_NY.GDP.MKTP.KD.ZG",
+   "name": "GDP growth",
+   "basis": "CY",
+   "unit": "pp",
+   "classification": "Directly comparable",
+   "desirable_direction": "higher",
+   "source_series": [
+    "wdi.NY.GDP.MKTP.KD.ZG"
+   ],
+   "metric_unit": "% y/y, constant prices",
+   "earlier": {
+    "india_mean": 6.76,
+    "peer_median_mean": 5.96,
+    "india_minus_peer_median": 0.8,
+    "peers_used": [
+     "CHN",
+     "IDN",
+     "VNM",
+     "BGD",
+     "BRA",
+     "ZAF"
+    ],
+    "peer_coverage": {
+     "CHN": 10,
+     "IDN": 10,
+     "VNM": 10,
+     "BGD": 10,
+     "BRA": 10,
+     "ZAF": 10
+    },
+    "n_years": 10,
+    "years": [
+     2005,
+     2006,
+     2007,
+     2008,
+     2009,
+     2010,
+     2011,
+     2012,
+     2013,
+     2014
+    ]
+   },
+   "later": {
+    "india_mean": 5.96,
+    "peer_median_mean": 5.0,
+    "india_minus_peer_median": 0.96,
+    "peers_used": [
+     "CHN",
+     "IDN",
+     "VNM",
+     "BGD",
+     "BRA",
+     "ZAF"
+    ],
+    "peer_coverage": {
+     "CHN": 10,
+     "IDN": 10,
+     "VNM": 10,
+     "BGD": 10,
+     "BRA": 10,
+     "ZAF": 10
+    },
+    "n_years": 10,
+    "years": [
+     2015,
+     2016,
+     2017,
+     2018,
+     2019,
+     2020,
+     2021,
+     2022,
+     2023,
+     2024
+    ]
+   },
+   "observations": [
+    {
+     "period": "CY2005",
+     "india": 7.92,
+     "peer_median": 6.12,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2006",
+     "india": 8.06,
+     "peer_median": 6.13,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2007",
+     "india": 7.66,
+     "peer_median": 6.71,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2008",
+     "india": 3.09,
+     "peer_median": 5.83,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2009",
+     "india": 7.86,
+     "peer_median": 4.84,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2010",
+     "india": 8.5,
+     "peer_median": 6.32,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2011",
+     "india": 5.24,
+     "peer_median": 6.29,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2012",
+     "india": 5.46,
+     "peer_median": 5.77,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2013",
+     "india": 6.39,
+     "peer_median": 5.55,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2014",
+     "india": 7.41,
+     "peer_median": 5.54,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2015",
+     "india": 8.0,
+     "peer_median": 5.71,
+     "window": "later"
+    },
+    {
+     "period": "CY2016",
+     "india": 8.26,
+     "peer_median": 5.86,
+     "window": "later"
+    },
+    {
+     "period": "CY2017",
+     "india": 6.8,
+     "peer_median": 5.83,
+     "window": "later"
+    },
+    {
+     "period": "CY2018",
+     "india": 6.45,
+     "peer_median": 5.96,
+     "window": "later"
+    },
+    {
+     "period": "CY2019",
+     "india": 3.87,
+     "peer_median": 5.54,
+     "window": "later"
+    },
+    {
+     "period": "CY2020",
+     "india": -5.78,
+     "peer_median": 0.14,
+     "window": "later"
+    },
+    {
+     "period": "CY2021",
+     "india": 9.69,
+     "peer_median": 4.64,
+     "window": "later"
+    },
+    {
+     "period": "CY2022",
+     "india": 7.85,
+     "peer_median": 4.22,
+     "window": "later"
+    },
+    {
+     "period": "CY2023",
+     "india": 7.32,
+     "peer_median": 5.02,
+     "window": "later"
+    },
+    {
+     "period": "CY2024",
+     "india": 7.19,
+     "peer_median": 4.59,
+     "window": "later"
+    }
+   ],
+   "delta": 0.16,
+   "label": "Broadly similar",
+   "recent_update": [
+    {
+     "period": "CY2025",
+     "value": 7.82,
+     "peer_median": 4.22,
+     "forecast": false
+    }
+   ],
+   "recent_update_assessment": {
+    "from": {
+     "period": "CY2024",
+     "value": 7.19
+    },
+    "to": {
+     "period": "CY2025",
+     "value": 7.82
+    },
+    "change": 0.63,
+    "classification": "Improving",
+    "desirable_direction": "higher",
+    "method": "latest_two_available_observations",
+    "is_fitted_trend": false,
+    "changes_fixed_period_result": false
+   },
+   "comparison_method": "window_mean_relative_to_fixed_six_peer_median",
+   "reading": "Compares India's ten-year mean with the median of the same six peers' ten-year country means in each window, then compares those two relative gaps. Every peer must meet the 8-of-10 coverage rule in both windows; none is silently dropped. It answers whether India's average position relative to peers changed between decades, not whether India improved. The peer median is a reference, not a target."
+  },
+  {
+   "id": "peer_FP.CPI.TOTL.ZG",
+   "name": "CPI inflation",
+   "basis": "CY",
+   "unit": "pp",
+   "classification": "Directly comparable",
+   "desirable_direction": "lower",
+   "source_series": [
+    "wdi.FP.CPI.TOTL.ZG"
+   ],
+   "metric_unit": "% y/y",
+   "earlier": {
+    "india_mean": 8.27,
+    "peer_median_mean": 6.38,
+    "india_minus_peer_median": 1.9,
+    "peers_used": [
+     "CHN",
+     "IDN",
+     "VNM",
+     "BGD",
+     "BRA",
+     "ZAF"
+    ],
+    "peer_coverage": {
+     "CHN": 10,
+     "IDN": 10,
+     "VNM": 10,
+     "BGD": 10,
+     "BRA": 10,
+     "ZAF": 10
+    },
+    "n_years": 10,
+    "years": [
+     2005,
+     2006,
+     2007,
+     2008,
+     2009,
+     2010,
+     2011,
+     2012,
+     2013,
+     2014
+    ]
+   },
+   "later": {
+    "india_mean": 4.99,
+    "peer_median_mean": 4.19,
+    "india_minus_peer_median": 0.81,
+    "peers_used": [
+     "CHN",
+     "IDN",
+     "VNM",
+     "BGD",
+     "BRA",
+     "ZAF"
+    ],
+    "peer_coverage": {
+     "CHN": 10,
+     "IDN": 10,
+     "VNM": 10,
+     "BGD": 10,
+     "BRA": 10,
+     "ZAF": 10
+    },
+    "n_years": 10,
+    "years": [
+     2015,
+     2016,
+     2017,
+     2018,
+     2019,
+     2020,
+     2021,
+     2022,
+     2023,
+     2024
+    ]
+   },
+   "observations": [
+    {
+     "period": "CY2005",
+     "india": 4.25,
+     "peer_median": 6.96,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2006",
+     "india": 5.8,
+     "peer_median": 5.47,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2007",
+     "india": 6.37,
+     "peer_median": 6.29,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2008",
+     "india": 8.35,
+     "peer_median": 9.41,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2009",
+     "india": 10.88,
+     "peer_median": 5.15,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2010",
+     "india": 11.99,
+     "peer_median": 5.08,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2011",
+     "india": 8.91,
+     "peer_median": 6.09,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2012",
+     "india": 9.48,
+     "peer_median": 5.57,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2013",
+     "india": 10.02,
+     "peer_median": 6.3,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2014",
+     "india": 6.67,
+     "peer_median": 6.23,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2015",
+     "india": 4.91,
+     "peer_median": 5.36,
+     "window": "later"
+    },
+    {
+     "period": "CY2016",
+     "india": 4.95,
+     "peer_median": 4.52,
+     "window": "later"
+    },
+    {
+     "period": "CY2017",
+     "india": 3.33,
+     "peer_median": 3.67,
+     "window": "later"
+    },
+    {
+     "period": "CY2018",
+     "india": 3.94,
+     "peer_median": 3.6,
+     "window": "later"
+    },
+    {
+     "period": "CY2019",
+     "india": 3.73,
+     "peer_median": 3.38,
+     "window": "later"
+    },
+    {
+     "period": "CY2020",
+     "india": 6.62,
+     "peer_median": 3.21,
+     "window": "later"
+    },
+    {
+     "period": "CY2021",
+     "india": 5.13,
+     "peer_median": 3.23,
+     "window": "later"
+    },
+    {
+     "period": "CY2022",
+     "india": 6.7,
+     "peer_median": 5.62,
+     "window": "later"
+    },
+    {
+     "period": "CY2023",
+     "india": 5.65,
+     "peer_median": 4.13,
+     "window": "later"
+    },
+    {
+     "period": "CY2024",
+     "india": 4.95,
+     "peer_median": 3.99,
+     "window": "later"
+    }
+   ],
+   "delta": -1.09,
+   "label": "Earlier period higher",
+   "recent_update": [
+    {
+     "period": "CY2025",
+     "value": 2.4,
+     "peer_median": 3.26,
+     "forecast": false
+    }
+   ],
+   "recent_update_assessment": {
+    "from": {
+     "period": "CY2024",
+     "value": 4.95
+    },
+    "to": {
+     "period": "CY2025",
+     "value": 2.4
+    },
+    "change": -2.55,
+    "classification": "Improving",
+    "desirable_direction": "lower",
+    "method": "latest_two_available_observations",
+    "is_fitted_trend": false,
+    "changes_fixed_period_result": false
+   },
+   "comparison_method": "window_mean_relative_to_fixed_six_peer_median",
+   "reading": "Compares India's ten-year mean with the median of the same six peers' ten-year country means in each window, then compares those two relative gaps. Every peer must meet the 8-of-10 coverage rule in both windows; none is silently dropped. It answers whether India's average position relative to peers changed between decades, not whether India improved. The peer median is a reference, not a target."
+  },
+  {
+   "id": "peer_NV.IND.MANF.ZS",
+   "name": "Manufacturing share of GDP",
+   "basis": "CY",
+   "unit": "pp",
+   "classification": "Directly comparable",
+   "desirable_direction": "higher",
+   "source_series": [
+    "wdi.NV.IND.MANF.ZS"
+   ],
+   "metric_unit": "% of GDP",
+   "earlier": {
+    "india_mean": 16.37,
+    "peer_median_mean": 17.56,
+    "india_minus_peer_median": -1.2,
+    "peers_used": [
+     "CHN",
+     "IDN",
+     "VNM",
+     "BGD",
+     "BRA",
+     "ZAF"
+    ],
+    "peer_coverage": {
+     "CHN": 10,
+     "IDN": 10,
+     "VNM": 10,
+     "BGD": 10,
+     "BRA": 10,
+     "ZAF": 10
+    },
+    "n_years": 10,
+    "years": [
+     2005,
+     2006,
+     2007,
+     2008,
+     2009,
+     2010,
+     2011,
+     2012,
+     2013,
+     2014
+    ]
+   },
+   "later": {
+    "india_mean": 14.23,
+    "peer_median_mean": 20.17,
+    "india_minus_peer_median": -5.94,
+    "peers_used": [
+     "CHN",
+     "IDN",
+     "VNM",
+     "BGD",
+     "BRA",
+     "ZAF"
+    ],
+    "peer_coverage": {
+     "CHN": 10,
+     "IDN": 10,
+     "VNM": 10,
+     "BGD": 10,
+     "BRA": 10,
+     "ZAF": 10
+    },
+    "n_years": 10,
+    "years": [
+     2015,
+     2016,
+     2017,
+     2018,
+     2019,
+     2020,
+     2021,
+     2022,
+     2023,
+     2024
+    ]
+   },
+   "observations": [
+    {
+     "period": "CY2005",
+     "india": 15.97,
+     "peer_median": 18.09,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2006",
+     "india": 17.3,
+     "peer_median": 17.49,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2007",
+     "india": 16.86,
+     "peer_median": 17.66,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2008",
+     "india": 17.1,
+     "peer_median": 17.35,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2009",
+     "india": 17.14,
+     "peer_median": 17.39,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2010",
+     "india": 17.03,
+     "peer_median": 16.62,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2011",
+     "india": 16.14,
+     "peer_median": 17.34,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2012",
+     "india": 15.82,
+     "peer_median": 18.09,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2013",
+     "india": 15.25,
+     "peer_median": 18.57,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2014",
+     "india": 15.07,
+     "peer_median": 18.49,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2015",
+     "india": 15.58,
+     "peer_median": 18.88,
+     "window": "later"
+    },
+    {
+     "period": "CY2016",
+     "india": 15.16,
+     "peer_median": 20.44,
+     "window": "later"
+    },
+    {
+     "period": "CY2017",
+     "india": 15.02,
+     "peer_median": 20.12,
+     "window": "later"
+    },
+    {
+     "period": "CY2018",
+     "india": 14.88,
+     "peer_median": 20.33,
+     "window": "later"
+    },
+    {
+     "period": "CY2019",
+     "india": 13.46,
+     "peer_median": 20.45,
+     "window": "later"
+    },
+    {
+     "period": "CY2020",
+     "india": 14.12,
+     "peer_median": 20.23,
+     "window": "later"
+    },
+    {
+     "period": "CY2021",
+     "india": 14.38,
+     "peer_median": 20.24,
+     "window": "later"
+    },
+    {
+     "period": "CY2022",
+     "india": 13.3,
+     "peer_median": 20.05,
+     "window": "later"
+    },
+    {
+     "period": "CY2023",
+     "india": 13.27,
+     "peer_median": 20.51,
+     "window": "later"
+    },
+    {
+     "period": "CY2024",
+     "india": 13.16,
+     "peer_median": 20.44,
+     "window": "later"
+    }
+   ],
+   "delta": -4.74,
+   "label": "Earlier period higher",
+   "recent_update": [
+    {
+     "period": "CY2025",
+     "value": 13.52,
+     "peer_median": 20.76,
+     "forecast": false
+    }
+   ],
+   "recent_update_assessment": {
+    "from": {
+     "period": "CY2024",
+     "value": 13.16
+    },
+    "to": {
+     "period": "CY2025",
+     "value": 13.52
+    },
+    "change": 0.36,
+    "classification": "Improving",
+    "desirable_direction": "higher",
+    "method": "latest_two_available_observations",
+    "is_fitted_trend": false,
+    "changes_fixed_period_result": false
+   },
+   "comparison_method": "window_mean_relative_to_fixed_six_peer_median",
+   "reading": "Compares India's ten-year mean with the median of the same six peers' ten-year country means in each window, then compares those two relative gaps. Every peer must meet the 8-of-10 coverage rule in both windows; none is silently dropped. It answers whether India's average position relative to peers changed between decades, not whether India improved. The peer median is a reference, not a target."
+  },
+  {
+   "id": "peer_SL.UEM.TOTL.ZS",
+   "name": "Unemployment rate (ILO modeled)",
+   "basis": "CY",
+   "unit": "pp",
+   "classification": "Directly comparable",
+   "desirable_direction": "lower",
+   "source_series": [
+    "wdi.SL.UEM.TOTL.ZS"
+   ],
+   "metric_unit": "% of labour force",
+   "earlier": {
+    "india_mean": 7.62,
+    "peer_median_mean": 5.3,
+    "india_minus_peer_median": 2.32,
+    "peers_used": [
+     "CHN",
+     "IDN",
+     "VNM",
+     "BGD",
+     "BRA",
+     "ZAF"
+    ],
+    "peer_coverage": {
+     "CHN": 10,
+     "IDN": 10,
+     "VNM": 10,
+     "BGD": 10,
+     "BRA": 10,
+     "ZAF": 10
+    },
+    "n_years": 10,
+    "years": [
+     2005,
+     2006,
+     2007,
+     2008,
+     2009,
+     2010,
+     2011,
+     2012,
+     2013,
+     2014
+    ]
+   },
+   "later": {
+    "india_mean": 6.44,
+    "peer_median_mean": 4.55,
+    "india_minus_peer_median": 1.89,
+    "peers_used": [
+     "CHN",
+     "IDN",
+     "VNM",
+     "BGD",
+     "BRA",
+     "ZAF"
+    ],
+    "peer_coverage": {
+     "CHN": 10,
+     "IDN": 10,
+     "VNM": 10,
+     "BGD": 10,
+     "BRA": 10,
+     "ZAF": 10
+    },
+    "n_years": 10,
+    "years": [
+     2015,
+     2016,
+     2017,
+     2018,
+     2019,
+     2020,
+     2021,
+     2022,
+     2023,
+     2024
+    ]
+   },
+   "observations": [
+    {
+     "period": "CY2005",
+     "india": 7.55,
+     "peer_median": 6.23,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2006",
+     "india": 7.55,
+     "peer_median": 5.99,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2007",
+     "india": 7.56,
+     "peer_median": 6.21,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2008",
+     "india": 7.63,
+     "peer_median": 5.9,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2009",
+     "india": 7.64,
+     "peer_median": 5.55,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2010",
+     "india": 7.63,
+     "peer_median": 5.07,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2011",
+     "india": 7.61,
+     "peer_median": 4.85,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2012",
+     "india": 7.64,
+     "peer_median": 4.53,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2013",
+     "india": 7.68,
+     "peer_median": 4.51,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2014",
+     "india": 7.66,
+     "peer_median": 4.53,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2015",
+     "india": 7.63,
+     "peer_median": 4.58,
+     "window": "later"
+    },
+    {
+     "period": "CY2016",
+     "india": 7.61,
+     "peer_median": 4.46,
+     "window": "later"
+    },
+    {
+     "period": "CY2017",
+     "india": 7.63,
+     "peer_median": 4.42,
+     "window": "later"
+    },
+    {
+     "period": "CY2018",
+     "india": 7.65,
+     "peer_median": 4.42,
+     "window": "later"
+    },
+    {
+     "period": "CY2019",
+     "india": 6.51,
+     "peer_median": 4.53,
+     "window": "later"
+    },
+    {
+     "period": "CY2020",
+     "india": 7.86,
+     "peer_median": 5.27,
+     "window": "later"
+    },
+    {
+     "period": "CY2021",
+     "india": 6.38,
+     "peer_median": 5.0,
+     "window": "later"
+    },
+    {
+     "period": "CY2022",
+     "india": 4.82,
+     "peer_median": 4.79,
+     "window": "later"
+    },
+    {
+     "period": "CY2023",
+     "india": 4.17,
+     "peer_median": 4.01,
+     "window": "later"
+    },
+    {
+     "period": "CY2024",
+     "india": 4.17,
+     "peer_median": 4.11,
+     "window": "later"
+    }
+   ],
+   "delta": -0.43,
+   "label": "Broadly similar",
+   "recent_update": [
+    {
+     "period": "CY2025",
+     "value": 4.22,
+     "peer_median": 4.2,
+     "forecast": false
+    }
+   ],
+   "recent_update_assessment": {
+    "from": {
+     "period": "CY2024",
+     "value": 4.17
+    },
+    "to": {
+     "period": "CY2025",
+     "value": 4.22
+    },
+    "change": 0.05,
+    "classification": "Declining",
+    "desirable_direction": "lower",
+    "method": "latest_two_available_observations",
+    "is_fitted_trend": false,
+    "changes_fixed_period_result": false
+   },
+   "comparison_method": "window_mean_relative_to_fixed_six_peer_median",
+   "reading": "Compares India's ten-year mean with the median of the same six peers' ten-year country means in each window, then compares those two relative gaps. Every peer must meet the 8-of-10 coverage rule in both windows; none is silently dropped. It answers whether India's average position relative to peers changed between decades, not whether India improved. The peer median is a reference, not a target."
+  },
+  {
+   "id": "peer_SH.XPD.GHED.GD.ZS",
+   "name": "Government health expenditure",
+   "basis": "CY",
+   "unit": "pp",
+   "classification": "Directly comparable",
+   "desirable_direction": "higher",
+   "source_series": [
+    "wdi.SH.XPD.GHED.GD.ZS"
+   ],
+   "metric_unit": "% of GDP",
+   "earlier": {
+    "india_mean": 0.85,
+    "peer_median_mean": 1.97,
+    "india_minus_peer_median": -1.12,
+    "peers_used": [
+     "CHN",
+     "IDN",
+     "VNM",
+     "BGD",
+     "BRA",
+     "ZAF"
+    ],
+    "peer_coverage": {
+     "CHN": 10,
+     "IDN": 10,
+     "VNM": 10,
+     "BGD": 10,
+     "BRA": 10,
+     "ZAF": 10
+    },
+    "n_years": 10,
+    "years": [
+     2005,
+     2006,
+     2007,
+     2008,
+     2009,
+     2010,
+     2011,
+     2012,
+     2013,
+     2014
+    ]
+   },
+   "later": {
+    "india_mean": 1.12,
+    "peer_median_mean": 2.51,
+    "india_minus_peer_median": -1.39,
+    "peers_used": [
+     "CHN",
+     "IDN",
+     "VNM",
+     "BGD",
+     "BRA",
+     "ZAF"
+    ],
+    "peer_coverage": {
+     "CHN": 9,
+     "IDN": 9,
+     "VNM": 9,
+     "BGD": 9,
+     "BRA": 9,
+     "ZAF": 9
+    },
+    "n_years": 9,
+    "years": [
+     2015,
+     2016,
+     2017,
+     2018,
+     2019,
+     2020,
+     2021,
+     2022,
+     2023
+    ]
+   },
+   "observations": [
+    {
+     "period": "CY2005",
+     "india": 0.78,
+     "peer_median": 1.57,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2006",
+     "india": 0.75,
+     "peer_median": 1.58,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2007",
+     "india": 0.75,
+     "peer_median": 1.59,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2008",
+     "india": 0.81,
+     "peer_median": 1.73,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2009",
+     "india": 0.91,
+     "peer_median": 1.91,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2010",
+     "india": 0.87,
+     "peer_median": 2.1,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2011",
+     "india": 0.94,
+     "peer_median": 2.11,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2012",
+     "india": 0.93,
+     "peer_median": 2.37,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2013",
+     "india": 0.87,
+     "peer_median": 2.33,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2014",
+     "india": 0.86,
+     "peer_median": 2.41,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2015",
+     "india": 0.92,
+     "peer_median": 2.48,
+     "window": "later"
+    },
+    {
+     "period": "CY2016",
+     "india": 0.94,
+     "peer_median": 2.48,
+     "window": "later"
+    },
+    {
+     "period": "CY2017",
+     "india": 0.97,
+     "peer_median": 2.5,
+     "window": "later"
+    },
+    {
+     "period": "CY2018",
+     "india": 0.98,
+     "peer_median": 2.47,
+     "window": "later"
+    },
+    {
+     "period": "CY2019",
+     "india": 1.04,
+     "peer_median": 2.49,
+     "window": "later"
+    },
+    {
+     "period": "CY2020",
+     "india": 1.21,
+     "peer_median": 2.45,
+     "window": "later"
+    },
+    {
+     "period": "CY2021",
+     "india": 1.35,
+     "peer_median": 2.52,
+     "window": "later"
+    },
+    {
+     "period": "CY2022",
+     "india": 1.37,
+     "peer_median": 2.68,
+     "window": "later"
+    },
+    {
+     "period": "CY2023",
+     "india": 1.3,
+     "peer_median": 2.71,
+     "window": "later"
+    }
+   ],
+   "delta": -0.27,
+   "label": "Broadly similar",
+   "recent_update": [],
+   "recent_update_assessment": null,
+   "comparison_method": "window_mean_relative_to_fixed_six_peer_median",
+   "reading": "Compares India's ten-year mean with the median of the same six peers' ten-year country means in each window, then compares those two relative gaps. Every peer must meet the 8-of-10 coverage rule in both windows; none is silently dropped. It answers whether India's average position relative to peers changed between decades, not whether India improved. The peer median is a reference, not a target."
+  },
+  {
+   "id": "peer_SE.XPD.TOTL.GD.ZS",
+   "name": "Government education expenditure",
+   "basis": "CY",
+   "unit": "pp",
+   "classification": "Directly comparable",
+   "desirable_direction": "higher",
+   "source_series": [
+    "wdi.SE.XPD.TOTL.GD.ZS"
+   ],
+   "metric_unit": "% of GDP",
+   "earlier": {
+    "india_mean": 3.55,
+    "peer_median_mean": null,
+    "india_minus_peer_median": null,
+    "peers_used": [],
+    "peer_coverage": {
+     "CHN": 0,
+     "IDN": 9,
+     "VNM": 7,
+     "BGD": 8,
+     "BRA": 10,
+     "ZAF": 10
+    },
+    "n_years": 8,
+    "years": [
+     2005,
+     2006,
+     2009,
+     2010,
+     2011,
+     2012,
+     2013,
+     2014
+    ]
+   },
+   "later": {
+    "india_mean": 4.24,
+    "peer_median_mean": null,
+    "india_minus_peer_median": null,
+    "peers_used": [],
+    "peer_coverage": {
+     "CHN": 2,
+     "IDN": 10,
+     "VNM": 8,
+     "BGD": 10,
+     "BRA": 9,
+     "ZAF": 10
+    },
+    "n_years": 9,
+    "years": [
+     2015,
+     2016,
+     2017,
+     2018,
+     2019,
+     2020,
+     2021,
+     2022,
+     2023
+    ]
+   },
+   "observations": [
+    {
+     "period": "CY2005",
+     "india": 3.19,
+     "peer_median": 4.48,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2006",
+     "india": 3.14,
+     "peer_median": 4.53,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2007",
+     "india": null,
+     "peer_median": 3.75,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2008",
+     "india": null,
+     "peer_median": 4.37,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2009",
+     "india": 3.28,
+     "peer_median": 4.76,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2010",
+     "india": 3.38,
+     "peer_median": 4.59,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2011",
+     "india": 3.8,
+     "peer_median": 3.78,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2012",
+     "india": 3.87,
+     "peer_median": 4.41,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2013",
+     "india": 3.84,
+     "peer_median": 4.53,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2014",
+     "india": 3.9,
+     "peer_median": 3.54,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2015",
+     "india": 4.11,
+     "peer_median": 3.58,
+     "window": "later"
+    },
+    {
+     "period": "CY2016",
+     "india": 4.25,
+     "peer_median": 3.47,
+     "window": "later"
+    },
+    {
+     "period": "CY2017",
+     "india": 4.31,
+     "peer_median": 3.42,
+     "window": "later"
+    },
+    {
+     "period": "CY2018",
+     "india": 4.36,
+     "peer_median": 3.3,
+     "window": "later"
+    },
+    {
+     "period": "CY2019",
+     "india": 3.9,
+     "peer_median": 3.08,
+     "window": "later"
+    },
+    {
+     "period": "CY2020",
+     "india": 4.29,
+     "peer_median": 3.22,
+     "window": "later"
+    },
+    {
+     "period": "CY2021",
+     "india": 4.63,
+     "peer_median": 2.95,
+     "window": "later"
+    },
+    {
+     "period": "CY2022",
+     "india": 4.1,
+     "peer_median": 2.87,
+     "window": "later"
+    },
+    {
+     "period": "CY2023",
+     "india": 4.18,
+     "peer_median": 3.9,
+     "window": "later"
+    },
+    {
+     "period": "CY2024",
+     "india": null,
+     "peer_median": 3.02,
+     "window": "later"
+    }
+   ],
+   "delta": null,
+   "label": "Not sufficiently comparable",
+   "recent_update": [
+    {
+     "period": "CY2025",
+     "value": null,
+     "peer_median": 1.89,
+     "forecast": false
+    }
+   ],
+   "recent_update_assessment": null,
+   "comparison_method": "window_mean_relative_to_fixed_six_peer_median",
+   "reading": "Compares India's ten-year mean with the median of the same six peers' ten-year country means in each window, then compares those two relative gaps. Every peer must meet the 8-of-10 coverage rule in both windows; none is silently dropped. It answers whether India's average position relative to peers changed between decades, not whether India improved. The peer median is a reference, not a target."
+  },
+  {
+   "id": "peer_GGXWDG_NGDP",
+   "name": "General government gross debt",
+   "basis": "CY",
+   "unit": "pp",
+   "classification": "Directly comparable",
+   "desirable_direction": "lower",
+   "source_series": [
+    "weo.GGXWDG_NGDP"
+   ],
+   "metric_unit": "% of GDP",
+   "earlier": {
+    "india_mean": 72.28,
+    "peer_median_mean": 31.89,
+    "india_minus_peer_median": 40.39,
+    "peers_used": [
+     "CHN",
+     "IDN",
+     "VNM",
+     "BGD",
+     "BRA",
+     "ZAF"
+    ],
+    "peer_coverage": {
+     "CHN": 10,
+     "IDN": 10,
+     "VNM": 10,
+     "BGD": 10,
+     "BRA": 10,
+     "ZAF": 10
+    },
+    "n_years": 10,
+    "years": [
+     2005,
+     2006,
+     2007,
+     2008,
+     2009,
+     2010,
+     2011,
+     2012,
+     2013,
+     2014
+    ]
+   },
+   "later": {
+    "india_mean": 78.8,
+    "peer_median_mean": 50.62,
+    "india_minus_peer_median": 28.18,
+    "peers_used": [
+     "CHN",
+     "IDN",
+     "VNM",
+     "BGD",
+     "BRA",
+     "ZAF"
+    ],
+    "peer_coverage": {
+     "CHN": 10,
+     "IDN": 10,
+     "VNM": 10,
+     "BGD": 10,
+     "BRA": 10,
+     "ZAF": 10
+    },
+    "n_years": 10,
+    "years": [
+     2015,
+     2016,
+     2017,
+     2018,
+     2019,
+     2020,
+     2021,
+     2022,
+     2023,
+     2024
+    ]
+   },
+   "observations": [
+    {
+     "period": "CY2005",
+     "india": 82.4,
+     "peer_median": 32.6,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2006",
+     "india": 77.9,
+     "peer_median": 32.75,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2007",
+     "india": 75.4,
+     "peer_median": 33.6,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2008",
+     "india": 74.3,
+     "peer_median": 30.65,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2009",
+     "india": 72.7,
+     "peer_median": 33.45,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2010",
+     "india": 67.7,
+     "peer_median": 32.15,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2011",
+     "india": 68.7,
+     "peer_median": 33.85,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2012",
+     "india": 68.1,
+     "peer_median": 35.65,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2013",
+     "india": 68.0,
+     "peer_median": 38.5,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2014",
+     "india": 67.6,
+     "peer_median": 41.35,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2015",
+     "india": 69.7,
+     "peer_median": 43.05,
+     "window": "later"
+    },
+    {
+     "period": "CY2016",
+     "india": 69.7,
+     "peer_median": 47.5,
+     "window": "later"
+    },
+    {
+     "period": "CY2017",
+     "india": 70.7,
+     "peer_median": 47.6,
+     "window": "later"
+    },
+    {
+     "period": "CY2018",
+     "india": 71.6,
+     "peer_median": 47.65,
+     "window": "later"
+    },
+    {
+     "period": "CY2019",
+     "india": 76.5,
+     "peer_median": 48.55,
+     "window": "later"
+    },
+    {
+     "period": "CY2020",
+     "india": 90.4,
+     "peer_median": 55.1,
+     "window": "later"
+    },
+    {
+     "period": "CY2021",
+     "india": 85.5,
+     "peer_median": 54.95,
+     "window": "later"
+    },
+    {
+     "period": "CY2022",
+     "india": 84.4,
+     "peer_median": 55.4,
+     "window": "later"
+    },
+    {
+     "period": "CY2023",
+     "india": 84.7,
+     "peer_median": 56.45,
+     "window": "later"
+    },
+    {
+     "period": "CY2024",
+     "india": 84.8,
+     "peer_median": 58.5,
+     "window": "later"
+    }
+   ],
+   "delta": -12.21,
+   "label": "Earlier period higher",
+   "recent_update": [
+    {
+     "period": "CY2025",
+     "value": 84.3,
+     "peer_median": 60.2,
+     "forecast": false
+    },
+    {
+     "period": "CY2026",
+     "value": 83.1,
+     "peer_median": 59.85,
+     "forecast": true
+    }
+   ],
+   "recent_update_assessment": {
+    "from": {
+     "period": "CY2024",
+     "value": 84.8
+    },
+    "to": {
+     "period": "CY2025",
+     "value": 84.3
+    },
+    "change": -0.5,
+    "classification": "Improving",
+    "desirable_direction": "lower",
+    "method": "latest_two_available_observations",
+    "is_fitted_trend": false,
+    "changes_fixed_period_result": false
+   },
+   "comparison_method": "window_mean_relative_to_fixed_six_peer_median",
+   "reading": "Compares India's ten-year mean with the median of the same six peers' ten-year country means in each window, then compares those two relative gaps. Every peer must meet the 8-of-10 coverage rule in both windows; none is silently dropped. It answers whether India's average position relative to peers changed between decades, not whether India improved. The peer median is a reference, not a target."
+  },
+  {
+   "id": "peer_GGXCNL_NGDP",
+   "name": "General government net lending/borrowing",
+   "basis": "CY",
+   "unit": "pp",
+   "classification": "Directly comparable",
+   "desirable_direction": "higher",
+   "source_series": [
+    "weo.GGXCNL_NGDP"
+   ],
+   "metric_unit": "% of GDP",
+   "earlier": {
+    "india_mean": -7.03,
+    "peer_median_mean": -2.46,
+    "india_minus_peer_median": -4.57,
+    "peers_used": [
+     "CHN",
+     "IDN",
+     "VNM",
+     "BGD",
+     "BRA",
+     "ZAF"
+    ],
+    "peer_coverage": {
+     "CHN": 10,
+     "IDN": 10,
+     "VNM": 10,
+     "BGD": 10,
+     "BRA": 10,
+     "ZAF": 10
+    },
+    "n_years": 10,
+    "years": [
+     2005,
+     2006,
+     2007,
+     2008,
+     2009,
+     2010,
+     2011,
+     2012,
+     2013,
+     2014
+    ]
+   },
+   "later": {
+    "india_mean": -8.32,
+    "peer_median_mean": -4.63,
+    "india_minus_peer_median": -3.69,
+    "peers_used": [
+     "CHN",
+     "IDN",
+     "VNM",
+     "BGD",
+     "BRA",
+     "ZAF"
+    ],
+    "peer_coverage": {
+     "CHN": 10,
+     "IDN": 10,
+     "VNM": 10,
+     "BGD": 10,
+     "BRA": 10,
+     "ZAF": 10
+    },
+    "n_years": 10,
+    "years": [
+     2015,
+     2016,
+     2017,
+     2018,
+     2019,
+     2020,
+     2021,
+     2022,
+     2023,
+     2024
+    ]
+   },
+   "observations": [
+    {
+     "period": "CY2005",
+     "india": -6.6,
+     "peer_median": -1.2,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2006",
+     "india": -5.1,
+     "peer_median": -0.45,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2007",
+     "india": -3.7,
+     "peer_median": -1.35,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2008",
+     "india": -8.1,
+     "peer_median": -0.45,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2009",
+     "india": -9.3,
+     "peer_median": -3.45,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2010",
+     "india": -8.5,
+     "peer_median": -2.25,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2011",
+     "india": -8.0,
+     "peer_median": -1.8,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2012",
+     "india": -7.3,
+     "peer_median": -2.5,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2013",
+     "india": -6.8,
+     "peer_median": -3.15,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2014",
+     "india": -6.9,
+     "peer_median": -3.25,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2015",
+     "india": -7.3,
+     "peer_median": -3.85,
+     "window": "later"
+    },
+    {
+     "period": "CY2016",
+     "india": -7.2,
+     "peer_median": -3.25,
+     "window": "later"
+    },
+    {
+     "period": "CY2017",
+     "india": -6.3,
+     "peer_median": -3.65,
+     "window": "later"
+    },
+    {
+     "period": "CY2018",
+     "india": -6.4,
+     "peer_median": -3.9,
+     "window": "later"
+    },
+    {
+     "period": "CY2019",
+     "india": -7.8,
+     "peer_median": -5.0,
+     "window": "later"
+    },
+    {
+     "period": "CY2020",
+     "india": -13.1,
+     "peer_median": -7.85,
+     "window": "later"
+    },
+    {
+     "period": "CY2021",
+     "india": -9.7,
+     "peer_median": -4.0,
+     "window": "later"
+    },
+    {
+     "period": "CY2022",
+     "india": -9.2,
+     "peer_median": -4.1,
+     "window": "later"
+    },
+    {
+     "period": "CY2023",
+     "india": -8.3,
+     "peer_median": -5.0,
+     "window": "later"
+    },
+    {
+     "period": "CY2024",
+     "india": -7.9,
+     "peer_median": -4.7,
+     "window": "later"
+    }
+   ],
+   "delta": 0.88,
+   "label": "Later period higher",
+   "recent_update": [
+    {
+     "period": "CY2025",
+     "value": -7.4,
+     "peer_median": -4.35,
+     "forecast": false
+    },
+    {
+     "period": "CY2026",
+     "value": -7.5,
+     "peer_median": -3.65,
+     "forecast": true
+    }
+   ],
+   "recent_update_assessment": {
+    "from": {
+     "period": "CY2024",
+     "value": -7.9
+    },
+    "to": {
+     "period": "CY2025",
+     "value": -7.4
+    },
+    "change": 0.5,
+    "classification": "Improving",
+    "desirable_direction": "higher",
+    "method": "latest_two_available_observations",
+    "is_fitted_trend": false,
+    "changes_fixed_period_result": false
+   },
+   "comparison_method": "window_mean_relative_to_fixed_six_peer_median",
+   "reading": "Compares India's ten-year mean with the median of the same six peers' ten-year country means in each window, then compares those two relative gaps. Every peer must meet the 8-of-10 coverage rule in both windows; none is silently dropped. It answers whether India's average position relative to peers changed between decades, not whether India improved. The peer median is a reference, not a target."
+  },
+  {
+   "id": "peer_BCA_NGDPD",
+   "name": "Current account balance",
+   "basis": "CY",
+   "unit": "pp",
+   "classification": "Directly comparable",
+   "desirable_direction": null,
+   "source_series": [
+    "weo.BCA_NGDPD"
+   ],
+   "metric_unit": "% of GDP",
+   "earlier": {
+    "india_mean": -2.37,
+    "peer_median_mean": -0.73,
+    "india_minus_peer_median": -1.64,
+    "peers_used": [
+     "CHN",
+     "IDN",
+     "VNM",
+     "BGD",
+     "BRA",
+     "ZAF"
+    ],
+    "peer_coverage": {
+     "CHN": 10,
+     "IDN": 10,
+     "VNM": 10,
+     "BGD": 10,
+     "BRA": 10,
+     "ZAF": 10
+    },
+    "n_years": 10,
+    "years": [
+     2005,
+     2006,
+     2007,
+     2008,
+     2009,
+     2010,
+     2011,
+     2012,
+     2013,
+     2014
+    ]
+   },
+   "later": {
+    "india_mean": -1.05,
+    "peer_median_mean": -1.1,
+    "india_minus_peer_median": 0.05,
+    "peers_used": [
+     "CHN",
+     "IDN",
+     "VNM",
+     "BGD",
+     "BRA",
+     "ZAF"
+    ],
+    "peer_coverage": {
+     "CHN": 10,
+     "IDN": 10,
+     "VNM": 10,
+     "BGD": 10,
+     "BRA": 10,
+     "ZAF": 10
+    },
+    "n_years": 10,
+    "years": [
+     2015,
+     2016,
+     2017,
+     2018,
+     2019,
+     2020,
+     2021,
+     2022,
+     2023,
+     2024
+    ]
+   },
+   "observations": [
+    {
+     "period": "CY2005",
+     "india": -1.2,
+     "peer_median": -0.1,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2006",
+     "india": -1.0,
+     "peer_median": 0.85,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2007",
+     "india": -1.3,
+     "peer_median": 0.4,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2008",
+     "india": -2.3,
+     "peer_median": -1.05,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2009",
+     "india": -2.9,
+     "peer_median": -0.05,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2010",
+     "india": -2.9,
+     "peer_median": -0.3,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2011",
+     "india": -4.3,
+     "peer_median": -0.65,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2012",
+     "india": -4.8,
+     "peer_median": -1.5,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2013",
+     "india": -1.7,
+     "peer_median": -0.95,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2014",
+     "india": -1.3,
+     "peer_median": -1.2,
+     "window": "earlier"
+    },
+    {
+     "period": "CY2015",
+     "india": -1.1,
+     "peer_median": -1.45,
+     "window": "later"
+    },
+    {
+     "period": "CY2016",
+     "india": -0.6,
+     "peer_median": -0.75,
+     "window": "later"
+    },
+    {
+     "period": "CY2017",
+     "india": -1.9,
+     "peer_median": -0.9,
+     "window": "later"
+    },
+    {
+     "period": "CY2018",
+     "india": -2.2,
+     "peer_median": -2.85,
+     "window": "later"
+    },
+    {
+     "period": "CY2019",
+     "india": -0.9,
+     "peer_median": -1.95,
+     "window": "later"
+    },
+    {
+     "period": "CY2020",
+     "india": 0.9,
+     "peer_median": 0.55,
+     "window": "later"
+    },
+    {
+     "period": "CY2021",
+     "india": -1.3,
+     "peer_median": -0.4,
+     "window": "later"
+    },
+    {
+     "period": "CY2022",
+     "india": -2.1,
+     "peer_median": 0.0,
+     "window": "later"
+    },
+    {
+     "period": "CY2023",
+     "india": -0.7,
+     "peer_median": -0.6,
+     "window": "later"
+    },
+    {
+     "period": "CY2024",
+     "india": -0.6,
+     "peer_median": -0.65,
+     "window": "later"
+    }
+   ],
+   "delta": 1.69,
+   "label": "Later period higher",
+   "recent_update": [
+    {
+     "period": "CY2025",
+     "value": -0.7,
+     "peer_median": -0.05,
+     "forecast": false
+    },
+    {
+     "period": "CY2026",
+     "value": -1.5,
+     "peer_median": -0.5,
+     "forecast": true
+    }
+   ],
+   "recent_update_assessment": {
+    "from": {
+     "period": "CY2024",
+     "value": -0.6
+    },
+    "to": {
+     "period": "CY2025",
+     "value": -0.7
+    },
+    "change": -0.1,
+    "classification": "Falling",
+    "desirable_direction": null,
+    "method": "latest_two_available_observations",
+    "is_fitted_trend": false,
+    "changes_fixed_period_result": false
+   },
+   "comparison_method": "window_mean_relative_to_fixed_six_peer_median",
+   "reading": "Compares India's ten-year mean with the median of the same six peers' ten-year country means in each window, then compares those two relative gaps. Every peer must meet the 8-of-10 coverage rule in both windows; none is silently dropped. It answers whether India's average position relative to peers changed between decades, not whether India improved. The peer median is a reference, not a target."
+  }
+ ],
+ "families": [
+  {
+   "id": "wgi",
+   "name": "Worldwide Governance Indicators (six dimensions)",
+   "rule": "two-thirds of indicators must share a direction",
+   "shared_desirable_direction": "higher",
+   "members": [
+    "wgi_CC.SC",
+    "wgi_GE.SC",
+    "wgi_PV.SC",
+    "wgi_RL.SC",
+    "wgi_RQ.SC",
+    "wgi_VA.SC"
+   ],
+   "label": "Later period higher"
+  },
+  {
+   "id": "peer_set",
+   "name": "Peer comparison (fixed group: China, Indonesia, Vietnam, Bangladesh, Brazil, South Africa)",
+   "shared_desirable_direction": null,
+   "label": null,
+   "rule": "No family label. Its indicators do not share one desirable direction — 'Earlier period higher' means India improved relative to peers on inflation and worsened on GDP growth, and the current account has no desirable direction at all. Read the per-indicator labels beside their own directions.",
+   "members": [
+    "peer_NY.GDP.MKTP.KD.ZG",
+    "peer_FP.CPI.TOTL.ZG",
+    "peer_NV.IND.MANF.ZS",
+    "peer_SL.UEM.TOTL.ZS",
+    "peer_SH.XPD.GHED.GD.ZS",
+    "peer_SE.XPD.TOTL.GD.ZS",
+    "peer_GGXWDG_NGDP",
+    "peer_GGXCNL_NGDP",
+    "peer_BCA_NGDPD"
+   ]
+  }
+ ],
+ "context_only": [
+  {
+   "id": "nfhs_nutrition",
+   "reason": "NFHS-3 fieldwork (Dec 2005-Aug 2006) is the only round inside the earlier window, so within-window change cannot be measured."
+  },
+  {
+   "id": "parliamentary_scrutiny",
+   "reason": "Only the 15th Lok Sabha falls in the earlier window; the 14th is not ingested."
+  },
+  {
+   "id": "institutional_capacity",
+   "reason": "Endpoint pairs only, earliest 2014."
+  },
+  {
+   "id": "imf_weo_general_government_debt_india",
+   "reason": "Not India's own Union series; context only as an India debt level. Admitted separately as a peer indicator."
+  }
+ ],
+ "unavailable": [
+  {
+   "id": "tax_to_gdp",
+   "reason": "The project has no long current-price GDP series; deriving it against a constant-price denominator is forbidden."
+  },
+  {
+   "id": "peer_GC.TAX.TOTL.GD.ZS",
+   "reason": "Below the registered minimum coverage: incomplete later-window and peer coverage."
+  },
+  {
+   "id": "peer_EG.ELC.RNEW.ZS",
+   "reason": "Below the registered minimum coverage: incomplete later-window coverage."
+  }
+ ]
+}

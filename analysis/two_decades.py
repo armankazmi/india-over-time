@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import json
 from datetime import date
+from math import fsum, inf
 from pathlib import Path
 from statistics import median
 
@@ -35,17 +36,17 @@ def _geomean_growth(rates: list[float]) -> float:
 
 
 def _mean(values: list[float]) -> float:
-    return sum(values) / len(values)
+    return fsum(values) / len(values)
 
 
 def _stdev(values: list[float]) -> float:
     m = _mean(values)
-    return (sum((v - m) ** 2 for v in values) / len(values)) ** 0.5
+    return (fsum((v - m) ** 2 for v in values) / len(values)) ** 0.5
 
 
 def _sample_stdev(values: list[float]) -> float:
     m = _mean(values)
-    return (sum((v - m) ** 2 for v in values) / (len(values) - 1)) ** 0.5
+    return (fsum((v - m) ** 2 for v in values) / (len(values) - 1)) ** 0.5
 
 
 def _ols_slope(series: dict[int, float]) -> float:
@@ -53,8 +54,8 @@ def _ols_slope(series: dict[int, float]) -> float:
     xs = sorted(series)
     x_mean = _mean(xs)
     y_mean = _mean([series[x] for x in xs])
-    denominator = sum((x - x_mean) ** 2 for x in xs)
-    return sum((x - x_mean) * (series[x] - y_mean) for x in xs) / denominator
+    denominator = fsum((x - x_mean) ** 2 for x in xs)
+    return fsum((x - x_mean) * (series[x] - y_mean) for x in xs) / denominator
 
 
 def _mean_abs_change(series: dict[int, float]) -> float:
@@ -294,6 +295,7 @@ def _peer_metric(metrics: dict, mid: str, desirable: str | None) -> dict:
     def as_map(iso):
         return {int(r[0]): float(r[1]) for r in m["series"].get(iso, []) if r[1] is not None}
     india = as_map("IND")
+    first_forecast = m.get("projection_from") or inf
     rec = {"id": f"peer_{mid}", "name": m["name"], "basis": "CY", "unit": "pp",
            "classification": "Directly comparable", "desirable_direction": desirable,
            "source_series": [m.get("series_id", mid)],
@@ -350,9 +352,10 @@ def _peer_metric(metrics: dict, mid: str, desirable: str | None) -> dict:
             rec["recent_update"].append({
                 "period": f"CY{y}",
                 "value": round(india[y], 2) if y in india else None,
-                "peer_median": round(median(vals), 2) if vals else None})
+                "peer_median": round(median(vals), 2) if vals else None,
+                "forecast": y >= first_forecast})
     rec["recent_update_assessment"] = _latest_movement(
-        india, "CY", desirable)
+        {y: v for y, v in india.items() if y < first_forecast}, "CY", desirable)
     rec["comparison_method"] = "window_mean_relative_to_fixed_six_peer_median"
     rec["reading"] = (
         "Compares India's ten-year mean with the median of the same six peers' "
@@ -618,8 +621,8 @@ def compute() -> dict:
 
     return {
         "generated": date.today().isoformat(),
-        "rules": "docs/TWO_DECADES_RUBRICS.md",
-        "framework": "docs/TWO_DECADES_REVIEW.md",
+        "rules": "docs/FINDINGS.md",
+        "framework": "docs/FINDINGS.md",
         "periods": {
             "earlier": {"label": "FY2005-FY2014", "years": EARLIER},
             "later": {"label": "FY2015-FY2024", "years": LATER},

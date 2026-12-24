@@ -1,0 +1,2280 @@
+{
+ "generated": "2026-12-25",
+ "rubrics": "docs/FINDINGS.md",
+ "computed": [
+  "E1",
+  "E2",
+  "E3",
+  "E4",
+  "E7",
+  "E5",
+  "E6",
+  "E10",
+  "E11",
+  "E12",
+  "D3c",
+  "D4",
+  "D5",
+  "D6",
+  "D7",
+  "D8",
+  "G1",
+  "G3",
+  "R1"
+ ],
+ "pending": [
+  "E9",
+  "S1",
+  "S2",
+  "S3",
+  "D1",
+  "D2",
+  "D3a",
+  "D3b",
+  "G2"
+ ],
+ "hypotheses": [
+  {
+   "id": "E1",
+   "pillar": "economy",
+   "question": "Has post-2014 real GDP growth matched or exceeded the 2004–2014 average?",
+   "verdict": "Supported",
+   "confidence": "Medium",
+   "headline": {
+    "label": "Real GDP growth, FY2015–FY2026 ex-COVID vs FY2005–FY2014",
+    "value": "7.0% vs 6.8%",
+    "unit": "geometric mean of official annual growth rates"
+   },
+   "statistics": {
+    "pre2014_geomean_pct": 6.8,
+    "post2014_geomean_ex_covid_pct": 7.03,
+    "post2014_geomean_incl_all_pct": 6.12,
+    "latest_fy": 2026,
+    "excluded_years": [
+     2021,
+     2022
+    ],
+    "growth_rate_splice": {
+     "old_base_through_fy": 2023,
+     "new_base_from_fy": 2024
+    },
+    "overlap_revisions_pp": {
+     "2024": -2.0,
+     "2025": 0.6
+    },
+    "latest_estimate_status": "Provisional estimate"
+   },
+   "sensitivity": {
+    "registered_verdict": "Supported",
+    "alternatives": [
+     {
+      "id": "include_covid_years",
+      "label": "Include FY2021 and FY2022 rather than excluding them",
+      "statistic": "6.12% vs 6.80%",
+      "gap_pp": -0.68,
+      "verdict": "Not supported",
+      "verdict_changes": true
+     },
+     {
+      "id": "symmetric_crisis_exclusion",
+      "label": "Also exclude the earlier decade's crisis year (FY2009)",
+      "statistic": "7.03% vs 7.22%",
+      "gap_pp": -0.18,
+      "verdict": "Partially supported",
+      "verdict_changes": true
+     }
+    ],
+    "robust": false,
+    "empty_reason": null
+   },
+   "counter_metric": null,
+   "narrative": "Excluding the FY2021 COVID collapse and FY2022 rebound, official real-GDP growth rates average 7.0% geometrically over FY2015–FY2026, against 6.8% over FY2005–FY2014 — a gap of +0.2 percentage points. The calculation uses 2011-12-base annual rates through FY2023 and 2022-23-base rates from FY2024; constant-price levels are never joined. In the official overlap, FY2024 growth was revised from 9.2% to 7.2% and FY2025 from 6.5% to 7.1%. Including all years gives 6.1%. FY2026 is provisional and the full new-base back series is due in December 2026, so confidence remains Medium.",
+   "series_ids": [
+    "mospi_nas.gdp_long_stitched",
+    "mospi_nas.backseries_key_aggregates",
+    "mospi_nas.gdp_2022_23_base",
+    "mospi_nas.gdp_base_overlap"
+   ],
+   "computed": true,
+   "pending_inputs": []
+  },
+  {
+   "id": "E2",
+   "pillar": "economy",
+   "question": "Has the post-FY21 capex push shifted the spending mix, and have deficit targets been met?",
+   "verdict": "Supported",
+   "confidence": "Medium",
+   "headline": {
+    "label": "Effective capex share of total expenditure, FY2020 → FY2025",
+    "value": "19.4% → 28.5%",
+    "unit": "% of total expenditure"
+   },
+   "statistics": {
+    "effective_capex_share_fy2020_pct": 19.4,
+    "effective_capex_share_latest_pct": 28.5,
+    "latest_actuals_fy": 2025,
+    "part_a_pass_5pp": true,
+    "fiscal_deficit_target_hits": {
+     "2022": true,
+     "2023": true,
+     "2024": true,
+     "2025": true
+    },
+    "part_b_pass_half_within_0p3pp": true,
+    "fd_actual_vs_be_pct_gdp": {
+     "2022": [
+      6.7,
+      6.8
+     ],
+     "2023": [
+      6.4,
+      6.4
+     ],
+     "2024": [
+      5.6,
+      5.9
+     ],
+     "2025": [
+      4.8,
+      4.9
+     ]
+    }
+   },
+   "sensitivity": {
+    "registered_verdict": "Supported",
+    "alternatives": [
+     {
+      "id": "exclude_covid_target_year",
+      "label": "Drop FY2022 from the budget-target comparison",
+      "statistic": "3 of 3 years met target",
+      "verdict": "Supported",
+      "verdict_changes": false
+     }
+    ],
+    "robust": true,
+    "empty_reason": null
+   },
+   "counter_metric": {
+    "label": "Interest payments as % of revenue receipts (actuals)",
+    "fy2014": 36.9,
+    "latest": 36.7,
+    "note": "Debt servicing still absorbs roughly the same share of revenue as in FY2014; general-government debt-to-GDP (IMF WEO) is shown on the drill-down."
+   },
+   "narrative": "The Centre's effective capital expenditure (capex plus grants for capital-asset creation) rose from 19.4% of total expenditure in FY2020 to 28.5% in FY2025 — a shift of 9.1 percentage points, well beyond the 5-point rubric threshold. Fiscal-deficit outcomes have tracked the glide path: in 4 of 4 years from FY2022 the audited deficit ratio landed within 0.3 points of that year's budget target. The counter-metric tempers the picture: interest payments absorb 37% of revenue receipts against 37% in FY2014, and the FY2021 deficit (9.2% of GDP against a 3.5% target) remains in the debt stock.",
+   "series_ids": [
+    "budget_cga.expenditure_mix",
+    "budget_cga.deficits",
+    "weo.GGXWDG_NGDP"
+   ],
+   "computed": true,
+   "pending_inputs": []
+  },
+  {
+   "id": "E3",
+   "pillar": "economy",
+   "question": "Is formalization rising — do GST base, EPFO enrollment and PLFS regular-wage share point the same direction?",
+   "verdict": "Partially supported",
+   "confidence": "Medium",
+   "headline": {
+    "label": "Formalization signals rising over their comparable windows",
+    "value": "2 of 3",
+    "unit": "independent indicators"
+   },
+   "statistics": {
+    "signals": {
+     "gst_taxpayer_base": {
+      "first_fy": 2018,
+      "first": 6650000.0,
+      "latest_fy": 2025,
+      "latest": 15100000.0,
+      "rose": true
+     },
+     "epfo_net_payroll": {
+      "first_fy": 2019,
+      "first": 6112223.0,
+      "latest_fy": 2024,
+      "latest": 13148204.0,
+      "rose": true
+     },
+     "plfs_regular_wage_share": {
+      "first_fy": 2018,
+      "first": 22.8,
+      "latest_fy": 2024,
+      "latest": 21.7,
+      "rose": false
+     }
+    },
+    "plfs_scored_window": [
+     2018,
+     2024
+    ],
+    "plfs_2025_redesign_excluded": true
+   },
+   "sensitivity": {
+    "registered_verdict": "Partially supported",
+    "alternatives": [],
+    "robust": true,
+    "empty_reason": "The rule reads the direction between the FY2018 and latest endpoints, both non-COVID years. No other treatment is registered and the path between the endpoints is not scored, so no alternative can bind."
+   },
+   "counter_metric": {
+    "label": "PLFS regular-wage/salaried share",
+    "first": 22.8,
+    "latest": 21.7,
+    "note": "The household-survey employment-quality signal fell even as administrative registrations rose."
+   },
+   "narrative": "The GST taxpayer base rose from 66.5 lakh in 2017 to 1.51 crore in 2025, and EPFO's annual net-payroll total was higher in FY2024 than FY2019. The PLFS signal does not agree: regular wage or salaried workers fell from 22.8% of employment in FY2018 to 21.7% in FY2024. Two of three registered signals therefore rise, producing a Partially supported verdict. EPFO net payroll is provisional, includes exits and re-joiners, and is not equivalent to new jobs. The redesigned CY2025 PLFS series is shown as a break and excluded from this FY comparison.",
+   "series_ids": [
+    "gstn.taxpayer_base",
+    "epfo.net_payroll",
+    "mospi.plfs_regular_wage"
+   ],
+   "computed": true,
+   "pending_inputs": []
+  },
+  {
+   "id": "E4",
+   "pillar": "economy",
+   "question": "Have rural real wages grown alongside GDP?",
+   "verdict": "Partially supported",
+   "confidence": "Medium",
+   "headline": {
+    "label": "Real rural wage growth vs per-capita GDP growth, FY2015–FY2025",
+    "value": "0.9% & 0.3% vs 4.9%",
+    "unit": "CAGR, CPI-AL-deflated wages vs real per-capita GDP"
+   },
+   "statistics": {
+    "scored_window": [
+     2015,
+     2025
+    ],
+    "occupations": {
+     "agricultural": {
+      "nominal_first_rs": 224.6,
+      "nominal_latest_rs": 398.0,
+      "real_cagr_pct": 0.88,
+      "tier": "Partially supported"
+     },
+     "non_agricultural": {
+      "nominal_first_rs": 237.7,
+      "nominal_latest_rs": 396.3,
+      "real_cagr_pct": 0.26,
+      "tier": "Partially supported"
+     }
+    },
+    "cpi_al_inflation_cagr_pct": 4.97,
+    "real_pc_gdp_cagr_pct": 4.86,
+    "supported_threshold_pct": 2.43,
+    "pc_gdp_base": "2011-12 constant, continuous series (no splice); 2022-23-base revisions shown as context on the chart",
+    "fy2021_partial_months": true
+   },
+   "sensitivity": {
+    "registered_verdict": "Partially supported",
+    "alternatives": [
+     {
+      "id": "alternative_rural_deflator",
+      "label": "Deflate by New CPI Rural instead of CPI-AL",
+      "statistic": "0.83% & 0.22% a year vs 4.86% per-capita GDP",
+      "verdict": "Partially supported",
+      "verdict_changes": false
+     }
+    ],
+    "robust": true,
+    "empty_reason": null
+   },
+   "counter_metric": {
+    "label": "Real per-capita GDP CAGR over the same window",
+    "latest": 4.9,
+    "note": "Rural wage purchasing power grew far slower than average incomes."
+   },
+   "narrative": "Labour Bureau wage rates (via RBI's States handbook, Amendment 7) show men's all-India daily wages rising from ₹225 to ₹398 (agricultural) and ₹238 to ₹396 (non-agricultural) over FY2015–FY2025. Deflated by CPI-AL, that is 0.9% and 0.3% a year in real terms — positive, but well below half of the 4.9% real per-capita GDP growth rate the rubric requires for Supported. Both occupations therefore score Partially supported: rural wage purchasing power roughly held its ground while average incomes rose much faster. FY2021 wage averages omit COVID-lockdown months, and the per-capita comparison uses the continuous 2011-12-base series.",
+   "series_ids": [
+    "rbi_states.rural_wages",
+    "rbi_hbs.cpi_annual",
+    "mospi_nas.hbs_t2_vintages"
+   ],
+   "computed": true,
+   "pending_inputs": []
+  },
+  {
+   "id": "E7",
+   "pillar": "economy",
+   "question": "Is the government's debt-servicing burden staying manageable as it borrows and spends more?",
+   "verdict": "Supported",
+   "confidence": "Medium",
+   "headline": {
+    "label": "Interest payments as % of revenue receipts, FY2020 → FY2025",
+    "value": "36.3% → 36.7%",
+    "unit": "% of revenue receipts (CGA-audited actuals)"
+   },
+   "statistics": {
+    "baseline_fy": 2020,
+    "latest_actuals_fy": 2025,
+    "interest_to_revenue_fy2020_pct": 36.3,
+    "interest_to_revenue_latest_pct": 36.7,
+    "interest_to_revenue_covid_pct": {
+     "2021": 41.6,
+     "2022": 37.1
+    },
+    "part_a_pass_within_2pp": true,
+    "tax_to_gdp_fy2020_pct": 6.7,
+    "tax_to_gdp_latest_pct": 7.6,
+    "part_b_pass_base_or_above": true,
+    "nominal_gdp_basis": "budget document's own per-year GDP assumption (matches E2 deficit ratios)",
+    "union_debt_to_gdp": {
+     "basis": "RBI HBS Table 239, Total Liabilities of the Centre, % of GDP (fiscal year)",
+     "fy2014_pct": 52.2,
+     "fy2020_pct": 52.5,
+     "covid_peak_fy": 2021,
+     "covid_peak_pct": 62.6,
+     "latest_fy": 2025,
+     "latest_pct": 56.8
+    },
+    "debt_stock_context": {
+     "basis": "IMF WEO general government gross debt, % of GDP (calendar year) - wider Centre-plus-states perimeter, context only",
+     "cy2014_pct": 67.6,
+     "cy2020_pct": 90.4,
+     "latest_cy": 2025,
+     "latest_pct": 84.3
+    }
+   },
+   "sensitivity": {
+    "registered_verdict": "Supported",
+    "alternatives": [],
+    "robust": true,
+    "empty_reason": "The scored comparison reads only the FY2020 baseline and FY2025 actual. The excluded COVID years FY2021-22 never enter either side, so their treatment cannot change the verdict. Budget estimates are not scored, so no later endpoint is available as an alternative."
+   },
+   "counter_metric": {
+    "label": "Union government debt-to-GDP (RBI)",
+    "latest": 56.8,
+    "note": "The debt *level* is higher than before the pandemic: the Centre's total liabilities were 56.8% of GDP in FY2025, against 52.5% in FY2020 and 52.2% in FY2014, after peaking at 62.6% in FY2021. This is RBI's published Centre-only series; the IMF WEO figure shown on the chart covers the wider Centre-plus-states perimeter and is not comparable in level."
+   },
+   "narrative": "Interest payments absorbed 36.7% of the Centre's revenue receipts in FY2025, against 36.3% in FY2020 — within the 2-point rubric band, so the debt-servicing burden did not materially worsen despite the post-FY21 borrowing surge (it did spike to 41.6% in the FY2021 COVID year before easing back). The revenue base also strengthened: net tax revenue rose from 6.7% to 7.6% of GDP. Both scored parts pass, so the servicing burden is judged manageable. The balancing measure is the debt *level* itself: on RBI's published Centre-only basis, the Union government's total liabilities were 56.8% of GDP in FY2025, above the 52.5% of FY2020 and the 52.2% of FY2014, having peaked at 62.6% in FY2021. So the burden of servicing the debt is being carried, but on a larger stock than before the pandemic. Confidence stays capped at Medium because the budget documents and RBI's Handbook draw on the same government accounts rather than forming two independent dataset classes.",
+   "series_ids": [
+    "budget_cga.receipts",
+    "budget_cga.expenditure_mix",
+    "budget_cga.deficits",
+    "rbi_hbs.govt_debt_ratios",
+    "rbi_hbs.centre_liabilities",
+    "weo.GGXWDG_NGDP"
+   ],
+   "computed": true,
+   "pending_inputs": []
+  },
+  {
+   "id": "E5",
+   "pillar": "economy",
+   "question": "Are as many people in the labour force and in work as before 2014?",
+   "verdict": "Partially supported",
+   "confidence": "Low",
+   "headline": {
+    "label": "Labour-force participation rate (15+), 2004-05 → 2023-24",
+    "value": "LFPR 60.1% vs 63.7% in 2004-05",
+    "unit": "% of population aged 15+, usual status (ps+ss)"
+   },
+   "statistics": {
+    "scored_rounds": [
+     "2004-05",
+     "2011-12",
+     "2023-24"
+    ],
+    "lfpr_pct": {
+     "2022-23": 57.9,
+     "2021-22": 55.2,
+     "2023-24": 60.1,
+     "2004-05": 63.7,
+     "2017-18": 49.8,
+     "2011-12": 55.9,
+     "2009-10": 57.1
+    },
+    "wpr_pct": {
+     "2022-23": 56.0,
+     "2021-22": 52.9,
+     "2023-24": 58.2,
+     "2004-05": 62.2,
+     "2009-10": 55.9,
+     "2017-18": 46.8,
+     "2011-12": 54.7
+    },
+    "female_lfpr_pct": {
+     "2022-23": 37.0,
+     "2021-22": 32.8,
+     "2023-24": 41.7,
+     "2004-05": 42.7,
+     "2017-18": 23.3,
+     "2011-12": 31.2,
+     "2009-10": 32.6
+    },
+    "at_or_above_2011_12": true,
+    "at_or_above_2004_05": false,
+    "instrument_break": "NSS-EUS rounds to 2011-12; PLFS from 2017-18",
+    "unemployment_not_scored": "The unemployment rate is not scored in any of these rules. Across the same break, rural male unemployment in usual status reads 1.7% in 2011-12 and 5.8% in 2017-18; comparing that across instruments would measure the questionnaire, not the labour market. It is displayed within PLFS only."
+   },
+   "sensitivity": {
+    "registered_verdict": "Partially supported",
+    "alternatives": [
+     {
+      "id": "within_plfs_only",
+      "label": "Compare within PLFS only, 2017-18 to 2023-24, avoiding the survey break",
+      "statistic": "LFPR 49.8% → 60.1%, WPR 46.8% → 58.2%",
+      "verdict": "Supported",
+      "verdict_changes": true
+     },
+     {
+      "id": "earliest_round_as_reference",
+      "label": "Use 2009-10 as the pre-2014 reference round instead of 2011-12",
+      "statistic": "LFPR 57.1% and WPR 55.9% in 2009-10",
+      "verdict": "Partially supported",
+      "verdict_changes": false
+     }
+    ],
+    "robust": false,
+    "empty_reason": null
+   },
+   "counter_metric": {
+    "label": "Female labour-force participation (15+), against 2004-05",
+    "first": 42.7,
+    "latest": 41.7,
+    "note": "Women's participation is where almost all of the movement is, in both directions. It fell from 42.7% in 2004-05 to 23.3% by 2017-18 and has risen steeply since — and it is still below where the record begins."
+   },
+   "narrative": "Labour-force participation among people aged 15 and above was 60.1% in 2023-24, against 55.9% in 2011-12 and 63.7% in 2004-05; the worker-population ratio was 58.2%, against 54.7% and 62.2%. Both are clearly above their 2011-12 levels and both remain below 2004-05, so the registered rule returns partially supported. Women's participation carries almost all of the movement: 42.7% in 2004-05, 23.3% in 2017-18 and 41.7% in 2023-24. Confidence is capped at Low because the comparison crosses the 2017-18 survey redesign, and the unemployment rate is deliberately excluded from the rule for the same reason.",
+   "series_ids": [
+    "mospi.plfs_participation",
+    "mospi.plfs_employment"
+   ],
+   "computed": true,
+   "pending_inputs": []
+  },
+  {
+   "id": "E6",
+   "pillar": "economy",
+   "question": "Are wages keeping pace with the cost of essentials?",
+   "verdict": "Partially supported",
+   "confidence": "Medium",
+   "headline": {
+    "label": "Cost of health vs headline inflation, FY2015–FY2025",
+    "value": "72% vs 62%",
+    "unit": "cumulative change in CPI sub-index (2012=100 base)"
+   },
+   "statistics": {
+    "scored_window": [
+     2015,
+     2025
+    ],
+    "headline_general_cumulative_pct": 62.1,
+    "essentials_vs_headline": {
+     "food": {
+      "cumulative_pct": 63.4,
+      "vs_headline_pp": 1.3,
+      "at_or_below_headline": false
+     },
+     "fuel_light": {
+      "cumulative_pct": 53.9,
+      "vs_headline_pp": -8.1,
+      "at_or_below_headline": true
+     },
+     "health": {
+      "cumulative_pct": 72.3,
+      "vs_headline_pp": 10.3,
+      "at_or_below_headline": false
+     },
+     "education": {
+      "cumulative_pct": 60.0,
+      "vs_headline_pp": -2.0,
+      "at_or_below_headline": true
+     }
+    },
+    "essentials_at_or_below_headline": 2,
+    "part_a_pass_3_of_4": false,
+    "wage_nominal_first_rs": 224.6,
+    "wage_nominal_latest_rs": 398.0,
+    "wage_vs_rural_essentials": {
+     "food": {
+      "essential_cumulative_pct": 62.1,
+      "real_wage_cagr_pct": 0.89,
+      "wage_kept_pace": true
+     },
+     "fuel_light": {
+      "essential_cumulative_pct": 55.6,
+      "real_wage_cagr_pct": 1.31,
+      "wage_kept_pace": true
+     },
+     "health": {
+      "essential_cumulative_pct": 72.7,
+      "real_wage_cagr_pct": 0.26,
+      "wage_kept_pace": true
+     },
+     "education": {
+      "essential_cumulative_pct": 63.9,
+      "real_wage_cagr_pct": 0.78,
+      "wage_kept_pace": true
+     }
+    },
+    "part_b_pass_all_four": true,
+    "rural_headline_cumulative_pct": 63.1,
+    "urban_headline_cumulative_pct": 60.8,
+    "housing_urban_only_cumulative_pct": 56.4,
+    "housing_excluded_from_scoring": "CPI Housing is collected for urban areas only",
+    "base_year": "2012=100 only; no base splice",
+    "composite_basket_constructed": false
+   },
+   "sensitivity": {
+    "registered_verdict": "Partially supported",
+    "alternatives": [],
+    "robust": true,
+    "empty_reason": "Housing is excluded because CPI Housing is collected for urban areas only and cannot enter a rural deflator or an all-sector comparison; including it would breach a definitional boundary. FY2026 is incomplete and cannot be an endpoint."
+   },
+   "counter_metric": {
+    "label": "Real rural wage growth against health costs",
+    "latest": 0.26,
+    "note": "Measured against the fastest-rising essential (health, +73% over the window), rural wage purchasing power grew +0.3% a year."
+   },
+   "narrative": "Over FY2015–FY2025, headline CPI rose 62%. Among the four essential sub-indices published for every sector, health rose fastest at 72% (+10 points against headline), and 2 of 4 rose no faster than headline — so Part A fails. Nominal agricultural wages rose from ₹225 to ₹398 a day; deflated by rural health costs, the toughest of the four, that is +0.3% a year in real terms, so Part B passes. Rural headline inflation ran 63% against 61% urban. Housing is excluded from scoring because CPI collects it for urban areas only (+56% urban over the window). No weighted 'essentials basket' is constructed — each sub-index is compared as published. Household consumption and income growth are absent (the HCES 2022-24 design is not comparable to CES 2011-12, gap `hces_consumption_growth`) and core inflation is not a published CPI group (gap `cpi_core_official`), so this question measures wage purchasing power against the cost of essentials, not household income overall, and confidence is capped at Medium. The wage series covers rural men only.",
+   "series_ids": [
+    "mospi.cpi_monthly",
+    "rbi_states.rural_wages"
+   ],
+   "computed": true,
+   "pending_inputs": []
+  },
+  {
+   "id": "E9",
+   "pillar": "economy",
+   "question": "Is growth being shared, or is inequality and deprivation widening?",
+   "verdict": "Data insufficient",
+   "confidence": null,
+   "headline": {
+    "label": "Available short-window indicators moving in a favourable direction",
+    "value": "2 of 2",
+    "unit": "independent components"
+   },
+   "statistics": {
+    "consumption_gini": {
+     "rural": {
+      "pre_break_2011_12": 0.283,
+      "hces_2022_23": 0.266,
+      "hces_2023_24": 0.237,
+      "change": -0.029,
+      "rose": false
+     },
+     "urban": {
+      "pre_break_2011_12": 0.363,
+      "hces_2022_23": 0.314,
+      "hces_2023_24": 0.284,
+      "change": -0.03,
+      "rose": false
+     }
+    },
+    "gini_materiality_threshold": 0.005,
+    "gini_scored_pair": [
+     "2022-23",
+     "2023-24"
+    ],
+    "part_a_pass_gini_not_rising": true,
+    "mpi_headcount_pct": {
+     "2015-16": 24.85,
+     "2019-21": 14.96
+    },
+    "part_b_pass_mpi_fell": true,
+    "window_covered_by_evidence": "Part A: one year. Part B: 2015-16 to 2019-21."
+   },
+   "counter_metric": {
+    "label": "Years of the FY2014-FY2025 window the inequality evidence actually covers",
+    "latest": 1,
+    "note": "The consumption series breaks between CES 2011-12 and HCES 2022-23, so only the 2022-23 to 2023-24 pair is comparable. That cannot answer a post-FY2014 sharing-of-growth question."
+   },
+   "narrative": "Two independent indicators move in a favourable direction, but neither can answer the period in the question. Consumption inequality: the rural Gini moved 0.266 to 0.237 and the urban 0.314 to 0.284 between HCES 2022-23 and 2023-24 — the only comparable pair. Multidimensional deprivation: NITI's National MPI headcount moved from 24.85% in 2015-16 to 14.96% in 2019-21, so deprivation fell over that earlier sub-period. Amendment 19 changes the finding to Data insufficient: confidence labelling cannot repair a mismatch between the claimed period and the evidence. The Gini measures one year, because the HCES 2022-24 design is not a continuation of CES 2011-12 and the two are never joined; the 2011-12 rural Gini of 0.283 is shown as pre-break context only. Part B stops at 2019-21, with no later MPI round. Gini and MPI measure different things and are never combined, no poverty line is derived, and income and wealth inequality are not measured here at all.",
+   "series_ids": [
+    "mospi.hces_inequality",
+    "niti.multidimensional_poverty"
+   ],
+   "computed": false,
+   "pending_inputs": [
+    "comparable_consumption_inequality_window",
+    "updated_mpi_round"
+   ]
+  },
+  {
+   "id": "E10",
+   "pillar": "economy",
+   "question": "Has the Centre's tax mix stayed at least as direct-weighted as in FY2014?",
+   "verdict": "Broadly unchanged",
+   "confidence": "Medium",
+   "headline": {
+    "label": "Direct-tax share of the Centre's net tax revenue, FY2014 to FY2025",
+    "value": "55.9% → 56.3%",
+    "unit": "net central tax revenue"
+   },
+   "statistics": {
+    "baseline_fy": 2014,
+    "scored_fy": 2025,
+    "direct_share_baseline_pct": 55.9,
+    "direct_share_latest_pct": 56.3,
+    "change_pp": 0.4,
+    "direct_share_by_fy": {
+     "2005": 42.7,
+     "2006": 44.7,
+     "2007": 48.3,
+     "2008": 52.7,
+     "2009": 56.0,
+     "2010": 59.5,
+     "2011": 55.0,
+     "2012": 54.5,
+     "2013": 53.5,
+     "2014": 55.9,
+     "2015": 55.4,
+     "2016": 47.6,
+     "2017": 47.3,
+     "2018": 48.8,
+     "2019": 54.9,
+     "2020": 47.0,
+     "2021": 40.9,
+     "2022": 47.9,
+     "2023": 50.2,
+     "2024": 53.0,
+     "2025": 56.3
+    },
+    "covid_years_excluded": {
+     "2021": 40.9,
+     "2022": 47.9
+    },
+    "fy2026_is_budget_estimate": true
+   },
+   "sensitivity": {
+    "registered_verdict": "Broadly unchanged",
+    "alternatives": [],
+    "robust": true,
+    "empty_reason": "Baseline FY2014 and endpoint FY2025 are both non-COVID audited actuals, so excluding FY2021-22 cannot bind. Substituting the FY2026 budget estimate is prohibited by the rule, not an alternative treatment."
+   },
+   "counter_metric": {
+    "label": "Indirect-tax share of the Centre's net tax revenue, FY2025",
+    "latest": 43.7,
+    "note": "Centre-only and net of devolution: state VAT/SGST sit outside this table, so this is not India's total tax mix and says nothing about who ultimately bears the burden."
+   },
+   "narrative": "The mix has barely moved. Direct taxes were 55.9% of the Centre's net tax revenue in FY2014 and 56.3% in FY2025, a change of +0.4 percentage points — too small to read as a shift in either direction, so the registered test returns Broadly unchanged: the move is inside the rule's own 2-point materiality band (Amendment 26). That is a finding, not a gap — the mix did not move materially — and it is not a claim that the mix held steady: the share fell to 47.3% in FY2017 and 40.9% in FY2021 before recovering, and the full annual series is published below. Indirect taxes account for the remaining 43.7%. Read this as composition, not incidence: a more direct-weighted mix is associated with progressivity, but cess and surcharge design, exemptions and household consumption patterns all determine who actually pays, and none of them is in this series. The perimeter is the Centre only — state VAT and SGST are outside the table — and both components are net of devolution to the states. GST subsumed several central indirect taxes from FY2018, so only the aggregate indirect line is continuous and scored; excise, customs and service tax are context and are never spliced across that change. FY2021 (40.9%) and FY2022 (47.9%) are shown but used as neither baseline nor endpoint, and FY2026 is a budget estimate, not an actual.",
+   "series_ids": [
+    "rbi_subscription.fiscal"
+   ],
+   "computed": true,
+   "pending_inputs": []
+  },
+  {
+   "id": "E11",
+   "pillar": "economy",
+   "question": "Is a larger share of workers in regular salaried jobs than before 2014?",
+   "verdict": "Supported",
+   "confidence": "Low",
+   "headline": {
+    "label": "Regular salaried share of workers, 2011-12 → 2023-24",
+    "value": "4 of 4 published groups rose",
+    "unit": "rural and urban, men and women"
+   },
+   "statistics": {
+    "scored_rounds": [
+     "2011-12",
+     "2023-24"
+    ],
+    "regular_salaried_share_pct": {
+     "rural_male": {
+      "2022-23": 14.3,
+      "2023-24": 15.8,
+      "2021-22": 14.7,
+      "2017-18": 14.0,
+      "1983": 10.3,
+      "1987-88": 10.0,
+      "1993-94": 8.5,
+      "2011-12": 10.0,
+      "2009-10": 8.5,
+      "2004-05": 9.0,
+      "1999-2000": 8.8
+     },
+     "rural_female": {
+      "2022-23": 8.0,
+      "2023-24": 7.8,
+      "2021-22": 8.1,
+      "2017-18": 10.5,
+      "1987-88": 3.7,
+      "1993-94": 2.7,
+      "1983": 2.8,
+      "1999-2000": 3.1,
+      "2011-12": 5.6,
+      "2009-10": 4.4,
+      "2004-05": 3.7
+     },
+     "urban_male": {
+      "2022-23": 47.1,
+      "2021-22": 46.2,
+      "2023-24": 46.8,
+      "2017-18": 45.7,
+      "2011-12": 43.4,
+      "2009-10": 41.9,
+      "1983": 43.7,
+      "1987-88": 43.7,
+      "1993-94": 42.0,
+      "2004-05": 40.6,
+      "1999-2000": 41.7
+     },
+     "urban_female": {
+      "2023-24": 49.4,
+      "2022-23": 50.8,
+      "2021-22": 50.3,
+      "2017-18": 52.1,
+      "2009-10": 39.3,
+      "2011-12": 42.8,
+      "1983": 25.8,
+      "1987-88": 27.5,
+      "1993-94": 28.4,
+      "2004-05": 35.6,
+      "1999-2000": 33.3
+     }
+    },
+    "cells_risen_against_2011_12": 4,
+    "all_india_share_pct": {
+     "2017-18": 22.8,
+     "2023-24": 21.7
+    },
+    "instrument_break": "NSS-EUS rounds to 2011-12; PLFS from 2017-18",
+    "no_all_india_column_before_2017_18": true
+   },
+   "sensitivity": {
+    "registered_verdict": "Supported",
+    "alternatives": [
+     {
+      "id": "within_plfs_only",
+      "label": "Compare within PLFS only, 2017-18 to 2023-24, avoiding the survey break",
+      "statistic": "2 of 4 cells rose",
+      "verdict": "Partially supported",
+      "verdict_changes": true
+     },
+     {
+      "id": "earliest_round_as_reference",
+      "label": "Use 2004-05 as the reference round instead of 2011-12",
+      "statistic": "4 of 4 cells rose",
+      "verdict": "Supported",
+      "verdict_changes": false
+     }
+    ],
+    "robust": false,
+    "empty_reason": null
+   },
+   "counter_metric": {
+    "label": "All-India regular salaried share of workers (PLFS only)",
+    "first": 22.8,
+    "latest": 21.7,
+    "note": "Every published group rose, and the all-India share still fell — from 22.8% to 21.7%. Both are true: employment shifted toward the groups where the salaried share is lowest, chiefly rural women. Neither figure is shown without the other."
+   },
+   "narrative": "The share of workers in regular wage or salaried jobs rose against 2011-12 in 4 of the 4 groups MoSPI publishes on this basis: rural men 10.0% → 15.8%, rural women 5.6% → 7.8%, urban men 43.4% → 46.8%, urban women 42.8% → 49.4%. The registered rule therefore returns supported. It has to be read with its counter-metric: the all-India salaried share fell from 22.8% to 21.7% over the PLFS rounds, because employment shifted toward the groups with the lowest salaried shares. Confidence is capped at Low: the comparison crosses the 2017-18 survey redesign.",
+   "series_ids": [
+    "mospi.plfs_job_quality",
+    "mospi.plfs_regular_wage"
+   ],
+   "computed": true,
+   "pending_inputs": []
+  },
+  {
+   "id": "E12",
+   "pillar": "economy",
+   "question": "Are salaried jobs more secure than before 2014?",
+   "verdict": "Supported",
+   "confidence": "Low",
+   "headline": {
+    "label": "Job-security measures improving, 2011-12 → 2023-24",
+    "value": "3 of 3 measures improved",
+    "unit": "contract, paid leave, social security"
+   },
+   "statistics": {
+    "scored_rounds": [
+     "2011-12",
+     "2023-24"
+    ],
+    "share_without_pct": {
+     "no_written_contract": {
+      "2023-24": 58.0,
+      "2022-23": 58.6,
+      "2021-22": 62.0,
+      "2011-12": 64.7,
+      "2017-18": 71.1,
+      "2004-05": 59.1,
+      "2009-10": 63.3
+     },
+     "no_paid_leave": {
+      "2023-24": 47.3,
+      "2021-22": 49.2,
+      "2022-23": 46.8,
+      "2009-10": 47.4,
+      "2004-05": 46.2,
+      "2011-12": 50.0,
+      "2017-18": 54.2
+     },
+     "no_social_security": {
+      "2022-23": 53.9,
+      "2023-24": 53.4,
+      "2021-22": 53.0,
+      "2011-12": 55.4,
+      "2017-18": 49.6,
+      "2004-05": 54.5,
+      "2009-10": 54.2
+     }
+    },
+    "measures_improved_against_2011_12": 3,
+    "population_covered": "regular wage/salaried employees in non-agriculture",
+    "salaried_share_of_all_workers_pct": 21.7,
+    "instrument_break": "NSS-EUS rounds to 2011-12; PLFS from 2017-18"
+   },
+   "sensitivity": {
+    "registered_verdict": "Supported",
+    "alternatives": [
+     {
+      "id": "within_plfs_only",
+      "label": "Compare within PLFS only, 2017-18 to 2023-24, avoiding the survey break",
+      "statistic": "2 of 3 measures improved",
+      "verdict": "Partially supported",
+      "verdict_changes": true
+     },
+     {
+      "id": "earliest_round_as_reference",
+      "label": "Use 2004-05 as the reference round instead of 2011-12",
+      "statistic": "2 of 3 measures improved",
+      "verdict": "Partially supported",
+      "verdict_changes": true
+     }
+    ],
+    "robust": false,
+    "empty_reason": null
+   },
+   "counter_metric": {
+    "label": "Share of all workers this question describes",
+    "first": null,
+    "latest": 21.7,
+    "note": "These three questions are put only to regular salaried employees outside agriculture. They are 21.7% of workers, and the survey asks the self-employed and casual labourers nothing equivalent — so no figure here describes the other 78%."
+   },
+   "narrative": "Among regular wage or salaried employees in non-agriculture, 3 of the 3 published job-security measures improved against 2011-12: the share with no written contract fell from 64.7% to 58.0%, with no paid leave from 50.0% to 47.3%, and with no social-security benefit from 55.4% to 53.4%. The registered rule returns supported. Two boundaries bound how far it reaches: it describes only the 21.7% of workers who are salaried employees outside agriculture, and more than half of even that group still has no written contract. Confidence is capped at Low because the comparison crosses the 2017-18 survey redesign.",
+   "series_ids": [
+    "mospi.plfs_job_quality"
+   ],
+   "computed": true,
+   "pending_inputs": []
+  },
+  {
+   "id": "S1",
+   "pillar": "schemes",
+   "question": "Has MGNREGA employment provided tracked demand, and funding tracked employment?",
+   "verdict": "Data insufficient",
+   "confidence": null,
+   "headline": {
+    "label": "Highest registered demand-to-offer gap, FY2015–FY2025",
+    "value": "0.8%",
+    "unit": "households demanding work"
+   },
+   "statistics": {
+    "scored_window": [
+     2015,
+     2025
+    ],
+    "unmet_demand_pct_by_fy": {
+     "2015": 0.19,
+     "2016": 0.27,
+     "2017": 0.29,
+     "2018": 0.24,
+     "2019": 0.76,
+     "2020": 0.32,
+     "2021": 0.11,
+     "2022": 0.45,
+     "2023": 0.16,
+     "2024": 0.15,
+     "2025": 0.16
+    },
+    "part_a_pass_all_years_le_10pct": true,
+    "pending_liability_observations": [
+     {
+      "fy": 2025,
+      "as_of": "2025-12-05",
+      "pending_total_crore": 9203.44,
+      "pending_pct_available": 9.56,
+      "year_end_comparable": false
+     }
+    ],
+    "part_b_pass_latest_3yr_le_first_3yr": null,
+    "latest_100_day_completion_share_pct": 7.04,
+    "latest_women_persondays_pct": 58.08,
+    "latest_timely_payment_generation_pct": 97.04,
+    "successor_regime": {
+     "name": "VB-G RAM G Act, 2025",
+     "effective": "2026-07-01",
+     "guaranteed_days": 125
+    }
+   },
+   "counter_metric": {
+    "label": "Employed households completing 100 days in FY2025",
+    "latest": 7.0,
+    "note": "Context only under the registered rubric; it does not change the verdict."
+   },
+   "narrative": "NREGASoft and Parliament records show a maximum registered demand-to-offer gap of 0.8% over FY2015–FY2025, so the rubric's first test (no year above 10%) passes. This measures recorded demand and offers, not the larger gap between offers and households that ultimately worked. ABPS transition and job-card deletion may suppress registered demand. The funding test cannot be scored: the official liability record located is a dated snapshot mixing FY2025-26 pending material with FY2024-25 actuals, rather than a continuous year-end FY2015–FY2025 series. In FY2025, 7.0% of working households completed 100 days and women generated 58.1% of person-days. The successor VB-G RAM G Act took effect on 1 July 2026 and is not merged into this score. Read the window's start with care: FY2015 is the lowest year of FY2015–FY2025 on all three implementation measures — households worked (4.14 crore), average days per household (40.2) and payments generated within 15 days (26.9%) — so gains measured from the window's start are measured from its trough. Whether the preceding year was higher is not scored here: the MIS chart history carries pre-FY2015 values under shifted year labels, and no corroborating official source was acquired (acquisition gap nrega_fy2014_baseline).",
+   "series_ids": [
+    "nrega.demand",
+    "nrega.implementation",
+    "nrega.finance",
+    "nrega.payment_timeliness",
+    "nrega.pending_liabilities"
+   ],
+   "computed": false,
+   "pending_inputs": [
+    "continuous_year_end_pending_liabilities"
+   ]
+  },
+  {
+   "id": "S2",
+   "pillar": "schemes",
+   "question": "Does PM-KISAN reach its intended base with low leakage?",
+   "verdict": "Data insufficient",
+   "confidence": null,
+   "headline": {
+    "label": "19th-installment beneficiaries vs SAS 2019 agricultural households",
+    "value": "9.88 vs 9.31 crore",
+    "unit": "national households/beneficiaries"
+   },
+   "statistics": {
+    "national_gap_pct": 6.18,
+    "state_saturation_cv": 0.37,
+    "matched_states": 28,
+    "comparison_is_descriptive_only": true,
+    "state_saturation": {
+     "AP": 1.307,
+     "AR": 0.623,
+     "AS": 0.673,
+     "BR": 1.082,
+     "CG": 0.869,
+     "GJ": 1.272,
+     "HR": 0.859,
+     "HP": 0.808,
+     "JK_2014": 0.701,
+     "JH": 0.707,
+     "KA": 1.034,
+     "KL": 1.962,
+     "MP": 1.146,
+     "MH": 1.27,
+     "MN": 0.356,
+     "ML": 0.5,
+     "MZ": 1.617,
+     "NL": 0.969,
+     "OD": 0.725,
+     "PB": 0.698,
+     "RJ": 1.038,
+     "SK": 0.468,
+     "TN": 0.871,
+     "TS": 1.17,
+     "TR": 0.818,
+     "UP": 1.326,
+     "UK": 0.833,
+     "WB": 0.681
+    }
+   },
+   "counter_metric": {
+    "label": "State saturation dispersion",
+    "latest": 0.37,
+    "note": "Descriptive only: SAS agricultural households are not PM-KISAN-eligible families."
+   },
+   "narrative": "The 19th PM-KISAN installment reached 9.88 crore beneficiaries, 6.2% above the SAS 2019 estimate of 9.31 crore agricultural households; the state-level ratio has a coefficient of variation of 0.37. Those are descriptive comparisons, not reach or leakage estimates. PM-KISAN eligibility is defined around cultivable-landholding farmer families and categorical exclusions, while SAS agricultural households are a broader survey population. Amendment 19 therefore changes the finding to Data insufficient. The 19th-installment table is also a dated state snapshot rather than the latest national installment. A current, state-level count of eligible families after exclusions is required before reach or leakage can be scored.",
+   "series_ids": [
+    "pmkisan.beneficiaries",
+    "mospi.sas_agricultural_households"
+   ],
+   "computed": false,
+   "pending_inputs": [
+    "pmkisan_eligible_families_by_state"
+   ]
+  },
+  {
+   "id": "S3",
+   "pillar": "schemes",
+   "question": "Does PM-JAY coverage translate into utilization across states?",
+   "verdict": "Data insufficient",
+   "confidence": null,
+   "headline": {
+    "label": "States in official cards/admissions table",
+    "value": "32",
+    "unit": "implementing states/UTs"
+   },
+   "statistics": {
+    "raw_cards_admissions_spearman": 0.815,
+    "raw_top5_admission_share_pct": 47.0,
+    "raw_context_not_scored": true,
+    "vay_vandana": {
+     "cards": 11400000,
+     "admissions": 1248000,
+     "as_of": "2026-02-28"
+    }
+   },
+   "counter_metric": {
+    "label": "Raw top-five admissions share",
+    "latest": 47.0,
+    "note": "Context only because the official state table combines eligibility pools."
+   },
+   "narrative": "The 31 December 2025 Parliament table covers 32 implementing states and shows a raw cards-to-admissions rank correlation of 0.81; the top five states account for 47.0% of admissions. Neither is scored. The state table combines the SECC-based pool, state-funded expansions and the universal 70+ tier, while Amendment 5 requires SECC-only eligible-capita denominators. Vay Vandana is kept separately at 1.14 crore cards and 12.48 lakh admissions as of 28 February 2026. A tier-disaggregated state table and eligible denominators are required before S3 can be scored.",
+   "series_ids": [
+    "pmjay.cards_admissions",
+    "pmjay.vay_vandana"
+   ],
+   "computed": false,
+   "pending_inputs": [
+    "secc_only_state_cards_admissions",
+    "state_eligible_capita"
+   ]
+  },
+  {
+   "id": "D1",
+   "pillar": "social",
+   "question": "Are access gains (electricity, LPG, tap water, sanitation) confirmed by usage data, not just connection counts?",
+   "verdict": "Data insufficient",
+   "confidence": null,
+   "headline": {
+    "label": "Definitionally comparable service gaps available",
+    "value": "0 of 4",
+    "unit": "administrative claim − survey use"
+   },
+   "statistics": {
+    "required_services": 4,
+    "comparable_services": 0,
+    "median_gap_available_services_pp": null,
+    "services": {
+     "electricity": {
+      "admin_claim_pct": 100.0,
+      "survey_round": 6,
+      "survey_value_pct": 98.3,
+      "gap_pp": null,
+      "definitionally_comparable": false,
+      "caveat": "Saubhagya counts connections to willing households; NFHS is a later household access measure. The denominators and dates are not equivalent."
+     },
+     "lpg": {
+      "admin_claim_pct": 107.2,
+      "survey_round": 5,
+      "survey_value_pct": 58.62,
+      "gap_pp": null,
+      "definitionally_comparable": false,
+      "caveat": "Connection-density coverage can exceed 100%; NFHS measures primary cooking fuel. NFHS-6 does not publish this indicator."
+     },
+     "tap_water": {
+      "admin_claim_pct": 77.98,
+      "survey_round": 6,
+      "survey_value_pct": 95.4,
+      "gap_pp": null,
+      "definitionally_comparable": false,
+      "caveat": "FHTC is not comparable to NFHS's broader improved-source definition; gap intentionally not computed."
+     },
+     "sanitation": {
+      "admin_claim_pct": 100.0,
+      "survey_round": 5,
+      "survey_value_pct": 64.9,
+      "gap_pp": null,
+      "definitionally_comparable": false,
+      "caveat": "Administrative rural toilet coverage is not equivalent to household-reported improved-facility use; NFHS-6 omits sanitation."
+     }
+    }
+   },
+   "counter_metric": null,
+   "narrative": "The four administrative claims and their closest household-survey measures are shown side by side, but none is a like-for-like percentage-point gap. Saubhagya counts connections to willing households; PMUY is connection density while NFHS asks about primary cooking fuel; JJM counts functional household tap connections while NFHS uses the broader improved-source definition; and SBM toilet coverage is not the same as survey-reported improved-facility use. Amendment 19 corrects the earlier comparability flags. The four-service median is not computed and the question remains Data insufficient.",
+   "series_ids": [
+    "nfhs.household_access",
+    "saubhagya.household_electrification",
+    "pmuy.lpg_coverage",
+    "jjm.tap_water_coverage",
+    "sbm.sanitation_coverage"
+   ],
+   "computed": false,
+   "pending_inputs": [
+    "nfhs_piped_tap_water_indicator"
+   ]
+  },
+  {
+   "id": "D2",
+   "pillar": "social",
+   "question": "Did nutrition indicators improve at a pace consistent with the prior trend?",
+   "verdict": "Data insufficient",
+   "confidence": null,
+   "headline": {
+    "label": "NFHS-6 nutrition indicators available for the 5-measure rubric",
+    "value": "3 of 5",
+    "unit": "national indicators"
+   },
+   "statistics": {
+    "available_nfhs6_indicators": 3,
+    "improved_available_indicators": 3,
+    "kept_pace_available_indicators": 1,
+    "metrics": {
+     "stunting": {
+      "values_pct": {
+       "3": 48.0,
+       "4": 38.4,
+       "5": 35.47,
+       "6": 29.3
+      },
+      "nfhs4_to_5_annual_improvement_pp": 0.732,
+      "nfhs5_to_6_annual_improvement_pp": 1.542,
+      "improved_nfhs5_to_6": true,
+      "kept_or_exceeded_prior_pace": true
+     },
+     "wasting": {
+      "values_pct": {
+       "3": 19.8,
+       "4": 21.0,
+       "5": 19.26,
+       "6": 19.0
+      },
+      "nfhs4_to_5_annual_improvement_pp": 0.435,
+      "nfhs5_to_6_annual_improvement_pp": 0.065,
+      "improved_nfhs5_to_6": true,
+      "kept_or_exceeded_prior_pace": false
+     },
+     "underweight": {
+      "values_pct": {
+       "3": 42.5,
+       "4": 35.7,
+       "5": 32.11,
+       "6": 31.8
+      },
+      "nfhs4_to_5_annual_improvement_pp": 0.898,
+      "nfhs5_to_6_annual_improvement_pp": 0.077,
+      "improved_nfhs5_to_6": true,
+      "kept_or_exceeded_prior_pace": false
+     },
+     "child_anaemia": {
+      "values_pct": {
+       "3": 69.4,
+       "4": 58.4,
+       "5": 67.12
+      },
+      "nfhs4_to_5_annual_improvement_pp": -2.18,
+      "nfhs5_to_6_annual_improvement_pp": null,
+      "improved_nfhs5_to_6": null,
+      "kept_or_exceeded_prior_pace": null
+     },
+     "women_anaemia": {
+      "values_pct": {
+       "3": 55.3,
+       "4": 53.0,
+       "5": 57.03
+      },
+      "nfhs4_to_5_annual_improvement_pp": -1.008,
+      "nfhs5_to_6_annual_improvement_pp": null,
+      "improved_nfhs5_to_6": null,
+      "kept_or_exceeded_prior_pace": null
+     }
+    },
+    "manipur_excluded_nfhs6": true
+   },
+   "counter_metric": null,
+   "narrative": "All 3 nutrition indicators published in the NFHS-6 fact sheets improved nationally from NFHS-5: stunting, wasting and underweight. But they did not improve alike, and the registered rule is about pace: stunting (1.54 against 0.73 percentage points a year) improved faster than between NFHS-4 and NFHS-5; wasting (0.07 against 0.43 percentage points a year) and underweight (0.08 against 0.90 percentage points a year) improved more slowly. 1 of the three therefore matched or exceeded its NFHS-4→5 annual pace. The registered D2 rule also requires anaemia among children 6–59 months and women 15–49. Neither appears in the NFHS-6 fact sheets, so a five-indicator verdict cannot be derived in either direction. The available trends are displayed without substituting another measure; Manipur is absent from all NFHS-6 state comparisons.",
+   "series_ids": [
+    "nfhs.nutrition"
+   ],
+   "computed": false,
+   "pending_inputs": [
+    "nfhs6_child_anaemia",
+    "nfhs6_women_anaemia"
+   ]
+  },
+  {
+   "id": "D3a",
+   "pillar": "social",
+   "question": "Are children reaching and staying in school?",
+   "verdict": "Data insufficient",
+   "confidence": null,
+   "headline": {
+    "label": "Higher-secondary GER, 2023-24",
+    "value": "57.9%",
+    "unit": "eligible-age children"
+   },
+   "statistics": {
+    "higher_secondary_ger_2023_24": 57.9,
+    "baseline_available": false
+   },
+   "counter_metric": null,
+   "narrative": "UDISE+ reports a higher-secondary gross enrolment ratio of 57.9% in 2023-24. Gross enrolment counts students regardless of age against the official-age population, so it cannot be inverted into the share of higher-secondary-age children who are not enrolled. The registered test is direction from a comparable FY2015 baseline, and that baseline was not acquired (acquisition gap udise_baseline), so the level is reported without a direction and the question stays Data insufficient.",
+   "series_ids": [
+    "udise.school_education"
+   ],
+   "computed": false,
+   "pending_inputs": [
+    "udise_fy2015_comparable_baseline"
+   ]
+  },
+  {
+   "id": "D3b",
+   "pillar": "social",
+   "question": "Do schools have the facilities to teach in?",
+   "verdict": "Data insufficient",
+   "confidence": null,
+   "headline": {
+    "label": "Schools with internet access, 2025-26",
+    "value": "67.4%",
+    "unit": "schools"
+   },
+   "statistics": {
+    "period": "2025-26",
+    "facilities": {
+     "schools_electricity": 95.0,
+     "schools_girls_toilet": 98.5,
+     "schools_internet": 67.4
+    },
+    "baseline_available": false,
+    "scored_as": "one composite of three indicators"
+   },
+   "counter_metric": null,
+   "narrative": "UDISE+ reports electricity in 95.0% of schools, a girls' toilet in 98.5% and internet access in 67.4% in 2025-26 — near-universal on the first two, but about two-thirds on connectivity. The registered test is the direction of the three-indicator composite from a comparable FY2015 baseline, which was not acquired (acquisition gap udise_baseline), so these are levels without a direction and the question stays Data insufficient.",
+   "series_ids": [
+    "udise.national_trends"
+   ],
+   "computed": false,
+   "pending_inputs": [
+    "udise_fy2015_comparable_baseline"
+   ]
+  },
+  {
+   "id": "D3c",
+   "pillar": "social",
+   "question": "Are rural learning outcomes improving?",
+   "verdict": "Supported",
+   "confidence": "Medium",
+   "headline": {
+    "label": "ASER Std-V outcomes at/above 2014",
+    "value": "2 of 2",
+    "unit": "rural learning measures"
+   },
+   "statistics": {
+    "aser": {
+     "std5_read_std2": {
+      "baseline_period": "2014",
+      "first": 48.0,
+      "latest_period": "2024",
+      "latest": 48.8,
+      "change_pp": 0.8,
+      "trough_period": "2022",
+      "trough": 42.8,
+      "nondeclining": true
+     },
+     "std5_division": {
+      "baseline_period": "2014",
+      "first": 26.1,
+      "latest_period": "2024",
+      "latest": 30.7,
+      "change_pp": 4.6,
+      "trough_period": "2022",
+      "trough": 25.6,
+      "nondeclining": true
+     }
+    },
+    "nondeclining_components": 2
+   },
+   "sensitivity": {
+    "registered_verdict": "Supported",
+    "alternatives": [],
+    "robust": true,
+    "empty_reason": "The rule tests non-decline between the ASER 2014 baseline and the latest round. Choosing any other round would be selecting a comparison point against the data rather than varying a registered treatment; the 2022 trough is already the published counter-metric."
+   },
+   "counter_metric": {
+    "label": "Std-V reading change, 2014–2024",
+    "latest": 0.8,
+    "note": "Percentage points. The rule asks only for non-declining, so it returns Supported on this margin; reading also fell to 42.8% in 2022 before recovering."
+   },
+   "narrative": "ASER's all-rural Std-V reading measure is 48.8% in 2024 against 48.0% in 2014, and division is 30.7% against 26.1%. Both are non-declining, which is what the registered rule tests, so the verdict is Supported. Read it narrowly: reading gained 0.8 percentage points across a decade and fell to 42.8% in 2022 before recovering, so this is a finding about the absence of decline, not about substantial improvement. Roughly half of rural Std-V children still cannot read a Std-II text. ASER covers rural children only, and NAS rounds are not comparable across years, so neither is substituted for the other.",
+   "series_ids": [
+    "aser.rural_learning"
+   ],
+   "computed": true,
+   "pending_inputs": []
+  },
+  {
+   "id": "D4",
+   "pillar": "social",
+   "question": "Are mortality and primary-health outcomes improving?",
+   "verdict": "Supported",
+   "confidence": "High",
+   "headline": {
+    "label": "Health components improved since the FY2014-era baseline",
+    "value": "5 of 5",
+    "unit": "registered components"
+   },
+   "statistics": {
+    "components": {
+     "srs_infant_mortality": {
+      "baseline": {
+       "period": "2014",
+       "value": 39.0
+      },
+      "latest": {
+       "period": "2024",
+       "value": 24.0
+      },
+      "improved": true,
+      "unit": "per 1,000 live births"
+     },
+     "srs_maternal_mortality": {
+      "baseline": {
+       "period": "2014-16",
+       "value": 130.0
+      },
+      "latest": {
+       "period": "2022-24",
+       "value": 87.0
+      },
+      "improved": true,
+      "unit": "per 100,000 live births"
+     },
+     "srs_life_expectancy": {
+      "baseline": {
+       "period": "2010-14",
+       "value": 67.9
+      },
+      "latest": {
+       "period": "2020-24",
+       "value": 70.6
+      },
+      "improved": true,
+      "unit": "years"
+     },
+     "nfhs_institutional_births": {
+      "baseline": {
+       "period": "NFHS-4 (2015-16)",
+       "value": 78.9
+      },
+      "latest": {
+       "period": "NFHS-6",
+       "value": 90.6
+      },
+      "improved": true,
+      "unit": "% births"
+     },
+     "nfhs_full_vaccination": {
+      "baseline": {
+       "period": "NFHS-4 (2015-16)",
+       "value": 62.0
+      },
+      "latest": {
+       "period": "NFHS-6",
+       "value": 82.6
+      },
+      "improved": true,
+      "unit": "% children 12-23 months"
+     }
+    },
+    "imr_decline_per_year_2005_2014": 2.11,
+    "imr_decline_per_year_2014_latest": 1.5,
+    "context_not_scored": {
+     "srs_total_fertility_rate": {
+      "2014": 2.3,
+      "2024": 1.9
+     },
+     "srs_under_five_mortality": {
+      "2014": 45.0,
+      "2024": 28.0
+     },
+     "srs_neonatal_mortality": {
+      "2014": 26.0,
+      "2024": 18.0
+     },
+     "nfhs_under_five_mortality": {
+      "4": 50.0,
+      "5": 41.86
+     }
+    }
+   },
+   "sensitivity": {
+    "registered_verdict": "Supported",
+    "alternatives": [],
+    "robust": true,
+    "empty_reason": "Excluding the two provisional NFHS-6 components is a genuine question, but the threshold is defined over exactly five registered components. Dropping them leaves three and no registered threshold for a three-component set, and inventing one is prohibited. The set is empty because the rule cannot express the alternative, not because none exists."
+   },
+   "counter_metric": {
+    "label": "IMR decline per year, 2014→2024 vs 2005→2014",
+    "latest": 1.5,
+    "note": "Slower than the 2.11-point annual decline of 2005–2014: improvement continued but did not accelerate."
+   },
+   "narrative": "5 of the five registered components improved against their FY2014-era baselines. SRS infant mortality moved from 39 to 24 per 1,000 live births (2024), maternal mortality from 130 (2014-16) to 87 per 100,000 (2022-24), and life expectancy rose from 67.9 (2010-14) to 70.6 years (2020-24). On the survey side, institutional births rose from 78.9% to 90.6% and full child vaccination from 62.0% to 82.6% (NFHS-4→6; NFHS-6 provisional). The registered counter-metric cuts the other way: IMR fell 1.50 points a year after 2014 against 2.11 before it, so the improvement is continuing, not accelerating. Confidence is High because the SRS and NFHS are independent measurement systems and both contribute scored components; SRS windows overlapping 2020-21 include COVID mortality and are shown with their native period labels.",
+   "series_ids": [
+    "rbi_states.srs_vitals",
+    "orgi.srs_primary_vitals",
+    "orgi.srs_life_expectancy",
+    "nfhs.health_outcomes",
+    "mohfw.immunization"
+   ],
+   "computed": true,
+   "pending_inputs": []
+  },
+  {
+   "id": "D5",
+   "pillar": "social",
+   "question": "Are men's and women's life expectancy improving together?",
+   "verdict": "Partially supported",
+   "confidence": "Medium",
+   "headline": {
+    "label": "Life-expectancy gain per year, 2014→2024 vs 2004→2014",
+    "value": "male 0.23 vs 0.36; female 0.32 vs 0.44",
+    "unit": "years of life expectancy per year"
+   },
+   "statistics": {
+    "components": {
+     "male": {
+      "earlier_gain_per_year": 0.36,
+      "later_gain_per_year": 0.23,
+      "later_years": 2.3,
+      "earlier_years": 3.6,
+      "kept_or_exceeded_prior_pace": false,
+      "rose": true
+     },
+     "female": {
+      "earlier_gain_per_year": 0.44,
+      "later_gain_per_year": 0.32,
+      "later_years": 3.2,
+      "earlier_years": 4.4,
+      "kept_or_exceeded_prior_pace": false,
+      "rose": true
+     },
+     "gap": {
+      "earlier_widening_per_year": 0.08,
+      "later_widening_per_year": 0.09,
+      "gap_years_at_boundary": 3.2,
+      "gap_years_latest": 4.1,
+      "no_worse_than_before": false
+     }
+    },
+    "gap_years_by_window": {
+     "1997": 1.4,
+     "1998": 1.3,
+     "1999": 1.5,
+     "2000": 1.5,
+     "2001": 1.9,
+     "2002": 2.1,
+     "2003": 2.3,
+     "2004": 2.4,
+     "2005": 2.5,
+     "2006": 2.6,
+     "2007": 2.8,
+     "2008": 2.9,
+     "2009": 2.9,
+     "2010": 3.1,
+     "2011": 3.3,
+     "2012": 3.4,
+     "2013": 3.5,
+     "2014": 3.2,
+     "2015": 3.1,
+     "2016": 2.8,
+     "2017": 2.6,
+     "2018": 2.5,
+     "2019": 2.7,
+     "2020": 2.8,
+     "2021": 3.4,
+     "2022": 3.7,
+     "2023": 4.0,
+     "2024": 4.1
+    },
+    "narrowest_gap_year": 1998,
+    "narrowest_gap_years": 1.3,
+    "narrowest_gap_year_after_boundary": 2018,
+    "narrowest_gap_years_after_boundary": 2.5
+   },
+   "sensitivity": {
+    "registered_verdict": "Partially supported",
+    "alternatives": [
+     {
+      "id": "exclude_covid_windows",
+      "label": "End the later period at the 2019 window, the last with no COVID year",
+      "statistic": "male +0.400/yr, female +0.300/yr, gap -0.100/yr",
+      "verdict": "Partially supported",
+      "verdict_changes": false
+     },
+     {
+      "id": "equal_length_periods",
+      "label": "Make both periods nine years, starting the earlier one at the 2005 window",
+      "statistic": "earlier male +0.367/yr, female +0.444/yr",
+      "verdict": "Partially supported",
+      "verdict_changes": false
+     }
+    ],
+    "robust": true,
+    "empty_reason": null
+   },
+   "counter_metric": {
+    "label": "Female−male life-expectancy gap, 2024 window",
+    "latest": 4.1,
+    "note": "Years. Against 3.2 in the 2010-14 window and a published minimum of 1.3 in 1998. The widest gap in the published series, so the rate test must not be read as meaning the gap is narrow."
+   },
+   "narrative": "Life expectancy rose for both sexes after 2014, but more slowly than in the decade before it. Men gained 2.3 years against 3.6 before (0.230 a year against 0.360), and women 3.2 against 4.4 (0.320 against 0.440). The female−male gap widened 0.090 years a year against 0.080 before, reaching 4.1 years — the widest in the published series. Read the path, not just the endpoints: after 2014 the gap first narrowed to 2.5 years in the 2018 window and only then widened, so this is a reversal of an improving trend rather than a steady divergence. Ending the later period before the pandemic turns two of the three components the other way without changing the verdict. Confidence is capped at Medium: SRS is a single measurement system with no independent second estimate, and its five-year windows spread any shock across five published observations. The comparison describes what changed; the gap between the sexes has large non-governmental determinants and no cause is asserted.",
+   "series_ids": [
+    "rbi_states.srs_vitals",
+    "orgi.srs_life_expectancy"
+   ],
+   "computed": true,
+   "pending_inputs": []
+  },
+  {
+   "id": "D6",
+   "pillar": "social",
+   "question": "Is India putting more public money into health, and is it closing the gap with its peers?",
+   "verdict": "Partially supported",
+   "confidence": "Medium",
+   "headline": {
+    "label": "Government health spending, change 2014→2023 vs 2004→2014",
+    "value": "+0.45 vs +0.13 points of GDP (peer median +0.53)",
+    "unit": "% of GDP"
+   },
+   "statistics": {
+    "components": {
+     "india_later_change": 0.447,
+     "india_earlier_change": 0.132,
+     "india_later_per_year": 0.0496,
+     "india_earlier_per_year": 0.0132,
+     "peer_shifts": {
+      "CHN": 0.649,
+      "IDN": 0.456,
+      "VNM": -0.055,
+      "BGD": -0.108,
+      "BRA": 0.595,
+      "ZAF": 1.116
+     },
+     "peer_median_change": 0.526,
+     "faster_than_own_past": true,
+     "met_peer_median": false,
+     "verdict": "Partially supported"
+    },
+    "latest_year": 2023,
+    "india_level_pct_gdp": 1.303,
+    "peer_levels_pct_gdp": {
+     "CHN": 3.394,
+     "IDN": 1.449,
+     "VNM": 2.021,
+     "BGD": 0.314,
+     "BRA": 4.294,
+     "ZAF": 5.49
+    },
+    "peer_median_level_pct_gdp": 2.708,
+    "lower_middle_income_level_pct_gdp": 1.337,
+    "india_rank_of_seven_lowest_first": 2
+   },
+   "sensitivity": {
+    "registered_verdict": "Partially supported",
+    "alternatives": [
+     {
+      "id": "three_year_average_endpoints",
+      "label": "Use 2012-2014 and 2021-2023 three-year means for India and every peer",
+      "statistic": "India +0.458 vs peer median +0.665 points of GDP",
+      "verdict": "Partially supported",
+      "verdict_changes": false
+     },
+     {
+      "id": "equal_length_periods",
+      "label": "Make both periods 9 years by starting the earlier one at 2005",
+      "statistic": "India's earlier pace becomes +0.0090 points of GDP a year",
+      "verdict": "Partially supported",
+      "verdict_changes": false
+     }
+    ],
+    "robust": true,
+    "empty_reason": null
+   },
+   "counter_metric": {
+    "label": "India's government health spending, 2023",
+    "latest": 1.3,
+    "note": "% of GDP — the second-lowest of the seven countries compared, against a fixed-peer median of 2.71% and a lower-middle-income average of 1.34%, which India sits below. The rise is real; the level is not high."
+   },
+   "narrative": "India's government health spending rose from 0.86% of GDP in 2014 to 1.30% in 2023, a gain of +0.45 points against +0.13 over the preceding decade — so it is rising markedly faster than it did before 2014, and the first registered component passes. The second does not: the six fixed peers moved by a median of +0.53 points over the same years, so India increased spending faster than its own past but not faster than the typical peer. The registered counter-metric is the level, and it is the harder fact: at 1.30% of GDP India is the second-lowest of the seven, against a peer median of 2.71%. Confidence is capped at Medium — one source class, and this measures money committed, not care delivered or health produced. A share of GDP also moves with the denominator: India's grew quickly, so a flat share would already imply rising real spending, while the 2020-21 step up partly reflects GDP contracting, for every country here alike.",
+   "series_ids": [
+    "wdi.SH.XPD.GHED.GD.ZS"
+   ],
+   "computed": true,
+   "pending_inputs": []
+  },
+  {
+   "id": "D7",
+   "pillar": "social",
+   "question": "Has household health-insurance coverage widened, and did it reach rural households?",
+   "verdict": "Supported",
+   "confidence": "Medium",
+   "headline": {
+    "label": "Households with any member covered by a health insurance or financing scheme, NFHS-4 → NFHS-6",
+    "value": "28.7% → 60.2%",
+    "unit": "% of households"
+   },
+   "statistics": {
+    "national_pct": {
+     "nfhs4": 28.7,
+     "nfhs5": 40.99,
+     "nfhs6": 60.2,
+     "gain_pp": 31.5
+    },
+    "rural_pct": {
+     "nfhs4": 29.0,
+     "nfhs5": 42.44,
+     "nfhs6": 62.0,
+     "gain_pp": 33.0,
+     "ratio": 2.138
+    },
+    "urban_pct": {
+     "nfhs4": 28.2,
+     "nfhs5": 38.08,
+     "nfhs6": 56.4,
+     "gain_pp": 28.2,
+     "ratio": 2.0
+    },
+    "rural_gain_at_least_urban": true,
+    "nfhs5_source_divergence_pp": {
+     "national": 0.01,
+     "largest_state_gap": 10.01,
+     "largest_state": "Andhra Pradesh",
+     "states_compared": 36
+    },
+    "state_comparison_published": false
+   },
+   "sensitivity": {
+    "registered_verdict": "Supported",
+    "alternatives": [
+     {
+      "id": "relative_rather_than_percentage_point_gain",
+      "label": "Score the rural-reach component as a ratio rather than a difference",
+      "statistic": "rural ×2.14 against urban ×2.00",
+      "verdict": "Supported",
+      "verdict_changes": false
+     }
+    ],
+    "robust": true,
+    "empty_reason": null
+   },
+   "counter_metric": {
+    "label": "Out-of-pocket share of total health expenditure, 2022-23",
+    "latest": 43.4,
+    "note": "% of total health spending, against 64.2% in 2013-14 (National Health Accounts). Across the decade the fall is large, but the latest movement is the other way — up from 39.4% in 2021-22. The level is the constraint either way: households still finance more than two-fifths of all health spending directly, so wider insurance cover is not the same as financial protection. A different source over different years, shown beside this finding and never subtracted from it."
+   },
+   "narrative": "The share of households reporting that any usual member is covered by a health insurance or financing scheme rose from 28.7% at NFHS-4 (2015-16) to 60.2% at NFHS-6 (2023-24), a gain of 31.5 points, and the rise was not carried by towns: rural coverage went from 29.0% to 62.0% (+33.0 points) against urban 28.2% to 56.4% (+28.2). Both registered components pass. Read it narrowly. This is self-reported coverage by any scheme, public or private — not use, not adequacy and not financial protection, and the registered counter-metric is the reason: out-of-pocket spending was still 43.4% of total health expenditure in 2022-23, up from 39.4% the year before, even as the decade-long fall from 64.2% stands. 'Any usual member covered' is measured per household, so it is an upper bound on the share of individuals covered, and the question does not speak to PM-JAY's eligibility-matched reach, which S1 to S3 handle. The result is national by registered restriction: the two official sources for NFHS-5 differ by up to 10.0 points at state level while agreeing to 0.01 nationally, so no state comparison is published here. NFHS-6 excludes Manipur.",
+   "series_ids": [
+    "nfhs.key_indicators",
+    "mohfw.health_accounts"
+   ],
+   "computed": true,
+   "pending_inputs": []
+  },
+  {
+   "id": "D8",
+   "pillar": "social",
+   "question": "Did household reliance on government health facilities increase?",
+   "verdict": "Supported",
+   "confidence": "Medium",
+   "headline": {
+    "label": "Households not generally using a government health facility, NFHS-3 → NFHS-5",
+    "value": "65.6% → 49.9%",
+    "unit": "% of households; lower indicates greater reliance"
+   },
+   "statistics": {
+    "non_use_pct": {
+     "nfhs3": 65.6,
+     "nfhs4": 55.1,
+     "nfhs5": 49.9,
+     "change_pp": -15.7
+    },
+    "reported_reasons_among_non_users_pct": {
+     "no_nearby_facility": {
+      "label": "No nearby facility",
+      "nfhs3": 46.8,
+      "nfhs4": 44.6,
+      "nfhs5": 40.2
+     },
+     "facility_timing_not_convenient": {
+      "label": "Facility timing not convenient",
+      "nfhs3": 13.1,
+      "nfhs4": 26.4,
+      "nfhs5": 25.3
+     },
+     "health_personnel_often_absent": {
+      "label": "Health personnel often absent",
+      "nfhs3": 9.2,
+      "nfhs4": 14.8,
+      "nfhs5": 15.0
+     },
+     "waiting_time_too_long": {
+      "label": "Waiting time too long",
+      "nfhs3": 24.8,
+      "nfhs4": 40.9,
+      "nfhs5": 45.7
+     },
+     "poor_quality_of_care": {
+      "label": "Poor quality of care",
+      "nfhs3": 57.7,
+      "nfhs4": 48.0,
+      "nfhs5": 47.6
+     }
+    },
+    "reason_denominator": "households_not_generally_using_government_facility",
+    "reasons_are_multiple_response": true,
+    "latest_available_round": "NFHS-5 (2019-21)",
+    "state_comparison_published": false
+   },
+   "sensitivity": {
+    "registered_verdict": "Supported",
+    "alternatives": [
+     {
+      "id": "two_point_materiality_band",
+      "label": "Use a 2-point rather than 5-point materiality band",
+      "statistic": "non-use changed -15.7 percentage points",
+      "verdict": "Supported",
+      "verdict_changes": false
+     },
+     {
+      "id": "ten_point_materiality_band",
+      "label": "Use a 10-point rather than 5-point materiality band",
+      "statistic": "non-use changed -15.7 percentage points",
+      "verdict": "Supported",
+      "verdict_changes": false
+     },
+     {
+      "id": "nfhs4_available_baseline",
+      "label": "Use NFHS-4 (2015-16) rather than NFHS-3 as the available baseline",
+      "statistic": "non-use changed -5.2 percentage points",
+      "verdict": "Supported",
+      "verdict_changes": false
+     }
+    ],
+    "robust": true,
+    "empty_reason": null
+   },
+   "counter_metric": {
+    "label": "Non-user households reporting that waiting time is too long, NFHS-5",
+    "latest": 45.7,
+    "note": "% among households whose members do not generally use a government facility, against 24.8% in NFHS-3. This is a conditional, multiple-response perception measure, not observed elapsed waiting time and not a share of all households."
+   },
+   "narrative": "Household reliance on government health facilities increased on the survey's own general-use measure: the share not generally using one fell from 65.6% in NFHS-3 (2005-06) to 55.1% in NFHS-4 (2015-16) and 49.9% in NFHS-5 (2019-21), a 15.7-point fall. That clears the registered 5-point materiality band and remains Supported under the 2-point and 10-point bands and an NFHS-4 baseline. The reasons show why this is not a finding that clinical quality improved. Among the shrinking group of non-user households, poor quality was reported by 57.7% then 47.6%, and no nearby facility by 46.8% then 40.2%; but waiting time rose from 24.8% to 45.7%, inconvenient timing from 13.1% to 25.3% and personnel absence from 9.2% to 15.0%. Reasons are conditional and multiple-response, so they neither sum to 100 nor decompose all households. Confidence is Medium: one survey system, self-reported general behaviour and perceptions, a changing non-user denominator, and no published NFHS-6 endpoint. Provider choice also reflects private supply, household resources and expectations; no government or programme is credited with the change.",
+   "series_ids": [
+    "nfhs.government_facility_use"
+   ],
+   "computed": true,
+   "pending_inputs": []
+  },
+  {
+   "id": "G1",
+   "pillar": "governance",
+   "question": "Have institutional-capacity indicators (judicial/police vacancies, CIC pendency) improved?",
+   "verdict": "Supported",
+   "confidence": "Medium",
+   "headline": {
+    "label": "Capacity indicators confirmed improving",
+    "value": "2 of 3",
+    "unit": "registered indicators"
+   },
+   "statistics": {
+    "judge_vacancy_rate_pct": {
+     "2014": 23.2,
+     "2024": 21.0,
+     "improved": true
+    },
+    "cic_pending": {
+     "2015": 37323,
+     "2026": 32611,
+     "improved": true
+    },
+    "police_vacancy_direction": null,
+    "police_gap": "latest comparable civil-police table not acquired"
+   },
+   "sensitivity": {
+    "registered_verdict": "Supported",
+    "alternatives": [],
+    "robust": true,
+    "empty_reason": "The rule scores the two indicators that have a comparable pair. The third, civil police vacancy, is a registered missing input published as such, and a missing input is not an alternative treatment."
+   },
+   "counter_metric": {
+    "label": "Latest comparable police-vacancy direction",
+    "latest": null,
+    "note": "The acquired 2014 total-police table is not compared with a civil-only latest figure."
+   },
+   "narrative": "The combined High Court and district-judiciary vacancy rate fell from 23.2% in 2014 to 21.0% in 2024, while CIC appeals and complaints pending fell from 37,323 to 32,611. Those are two confirmed improvements, which is enough for the registered ≥2-of-3 Supported rule even without assuming the police result. The BPRD host was unreachable and the acquired 2014 MHA table covers total police rather than the rubric's civil-police definition, so it is not joined to a differently defined latest figure. Confidence remains Medium because each component comes from a single administrative source.",
+   "series_ids": [
+    "justice.institutional_capacity"
+   ],
+   "computed": true,
+   "pending_inputs": [
+    "latest_comparable_civil_police_vacancy"
+   ]
+  },
+  {
+   "id": "G2",
+   "pillar": "governance",
+   "question": "Has parliamentary scrutiny been maintained?",
+   "verdict": "Data insufficient",
+   "confidence": null,
+   "headline": {
+    "label": "Bills referred to committees, 17th Lok Sabha",
+    "value": "16%",
+    "unit": "introduced bills"
+   },
+   "statistics": {
+    "committee_referral_pct": {
+     "15": 71.0,
+     "16": 27.0,
+     "17": 16.0
+    },
+    "seventeenth_sitting_days": 274,
+    "eighteenth_term_complete": false,
+    "sitting_days_comparison_complete": false,
+    "ordinance_comparison_complete": false
+   },
+   "counter_metric": null,
+   "narrative": "PRS's term compilation records 274 sittings in the 17th Lok Sabha and committee referrals of 16%, down from 71% in the 15th and 27% in the 16th. The registered verdict, however, compares both the 17th and 18th terms with the 15th/16th averages across sitting days, committee referrals and ordinances per year. The 18th Lok Sabha is still in progress, and complete comparable ordinance and official cross-check tables were not acquired. G2 therefore remains Data insufficient rather than treating a partial term as a full-term observation.",
+   "series_ids": [
+    "prs.parliament_scrutiny"
+   ],
+   "computed": false,
+   "pending_inputs": [
+    "complete_18th_lok_sabha",
+    "ordinances_by_term",
+    "official_term_crosscheck"
+   ]
+  },
+  {
+   "id": "G3",
+   "pillar": "governance",
+   "question": "Has India's WGI trajectory improved relative to its income-peer group across the two decades?",
+   "verdict": "Supported",
+   "confidence": "Medium",
+   "headline": {
+    "label": "WGI dimensions where India's decade-average shift met or exceeded the peer median",
+    "value": "4 of 6",
+    "unit": "CY2005–14 vs CY2015–24"
+   },
+   "statistics": {
+    "periods": {
+     "earlier": [
+      2005,
+      2014
+     ],
+     "later": [
+      2015,
+      2024
+     ]
+    },
+    "indicators": {
+     "GOV_WGI_CC.SC": {
+      "name": "Control of Corruption",
+      "india_earlier_decade_average": 40.28,
+      "india_later_decade_average": 42.37,
+      "india_decade_shift": 2.09,
+      "peer_median_decade_shift": 1.43,
+      "india_ge_peer_median_decade_shift": true,
+      "peer_country_decade_shifts": {
+       "CHN": 10.61,
+       "IDN": 6.31,
+       "VNM": 2.11,
+       "BGD": 0.75,
+       "BRA": -5.95,
+       "ZAF": -4.06
+      },
+      "annual_coverage": {
+       "earlier": {
+        "IND": 10,
+        "CHN": 10,
+        "IDN": 10,
+        "VNM": 10,
+        "BGD": 10,
+        "BRA": 10,
+        "ZAF": 10
+       },
+       "later": {
+        "IND": 10,
+        "CHN": 10,
+        "IDN": 10,
+        "VNM": 10,
+        "BGD": 10,
+        "BRA": 10,
+        "ZAF": 10
+       }
+      },
+      "anchor_2014_2024": {
+       "india_change": 2.35,
+       "india_change_interval_90": [
+        -8.07,
+        12.76
+       ],
+       "peer_median_change": 1.62,
+       "peer_median_change_interval_90": [
+        -9.2,
+        12.44
+       ],
+       "india_ge_peer_median_point_estimate": true,
+       "india_robustly_ge_peer_median": false
+      }
+     },
+     "GOV_WGI_GE.SC": {
+      "name": "Government Effectiveness",
+      "india_earlier_decade_average": 53.19,
+      "india_later_decade_average": 62.07,
+      "india_decade_shift": 8.88,
+      "peer_median_decade_shift": 5.12,
+      "india_ge_peer_median_decade_shift": true,
+      "peer_country_decade_shifts": {
+       "CHN": 13.72,
+       "IDN": 10.71,
+       "VNM": 5.43,
+       "BGD": 4.81,
+       "BRA": -1.82,
+       "ZAF": -5.02
+      },
+      "annual_coverage": {
+       "earlier": {
+        "IND": 10,
+        "CHN": 10,
+        "IDN": 10,
+        "VNM": 10,
+        "BGD": 10,
+        "BRA": 10,
+        "ZAF": 10
+       },
+       "later": {
+        "IND": 10,
+        "CHN": 10,
+        "IDN": 10,
+        "VNM": 10,
+        "BGD": 10,
+        "BRA": 10,
+        "ZAF": 10
+       }
+      },
+      "anchor_2014_2024": {
+       "india_change": 7.28,
+       "india_change_interval_90": [
+        -7.07,
+        21.63
+       ],
+       "peer_median_change": -3.28,
+       "peer_median_change_interval_90": [
+        -18.07,
+        11.51
+       ],
+       "india_ge_peer_median_point_estimate": true,
+       "india_robustly_ge_peer_median": false
+      }
+     },
+     "GOV_WGI_PV.SC": {
+      "name": "Political Stability",
+      "india_earlier_decade_average": 49.56,
+      "india_later_decade_average": 53.47,
+      "india_decade_shift": 3.91,
+      "peer_median_decade_shift": 1.29,
+      "india_ge_peer_median_decade_shift": true,
+      "peer_country_decade_shifts": {
+       "CHN": 4.69,
+       "IDN": 3.3,
+       "VNM": -0.71,
+       "BGD": 5.72,
+       "BRA": -5.97,
+       "ZAF": -6.89
+      },
+      "annual_coverage": {
+       "earlier": {
+        "IND": 10,
+        "CHN": 10,
+        "IDN": 10,
+        "VNM": 10,
+        "BGD": 10,
+        "BRA": 10,
+        "ZAF": 10
+       },
+       "later": {
+        "IND": 10,
+        "CHN": 10,
+        "IDN": 10,
+        "VNM": 10,
+        "BGD": 10,
+        "BRA": 10,
+        "ZAF": 10
+       }
+      },
+      "anchor_2014_2024": {
+       "india_change": 1.88,
+       "india_change_interval_90": [
+        -11.58,
+        15.33
+       ],
+       "peer_median_change": -3.19,
+       "peer_median_change_interval_90": [
+        -16.66,
+        10.28
+       ],
+       "india_ge_peer_median_point_estimate": true,
+       "india_robustly_ge_peer_median": false
+      }
+     },
+     "GOV_WGI_RL.SC": {
+      "name": "Rule of Law",
+      "india_earlier_decade_average": 59.46,
+      "india_later_decade_average": 57.6,
+      "india_decade_shift": -1.86,
+      "peer_median_decade_shift": 1.23,
+      "india_ge_peer_median_decade_shift": false,
+      "peer_country_decade_shifts": {
+       "CHN": 2.8,
+       "IDN": 5.13,
+       "VNM": 3.76,
+       "BGD": -0.34,
+       "BRA": -2.48,
+       "ZAF": -0.95
+      },
+      "annual_coverage": {
+       "earlier": {
+        "IND": 10,
+        "CHN": 10,
+        "IDN": 10,
+        "VNM": 10,
+        "BGD": 10,
+        "BRA": 10,
+        "ZAF": 10
+       },
+       "later": {
+        "IND": 10,
+        "CHN": 10,
+        "IDN": 10,
+        "VNM": 10,
+        "BGD": 10,
+        "BRA": 10,
+        "ZAF": 10
+       }
+      },
+      "anchor_2014_2024": {
+       "india_change": 2.72,
+       "india_change_interval_90": [
+        -5.28,
+        10.73
+       ],
+       "peer_median_change": 0.84,
+       "peer_median_change_interval_90": [
+        -7.33,
+        8.97
+       ],
+       "india_ge_peer_median_point_estimate": true,
+       "india_robustly_ge_peer_median": false
+      }
+     },
+     "GOV_WGI_RQ.SC": {
+      "name": "Regulatory Quality",
+      "india_earlier_decade_average": 49.85,
+      "india_later_decade_average": 52.32,
+      "india_decade_shift": 2.47,
+      "peer_median_decade_shift": 1.28,
+      "india_ge_peer_median_decade_shift": true,
+      "peer_country_decade_shifts": {
+       "CHN": 1.71,
+       "IDN": 5.37,
+       "VNM": 3.71,
+       "BGD": 0.86,
+       "BRA": -4.88,
+       "ZAF": -8.74
+      },
+      "annual_coverage": {
+       "earlier": {
+        "IND": 10,
+        "CHN": 10,
+        "IDN": 10,
+        "VNM": 10,
+        "BGD": 10,
+        "BRA": 10,
+        "ZAF": 10
+       },
+       "later": {
+        "IND": 10,
+        "CHN": 10,
+        "IDN": 10,
+        "VNM": 10,
+        "BGD": 10,
+        "BRA": 10,
+        "ZAF": 10
+       }
+      },
+      "anchor_2014_2024": {
+       "india_change": 5.31,
+       "india_change_interval_90": [
+        -5.1,
+        15.72
+       ],
+       "peer_median_change": -0.13,
+       "peer_median_change_interval_90": [
+        -10.78,
+        10.52
+       ],
+       "india_ge_peer_median_point_estimate": true,
+       "india_robustly_ge_peer_median": false
+      }
+     },
+     "GOV_WGI_VA.SC": {
+      "name": "Voice and Accountability",
+      "india_earlier_decade_average": 67.27,
+      "india_later_decade_average": 60.86,
+      "india_decade_shift": -6.41,
+      "peer_median_decade_shift": -0.81,
+      "india_ge_peer_median_decade_shift": false,
+      "peer_country_decade_shifts": {
+       "CHN": -0.83,
+       "IDN": -0.27,
+       "VNM": 1.17,
+       "BGD": -8.88,
+       "BRA": -5.59,
+       "ZAF": -0.79
+      },
+      "annual_coverage": {
+       "earlier": {
+        "IND": 10,
+        "CHN": 10,
+        "IDN": 10,
+        "VNM": 10,
+        "BGD": 10,
+        "BRA": 10,
+        "ZAF": 10
+       },
+       "later": {
+        "IND": 10,
+        "CHN": 10,
+        "IDN": 10,
+        "VNM": 10,
+        "BGD": 10,
+        "BRA": 10,
+        "ZAF": 10
+       }
+      },
+      "anchor_2014_2024": {
+       "india_change": -8.98,
+       "india_change_interval_90": [
+        -17.78,
+        -0.18
+       ],
+       "peer_median_change": -3.53,
+       "peer_median_change_interval_90": [
+        -12.39,
+        5.33
+       ],
+       "india_ge_peer_median_point_estimate": false,
+       "india_robustly_ge_peer_median": false
+      }
+     }
+    },
+    "decade_average_wins": 4,
+    "anchor_2014_2024_point_estimate_wins": 5,
+    "anchor_2014_2024_uncertainty_robust_wins": 0,
+    "peer_set": [
+     "CHN",
+     "IDN",
+     "VNM",
+     "BGD",
+     "BRA",
+     "ZAF"
+    ]
+   },
+   "sensitivity": {
+    "registered_verdict": "Supported",
+    "alternatives": [
+     {
+      "id": "exclude_covid_years",
+      "label": "Exclude 2020 and 2021 from the later decade, India and all peers",
+      "statistic": "4 of 6 dimensions meet or exceed the peer median",
+      "verdict": "Supported",
+      "verdict_changes": false
+     }
+    ],
+    "robust": true,
+    "empty_reason": null
+   },
+   "counter_metric": {
+    "label": "WGI dimensions where India's decade-average shift trailed the peer median",
+    "latest": 2,
+    "unit": "of 6",
+    "note": "Rule of Law, Voice and Accountability. The positive finding does not apply to every dimension."
+   },
+   "narrative": "Across the World Bank's six Worldwide Governance Indicators, India's change from its CY2005–14 average to its CY2015–24 average met or exceeded the median shift of China, Indonesia, Vietnam, Bangladesh, Brazil and South Africa on 4 of six dimensions. The four are Control of Corruption, Government Effectiveness, Political Stability and Regulatory Quality. India trailed the peer median on Rule of Law and Voice and Accountability. Amendment 20 therefore returns Supported under the registered four-of-six rule. This is a descriptive comparison of published period averages, not a formal significance or causal claim. WGI's annual 90% uncertainty bands remain shown; no confidence interval is inferred for a decade mean because cross-year covariance is not published. Third-party indices (RSF, V-Dem and Freedom House) are displayed separately with the government's stated objections and do not enter this score.",
+   "series_ids": [
+    "wdi.GOV_WGI_CC.SC",
+    "wdi.GOV_WGI_GE.SC",
+    "wdi.GOV_WGI_PV.SC",
+    "wdi.GOV_WGI_RQ.SC",
+    "wdi.GOV_WGI_RL.SC",
+    "wdi.GOV_WGI_VA.SC"
+   ],
+   "computed": true,
+   "pending_inputs": []
+  },
+  {
+   "id": "R1",
+   "pillar": "environment",
+   "question": "Has exposure to harmful air pollution declined?",
+   "verdict": "Not supported",
+   "confidence": "Medium",
+   "headline": {
+    "label": "Population-weighted PM2.5 exposure, 2014 to 2023",
+    "value": "51.7 → 54.1",
+    "unit": "micrograms per cubic metre"
+   },
+   "statistics": {
+    "baseline_year": 2014,
+    "scored_year": 2023,
+    "india_baseline": 51.7,
+    "india_latest": 54.1,
+    "india_change": 2.4,
+    "peer_changes": {
+     "CHN": -20.5,
+     "IDN": -3.1,
+     "VNM": -4.0,
+     "BGD": 0.5,
+     "BRA": 0.2,
+     "ZAF": 1.0
+    },
+    "peer_median_change": -1.4,
+    "part_a_pass_at_or_below_baseline": false,
+    "part_b_pass_at_or_below_peer_median": false,
+    "who_guideline_ug_m3": 5.0,
+    "multiple_of_who_guideline": 10.8,
+    "india_series": {
+     "2000": 50.8,
+     "2001": 50.5,
+     "2002": 51.3,
+     "2003": 52.5,
+     "2004": 50.8,
+     "2005": 51.3,
+     "2006": 49.3,
+     "2007": 49.5,
+     "2008": 51.3,
+     "2009": 52.3,
+     "2010": 51.7,
+     "2011": 55.0,
+     "2012": 53.0,
+     "2013": 52.3,
+     "2014": 51.7,
+     "2015": 51.4,
+     "2016": 54.4,
+     "2017": 55.2,
+     "2018": 56.7,
+     "2019": 53.6,
+     "2020": 52.2,
+     "2021": 55.6,
+     "2022": 50.7,
+     "2023": 54.1
+    }
+   },
+   "sensitivity": {
+    "registered_verdict": "Not supported",
+    "alternatives": [
+     {
+      "id": "three_year_average_endpoints",
+      "label": "Compare 2012-2014 and 2021-2023 three-year means",
+      "statistic": "52.3 → 53.4 µg/m³ (peer median change -0.7)",
+      "gap_pp": 1.12,
+      "verdict": "Not supported",
+      "verdict_changes": false
+     }
+    ],
+    "robust": true,
+    "empty_reason": null
+   },
+   "counter_metric": {
+    "label": "Exposure as a multiple of the WHO guideline, 2023",
+    "latest": 10.8,
+    "note": "The WHO 2021 annual-mean guideline is 5 µg/m³. This question scores direction only; a verdict here never means the air is safe."
+   },
+   "narrative": "Population-weighted PM2.5 exposure was 51.7 µg/m³ in 2014 and 54.1 in 2023, a change of +2.4, so the domestic direction test fails — exposure has risen, not fallen. Against the fixed peer group the median change was -1.4, so the peer-relative test fails. The verdict is Not supported. Read the level as well as the direction: at 54.1 µg/m³ the average person is breathing air about 11 times the WHO guideline of 5 µg/m³, which is why the counter-metric is mandatory here. This is a modelled population-weighted estimate — what the average person is exposed to — not a reading from any monitoring station, and it is not comparable with CPCB station or city figures. India's own network is unacquired and registered as an open gap rather than substituted. The figure is national and supports no claim about any city or state.",
+   "series_ids": [
+    "wdi.EN.ATM.PM25.MC.M3"
+   ],
+   "computed": true,
+   "pending_inputs": []
+  }
+ ]
+}

@@ -1,7 +1,6 @@
 import payload from './data/worldSeries.json'
 
 export const WORLD_COPY = {
-  eyebrow: 'Section 4 · India and the world',
   title: 'India and the world',
   standfirst: 'India, the six named comparison economies and the lower-middle-income average start on the chart. Use All or LMIC to filter the country list, then add anyone you want. Chart is the default. Play is optional. A line is not a finding.',
   peers: 'The named comparison group is India, China, Indonesia, Vietnam, Bangladesh, Brazil, South Africa, and the World Bank lower-middle-income average. Those six peers were fixed in advance; adding other countries here is for looking, not for substituting that group.',
@@ -64,13 +63,23 @@ const SHORT = {
   'SH.H2O.BASW.ZS': 'Drinking water',
   'SH.STA.BASS.ZS': 'Sanitation',
   'SP.URB.TOTL.IN.ZS': 'Living in towns',
+  'SE.TER.ENRR': 'College enrolment',
+  'SP.DYN.TFRT.IN': 'Births per woman',
+  'SH.TBS.INCD': 'Tuberculosis',
+  'AG.YLD.CREL.KG': 'Cereal yield',
+  'GB.XPD.RSDV.GD.ZS': 'Research spending',
+  'BX.TRF.PWKR.DT.GD.ZS': 'Money sent home',
+  'AG.LND.FRST.ZS': 'Forest area',
+  'EG.CFT.ACCS.ZS': 'Clean cooking',
+  'FX.OWN.TOTL.ZS': 'Bank accounts',
+  'SG.GEN.PARL.ZS': 'Women in parliament',
+  'VC.IHR.PSRC.P5': 'Homicides',
 }
 
 // Default range. The full record is available through a control.
 export const WORLD_RECENT_FROM = 2000
 
 export const WORLD_COUNTRIES = payload.countries
-export const WORLD_FETCHED = payload.fetched
 export const LMIC = payload.lmic
 
 export const COUNTRY_NAME = Object.fromEntries(
@@ -113,6 +122,11 @@ function cleanText(text) {
     .trim()
 }
 
+export function findMeasure(id) {
+  const metric = payload.metrics[id]
+  return metric ? { id, domain: metric.cluster } : null
+}
+
 export function worldItemsFor(domainId) {
   return Object.entries(payload.metrics)
     .filter(([, metric]) => metric.cluster === domainId)
@@ -125,6 +139,7 @@ export function worldItemsFor(domainId) {
       definition: cleanText(metric.definition),
       compiledBy: publisherLine(metric.compiledBy),
       dataset: metric.dataset || metric.source,
+      fetched: metric.fetched,
       scaleNote: metric.scaleNote || null,
       source: metric.source,
       seriesId: metric.series_id,

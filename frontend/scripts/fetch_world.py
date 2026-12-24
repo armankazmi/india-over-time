@@ -1,11 +1,15 @@
 """Download World Bank and IMF series for the world page.
 
+    python frontend/scripts/fetch_world.py              # every measure
+    python frontend/scripts/fetch_world.py wdi wgi weo  # only these publishers' releases
+
 Covers India, the named peers and every lower-middle-income country. Values are
 saved as published.
 """
 from __future__ import annotations
 
 import json
+import sys
 import time
 import urllib.parse
 import urllib.request
@@ -52,20 +56,32 @@ WDI = {
     "SH.STA.STNT.ZS": ("Child stunting", "% of children under five", "social"),
     "SE.ADT.LITR.ZS": ("Adult literacy", "% of people aged 15+", "social"),
     "SE.SEC.ENRR": ("Secondary school enrolment", "% gross", "social"),
+    "SE.TER.ENRR": ("College and university enrolment", "% gross", "social"),
+    "SP.DYN.TFRT.IN": ("Fertility rate", "births per woman", "social"),
+    "SH.TBS.INCD": ("New tuberculosis cases", "per 100,000 people", "social"),
 
     "NY.GDP.PCAP.KD": ("Output per person", "constant 2015 US$", "economy"),
     "NE.GDI.TOTL.ZS": ("Investment", "% of GDP", "economy"),
     "NE.EXP.GNFS.ZS": ("Exports", "% of GDP", "economy"),
     "SL.TLF.CACT.FE.ZS": ("Female labour-force participation", "% of women aged 15+", "economy"),
     "IT.NET.USER.ZS": ("People using the internet", "% of population", "economy"),
+    "AG.YLD.CREL.KG": ("Cereal yield", "kg per hectare", "economy"),
+    "GB.XPD.RSDV.GD.ZS": ("Research and development spending", "% of GDP", "economy"),
+    "BX.TRF.PWKR.DT.GD.ZS": ("Money sent home from abroad", "% of GDP", "economy"),
 
     "EN.GHG.CO2.PC.CE.AR5": ("Carbon dioxide per person", "tonnes a year", "environment"),
     "EG.USE.PCAP.KG.OE": ("Energy use per person", "kg of oil equivalent", "environment"),
+    "AG.LND.FRST.ZS": ("Forest area", "% of land area", "environment"),
 
     "EG.ELC.ACCS.ZS": ("Access to electricity", "% of population", "living"),
     "SH.H2O.BASW.ZS": ("Basic drinking water", "% of population", "living"),
     "SH.STA.BASS.ZS": ("Basic sanitation", "% of population", "living"),
+    "EG.CFT.ACCS.ZS": ("Clean fuels for cooking", "% of population", "living"),
+    "FX.OWN.TOTL.ZS": ("Adults with a bank or mobile-money account", "% of people aged 15+", "living"),
     "SP.URB.TOTL.IN.ZS": ("People living in towns and cities", "% of population", "living"),
+
+    "SG.GEN.PARL.ZS": ("Women in the national parliament", "% of seats", "governance"),
+    "VC.IHR.PSRC.P5": ("Homicides", "per 100,000 people", "governance"),
 }
 
 WEO = {
@@ -102,7 +118,7 @@ def wdi_metadata(code: str) -> dict:
     }
 
 # Request the full record. The IMF revenue series starts in 1861.
-DATE_RANGE = "1900:2026"
+DATE_RANGE = f"1900:{date.today().year}"
 
 
 def get_json(url: str, attempts: int = 4):
@@ -203,8 +219,8 @@ def fetch_wdi(code: str, keep: set[str], names: dict):
 def fetch_weo(code: str, keep: set[str]):
     """Return the series by country and the first projected year.
 
-    The IMF does not mark projections, so next year is taken as the first one.
-    It is None if the series ends before then.
+    The IMF does not mark projections, so the current year is taken as the first one,
+    as in pipeline/sources/weo.py. It is None if the series ends before then.
     """
     payload = get_json(f"https://www.imf.org/external/datamapper/api/v1/{code}")
     values = payload["values"][code]
@@ -223,15 +239,23 @@ def fetch_weo(code: str, keep: set[str]):
             points.sort()
             series[iso] = points
             last_year = max(last_year, points[-1][0])
-    first_projection = date.today().year + 1
+    first_projection = date.today().year
     return series, (first_projection if last_year >= first_projection else None)
 
 
-def main():
+def release_of(code: str) -> str:
+    return "weo" if code in WEO else "wgi" if code.startswith("GOV_WGI_") else "wdi"
+
+
+def main(releases: set[str]):
+    previous = json.loads(OUT.read_text()) if OUT.exists() else {}
+    old_metrics = previous.get("metrics", {})
     countries, names, keep = load_countries()
     keep_set = set(keep)
     metrics = {}
     for code, (name, unit, cluster) in WDI.items():
+        if release_of(code) not in releases:
+            continue
         print("WDI", code)
         series = fetch_wdi(code, keep_set, names)
         # country/all leaves out income groups, so request XN separately.
@@ -268,6 +292,8 @@ def main():
         print("indicator metadata unavailable, continuing without it:", exc)
         indicator_meta = {}
     for code, (name, unit, cluster) in WEO.items():
+        if "weo" not in releases:
+            continue
         print("WEO", code)
         series, projection_from = fetch_weo(code, keep_set)
         meta = indicator_meta.get(code, {})
@@ -289,9 +315,9 @@ def main():
         }
     for row in countries:
         row["name"] = names.get(row["iso"], row["name"])
-    previous = json.loads(OUT.read_text()) if OUT.exists() else {}
-    old_metrics = previous.get("metrics", {})
+    today = date.today().isoformat()
     for code, metric in metrics.items():
+        metric["fetched"] = today
         prior = old_metrics.get(code, {})
         # Keep existing text so that wording does not change on every refresh.
         published = metric.pop("publisherMeta", {}) or {}
@@ -300,9 +326,13 @@ def main():
                 metric[key] = prior[key]
             elif not metric.get(key) and published.get(key):
                 metric[key] = published[key]
+    # Keep the order of the measures, and the ones that were not downloaded.
+    metrics = {
+        code: metrics.get(code) or old_metrics[code]
+        for code in (*WDI, *WEO) if code in metrics or code in old_metrics
+    }
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps({
-        "fetched": date.today().isoformat(),
         "named_peers": list(PEERS),
         "countries": countries,
         "lmic": previous.get("lmic"),
@@ -312,4 +342,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    main(set(sys.argv[1:]) or {"wdi", "wgi", "weo"})

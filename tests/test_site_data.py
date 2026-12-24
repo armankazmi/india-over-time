@@ -1,12 +1,14 @@
 """Checks on the prepared data that the site displays."""
 import json
+import sys
 import unittest
 from datetime import date
 from pathlib import Path
 
 from pipeline.catalog import validate_entry
 
-DATA = Path(__file__).resolve().parents[1] / "frontend" / "src" / "data"
+ROOT = Path(__file__).resolve().parents[1]
+DATA = ROOT / "frontend" / "src" / "data"
 
 
 def load(name):
@@ -48,6 +50,71 @@ class WorldDataTests(unittest.TestCase):
                 for field in ("name", "unit", "source"):
                     self.assertTrue(metric[field].strip(), f"{field} is empty")
                 self.assertTrue(metric["series"].get("IND"), "no values for India")
+
+
+class OverviewTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        sys.path.insert(0, str(ROOT / "frontend" / "scripts"))
+        import export_overview
+        cls.script = export_overview
+        cls.overview = load("overview.json")
+
+    def test_the_page_matches_the_data_it_is_built_from(self):
+        self.assertEqual(self.script.build(), self.overview)
+
+    def test_each_measure_is_complete(self):
+        ids = [measure["id"] for measure in self.overview["measures"]]
+        self.assertEqual(len(ids), len(set(ids)))
+        for measure in self.overview["measures"]:
+            with self.subTest(measure=measure["id"]):
+                for field in ("title", "what", "unit", "source", "sourceUrl", "accessed"):
+                    self.assertTrue(measure[field].strip(), f"{field} is empty")
+                self.assertIsNotNone(measure["latest"][2])
+                self.assertEqual("breakNote" in measure, len(measure["runs"]) > 1)
+                times = [point[0] for run in measure["runs"] for point in run]
+                self.assertEqual(times, sorted(set(times)))
+
+    def test_changes_stay_within_one_run(self):
+        yearly = [[2010, "2010", 9.0], [2014, "2014", 5.0], [2024, "2024", 6.26]]
+        self.assertEqual(
+            self.script.change(yearly, 1, False),
+            {"amount": 1.3, "kind": "points", "since": "2014", "from": 5.0},
+        )
+        self.assertIsNone(self.script.change(yearly[-1:], 1, False))
+
+
+
+class PageTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        sys.path.insert(0, str(ROOT / "frontend" / "scripts"))
+        import export_pages
+        cls.script = export_pages
+        cls.dashboard = load("dashboard.json")
+
+    def test_the_pages_match_the_data_they_are_built_from(self):
+        built = self.script.build()
+        self.assertEqual(built["measures"], load("measurePages.json"))
+        self.assertEqual(built["study"], load("study.json"))
+
+    def test_growth_averages_agree_with_the_finding(self):
+        finding = next(row for row in self.dashboard["verdicts"] if row["id"] == "E1")["statistics"]
+        every_year, without_covid, _ = load("study.json")["economic-growth"]["ways"]
+        self.assertEqual(every_year["before"], round(finding["pre2014_geomean_pct"], 1))
+        self.assertEqual(every_year["after"], round(finding["post2014_geomean_incl_all_pct"], 1))
+        self.assertEqual(without_covid["after"], round(finding["post2014_geomean_ex_covid_pct"], 1))
+
+    def test_the_short_answer_on_growth_still_holds(self):
+        every_year, *without_crises = load("study.json")["economic-growth"]["ways"]
+        self.assertLessEqual(every_year["gap"], -0.5)
+        for way in without_crises:
+            self.assertLess(abs(way["gap"]), 0.5)
+
+    def test_states_with_three_year_averages_are_left_out(self):
+        states = [name for name, _ in load("measurePages.json")["infant-deaths"]["states"]["rows"]]
+        self.assertIn("Kerala", states)
+        self.assertNotIn("Himachal Pradesh", states)
 
 
 if __name__ == "__main__":

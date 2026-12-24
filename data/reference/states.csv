@@ -1,0 +1,39 @@
+code,name,abbr,kind,valid_from,valid_to,notes
+1,Jammu and Kashmir,JK,ut,,,State until 2019-10-30 then UT (J&K Reorganisation Act); pre-2019 rows include present-day Ladakh
+2,Himachal Pradesh,HP,state,,,
+3,Punjab,PB,state,,,
+4,Chandigarh,CH,ut,,,
+5,Uttarakhand,UK,state,,,Formerly Uttaranchal
+6,Haryana,HR,state,,,
+7,Delhi,DL,ut,,,NCT of Delhi
+8,Rajasthan,RJ,state,,,
+9,Uttar Pradesh,UP,state,,,
+10,Bihar,BR,state,,,
+11,Sikkim,SK,state,,,
+12,Arunachal Pradesh,AR,state,,,
+13,Nagaland,NL,state,,,
+14,Manipur,MN,state,,,
+15,Mizoram,MZ,state,,,
+16,Tripura,TR,state,,,
+17,Meghalaya,ML,state,,,
+18,Assam,AS,state,,,
+19,West Bengal,WB,state,,,
+20,Jharkhand,JH,state,,,
+21,Odisha,OD,state,,,Formerly Orissa
+22,Chhattisgarh,CG,state,,,
+23,Madhya Pradesh,MP,state,,,
+24,Gujarat,GJ,state,,,
+25,Daman and Diu,DD,ut,,2020-01-25,Merged into DNH-DD (code 38) on 2020-01-26
+26,Dadra and Nagar Haveli,DN,ut,,2020-01-25,Merged into DNH-DD (code 38) on 2020-01-26
+27,Maharashtra,MH,state,,,
+28,Andhra Pradesh,AP,state,,,Residual state after Telangana bifurcation 2014-06-02; pre-2014 rows refer to undivided AP
+29,Karnataka,KA,state,,,
+30,Goa,GA,state,,,
+31,Lakshadweep,LD,ut,,,
+32,Kerala,KL,state,,,
+33,Tamil Nadu,TN,state,,,
+34,Puducherry,PY,ut,,,Formerly Pondicherry
+35,Andaman and Nicobar Islands,AN,ut,,,
+36,Telangana,TG,state,2014-06-02,,Carved out of Andhra Pradesh
+37,Ladakh,LA,ut,2019-10-31,,Carved out of the former J&K state
+38,Dadra and Nagar Haveli and Daman and Diu,DH,ut,2020-01-26,,Merger of codes 25 and 26
