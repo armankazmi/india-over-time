@@ -4,6 +4,7 @@ import { STATES as COPY } from './content/public.js'
 export const STATE_COPY = COPY
 
 export const STATE_DOMAINS = [
+  { id: 'economy', label: 'State income' },
   { id: 'vitals', label: 'Vital rates' },
   { id: 'survey', label: 'Household survey' },
   { id: 'prices', label: 'Prices' },
@@ -79,6 +80,21 @@ function nfhsItem(row) {
 }
 
 export const STATE_ITEMS = [
+  {
+    id: 'state-income-now',
+    domain: 'economy',
+    cluster: 'Current economic level',
+    short: 'Income per person',
+    title: 'Per-capita net state domestic product, FY2025',
+    unit: '₹ per person at current prices',
+    latestLabel: 'FY2025 actual',
+    kind: 'state-income',
+    format: 'crore',
+    desirable: 'higher',
+    note: 'A current-price level, not a cost-of-living-adjusted welfare ranking. FY2026 estimates are excluded because many states are blank. State-boundary histories are not joined.',
+    what: 'The net value of production attributed to each resident, as the RBI table publishes it.',
+    how: 'RBI Handbook Table 9, current prices, 2011-12 base. This view uses the latest broadly complete actual year and does not compare it with an earlier geography.',
+  },
   {
     id: 'srs-imr-compare',
     domain: 'vitals',
@@ -574,7 +590,16 @@ export function readingOf(item, month) {
   if (item.kind === 'cpi-level') return cpiLevelReading(month)
   if (item.kind === 'cpi-current') return cpiCurrentReading(month)
   if (item.kind === 'gst') return gstReading()
+  if (item.kind === 'state-income') return stateIncomeReading()
   return countReading(item)
+}
+
+function stateIncomeReading() {
+  const rows = (dashboard.series.rbi_state_income || [])
+    .filter((row) => row.fy === 2025)
+    .map((row) => ({ state: row.state, first: null, latest: row.value_rupees }))
+    .sort((a, b) => b.latest - a.latest)
+  return { rows, national: { first: null, latest: null }, missing: [] }
 }
 
 function srsCompareReading() {

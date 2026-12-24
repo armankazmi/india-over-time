@@ -11,6 +11,4 @@ dist/
 .agents/
 ai/
 /data/
-/frontend/src/data/
-/frontend/src/content/public.js
 !.env.example

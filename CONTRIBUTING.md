@@ -7,5 +7,6 @@ for visible changes.
 
 For changes to a comparison rule or source contract, describe the proposal in an
 issue first. Include the affected periods, series and evidence requirements.
-Use synthetic inputs for tests and keep publisher files, generated results and
-credentials out of commits. For vulnerabilities, use [private reporting](SECURITY.md).
+Use synthetic inputs for tests and keep publisher files and credentials out of
+commits. Commit generated results only when they are the prepared site inputs
+listed in the [architecture guide](docs/ARCHITECTURE.md). For vulnerabilities, use [private reporting](SECURITY.md).

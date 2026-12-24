@@ -13,29 +13,30 @@ series, reference periods, and missing values separate.
 
 ## Data inputs
 
-Publisher files, curated tables, production results, editorial readings and map
-geometry are held outside this repository. Values sourced from the Reserve Bank
-of India’s Weekly Statistical Supplement are updated from RBI weekly reports.
-The derived RBI datasets are kept private.
+The prepared results, editorial text and map geometry that the site displays are
+committed under `frontend/src/`. Publisher files and curated tables are held
+outside this repository. Values sourced from the Reserve Bank of India’s Weekly
+Statistical Supplement are updated from RBI weekly reports.
 
 After checking the relevant publisher terms, run an included adapter from the
 repository root with `.venv/bin/python -m pipeline wdi`, or specify `weo` or
 `hces_api` in its place. The adapters contact their publishers and write under
 the ignored `data/` directory. For international frontend series,
 `.venv/bin/python frontend/scripts/fetch_world.py` contacts the World Bank and IMF
-and writes `frontend/src/data/worldSeries.json`. Keep any downloads and
-derived files local.
+and writes `frontend/src/data/worldSeries.json`, which is committed. Keep
+publisher downloads local.
 
-The full dashboard renderer reads three local inputs from the production data
-build.
+The dashboard reads these committed inputs from the production data build.
 
 | Path | Contents |
 | --- | --- |
 | `frontend/src/data/dashboard.json` | Prepared readings, comparison results, and source metadata |
 | `frontend/src/data/worldSeries.json` | International time series |
 | `frontend/src/content/public.js` | Editorial copy and presentation metadata |
+| `frontend/src/indiaStates.js` | State outlines for the map |
 
-Supply all three locally and restart Vite to load the full renderer. The
-source preview uses a generated series and needs no data downloads. Document
-source vintages, units, availability and comparability limits when changing
+The build fails if any of them is missing. `vercel.json` holds the deployment
+build settings. Publisher data remains subject to each publisher’s terms, and
+source details are recorded in the `catalog` section of `dashboard.json`.
+Document source vintages, units, availability and comparability limits when changing
 a data contract.
