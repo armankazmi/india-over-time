@@ -1,0 +1,11 @@
+{
+  "findings": [
+    {
+      "scheme": "PM-JAY",
+      "report": "CAG Union Report 11 of 2023",
+      "audit_period": "September 2018 to March 2021",
+      "source_url": "https://cag.gov.in/en/audit-report/details/119060",
+      "treatment": "Qualitative audit layer only; observations do not alter utilization counts or imply current prevalence."
+    }
+  ]
+}

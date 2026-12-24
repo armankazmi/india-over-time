@@ -10,7 +10,10 @@ dist/
 .codex/
 .agents/
 ai/
-/data/
+# Publisher files
+/data/raw/
+/data/parsed/
+/data/manifests/
 !.env.example
 
 # Local working notes, such as ISSUES.local.md

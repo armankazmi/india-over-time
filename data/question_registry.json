@@ -1,0 +1,2216 @@
+{
+ "schema_version": "1.0.0",
+ "gap_categories": [
+  "Missing baseline",
+  "Missing latest measure",
+  "Definitions do not match",
+  "Combined groups cannot be separated",
+  "Current period incomplete",
+  "Source inaccessible",
+  "Methodology changed",
+  "Required measure not published"
+ ],
+ "attribution_categories": [
+  "Primarily Union government",
+  "Primarily state government",
+  "Shared Union–state responsibility",
+  "Broader socioeconomic outcome",
+  "International comparative indicator"
+ ],
+ "freshness_policies": {
+  "monthly": {
+   "current_months": 3,
+   "moderately_delayed_months": 6
+  },
+  "annual": {
+   "current_months": 18,
+   "moderately_delayed_months": 30
+  },
+  "survey_round": {
+   "current_months": 36,
+   "moderately_delayed_months": 60
+  },
+  "parliamentary_term": {
+   "current_months": null,
+   "moderately_delayed_months": null
+  }
+ },
+ "events": [
+  {
+   "id": "covid_fy2021_22",
+   "label": "COVID disruption",
+   "period": "FY2021–FY2022",
+   "question_ids": [
+    "E1",
+    "E2",
+    "E4",
+    "E7",
+    "S1",
+    "D3c"
+   ],
+   "effect": "Exceptional disruption or rebound; displayed separately where it changes interpretation."
+  },
+  {
+   "id": "gdp_base_2022_23",
+   "label": "GDP base-year revision",
+   "period": "FY2024",
+   "question_ids": [
+    "E1"
+   ],
+   "effect": "Growth-rate transition only; levels are not joined."
+  },
+  {
+   "id": "plfs_redesign_2025",
+   "label": "PLFS methodology change",
+   "period": "2025",
+   "question_ids": [
+    "E3",
+    "E5"
+   ],
+   "effect": "New design is not merged into the scored old-design window."
+  },
+  {
+   "id": "nrega_successor_2026",
+   "label": "Scheme redesign",
+   "period": "2026-07-01",
+   "question_ids": [
+    "S1"
+   ],
+   "effect": "Successor regime remains outside the FY2015–FY2025 score."
+  },
+  {
+   "id": "pmjay_70plus_2024",
+   "label": "New eligibility tier",
+   "period": "2024-10",
+   "question_ids": [
+    "S3"
+   ],
+   "effect": "Universal 70+ pool must be separated before state utilization is scored."
+  },
+  {
+   "id": "nfhs6_partial_coverage",
+   "label": "Incomplete survey coverage",
+   "period": "2023–24",
+   "question_ids": [
+    "D1",
+    "D2",
+    "D4"
+   ],
+   "effect": "Manipur and selected registered measures are absent."
+  },
+  {
+   "id": "rural_wages_acquired",
+   "label": "Official wage series acquired",
+   "period": "2026-07-19",
+   "question_ids": [
+    "E4"
+   ],
+   "effect": "RBI's statutory republication supplied the registered Labour Bureau wage series; the finding changed from open to mixed evidence."
+  },
+  {
+   "id": "wgi_score_revision",
+   "label": "WGI published measure changed",
+   "period": "2024 revision",
+   "question_ids": [
+    "G3"
+   ],
+   "effect": "Published 0–100 scores replace discontinued percentile ranks; threshold logic is unchanged."
+  }
+ ],
+ "questions": [
+  {
+   "id": "E1",
+   "pillar": "economy",
+   "policy_dimension": "growth",
+   "selection_rationale": "Material national outcome with an official time-series baseline.",
+   "baseline": "FY2005–FY2014 official annual real-GDP growth",
+   "unit_of_analysis": "India, fiscal year",
+   "attribution": "Broader socioeconomic outcome",
+   "rubric": {
+    "reference": "docs/FINDINGS.md#e1",
+    "summary": "Supported when ex-COVID post-2014 growth is at least the pre-2014 average; mixed when no more than 0.5 percentage points lower.",
+    "thresholds": [
+     {
+      "metric": "post_minus_pre_growth_pp",
+      "supported": ">= 0",
+      "partially_supported": ">= -0.5"
+     }
+    ],
+    "confidence_cap": "Medium"
+   },
+   "latest_evidence": {
+    "period": "FY2026",
+    "status": "Provisional",
+    "published": "2026-02-27",
+    "frequency": "annual",
+    "stale": false
+   },
+   "inputs": [
+    {
+     "id": "official_growth_comparison",
+     "name": "Official real-GDP growth comparison",
+     "required": true,
+     "critical": true,
+     "availability": "available",
+     "provisional": true,
+     "stale": false,
+     "definition_match": "match",
+     "scoring_usable": true
+    }
+   ],
+   "gap_reasons": {
+    "primary": null,
+    "secondary": []
+   },
+   "limitations": [
+    "Growth rates span an official base-year change; constant-price levels are not joined."
+   ],
+   "next_update_trigger": "MOSPI new-base back series",
+   "amendments": [
+    2
+   ],
+   "state_availability": {
+    "supported": false,
+    "reason": "National accounts question"
+   }
+  },
+  {
+   "id": "E2",
+   "pillar": "economy",
+   "policy_dimension": "public finance",
+   "selection_rationale": "Pairs investment-oriented spending with a fiscal constraint.",
+   "baseline": "FY2020 capex share and each year’s Budget deficit target",
+   "unit_of_analysis": "Union government, fiscal year",
+   "attribution": "Primarily Union government",
+   "rubric": {
+    "reference": "docs/FINDINGS.md#e2",
+    "summary": "Both a capex-share rise of at least 5 points and deficit outcomes within 0.3 points of target in at least half the years are required.",
+    "thresholds": [
+     {
+      "metric": "capex_share_change_pp",
+      "supported": ">= 5"
+     },
+     {
+      "metric": "deficit_target_hit_share",
+      "supported": ">= 0.5"
+     }
+    ],
+    "confidence_cap": "Medium"
+   },
+   "latest_evidence": {
+    "period": "FY2025",
+    "status": "Final",
+    "published": "2026-03-31",
+    "frequency": "annual",
+    "stale": false
+   },
+   "inputs": [
+    {
+     "id": "capex_share",
+     "name": "Effective capex share",
+     "required": true,
+     "critical": true,
+     "availability": "available",
+     "provisional": false,
+     "stale": false,
+     "definition_match": "match",
+     "scoring_usable": true
+    },
+    {
+     "id": "deficit_targets",
+     "name": "Budget and actual fiscal deficits",
+     "required": true,
+     "critical": true,
+     "availability": "available",
+     "provisional": false,
+     "stale": false,
+     "definition_match": "match",
+     "scoring_usable": true
+    }
+   ],
+   "gap_reasons": {
+    "primary": null,
+    "secondary": []
+   },
+   "limitations": [
+    "Union finances do not represent general-government finances."
+   ],
+   "next_update_trigger": "CGA audited FY2026 actuals",
+   "amendments": [
+    19
+   ],
+   "state_availability": {
+    "supported": false,
+    "reason": "Union budget question"
+   }
+  },
+  {
+   "id": "E3",
+   "pillar": "economy",
+   "policy_dimension": "formalisation and job quality",
+   "selection_rationale": "Triangulates administrative registrations with a household employment-quality measure.",
+   "baseline": "FY2018 comparable window",
+   "unit_of_analysis": "India, fiscal year",
+   "attribution": "Broader socioeconomic outcome",
+   "rubric": {
+    "reference": "docs/FINDINGS.md#e3",
+    "summary": "Supported when all three measures rise; mixed when exactly two rise.",
+    "thresholds": [
+     {
+      "metric": "improving_indicators",
+      "supported": "3",
+      "partially_supported": "2"
+     }
+    ],
+    "confidence_cap": "High"
+   },
+   "latest_evidence": {
+    "period": "FY2025",
+    "status": "Final",
+    "published": "2026-03-31",
+    "frequency": "annual",
+    "stale": false
+   },
+   "inputs": [
+    {
+     "id": "gst_base",
+     "name": "GST taxpayer base",
+     "required": true,
+     "critical": true,
+     "availability": "available",
+     "provisional": false,
+     "stale": false,
+     "definition_match": "match",
+     "scoring_usable": true
+    },
+    {
+     "id": "epfo_payroll",
+     "name": "EPFO payroll additions",
+     "required": true,
+     "critical": true,
+     "availability": "available",
+     "provisional": false,
+     "stale": false,
+     "definition_match": "match",
+     "scoring_usable": true
+    },
+    {
+     "id": "plfs_regular_work",
+     "name": "PLFS regular salaried share",
+     "required": true,
+     "critical": true,
+     "availability": "available",
+     "provisional": false,
+     "stale": false,
+     "definition_match": "match",
+     "scoring_usable": true
+    }
+   ],
+   "gap_reasons": {
+    "primary": null,
+    "secondary": [
+     "Methodology changed"
+    ]
+   },
+   "limitations": [
+    "PLFS redesigned from January 2025; the old-design window is scored."
+   ],
+   "next_update_trigger": "A comparable redesigned PLFS time series",
+   "amendments": [
+    3
+   ],
+   "state_availability": {
+    "supported": false,
+    "reason": "No validated common state panel for all three inputs"
+   }
+  },
+  {
+   "id": "E4",
+   "pillar": "economy",
+   "policy_dimension": "rural incomes",
+   "selection_rationale": "Tests whether growth reached rural workers after inflation.",
+   "baseline": "FY2015 rural wages and CPI-AL",
+   "unit_of_analysis": "All-India rural occupations, fiscal year",
+   "attribution": "Broader socioeconomic outcome",
+   "rubric": {
+    "reference": "docs/FINDINGS.md#e4",
+    "summary": "Supported when each real-wage growth rate is positive and at least half real per-capita GDP growth; mixed when positive but lower.",
+    "thresholds": [
+     {
+      "metric": "wage_to_income_growth_ratio",
+      "supported": ">= 0.5",
+      "partially_supported": "> 0"
+     }
+    ],
+    "confidence_cap": "Medium"
+   },
+   "latest_evidence": {
+    "period": "FY2025",
+    "status": "Final",
+    "published": "2025-12-11",
+    "frequency": "annual",
+    "stale": false
+   },
+   "inputs": [
+    {
+     "id": "rural_wages",
+     "name": "Rural wage rates",
+     "required": true,
+     "critical": true,
+     "availability": "available",
+     "provisional": false,
+     "stale": false,
+     "definition_match": "match",
+     "scoring_usable": true
+    },
+    {
+     "id": "cpi_al",
+     "name": "CPI-AL deflator",
+     "required": true,
+     "critical": true,
+     "availability": "available",
+     "provisional": false,
+     "stale": false,
+     "definition_match": "match",
+     "scoring_usable": true
+    },
+    {
+     "id": "real_pc_gdp",
+     "name": "Real per-capita GDP",
+     "required": true,
+     "critical": true,
+     "availability": "available",
+     "provisional": false,
+     "stale": false,
+     "definition_match": "match",
+     "scoring_usable": true
+    }
+   ],
+   "gap_reasons": {
+    "primary": null,
+    "secondary": []
+   },
+   "limitations": [
+    "FY2021 wage averages omit lockdown months."
+   ],
+   "next_update_trigger": "RBI annual rural-wage update",
+   "amendments": [
+    7
+   ],
+   "state_availability": {
+    "supported": false,
+    "reason": "Question currently uses the registered All-India comparison"
+   }
+  },
+  {
+   "id": "E7",
+   "pillar": "economy",
+   "policy_dimension": "public finance",
+   "selection_rationale": "Pairs the borrowing/investment push (E2) with a debt-servicing sustainability check from primary budget documents.",
+   "baseline": "FY2020 interest-to-revenue ratio and net tax-to-GDP",
+   "unit_of_analysis": "Union government, fiscal year",
+   "attribution": "Primarily Union government",
+   "rubric": {
+    "reference": "docs/FINDINGS.md#e7",
+    "summary": "Supported when the interest-to-revenue ratio is no more than 2 points above its FY2020 baseline and tax-to-GDP is at or above baseline; mixed when exactly one holds.",
+    "thresholds": [
+     {
+      "metric": "interest_to_revenue_change_pp",
+      "supported": "<= 2"
+     },
+     {
+      "metric": "tax_to_gdp_change_pp",
+      "supported": ">= 0"
+     }
+    ],
+    "confidence_cap": "Medium"
+   },
+   "latest_evidence": {
+    "period": "FY2025",
+    "status": "Final",
+    "published": "2026-03-31",
+    "frequency": "annual",
+    "stale": false
+   },
+   "inputs": [
+    {
+     "id": "interest_to_revenue",
+     "name": "Interest payments as % of revenue receipts",
+     "required": true,
+     "critical": true,
+     "availability": "available",
+     "provisional": false,
+     "stale": false,
+     "definition_match": "match",
+     "scoring_usable": true
+    },
+    {
+     "id": "tax_to_gdp",
+     "name": "Net tax revenue as % of nominal GDP",
+     "required": true,
+     "critical": true,
+     "availability": "available",
+     "provisional": false,
+     "stale": false,
+     "definition_match": "match",
+     "scoring_usable": true
+    },
+    {
+     "id": "union_debt_to_gdp",
+     "name": "Union government debt as % of GDP (outstanding stock)",
+     "required": false,
+     "critical": false,
+     "availability": "available",
+     "provisional": false,
+     "stale": false,
+     "definition_match": "match",
+     "scoring_usable": false
+    }
+   ],
+   "gap_reasons": {
+    "primary": null,
+    "secondary": []
+   },
+   "limitations": [
+    "Scores the debt-servicing burden and revenue base. The outstanding Union debt-to-GDP stock is now integrated (RBI HBS Table 239) and reported as the counter-metric, but it is not a scored part: the thresholds were registered before that series was available.",
+    "The Union debt series is Centre-only; IMF WEO general-government debt covers the wider Centre-plus-states perimeter and is shown as cross-country context, never joined in level.",
+    "Nominal GDP is each budget document's own per-year assumption; COVID FY2021–22 are shown but excluded from the FY2020 baseline comparison.",
+    "Union finances do not represent general-government finances."
+   ],
+   "next_update_trigger": "CGA audited FY2026 actuals; next RBI Handbook of Statistics edition for the outstanding-liabilities series",
+   "amendments": [
+    9,
+    12
+   ],
+   "state_availability": {
+    "supported": false,
+    "reason": "Union budget question"
+   }
+  },
+  {
+   "id": "E5",
+   "pillar": "economy",
+   "policy_dimension": "participation in the labour force",
+   "selection_rationale": "Tests whether the share of people in the labour force and in work is back to its pre-2014 level, on the publisher's own comparison of the NSS rounds with PLFS.",
+   "baseline": "NSS 68th round 2011-12 and NSS 61st round 2004-05, LFPR and WPR at age 15+",
+   "unit_of_analysis": "India, survey round (usual status ps+ss, age 15+)",
+   "attribution": "Broader socioeconomic outcome",
+   "rubric": {
+    "reference": "docs/FINDINGS.md#e5",
+    "summary": "Supported when LFPR and WPR at 15+ are both at or above their 2004-05 levels; partially supported when both are at or above 2011-12 but at least one is below 2004-05; not supported when either is below 2011-12.",
+    "thresholds": [
+     {
+      "metric": "lfpr_and_wpr_vs_2004_05",
+      "supported": "both at or above"
+     },
+     {
+      "metric": "lfpr_and_wpr_vs_2011_12",
+      "supported": "both at or above"
+     }
+    ],
+    "confidence_cap": "Low"
+   },
+   "latest_evidence": {
+    "period": "2023-24",
+    "status": "Final",
+    "published": "2024-09-23",
+    "frequency": "annual",
+    "stale": false
+   },
+   "inputs": [
+    {
+     "id": "plfs_nss_participation",
+     "name": "LFPR and WPR at 15+, NSS rounds and PLFS on one statement",
+     "required": true,
+     "critical": true,
+     "availability": "available",
+     "provisional": false,
+     "stale": false,
+     "definition_match": "partial_match",
+     "scoring_usable": true,
+     "partial_credit": 1.0
+    }
+   ],
+   "gap_reasons": {
+    "primary": null,
+    "secondary": [
+     "Methodology changed"
+    ]
+   },
+   "limitations": [
+    "The comparison crosses the 2017-18 replacement of the NSS Employment-Unemployment survey by PLFS. MoSPI publishes the rounds together and attaches its own note on comparability; confidence is capped at Low for that reason.",
+    "The unemployment rate is deliberately excluded from the rule: across the same break rural male unemployment reads 1.7% (2011-12) and 5.8% (2017-18), so comparing it would measure the instrument.",
+    "Participation is a count of people in or seeking work. It says nothing about what the work pays, how secure it is, or whether it is salaried — those are E11 and E12."
+   ],
+   "next_update_trigger": "The next PLFS annual report",
+   "amendments": [
+    10,
+    27
+   ],
+   "state_availability": {
+    "supported": false,
+    "reason": "No validated common state panel for the scored PLFS indicators"
+   }
+  },
+  {
+   "id": "E11",
+   "pillar": "economy",
+   "policy_dimension": "composition of employment",
+   "selection_rationale": "Tests whether the kind of work people hold has shifted toward regular salaried jobs, which the participation question cannot show.",
+   "baseline": "NSS 68th round 2011-12, regular salaried share of workers in four sector-and-sex groups",
+   "unit_of_analysis": "India, survey round (usual status ps+ss)",
+   "attribution": "Broader socioeconomic outcome",
+   "rubric": {
+    "reference": "docs/FINDINGS.md#e11",
+    "summary": "Supported when the regular salaried share rose against 2011-12 in all four published groups; partially supported when two or three rose.",
+    "thresholds": [
+     {
+      "metric": "cells_risen_against_2011_12",
+      "supported": "4 of 4"
+     }
+    ],
+    "confidence_cap": "Low"
+   },
+   "latest_evidence": {
+    "period": "2023-24",
+    "status": "Final",
+    "published": "2024-09-23",
+    "frequency": "annual",
+    "stale": false
+   },
+   "inputs": [
+    {
+     "id": "plfs_nss_employment_status",
+     "name": "Regular salaried share by sector and sex, NSS rounds and PLFS",
+     "required": true,
+     "critical": true,
+     "availability": "available",
+     "provisional": false,
+     "stale": false,
+     "definition_match": "partial_match",
+     "scoring_usable": true,
+     "partial_credit": 1.0
+    }
+   ],
+   "gap_reasons": {
+    "primary": null,
+    "secondary": [
+     "Methodology changed"
+    ]
+   },
+   "limitations": [
+    "The comparison crosses the 2017-18 survey redesign; confidence is capped at Low.",
+    "This source publishes no all-India persons column before 2017-18, so the rule scores the four groups it does publish. One is not constructed by weighting them.",
+    "Every published group rose while the all-India share fell, because employment shifted toward the groups with the lowest salaried shares. Both are published and neither is shown alone."
+   ],
+   "next_update_trigger": "The next PLFS annual report",
+   "amendments": [
+    27
+   ],
+   "state_availability": {
+    "supported": false,
+    "reason": "The published statements carry no state dimension"
+   }
+  },
+  {
+   "id": "E12",
+   "pillar": "economy",
+   "policy_dimension": "security of salaried employment",
+   "selection_rationale": "Tests whether salaried jobs carry the protections that make them secure, which a count of salaried jobs cannot show.",
+   "baseline": "NSS 68th round 2011-12: shares of salaried employees with no written contract, no paid leave and no social security",
+   "unit_of_analysis": "India, survey round (usual status ps+ss)",
+   "attribution": "Broader socioeconomic outcome",
+   "rubric": {
+    "reference": "docs/FINDINGS.md#e12",
+    "summary": "Supported when all three job-security measures improved against 2011-12; partially supported when one or two improved.",
+    "thresholds": [
+     {
+      "metric": "measures_improved_against_2011_12",
+      "supported": "3 of 3"
+     }
+    ],
+    "confidence_cap": "Low"
+   },
+   "latest_evidence": {
+    "period": "2023-24",
+    "status": "Final",
+    "published": "2024-09-23",
+    "frequency": "annual",
+    "stale": false
+   },
+   "inputs": [
+    {
+     "id": "plfs_nss_employment_conditions",
+     "name": "Contract, paid leave and social-security coverage among salaried employees",
+     "required": true,
+     "critical": true,
+     "availability": "available",
+     "provisional": false,
+     "stale": false,
+     "definition_match": "partial_match",
+     "scoring_usable": true,
+     "partial_credit": 1.0
+    }
+   ],
+   "gap_reasons": {
+    "primary": null,
+    "secondary": [
+     "Methodology changed"
+    ]
+   },
+   "limitations": [
+    "The comparison crosses the 2017-18 survey redesign; confidence is capped at Low.",
+    "The survey puts these questions only to regular salaried employees outside agriculture — 21.7% of workers. No figure here describes the self-employed or casual labourers, who are the majority.",
+    "The three measures are scored separately and are never combined into a job-security index."
+   ],
+   "next_update_trigger": "The next PLFS annual report",
+   "amendments": [
+    27
+   ],
+   "state_availability": {
+    "supported": false,
+    "reason": "The published statements carry no state dimension"
+   }
+  },
+  {
+   "id": "E6",
+   "pillar": "economy",
+   "policy_dimension": "cost of living versus wages",
+   "selection_rationale": "Tests whether the cost of essentials rose faster than general inflation, and whether wages kept pace with the fastest-rising essential. Distinct from E4, which compares rural wages with average incomes rather than with the cost of necessities.",
+   "baseline": "FY2015 CPI sub-indices (2012=100 base, all-India) and the FY2015 all-India agricultural rural wage rate",
+   "unit_of_analysis": "India, fiscal year (April–March averages of monthly CPI)",
+   "attribution": "Broader socioeconomic outcome",
+   "rubric": {
+    "reference": "docs/FINDINGS.md#e6",
+    "summary": "Supported when essential costs did not systematically outrun headline inflation (at least 3 of 4 sub-indices at or below headline) and nominal rural wages kept pace with every rural essential; mixed when exactly one part holds.",
+    "thresholds": [
+     {
+      "metric": "essentials_at_or_below_headline",
+      "supported": ">= 3 of 4"
+     },
+     {
+      "metric": "real_wage_cagr_vs_each_rural_essential_pct",
+      "supported": ">= 0 for all four"
+     }
+    ],
+    "confidence_cap": "Medium"
+   },
+   "latest_evidence": {
+    "period": "FY2025",
+    "status": "Final",
+    "published": "2026-01-12",
+    "frequency": "monthly",
+    "stale": false
+   },
+   "inputs": [
+    {
+     "id": "cpi_headline_general",
+     "name": "CPI General index, Combined (2012=100)",
+     "required": true,
+     "critical": true,
+     "availability": "available",
+     "provisional": false,
+     "stale": false,
+     "definition_match": "match",
+     "scoring_usable": true
+    },
+    {
+     "id": "cpi_essential_subindices",
+     "name": "CPI food, fuel & light, health and education sub-indices (Combined and Rural)",
+     "required": true,
+     "critical": true,
+     "availability": "available",
+     "provisional": false,
+     "stale": false,
+     "definition_match": "match",
+     "scoring_usable": true
+    },
+    {
+     "id": "rural_wage_rates",
+     "name": "Labour Bureau all-India agricultural rural wage rate (men)",
+     "required": true,
+     "critical": true,
+     "availability": "available",
+     "provisional": false,
+     "stale": false,
+     "definition_match": "match",
+     "scoring_usable": true
+    },
+    {
+     "id": "cpi_housing",
+     "name": "CPI Housing index (urban only)",
+     "required": false,
+     "critical": false,
+     "availability": "available",
+     "provisional": false,
+     "stale": false,
+     "definition_match": "partial_match",
+     "scoring_usable": false
+    },
+    {
+     "id": "household_consumption_growth",
+     "name": "Household consumption/income growth (HCES vs CES)",
+     "required": true,
+     "critical": false,
+     "availability": "unavailable",
+     "provisional": false,
+     "stale": false,
+     "definition_match": "mismatch",
+     "scoring_usable": false
+    },
+    {
+     "id": "cpi_core_inflation",
+     "name": "Official core (ex food and fuel) CPI series",
+     "required": false,
+     "critical": false,
+     "availability": "unavailable",
+     "provisional": false,
+     "stale": false,
+     "definition_match": "mismatch",
+     "scoring_usable": false
+    }
+   ],
+   "gap_reasons": {
+    "primary": null,
+    "secondary": [
+     "Required measure not published",
+     "Methodology changed"
+    ]
+   },
+   "limitations": [
+    "Measures wage purchasing power against the cost of essentials, not household income overall: comparable household consumption/income growth is unavailable because the HCES 2022-24 design is not a continuation of CES 2011-12 (hces_consumption_growth gap), and the two rounds are not joined.",
+    "Core inflation is not published as a CPI group and is not derived from weights (cpi_core gap); each sub-index is compared as published and no composite 'essentials basket' is constructed.",
+    "CPI Housing is collected for urban areas only, so it is excluded from both scored parts and shown as urban-only context.",
+    "The wage series covers rural men only; there is no urban or female wage counterpart.",
+    "Only the 2012=100 CPI base is used; the 2010-base rows are a 2013–14 legacy duplicate and no base splice is constructed."
+   ],
+   "next_update_trigger": "A comparable household consumption survey bridging the HCES/CES break, or an official core CPI series",
+   "amendments": [
+    11
+   ],
+   "state_availability": {
+    "supported": false,
+    "reason": "CPI is available state-wise but the rural wage comparison is registered at the All-India level"
+   }
+  },
+  {
+   "id": "E9",
+   "pillar": "economy",
+   "policy_dimension": "distribution of gains",
+   "selection_rationale": "Asks whether growth reached people evenly; registered despite thin evidence because the thinness is itself the finding.",
+   "baseline": "HCES 2022-23 consumption Gini (rural and urban); NITI National MPI headcount 2015-16",
+   "unit_of_analysis": "India; rural and urban separately for the Gini",
+   "attribution": "Broader socioeconomic outcome",
+   "rubric": {
+    "reference": "docs/FINDINGS.md#e9",
+    "summary": "A finding requires comparable inequality and deprivation evidence spanning a material part of the post-FY2014 window. The available one-year Gini pair and MPI pair ending in 2019-21 are descriptive only.",
+    "thresholds": [
+     {
+      "metric": "period_coverage",
+      "supported": "comparable series spanning the evaluation window"
+     }
+    ],
+    "confidence_cap": null
+   },
+   "latest_evidence": {
+    "period": "2023-24 (Gini); 2019-21 (MPI)",
+    "status": "Final",
+    "published": "2025-06-27",
+    "frequency": "irregular",
+    "stale": false
+   },
+   "inputs": [
+    {
+     "id": "consumption_gini",
+     "name": "HCES consumption Gini, rural and urban",
+     "required": true,
+     "critical": true,
+     "availability": "available",
+     "provisional": false,
+     "stale": false,
+     "definition_match": "match",
+     "scoring_usable": false
+    },
+    {
+     "id": "mpi_headcount",
+     "name": "NITI National MPI headcount",
+     "required": true,
+     "critical": true,
+     "availability": "available",
+     "provisional": false,
+     "stale": false,
+     "definition_match": "match",
+     "scoring_usable": false
+    },
+    {
+     "id": "decade_spanning_distribution_evidence",
+     "name": "Comparable distribution evidence spanning the post-FY2014 period",
+     "required": true,
+     "critical": true,
+     "availability": "unavailable",
+     "provisional": false,
+     "stale": false,
+     "definition_match": "mismatch",
+     "scoring_usable": false
+    }
+   ],
+   "gap_reasons": {
+    "primary": "Methodology changed",
+    "secondary": [
+     "Missing latest measure"
+    ]
+   },
+   "limitations": [
+    "No load-bearing input spans the FY2014-FY2025 window: Part A covers one year, Part B ends at 2019-21.",
+    "The CES 2011-12 Gini is pre-break context and is never joined to the HCES pair (gap hces_consumption_growth).",
+    "Gini and MPI measure different things and are never combined into a composite.",
+    "No poverty line or consumption-poverty headcount is derived; income and wealth inequality are not measured."
+   ],
+   "next_update_trigger": "A third National MPI round, or a consumption survey bridging the HCES/CES break",
+   "amendments": [
+    "RUBRICS Amendment 17 (2026-07-21): question added.",
+    "RUBRICS Amendment 19 (2026-07-23): period mismatch corrected; short-window directions retained as context and the finding changed to Data insufficient."
+   ],
+   "state_availability": {
+    "supported": false,
+    "reason": "No validated common state panel across both components"
+   }
+  },
+  {
+   "id": "E10",
+   "pillar": "economy",
+   "policy_dimension": "tax composition",
+   "selection_rationale": "E7 asks whether the revenue base grew; E10 asks which side of the tax system it grew from.",
+   "baseline": "FY2014 direct-tax share of the Centre's net tax revenue (RBI Handbook Table 87 in the 2025-26 subscription edition)",
+   "unit_of_analysis": "India; Union government, net of devolution",
+   "attribution": "Primarily Union government",
+   "rubric": {
+    "reference": "docs/FINDINGS.md#e10",
+    "summary": "Direct-tax share of net central tax revenue, FY2014 vs FY2025 actuals, with E7's 2-point materiality band.",
+    "thresholds": [
+     {
+      "metric": "direct_share_change_pp",
+      "supported": ">= 0",
+      "partially_supported": ">= -2"
+     }
+    ],
+    "confidence_cap": "Medium"
+   },
+   "latest_evidence": {
+    "period": "FY2025",
+    "status": "Final",
+    "published": "2025-08-29",
+    "frequency": "annual",
+    "stale": false
+   },
+   "inputs": [
+    {
+     "id": "centre_receipts",
+     "name": "RBI Handbook Table 87 — Centre's net tax receipts",
+     "required": true,
+     "critical": true,
+     "availability": "available",
+     "provisional": false,
+     "stale": false,
+     "definition_match": "match",
+     "scoring_usable": true
+    }
+   ],
+   "gap_reasons": {
+    "primary": null,
+    "secondary": []
+   },
+   "limitations": [
+    "Centre-only perimeter: state VAT/SGST are outside the table, so this is not India's total tax mix.",
+    "Composition is not incidence; no claim is made about the burden on any income group.",
+    "GST subsumed several central indirect taxes from FY2018, so only the aggregate indirect line is scored.",
+    "Single source class (RBI Handbook compiles from the same accounts as the Union Budget), so confidence is capped at Medium."
+   ],
+   "next_update_trigger": "CGA-audited FY2026 actuals in the next RBI Handbook edition",
+   "amendments": [
+    "RUBRICS Amendment 16 (2026-07-21): question added.",
+    "RUBRICS Amendment 32 (2026-08-29): source vintage migrated to the RBI subscription; verdict unchanged."
+   ],
+   "state_availability": {
+    "supported": false,
+    "reason": "Union-government finances have no state breakdown"
+   }
+  },
+  {
+   "id": "S1",
+   "pillar": "schemes",
+   "policy_dimension": "employment guarantee",
+   "selection_rationale": "Tests both registered access to work and funding adequacy.",
+   "baseline": "Annual registered demand and year-end liabilities, FY2015–FY2025",
+   "unit_of_analysis": "India, scheme fiscal year",
+   "attribution": "Shared Union–state responsibility",
+   "rubric": {
+    "reference": "docs/FINDINGS.md#s1",
+    "summary": "Requires both registered unmet demand at or below 10% each year and non-rising year-end liabilities.",
+    "thresholds": [
+     {
+      "metric": "maximum_unmet_demand_pct",
+      "supported": "<= 10"
+     }
+    ],
+    "confidence_cap": "High"
+   },
+   "latest_evidence": {
+    "period": "FY2025",
+    "status": "Partial",
+    "published": "2025-12-05",
+    "frequency": "annual",
+    "stale": false
+   },
+   "inputs": [
+    {
+     "id": "registered_demand",
+     "name": "Registered demand and work offers",
+     "required": true,
+     "critical": true,
+     "availability": "available",
+     "provisional": false,
+     "stale": false,
+     "definition_match": "match",
+     "scoring_usable": true
+    },
+    {
+     "id": "year_end_liabilities",
+     "name": "Continuous year-end liabilities",
+     "required": true,
+     "critical": true,
+     "availability": "unavailable",
+     "provisional": false,
+     "stale": false,
+     "definition_match": "mismatch",
+     "scoring_usable": false
+    }
+   ],
+   "gap_reasons": {
+    "primary": "Definitions do not match",
+    "secondary": [
+     "Missing baseline"
+    ]
+   },
+   "limitations": [
+    "Available liability record is a mixed-period snapshot."
+   ],
+   "next_update_trigger": "Comparable annual year-end liability series",
+   "amendments": [
+    4
+   ],
+   "state_availability": {
+    "supported": false,
+    "reason": "No validated common state panel for all scored inputs"
+   }
+  },
+  {
+   "id": "S2",
+   "pillar": "schemes",
+   "policy_dimension": "income-support reach",
+   "selection_rationale": "Compares programme reach with an independent household denominator.",
+   "baseline": "2019 Survey of Agricultural Households",
+   "unit_of_analysis": "India and matched states",
+   "attribution": "Shared Union–state responsibility",
+   "rubric": {
+    "reference": "docs/FINDINGS.md#s2",
+    "summary": "Requires a current state-level denominator of PM-KISAN-eligible cultivable-landholding farmer families after scheme exclusions. SAS agricultural households are descriptive context only.",
+    "thresholds": [
+     {
+      "metric": "eligibility_adjusted_reach",
+      "supported": "requires definitionally matched numerator and denominator"
+     }
+    ],
+    "confidence_cap": null
+   },
+   "latest_evidence": {
+    "period": "19th installment",
+    "status": "Final",
+    "published": "2025-02-24",
+    "frequency": "annual",
+    "stale": true
+   },
+   "inputs": [
+    {
+     "id": "beneficiaries",
+     "name": "Verified beneficiaries",
+     "required": true,
+     "critical": true,
+     "availability": "available",
+     "provisional": false,
+     "stale": false,
+     "definition_match": "partial_match",
+     "scoring_usable": false
+    },
+    {
+     "id": "sas_denominator",
+     "name": "Agricultural household benchmark",
+     "required": true,
+     "critical": true,
+     "availability": "available",
+     "provisional": false,
+     "stale": true,
+     "definition_match": "partial_match",
+     "scoring_usable": false
+    },
+    {
+     "id": "eligible_families",
+     "name": "PM-KISAN-eligible families by state after exclusions",
+     "required": true,
+     "critical": true,
+     "availability": "unavailable",
+     "provisional": false,
+     "stale": false,
+     "definition_match": "mismatch",
+     "scoring_usable": false
+    }
+   ],
+   "gap_reasons": {
+    "primary": "Definitions do not match",
+    "secondary": [
+     "Missing latest measure"
+    ]
+   },
+   "limitations": [
+    "SAS agricultural households are broader than programme eligibility."
+   ],
+   "next_update_trigger": "Next comparable agricultural household survey",
+   "amendments": [
+    19
+   ],
+   "state_availability": {
+    "supported": false,
+    "reason": "The 28-state SAS comparison lacks a definitionally matched eligibility denominator."
+   }
+  },
+  {
+   "id": "S3",
+   "pillar": "schemes",
+   "policy_dimension": "health-insurance utilisation",
+   "selection_rationale": "Separates administrative card issuance from usable hospital care.",
+   "baseline": "State eligible population by eligibility tier",
+   "unit_of_analysis": "Implementing states and Union Territories",
+   "attribution": "Shared Union–state responsibility",
+   "rubric": {
+    "reference": "docs/FINDINGS.md#s3",
+    "summary": "Requires comparable cards and admissions per eligible person plus the top-five admissions share.",
+    "thresholds": [
+     {
+      "metric": "spearman_rho",
+      "supported": ">= 0.6"
+     },
+     {
+      "metric": "top_five_share_pct",
+      "supported": "< 50"
+     }
+    ],
+    "confidence_cap": "High"
+   },
+   "latest_evidence": {
+    "period": "2025",
+    "status": "Partial",
+    "published": "2025-03-31",
+    "frequency": "annual",
+    "stale": false
+   },
+   "inputs": [
+    {
+     "id": "tier_adjusted_rates",
+     "name": "Cards and admissions by eligibility tier",
+     "required": true,
+     "critical": true,
+     "availability": "partial",
+     "partial_credit": 0.5,
+     "provisional": false,
+     "stale": false,
+     "definition_match": "partial_match",
+     "scoring_usable": true
+    },
+    {
+     "id": "eligible_population",
+     "name": "Eligible population by state and tier",
+     "required": true,
+     "critical": true,
+     "availability": "unavailable",
+     "provisional": false,
+     "stale": false,
+     "definition_match": "mismatch",
+     "scoring_usable": false
+    }
+   ],
+   "gap_reasons": {
+    "primary": "Combined groups cannot be separated",
+    "secondary": [
+     "Missing baseline"
+    ]
+   },
+   "limitations": [
+    "Published state totals combine SECC, state-expanded and universal 70+ pools."
+   ],
+   "next_update_trigger": "Tier-separated state denominator and utilisation table",
+   "amendments": [
+    5
+   ],
+   "state_availability": {
+    "supported": false,
+    "reason": "Combined eligibility pools prevent comparable state rates"
+   }
+  },
+  {
+   "id": "D1",
+   "pillar": "social",
+   "policy_dimension": "household service access",
+   "selection_rationale": "Checks administrative connection claims against independent household measures.",
+   "baseline": "Official scheme claims matched to NFHS household measures",
+   "unit_of_analysis": "Households nationally and by state where definitions align",
+   "attribution": "Shared Union–state responsibility",
+   "rubric": {
+    "reference": "docs/FINDINGS.md#d1",
+    "summary": "Requires comparable administrative and survey measures for electricity, cooking fuel, tap water and sanitation.",
+    "thresholds": [
+     {
+      "metric": "median_gap_pp",
+      "supported": "<= 10",
+      "partially_supported": "<= 25"
+     }
+    ],
+    "confidence_cap": "High"
+   },
+   "latest_evidence": {
+    "period": "NFHS-6 (2023–24)",
+    "status": "Provisional",
+    "published": "2026-05-29",
+    "frequency": "survey_round",
+    "stale": false
+   },
+   "inputs": [
+    {
+     "id": "electricity",
+     "name": "Electricity claim and survey access",
+     "required": true,
+     "critical": true,
+     "availability": "available",
+     "provisional": true,
+     "stale": false,
+     "definition_match": "mismatch",
+     "scoring_usable": false
+    },
+    {
+     "id": "cooking",
+     "name": "Cooking-fuel claim and survey use",
+     "required": true,
+     "critical": true,
+     "availability": "available",
+     "provisional": true,
+     "stale": false,
+     "definition_match": "mismatch",
+     "scoring_usable": false
+    },
+    {
+     "id": "sanitation",
+     "name": "Sanitation claim and survey use",
+     "required": true,
+     "critical": true,
+     "availability": "available",
+     "provisional": true,
+     "stale": false,
+     "definition_match": "mismatch",
+     "scoring_usable": false
+    },
+    {
+     "id": "water",
+     "name": "Tap-water claim and matching survey use",
+     "required": true,
+     "critical": true,
+     "availability": "unavailable",
+     "provisional": true,
+     "stale": false,
+     "definition_match": "mismatch",
+     "scoring_usable": false
+    }
+   ],
+   "gap_reasons": {
+    "primary": "Definitions do not match",
+    "secondary": []
+   },
+   "limitations": [
+    "Every administrative/survey pair differs in denominator, date or measured concept; values are descriptive only."
+   ],
+   "next_update_trigger": "Matching household tap-water measure",
+   "amendments": [
+    1,
+    19
+   ],
+   "state_availability": {
+    "supported": true,
+    "coverage": "NFHS states excluding Manipur in round 6",
+    "minimum_completeness_pct": 75,
+    "url_parameters": [
+     "state"
+    ]
+   }
+  },
+  {
+   "id": "D2",
+   "pillar": "social",
+   "policy_dimension": "nutrition",
+   "selection_rationale": "Measures five independent child and women’s nutrition outcomes over survey rounds.",
+   "baseline": "NFHS-4 to NFHS-5 pace",
+   "unit_of_analysis": "Women and children nationally and by state",
+   "attribution": "Shared Union–state responsibility",
+   "rubric": {
+    "reference": "docs/FINDINGS.md#d2",
+    "summary": "Requires all five registered nutrition measures; support needs at least four to improve at the registered pace.",
+    "thresholds": [
+     {
+      "metric": "measures_meeting_pace",
+      "supported": ">= 4"
+     },
+     {
+      "metric": "measures_improving",
+      "partially_supported": ">= 3"
+     }
+    ],
+    "confidence_cap": "High"
+   },
+   "latest_evidence": {
+    "period": "NFHS-6 (2023–24)",
+    "status": "Provisional",
+    "published": "2026-05-29",
+    "frequency": "survey_round",
+    "stale": false
+   },
+   "inputs": [
+    {
+     "id": "stunting",
+     "name": "Child stunting",
+     "required": true,
+     "critical": true,
+     "availability": "available",
+     "provisional": true,
+     "stale": false,
+     "definition_match": "match",
+     "scoring_usable": true
+    },
+    {
+     "id": "wasting",
+     "name": "Child wasting",
+     "required": true,
+     "critical": true,
+     "availability": "available",
+     "provisional": true,
+     "stale": false,
+     "definition_match": "match",
+     "scoring_usable": true
+    },
+    {
+     "id": "underweight",
+     "name": "Child underweight",
+     "required": true,
+     "critical": true,
+     "availability": "available",
+     "provisional": true,
+     "stale": false,
+     "definition_match": "match",
+     "scoring_usable": true
+    },
+    {
+     "id": "child_anaemia",
+     "name": "Child anaemia",
+     "required": true,
+     "critical": true,
+     "availability": "unavailable",
+     "provisional": false,
+     "stale": false,
+     "definition_match": "match",
+     "scoring_usable": false
+    },
+    {
+     "id": "women_anaemia",
+     "name": "Women’s anaemia",
+     "required": true,
+     "critical": true,
+     "availability": "unavailable",
+     "provisional": false,
+     "stale": false,
+     "definition_match": "match",
+     "scoring_usable": false
+    }
+   ],
+   "gap_reasons": {
+    "primary": "Required measure not published",
+    "secondary": []
+   },
+   "limitations": [
+    "NFHS-6 omits both registered anaemia measures and excludes Manipur."
+   ],
+   "next_update_trigger": "NFHS-6 anaemia publication",
+   "amendments": [
+    1
+   ],
+   "state_availability": {
+    "supported": true,
+    "coverage": "Published NFHS states excluding Manipur",
+    "minimum_completeness_pct": 60,
+    "url_parameters": [
+     "state"
+    ]
+   }
+  },
+  {
+   "id": "D3a",
+   "pillar": "social",
+   "policy_dimension": "school access and retention",
+   "selection_rationale": "Isolates enrolment direction so a missing baseline blocks only this question.",
+   "baseline": "Comparable FY2015 UDISE+ higher-secondary GER",
+   "unit_of_analysis": "India; rural children for ASER",
+   "attribution": "Shared Union–state responsibility",
+   "rubric": {
+    "reference": "docs/FINDINGS.md#d3a",
+    "summary": "Higher-secondary GER direction from a comparable FY2015 baseline.",
+    "thresholds": [
+     {
+      "metric": "ger_direction",
+      "supported": "rose",
+      "partially_supported": null
+     }
+    ],
+    "confidence_cap": "Medium"
+   },
+   "latest_evidence": {
+    "period": "2024 / FY2024",
+    "status": "Final",
+    "published": "2025-01-28",
+    "frequency": "annual",
+    "stale": false
+   },
+   "inputs": [
+    {
+     "id": "enrollment",
+     "name": "Comparable higher-secondary GER baseline",
+     "required": true,
+     "critical": true,
+     "availability": "unavailable",
+     "provisional": false,
+     "stale": false,
+     "definition_match": "mismatch",
+     "scoring_usable": false
+    }
+   ],
+   "gap_reasons": {
+    "primary": "Missing baseline",
+    "secondary": [
+     "Definitions do not match"
+    ]
+   },
+   "limitations": [
+    "Current UDISE+ levels lack a comparable FY2015 baseline."
+   ],
+   "next_update_trigger": "Validated comparable FY2015 UDISE baseline",
+   "amendments": [
+    "RUBRICS Amendment 15 (2026-07-21): split from D3."
+   ],
+   "state_availability": {
+    "supported": false,
+    "reason": "No validated common state panel for all components"
+   }
+  },
+  {
+   "id": "D3b",
+   "pillar": "social",
+   "policy_dimension": "school capacity and infrastructure",
+   "selection_rationale": "Isolates the infrastructure composite so a missing baseline blocks only this question.",
+   "baseline": "Comparable FY2015 UDISE+ infrastructure composite",
+   "unit_of_analysis": "India; rural children for ASER",
+   "attribution": "Shared Union–state responsibility",
+   "rubric": {
+    "reference": "docs/FINDINGS.md#d3b",
+    "summary": "Three-indicator UDISE+ infrastructure composite direction, scored as one composite.",
+    "thresholds": [
+     {
+      "metric": "composite_direction",
+      "supported": "positive",
+      "partially_supported": null
+     }
+    ],
+    "confidence_cap": "Medium"
+   },
+   "latest_evidence": {
+    "period": "2024 / FY2024",
+    "status": "Final",
+    "published": "2025-01-28",
+    "frequency": "annual",
+    "stale": false
+   },
+   "inputs": [
+    {
+     "id": "infrastructure",
+     "name": "Comparable infrastructure composite baseline",
+     "required": true,
+     "critical": true,
+     "availability": "unavailable",
+     "provisional": false,
+     "stale": false,
+     "definition_match": "mismatch",
+     "scoring_usable": false
+    }
+   ],
+   "gap_reasons": {
+    "primary": "Missing baseline",
+    "secondary": [
+     "Definitions do not match"
+    ]
+   },
+   "limitations": [
+    "Current UDISE+ levels lack a comparable FY2015 baseline.",
+    "Scored as one composite of three indicators, as originally registered under D3."
+   ],
+   "next_update_trigger": "Validated comparable FY2015 UDISE baseline",
+   "amendments": [
+    "RUBRICS Amendment 15 (2026-07-21): split from D3."
+   ],
+   "state_availability": {
+    "supported": false,
+    "reason": "No validated common state panel for all components"
+   }
+  },
+  {
+   "id": "D3c",
+   "pillar": "social",
+   "policy_dimension": "learning outcomes",
+   "selection_rationale": "The one D3 component with a usable baseline; previously suppressed by the other two.",
+   "baseline": "2014 ASER Std-V reading and division",
+   "unit_of_analysis": "India; rural children",
+   "attribution": "Shared Union–state responsibility",
+   "rubric": {
+    "reference": "docs/FINDINGS.md#d3c",
+    "summary": "Both ASER Std-V measures non-declining vs 2014.",
+    "thresholds": [
+     {
+      "metric": "nondeclining_components",
+      "supported": "2",
+      "partially_supported": "1"
+     }
+    ],
+    "confidence_cap": "Medium"
+   },
+   "latest_evidence": {
+    "period": "2024 / FY2024",
+    "status": "Final",
+    "published": "2025-01-28",
+    "frequency": "annual",
+    "stale": false
+   },
+   "inputs": [
+    {
+     "id": "learning",
+     "name": "ASER rural learning",
+     "required": true,
+     "critical": true,
+     "availability": "available",
+     "provisional": false,
+     "stale": false,
+     "definition_match": "match",
+     "scoring_usable": true
+    }
+   ],
+   "gap_reasons": {
+    "primary": null,
+    "secondary": []
+   },
+   "limitations": [
+    "Single independent series (ASER); no second class corroborates it.",
+    "'Non-declining' is a weak bar over a decade; the decade change and the 2022 trough are displayed as the counter-metric.",
+    "ASER covers rural children only; NAS rounds are context and are not substituted."
+   ],
+   "next_update_trigger": "ASER 2026 round",
+   "amendments": [
+    "RUBRICS Amendment 15 (2026-07-21): split from D3."
+   ],
+   "state_availability": {
+    "supported": false,
+    "reason": "No validated common state panel for all components"
+   }
+  },
+  {
+   "id": "D4",
+   "pillar": "social",
+   "policy_dimension": "mortality and primary health",
+   "selection_rationale": "Tests whether healthcare access and spending translate into the strongest independently measured outcomes: survival and basic care coverage.",
+   "baseline": "SRS calendar 2014 (IMR), 2014-16 window (MMR), 2010-14 window (life expectancy); NFHS-4 (2015-16) for survey components",
+   "unit_of_analysis": "All-India",
+   "attribution": "Shared Union–state responsibility",
+   "rubric": {
+    "reference": "docs/FINDINGS.md#d4",
+    "summary": "Supported when at least four of five components improve on the FY2014-era baseline: SRS infant mortality, maternal mortality and life expectancy; NFHS institutional births and full child vaccination. The IMR pace-of-decline comparison is the registered counter-metric.",
+    "thresholds": [
+     {
+      "metric": "improved_components",
+      "supported": ">= 4",
+      "partially_supported": "3"
+     }
+    ],
+    "confidence_cap": "High"
+   },
+   "latest_evidence": {
+    "period": "SRS 2023 / MMR 2021-23 / NFHS-6 2023-24",
+    "status": "NFHS-6 provisional",
+    "published": "2026-05-29",
+    "frequency": "annual",
+    "stale": false
+   },
+   "inputs": [
+    {
+     "id": "srs_imr",
+     "name": "SRS infant mortality rate",
+     "required": true,
+     "critical": true,
+     "availability": "available",
+     "provisional": false,
+     "stale": false,
+     "definition_match": "match",
+     "scoring_usable": true
+    },
+    {
+     "id": "srs_mmr",
+     "name": "SRS maternal mortality ratio",
+     "required": true,
+     "critical": false,
+     "availability": "available",
+     "provisional": false,
+     "stale": false,
+     "definition_match": "match",
+     "scoring_usable": true
+    },
+    {
+     "id": "srs_life_expectancy",
+     "name": "SRS life expectancy at birth",
+     "required": true,
+     "critical": false,
+     "availability": "available",
+     "provisional": false,
+     "stale": false,
+     "definition_match": "match",
+     "scoring_usable": true
+    },
+    {
+     "id": "nfhs_institutional_births",
+     "name": "NFHS institutional births",
+     "required": true,
+     "critical": false,
+     "availability": "available",
+     "provisional": true,
+     "stale": false,
+     "definition_match": "match",
+     "scoring_usable": true
+    },
+    {
+     "id": "nfhs_full_vaccination",
+     "name": "NFHS full child vaccination",
+     "required": true,
+     "critical": false,
+     "availability": "available",
+     "provisional": true,
+     "stale": false,
+     "definition_match": "match",
+     "scoring_usable": true
+    },
+    {
+     "id": "srs_u5mr",
+     "name": "SRS under-five mortality rate",
+     "required": false,
+     "critical": false,
+     "availability": "unavailable",
+     "provisional": false,
+     "stale": false,
+     "definition_match": "match",
+     "scoring_usable": false
+    }
+   ],
+   "gap_reasons": {
+    "primary": null,
+    "secondary": [
+     "Required measure not published"
+    ]
+   },
+   "limitations": [
+    "NFHS-6 values are provisional fact-sheet figures.",
+    "SRS MMR and life-expectancy windows overlapping 2020-21 include COVID mortality and keep their native rolling-window labels.",
+    "Under-five mortality is context only: no comparable SRS series is acquired (gap srs_u5mr) and NFHS-6 does not publish it.",
+    "HMIS administrative immunisation is displayed beside NFHS survey coverage, never substituted."
+   ],
+   "next_update_trigger": "SRS 2024 bulletin, final NFHS-6 report, or ORGI U5MR acquisition",
+   "amendments": [
+    13
+   ],
+   "state_availability": {
+    "supported": false,
+    "reason": "Registered at the All-India level; SRS state MMR coverage is grouped and NFHS-6 excludes Manipur"
+   }
+  },
+  {
+   "id": "D5",
+   "pillar": "social",
+   "policy_dimension": "survival divergence by sex",
+   "selection_rationale": "Tests whether the aggregate survival gain is shared between the sexes. D4 scores life expectancy for total persons, which cannot detect a total rising while one sex stalls.",
+   "baseline": "SRS life-expectancy window ending 2004 for the earlier period; the 2010-14 window as the shared boundary anchor",
+   "unit_of_analysis": "All-India",
+   "attribution": "Shared Union–state responsibility",
+   "rubric": {
+    "reference": "docs/FINDINGS.md#d5",
+    "summary": "Supported when life expectancy rose for both sexes and all three annualized components — male gain, female gain and the change in the female−male gap — are at least as good as the 2004→2014 period. Partially supported when both rose but at least one component is worse. Not supported if either sex's life expectancy fell. The level of the gap in the latest window is the registered counter-metric.",
+    "thresholds": [
+     {
+      "metric": "components_no_worse_than_earlier_period",
+      "supported": "3 of 3, with both sexes rising",
+      "partially_supported": "both sexes rising, 0-2 of 3"
+     }
+    ],
+    "confidence_cap": "Medium"
+   },
+   "latest_evidence": {
+    "period": "SRS life expectancy, 2019-23 window",
+    "status": "Published",
+    "published": "2025-12-11",
+    "frequency": "annual",
+    "stale": false
+   },
+   "inputs": [
+    {
+     "id": "srs_life_expectancy_male",
+     "name": "SRS male life expectancy at birth",
+     "required": true,
+     "critical": true,
+     "availability": "available",
+     "provisional": false,
+     "stale": false,
+     "definition_match": "match",
+     "scoring_usable": true
+    },
+    {
+     "id": "srs_life_expectancy_female",
+     "name": "SRS female life expectancy at birth",
+     "required": true,
+     "critical": true,
+     "availability": "available",
+     "provisional": false,
+     "stale": false,
+     "definition_match": "match",
+     "scoring_usable": true
+    }
+   ],
+   "gap_reasons": {
+    "primary": null,
+    "secondary": []
+   },
+   "limitations": [
+    "SRS publishes life expectancy as overlapping five-year windows, so a single-year shock is spread across five published observations and no single-year value exists.",
+    "Every window from 2016-20 onward contains at least one COVID year; the windows keep their native labels and are never converted to single years.",
+    "One source class. SRS has no independent second estimate of life expectancy by sex, which is why confidence is capped at Medium where D4 reaches High.",
+    "The gap between the sexes has large non-governmental determinants; the finding is descriptive and asserts no cause."
+   ],
+   "next_update_trigger": "SRS abridged life-table bulletin for the window ending 2024",
+   "amendments": [
+    23
+   ],
+   "state_availability": {
+    "supported": false,
+    "reason": "Registered at the All-India level; the RBI States handbook publishes the by-sex life-expectancy series nationally"
+   }
+  },
+  {
+   "id": "D6",
+   "pillar": "social",
+   "policy_dimension": "public health financing",
+   "selection_rationale": "Tests the input side of the health pillar: whether more public money is going into health, and whether the increase keeps pace with the same fixed peer group used by G3 and R1. D4 and D5 remain the outcome questions.",
+   "baseline": "2004 for the earlier period; 2014 as the shared boundary, for India and all six fixed peers alike",
+   "unit_of_analysis": "All-India, compared with six fixed peers",
+   "attribution": "Shared Union–state responsibility",
+   "rubric": {
+    "reference": "docs/FINDINGS.md#d6",
+    "summary": "Supported when India's annualized increase in government health spending is at least its own 2004→2014 pace and at least the median change of the six fixed peers over the same years. Partially supported when exactly one component passes. Not supported when neither. India's latest level against the peer median level is the registered counter-metric.",
+    "thresholds": [
+     {
+      "metric": "components_passed",
+      "supported": "2 of 2",
+      "partially_supported": "1 of 2"
+     }
+    ],
+    "confidence_cap": "Medium"
+   },
+   "latest_evidence": {
+    "period": "CY2023",
+    "status": "Published",
+    "published": "2025-12-01",
+    "frequency": "annual",
+    "stale": false
+   },
+   "inputs": [
+    {
+     "id": "ghed_india",
+     "name": "Government health expenditure, India (% of GDP)",
+     "required": true,
+     "critical": true,
+     "availability": "available",
+     "provisional": false,
+     "stale": false,
+     "definition_match": "match",
+     "scoring_usable": true
+    },
+    {
+     "id": "ghed_fixed_peers",
+     "name": "Government health expenditure for the six fixed peers (% of GDP)",
+     "required": true,
+     "critical": true,
+     "availability": "available",
+     "provisional": false,
+     "stale": false,
+     "definition_match": "match",
+     "scoring_usable": true
+    }
+   ],
+   "gap_reasons": {
+    "primary": null,
+    "secondary": []
+   },
+   "limitations": [
+    "Measures money committed, not care delivered or health produced. No causal chain from spending to outcomes is asserted; D4 and D5 remain the outcome questions.",
+    "A share of GDP moves with its denominator. India's GDP grew quickly, so a flat share would already imply rising real spending, and the 2020-21 rise partly reflects GDP contracting rather than budgets expanding — for every country in the comparison alike.",
+    "One source class. WHO's Global Health Expenditure Database is a harmonised compilation rather than an independent second estimate, which is why confidence is capped at Medium.",
+    "Registered post-exposure: the peer shifts, including India's position below the peer median, were recorded during scoping before the rule was written."
+   ],
+   "next_update_trigger": "WHO Global Health Expenditure Database release for CY2024",
+   "amendments": [
+    24
+   ],
+   "state_availability": {
+    "supported": false,
+    "reason": "Registered at the national level; the source publishes general government health expenditure by country, not by Indian state"
+   }
+  },
+  {
+   "id": "D7",
+   "pillar": "social",
+   "policy_dimension": "health-insurance coverage",
+   "selection_rationale": "Tests whether the population reporting any health insurance or financing cover widened after 2014, and whether the gain reached rural households rather than towns alone. Distinct from S3, which asks whether PM-JAY's eligibility-matched pools can be compared across states.",
+   "baseline": "NFHS-4 (2015-16 fieldwork), the earliest round holding this indicator; no NFHS-3 equivalent exists",
+   "unit_of_analysis": "All-India (state comparison prohibited by the registered rule)",
+   "attribution": "Shared Union–state responsibility",
+   "rubric": {
+    "reference": "docs/FINDINGS.md#d7",
+    "summary": "Supported when national coverage rose between NFHS-4 and NFHS-6 and the rural gain in percentage points is at least the urban gain. Partially supported when exactly one component passes. Not supported when neither. The level of out-of-pocket health spending is the registered counter-metric.",
+    "thresholds": [
+     {
+      "metric": "components_passed",
+      "supported": "2 of 2",
+      "partially_supported": "1 of 2"
+     }
+    ],
+    "confidence_cap": "Medium"
+   },
+   "latest_evidence": {
+    "period": "NFHS-6 (2023-24)",
+    "status": "NFHS-6 provisional",
+    "published": "2026-05-29",
+    "frequency": "survey-round",
+    "stale": false
+   },
+   "inputs": [
+    {
+     "id": "nfhs_insurance_national",
+     "name": "NFHS household health-insurance coverage, all-India, rounds 4 and 6",
+     "required": true,
+     "critical": true,
+     "availability": "available",
+     "provisional": true,
+     "stale": false,
+     "definition_match": "match",
+     "scoring_usable": true
+    },
+    {
+     "id": "nfhs_insurance_by_sector",
+     "name": "The same measure split rural and urban",
+     "required": true,
+     "critical": true,
+     "availability": "available",
+     "provisional": true,
+     "stale": false,
+     "definition_match": "match",
+     "scoring_usable": true
+    }
+   ],
+   "gap_reasons": {
+    "primary": null,
+    "secondary": []
+   },
+   "limitations": [
+    "Self-reported coverage by any scheme, public or private. It measures neither use, adequacy nor financial protection, and it is not a measure of PM-JAY.",
+    "Does not close S3: that question's registered input is an eligibility-matched denominator by state and tier, and this survey measure is not equivalent to it.",
+    "'Any usual member covered' is a household-level measure, so it is an upper bound on the share of individuals covered.",
+    "National only by registered restriction. The NFHS-6 fact sheet's reprinted NFHS-5 figure runs up to 10.01 points above the eSankhyiki API's at state level while agreeing to 0.01 nationally, so no state comparison may be published for this question until the publisher explains the divergence.",
+    "NFHS-6 values are provisional fact-sheet figures and exclude Manipur.",
+    "Registered post-exposure for the coverage component; the rural-reach component was registered without inspecting it first."
+   ],
+   "next_update_trigger": "Final NFHS-6 report, or an eSankhyiki API release covering NFHS-6",
+   "amendments": [
+    25
+   ],
+   "state_availability": {
+    "supported": false,
+    "reason": "Prohibited by the registered rule: the two official sources for NFHS-5 diverge by up to 10.01 points at state level"
+   }
+  },
+  {
+   "id": "D8",
+   "pillar": "social",
+   "policy_dimension": "government-health-facility reliance",
+   "selection_rationale": "Uses the survey's direct household general-use measure to test whether government facilities became a more usual source of care since 2005-06. The five reasons are diagnostics among non-users, not a composite quality score.",
+   "baseline": "NFHS-3 (2005-06), the earliest national final report with the comparable table",
+   "unit_of_analysis": "All-India households",
+   "attribution": "Shared Union–state responsibility",
+   "rubric": {
+    "reference": "docs/FINDINGS.md#d8",
+    "summary": "Supported when the share of households whose members do not generally use a government health facility falls by more than 5 percentage points from NFHS-3 to NFHS-5; Broadly unchanged within 5 points; Not supported when it rises by more than 5 points. Long waiting time is the registered counter-metric.",
+    "thresholds": [
+     {
+      "metric": "change_in_non_use_percentage_points",
+      "supported": "< -5",
+      "broadly_unchanged": "-5 to +5 inclusive",
+      "not_supported": "> 5"
+     }
+    ],
+    "confidence_cap": "Medium"
+   },
+   "latest_evidence": {
+    "period": "NFHS-5 (2019-21)",
+    "status": "Final report",
+    "published": "2022-03-15",
+    "frequency": "survey-round",
+    "stale": true
+   },
+   "inputs": [
+    {
+     "id": "nfhs_government_facility_non_use",
+     "name": "All-India household non-use share in NFHS-3, NFHS-4 and NFHS-5 final reports",
+     "required": true,
+     "critical": true,
+     "availability": "available",
+     "provisional": false,
+     "stale": true,
+     "definition_match": "match",
+     "scoring_usable": true
+    },
+    {
+     "id": "nfhs_non_user_reasons",
+     "name": "Five reported reasons among households not generally using a government facility",
+     "required": false,
+     "critical": false,
+     "availability": "available",
+     "provisional": false,
+     "stale": true,
+     "definition_match": "match",
+     "scoring_usable": true
+    }
+   ],
+   "gap_reasons": {
+    "primary": null,
+    "secondary": [
+     "Missing latest measure"
+    ]
+   },
+   "limitations": [
+    "The finding is about self-reported general use, not clinical quality, observed waiting time or satisfaction among all households.",
+    "Reasons are conditional on belonging to the shrinking group of non-user households and are multiple-response, so they neither sum to 100 nor decompose the change in all households.",
+    "National final-report totals only. No state comparison is registered or published.",
+    "NFHS-6 fact sheets do not publish this table and a comparable NFHS-6 endpoint is not currently available.",
+    "Provider choice also reflects private supply, household resources and expectations; no government or programme is credited with the change.",
+    "Registered post-exposure: all three national final-report tables were reviewed before the question was authorized."
+   ],
+   "next_update_trigger": "A final NFHS-6 report or official NFHS-6 table publishing the same household general-use measure",
+   "amendments": [
+    31
+   ],
+   "state_availability": {
+    "supported": false,
+    "reason": "Registered and acquired at All-India level only; state comparisons were not admitted"
+   }
+  },
+  {
+   "id": "G1",
+   "pillar": "governance",
+   "policy_dimension": "institutional capacity",
+   "selection_rationale": "Tracks operational capacity across justice, policing and information institutions.",
+   "baseline": "Earliest comparable 2014/2015 observations",
+   "unit_of_analysis": "National institutions",
+   "attribution": "Shared Union–state responsibility",
+   "rubric": {
+    "reference": "docs/FINDINGS.md#g1",
+    "summary": "Supported when at least two of three registered indicators improve.",
+    "thresholds": [
+     {
+      "metric": "improving_indicators",
+      "supported": ">= 2",
+      "partially_supported": "1"
+     }
+    ],
+    "confidence_cap": "Medium"
+   },
+   "latest_evidence": {
+    "period": "2024/2025",
+    "status": "Final",
+    "published": "2025-12-31",
+    "frequency": "annual",
+    "stale": false
+   },
+   "inputs": [
+    {
+     "id": "judicial_vacancy",
+     "name": "Judicial vacancy rate",
+     "required": true,
+     "critical": false,
+     "availability": "available",
+     "provisional": false,
+     "stale": false,
+     "definition_match": "match",
+     "scoring_usable": true
+    },
+    {
+     "id": "cic_pending",
+     "name": "CIC pending appeals and complaints",
+     "required": true,
+     "critical": false,
+     "availability": "available",
+     "provisional": false,
+     "stale": false,
+     "definition_match": "match",
+     "scoring_usable": true
+    },
+    {
+     "id": "police_vacancy",
+     "name": "Comparable civil-police vacancy rate",
+     "required": true,
+     "critical": false,
+     "availability": "unavailable",
+     "provisional": false,
+     "stale": false,
+     "definition_match": "mismatch",
+     "scoring_usable": false
+    }
+   ],
+   "gap_reasons": {
+    "primary": null,
+    "secondary": [
+     "Definitions do not match"
+    ]
+   },
+   "limitations": [
+    "A current police-vacancy direction is not inferred from a different definition."
+   ],
+   "next_update_trigger": "Comparable BPRD civil-police vacancy table",
+   "amendments": [],
+   "state_availability": {
+    "supported": false,
+    "reason": "Institution definitions and coverage differ by input"
+   }
+  },
+  {
+   "id": "G2",
+   "pillar": "governance",
+   "policy_dimension": "parliamentary scrutiny",
+   "selection_rationale": "Measures time and mechanisms available for legislative scrutiny.",
+   "baseline": "15th and 16th Lok Sabha term averages",
+   "unit_of_analysis": "Completed Lok Sabha terms",
+   "attribution": "Primarily Union government",
+   "rubric": {
+    "reference": "docs/FINDINGS.md#g2",
+    "summary": "Requires a completed current-term comparison for sitting days, committee referrals and ordinances.",
+    "thresholds": [
+     {
+      "metric": "maintained_indicators",
+      "supported": ">= 2",
+      "partially_supported": "1"
+     }
+    ],
+    "confidence_cap": "High"
+   },
+   "latest_evidence": {
+    "period": "18th Lok Sabha",
+    "status": "Partial",
+    "published": "2026-07-19",
+    "frequency": "parliamentary_term",
+    "stale": false
+   },
+   "inputs": [
+    {
+     "id": "committee_referrals",
+     "name": "Committee referrals by completed term",
+     "required": true,
+     "critical": true,
+     "availability": "available",
+     "provisional": false,
+     "stale": false,
+     "definition_match": "match",
+     "scoring_usable": true
+    },
+    {
+     "id": "sitting_days",
+     "name": "Sitting days for completed current term",
+     "required": true,
+     "critical": true,
+     "availability": "unavailable",
+     "provisional": true,
+     "stale": false,
+     "definition_match": "match",
+     "scoring_usable": false
+    },
+    {
+     "id": "ordinances",
+     "name": "Ordinances by term",
+     "required": true,
+     "critical": true,
+     "availability": "unavailable",
+     "provisional": false,
+     "stale": false,
+     "definition_match": "match",
+     "scoring_usable": false
+    }
+   ],
+   "gap_reasons": {
+    "primary": "Current period incomplete",
+    "secondary": [
+     "Missing latest measure"
+    ]
+   },
+   "limitations": [
+    "The 18th Lok Sabha is incomplete."
+   ],
+   "next_update_trigger": "Completion of the 18th Lok Sabha and official term cross-check",
+   "amendments": [],
+   "state_availability": {
+    "supported": false,
+    "reason": "National parliamentary question"
+   }
+  },
+  {
+   "id": "G3",
+   "pillar": "governance",
+   "policy_dimension": "international governance comparison",
+   "selection_rationale": "Uses a harmonised peer comparison across six governance dimensions.",
+   "baseline": "CY2005–14 average WGI scores for India and six named peers",
+   "unit_of_analysis": "Country and peer group",
+   "attribution": "International comparative indicator",
+   "rubric": {
+    "reference": "docs/FINDINGS.md#g3",
+    "summary": "Supported when India's shift from the CY2005–14 average to the CY2015–24 average meets or exceeds the fixed-peer median shift on at least four of six dimensions.",
+    "thresholds": [
+     {
+      "metric": "dimensions_with_decade_average_shift_at_or_above_peer_median",
+      "supported": ">= 4",
+      "partially_supported": "= 3",
+      "not_supported": "<= 2"
+     }
+    ],
+    "confidence_cap": "Medium"
+   },
+   "latest_evidence": {
+    "period": "2024",
+    "status": "Final",
+    "published": "2025-09-30",
+    "frequency": "annual",
+    "stale": false
+   },
+   "inputs": [
+    {
+     "id": "wgi_dimensions",
+     "name": "Six WGI dimensions and peer medians",
+     "required": true,
+     "critical": true,
+     "availability": "available",
+     "provisional": false,
+     "stale": false,
+     "definition_match": "match",
+     "scoring_usable": true
+    }
+   ],
+   "gap_reasons": {
+    "primary": null,
+    "secondary": [
+     "Methodology changed"
+    ]
+   },
+   "limitations": [
+    "WGI is a perception-based composite with annual confidence intervals.",
+    "The period-average comparison is descriptive; no decade-mean confidence interval or formal significance test is inferred because cross-year covariance is not published."
+   ],
+   "next_update_trigger": "Next WGI release",
+   "amendments": [
+    6,
+    19,
+    20
+   ],
+   "state_availability": {
+    "supported": false,
+    "reason": "International country-level indicator"
+   }
+  },
+  {
+   "id": "R1",
+   "pillar": "environment",
+   "policy_dimension": "air quality and exposure",
+   "selection_rationale": "First question of the authorized fifth pillar; measures what people breathe rather than abatement capacity installed.",
+   "baseline": "2014 population-weighted PM2.5 exposure, 51.7 micrograms per cubic metre",
+   "unit_of_analysis": "India, national population-weighted; fixed peer group for the relative test",
+   "attribution": "Shared Union–state responsibility",
+   "rubric": {
+    "reference": "docs/FINDINGS.md#r1",
+    "summary": "Exposure at or below its 2014 level, and India's change at or below the peer-median change. Strict direction tests, no materiality band.",
+    "thresholds": [
+     {
+      "metric": "parts_passing",
+      "supported": "2",
+      "partially_supported": "1"
+     }
+    ],
+    "confidence_cap": "Medium"
+   },
+   "latest_evidence": {
+    "period": "2023",
+    "status": "Final",
+    "published": "2026-07-13",
+    "frequency": "annual",
+    "stale": false
+   },
+   "inputs": [
+    {
+     "id": "pm25_exposure",
+     "name": "Population-weighted PM2.5 exposure (WDI)",
+     "required": true,
+     "critical": true,
+     "availability": "available",
+     "provisional": false,
+     "stale": false,
+     "definition_match": "match",
+     "scoring_usable": true
+    }
+   ],
+   "gap_reasons": {
+    "primary": null,
+    "secondary": []
+   },
+   "limitations": [
+    "Modelled population-weighted exposure, not a monitoring reading; not comparable with CPCB station or city figures.",
+    "India's own station network (CPCB CAAQMS / NCAP) is unacquired and registered as gap ncap_station_pm25; it is never substituted.",
+    "National figure only: it supports no claim about any city or state.",
+    "Scores direction; the counter-metric carries the level against the WHO guideline so no verdict reads as 'the air is safe'."
+   ],
+   "next_update_trigger": "WDI 2024 observation, or acquisition of the CPCB station network",
+   "amendments": [
+    "RUBRICS Amendment 18 (2026-07-22): question added; first question of the fifth pillar."
+   ],
+   "state_availability": {
+    "supported": false,
+    "reason": "National population-weighted estimate has no sub-national breakdown"
+   }
+  }
+ ]
+}
