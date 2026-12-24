@@ -2,6 +2,7 @@
 
 MODULES: list[str] = [
     "wdi",
+    "wgi",
     "weo",
     "rbi_hbs",
     "rbi_subscription",

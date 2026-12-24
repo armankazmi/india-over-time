@@ -1,17 +1,19 @@
-"""Monthly GST collections, from PIB releases and GST portal PDFs."""
+"""Monthly GST collections, from the PDF that the GST portal publishes each month."""
 from __future__ import annotations
 
 import json
 import re
-import html as html_
 from datetime import date
 from pathlib import Path
 
 import pandas as pd
+import pdfplumber
 import requests
 
 from .. import catalog
 
+NEWS = "https://www.gst.gov.in/fomessage/newsupdates/"
+FILES = "https://tutorial.gst.gov.in/downloads/news/"
 RAW_DIR = catalog.ROOT / "data" / "raw" / "gst"
 MANIFEST = RAW_DIR / "manifest.json"
 TIDY = catalog.ROOT / "data" / "tidy" / "gst_monthly.parquet"
@@ -19,330 +21,129 @@ TIDY_STATE = catalog.ROOT / "data" / "tidy" / "gst_state_monthly.parquet"
 
 MONTHS = ["January", "February", "March", "April", "May", "June", "July",
           "August", "September", "October", "November", "December"]
-MON_NUM = {m: i + 1 for i, m in enumerate(MONTHS)}
-
-# PIB new-site releases (self-describing: month/figure parsed from the page).
-PIB_PRIDS = [
-    1530774, 1534062, 1540999, 1544734, 1548032, 1551479, 1554392, 1558060,
-    1562405, 1563556, 1569911, 1571397, 1573094, 1576485, 1581093, 1583793,
-    1589950, 1594406, 1598153, 1601435, 1604798, 1609919, 1635572, 1642870,
-    1650411, 1660608, 1669239, 1677332, 1685332, 1693779, 1701723, 1708930,
-    1715314, 1724696, 1733074, 1741231, 1751048, 1759881, 1768437, 1776730,
-    1786774, 1793877, 1802040, 1812315, 1838523, 1846881, 1855967, 1864082,
-    1872591, 1880243, 1887876, 1895180, 1903336, 1912850, 1921186, 1929031,
-    1936636, 1954077, 1962701, 1973731, 1981642, 1992123, 2000957, 2010615,
-    2016802, 2019262, 2022459,
-]
-# Feb-2019 and Sep-2019 releases exist only on the old PIB site.
-PIB_RELIDS = [189126, 193544]
-# Months whose PIB page is gone; GST Council mirrors the release PDF.
-GSTCOUNCIL = {
-    "gstcouncil_apr2022.pdf": "https://gstcouncil.gov.in/sites/default/files/2024-02/gst_revenue_collection_april2022.pdf",
-    "gstcouncil_may2022.pdf": "https://gstcouncil.gov.in/sites/default/files/2024-02/gst_revenue_collection_may2022.pdf",
-    "gstcouncil_jul2023.pdf": "https://gstcouncil.gov.in/sites/default/files/2024-02/revenue-collection-july-2023.pdf",
-}
-# GST-portal era: (year, month) -> filename on tutorial.gst.gov.in/downloads/news/
-PORTAL_PDFS = {
-    (2024, 6): "revenue_report_jun24.pdf",
-    (2024, 7): "approved_monthly_gst_data_for_publishing_july_2024.pdf",
-    (2024, 8): "revenue_report_aug24.pdf",
-    (2024, 9): "revenue_report_sep24.pdf",
-    (2024, 10): "revenue_report_oct24.pdf",
-    (2024, 11): "approved_monthly_gst_data_for_publishing_nov_2024.pdf",
-    (2024, 12): "approved_monthly_gst_data_for_publishing_dec_2024.pdf",
-    (2025, 1): "approved_monthly_gst_data_for_publishing_jan_2025.pdf",
-    (2025, 2): "approved_monthly_gst_data_for_publishing_feb%202025.pdf",
-    (2025, 3): "approved_monthly_gst_data_for_publishing_mar_2025.pdf",
-    (2025, 4): "approved_monthly_gst_data_for_publishing_apr_2025.pdf",
-    (2025, 5): "approved_monthly_gst_data_for_publishing_may_2025.pdf",
-    (2025, 6): "approved_monthly_gst_data_for_publishing_june_2025.pdf",
-    (2025, 7): "approved_monthly_gst_data_for_publishing_july_2025.pdf",
-    (2025, 8): "approved_monthly_gst_data_for_publishing_aug_2025.pdf",
-    (2025, 9): "approved_monthly_gst_data_for_publishing_sep_2025.pdf",
-    (2025, 10): "net_revvenue_gst_oct_2025.pdf",
-    (2025, 11): "approved_monthly_gst_revenue_data_for_publishing_nov_2025_final.pdf",
-    (2025, 12): "monthly_gst_data_for_publishing_dec_2025_final_01jan2026.pdf",
-    (2026, 1): "final_approved_monthly_gst_data_for_publishing_jan_2026_01022026.pdf",
-    (2026, 2): "final_approved_monthly_gst_data_for_website_feb_2026_01032026.pdf",
-    (2026, 3): "monthly_gst_data_for_mar_2026_for_publishing_final.pdf",
-    (2026, 4): "for_publishing_monthly_gst_data_for_apr_2026.pdf",
-    (2026, 5): "final_monthly_gst_data_for_may_2026_for_publishing.pdf",
-}
-SERIES_START, SERIES_END = (2017, 8), max(PORTAL_PDFS)
-
-
-def _get(url: str, sess: requests.Session) -> requests.Response:
-    r = sess.get(url, timeout=60)
-    r.raise_for_status()
-    return r
-
-
-def fetch() -> None:
-    RAW_DIR.mkdir(parents=True, exist_ok=True)
-    manifest = json.loads(MANIFEST.read_text()) if MANIFEST.exists() else {}
-    s = requests.Session()
-    s.headers["User-Agent"] = "India-Since-2005 evidence pipeline"
-    today = date.today().isoformat()
-
-    def need(local: str, url: str, pdf: bool = False) -> None:
-        out = RAW_DIR / local
-        if not out.exists():
-            r = _get(url, s)
-            if pdf:
-                assert r.content[:4] == b"%PDF", f"{local}: not a PDF"
-                out.write_bytes(r.content)
-            else:
-                assert len(r.text) > 5000, f"{local}: suspiciously small page"
-                out.write_text(r.text)
-        manifest.setdefault(local, {"url": url, "access_date": today})
-
-    for prid in PIB_PRIDS:
-        need(f"pib_{prid}.html", f"https://pib.gov.in/Pressreleaseshare.aspx?PRID={prid}")
-    for relid in PIB_RELIDS:
-        need(f"pib_relid_{relid}.html",
-             f"https://archive.pib.gov.in/newsite/PrintRelease.aspx?relid={relid}")
-    for local, url in GSTCOUNCIL.items():
-        need(local, url, pdf=True)
-    for (y, m), name in PORTAL_PDFS.items():
-        need(f"gstportal_{y}_{m:02d}.pdf",
-             f"https://tutorial.gst.gov.in/downloads/news/{name}", pdf=True)
-    MANIFEST.write_text(json.dumps(manifest, indent=1))
-
-
-def _num(s: str) -> float:
-    return float(s.replace(",", "").replace(" ", ""))
-
-
-def _body(text: str) -> str:
-    return re.sub(r"\s+", " ", html_.unescape(re.sub(r"<[^>]+>", " ", text)))
-
-
-AMT = r"[₹R][sS]?\.? {0,3}([\d][\d, ]{4,10}) ?crore"
-MONTH_PAT = "|".join(MONTHS)
-
-
-def _parse_release_text(body: str) -> tuple[int, int, float] | None:
-    """(year, month, gross ₹ crore) from a PIB-release-style text, handling the
-    phrasing drift across 2018-2024.
-    """
-    pats = [
-        rf"gross GST [Rr]evenue collected (?:in|during|for) (?:the month of )?"
-        rf"({MONTH_PAT})[’',]? ?(\d{{4}}).{{0,40}}?{AMT}",
-        rf"{AMT} (?:of )?gross GST [Rr]evenue collected (?:for|in) (?:the month of )?"
-        rf"({MONTH_PAT})[’',]? ?(\d{{4}})",
-        rf"GST [Rr]evenue collection of ?{AMT} for the month of ({MONTH_PAT}),? (\d{{4}})",
-        rf"[Gg]ross GST revenue collected for ({MONTH_PAT})[’',]? ?(\d{{4}}) is {AMT}",
-    ]
-    for i, pat in enumerate(pats):
-        m = re.search(pat, body, re.IGNORECASE)
-        if m:
-            g = m.groups()
-            mon, yr, amt = (g[0], g[1], g[2]) if g[0].title() in MONTHS else (g[1], g[2], g[0])
-            return int(yr), MON_NUM[mon.title()], _num(amt)
-    # Fallback: month from the title, gross = sum of the first CGST/SGST/IGST/ Cess
-    # breakdown (2024-era releases lead with a rounded lakh-crore figure).
-    tm = (re.search(rf"Breakdown of ({MONTH_PAT}),? ?(\d{{4}})", body)
-          or re.search(rf"({MONTH_PAT})[’',]? ?(\d{{4}})", body[:600]))
-    comp = re.search(
-        rf"\(CGST\):? ?{AMT}.{{0,80}}?\(SGST\):? ?{AMT}.{{0,80}}?"
-        rf"\(IGST\):? ?{AMT}.{{0,120}}?Cess:? ?{AMT}", body)
-    if tm and comp:
-        return (int(tm.group(2)), MON_NUM[tm.group(1)],
-                sum(_num(x) for x in comp.groups()))
-    return None
-
-
-def _parse_ls_table(body: str) -> list[dict]:
-    """PRID 1563556: Lok Sabha answer with the FY2017-18 / FY2018-19 month table (the
-    only official per-month record of the pre-May-2018 era).
-    """
-    seg = body[body.find("Month-Wise"):]
-    rows = []
-    for mon in MONTHS[3:] + MONTHS[:3]:  # April..March order in the table
-        m = re.search(rf"{mon} (--|[\d,]+) (--|[\d,]+)", seg)
-        assert m, f"1563556: month row {mon} missing"
-        fy_month = MON_NUM[mon]
-        for col, fy_start in ((1, 2017), (2, 2018)):
-            v = m.group(col)
-            if v != "--":
-                cal_year = fy_start if fy_month >= 4 else fy_start + 1
-                rows.append({"year": cal_year, "month": fy_month,
-                             "gross_crore": _num(v), "source_ref": "pib_1563556"})
-    return rows
-
-
-def _parse_portal_pdf(path: Path) -> tuple[float, float | None, float]:
-    """(gross current month, net current month, gross same month last year) from a
-    GST-portal monthly PDF.
-    """
-    import pdfplumber
-    with pdfplumber.open(path) as pdf:
-        text = pdf.pages[0].extract_text()
-    def row(label: str) -> list[float] | None:
-        for line in text.splitlines():
-            if line.startswith(label):
-                raw = line[len(label):].split()
-                # Repair extraction glitches that split a number ("1 ,88,172", "1
-                # 2,74,442"): a 1-2 digit token followed by a comma-bearing token is a
-                # broken prefix, not a column of its own.
-                toks: list[str] = []
-                for t in raw:
-                    if toks and "," in t and re.fullmatch(r"\d{1,2}", toks[-1]):
-                        toks[-1] += t
-                    else:
-                        toks.append(t)
-                vals = [_num(t) for t in toks
-                        if "%" not in t and re.fullmatch(r"[\d,]{4,}", t)]
-                if len(vals) >= 2:
-                    return vals
-        return None
-    gross = row("Total Gross GST Revenue")
-    assert gross, f"{path.name}: gross row not found"
-    net = row("Total Net GST Revenue")
-    return gross[1], (net[1] if net else None), gross[0]
-
-
+TITLE = re.compile(rf"GST revenue collections for the month of ({'|'.join(MONTHS)}),? (\d{{4}})", re.I)
 STATE_ROW = re.compile(r"^([A-Z][A-Za-z .&]+?) ([\d,]+) ([\d,]+) (-?[\d.]+%)$")
 
 
-def _parse_state_page(path: Path) -> list[tuple[str, float, float]] | None:
-    """[(state, same month last year, current month)] from the 'State-wise growth of
-    GST Revenues' table, or None when the edition does not carry it.
-    """
-    import pdfplumber
+def _newest(table: pd.DataFrame) -> tuple[int, int]:
+    return max(zip(table.year.astype(int), table.month.astype(int)))
+
+
+def fetch() -> None:
+    """Download the PDF for every month after the newest one held."""
+    RAW_DIR.mkdir(parents=True, exist_ok=True)
+    session = requests.Session()
+    session.headers["User-Agent"] = "India-Since-2005 evidence pipeline"
+    response = session.get(NEWS, timeout=60)
+    response.raise_for_status()
+    held = _newest(pd.read_parquet(TIDY))
+    manifest = json.loads(MANIFEST.read_text()) if MANIFEST.exists() else {}
+    for item in response.json()["data"]:
+        title = TITLE.search(item["title"])
+        link = re.search(rf'{re.escape(FILES)}[^"<\s]+\.pdf', item["content"])
+        if not title or not link:
+            continue
+        year, month = int(title[2]), MONTHS.index(title[1].title()) + 1
+        path = RAW_DIR / f"gstportal_{year}_{month:02d}.pdf"
+        if (year, month) <= held or path.exists():
+            continue
+        pdf = session.get(link[0], timeout=60)
+        pdf.raise_for_status()
+        if not pdf.content.startswith(b"%PDF"):
+            raise ValueError(f"{link[0]} is not a PDF")
+        path.write_bytes(pdf.content)
+        manifest[path.name] = {"url": link[0], "access_date": date.today().isoformat()}
+    MANIFEST.write_text(json.dumps(manifest, indent=1))
+
+
+def _num(value: str) -> float:
+    return float(value.replace(",", "").replace(" ", ""))
+
+
+def _amounts(text: str, label: str) -> list[float]:
+    """Return the figures in the row that starts with a label."""
+    for line in text.splitlines():
+        if line.startswith(label):
+            # The PDF text can split one number in two, as in "2 ,03,521".
+            joined = re.sub(r"(?<!\S)(\d{1,2}) (?=[\d,]*,)", r"\1", line[len(label):])
+            return [_num(part) for part in joined.split() if re.fullmatch(r"[\d,]{4,}", part)]
+    raise ValueError(f"no row called {label!r}")
+
+
+def _read_pdf(path: Path) -> tuple[dict[str, float], dict[str, float]]:
+    """Return the national totals and each state's collections, in crore rupees."""
     with pdfplumber.open(path) as pdf:
-        for page in pdf.pages:
-            text = page.extract_text() or ""
-            if "State-wise growth of GST Revenues" not in text:
-                continue
-            rows = [m.groups() for line in text.splitlines()
-                    if (m := STATE_ROW.match(line))]
-            if not rows:  # heading present but not the 3-column gross layout
-                return None
-            out = [(name, _num(prev), _num(cur)) for name, prev, cur, _ in rows]
-            names = [n for n, *_ in out]
-            assert "Grand Total" in names and len(out) >= 35, f"{path.name}: short state table"
-            total = dict((n, c) for n, _, c in out)["Grand Total"]
-            state_sum = sum(c for n, _, c in out if n != "Grand Total")
-            assert abs(state_sum - total) / total < 0.01, f"{path.name}: state sum mismatch"
-            return out
-    return None
+        pages = [page.extract_text() or "" for page in pdf.pages]
+    year_ago, gross = _amounts(pages[0], "Total Gross GST Revenue")[:2]
+    domestic = _amounts(pages[0], "Gross Domestic Revenue")[1]
+    net = _amounts(pages[0], "Total Net GST Revenue")[1]
+
+    table = next(page for page in pages if "State-wise growth of GST Revenues" in page)
+    table = table[table.index("State-wise growth of GST Revenues"):]
+    states = {}
+    for line in table.splitlines():
+        if row := STATE_ROW.match(line):
+            states[row[1]] = _num(row[3])
+            if row[1] == "Grand Total":
+                break
+    # The states are rounded to whole crore, so their sum can be slightly off.
+    total = sum(value for name, value in states.items() if name != "Grand Total")
+    if states.get("Grand Total") != domestic or abs(total - domestic) > len(states):
+        raise ValueError(f"{path.name}: the states do not add up to the national total")
+    return {"year_ago": year_ago, "gross": gross, "net": net}, states
 
 
 def tidy() -> None:
-    rows: list[dict] = []
-    for f in sorted(RAW_DIR.glob("pib_*.html")):
-        body = _body(f.read_text(errors="ignore"))
-        if "1563556" in f.name:
-            rows += _parse_ls_table(body)
+    """Add the downloaded months to those already held. Figures stay as first published."""
+    national, states = pd.read_parquet(TIDY), pd.read_parquet(TIDY_STATE)
+    held = national.set_index(["year", "month"]).gross_crore
+    names = set(states[states.source_ref.eq(states.source_ref.iloc[-1])].state)
+    for path in sorted(RAW_DIR.glob("gstportal_*.pdf")):
+        year, month = map(int, path.stem.split("_")[1:])
+        newest = _newest(national)
+        if (year, month) <= newest:
             continue
-        parsed = _parse_release_text(body)
-        assert parsed, f"{f.name}: no gross-collection sentence found"
-        y, m, v = parsed
-        rows.append({"year": y, "month": m, "gross_crore": v, "source_ref": f.stem})
-        if "1635572" in f.name:  # June-2020 release carries the COVID months
-            for mon, num in (("April", 4), ("May", 5)):
-                mm = re.search(rf"month of {mon} was Rs\.? ?([\d,]+) ?crore", body)
-                assert mm, f"1635572: {mon} 2020 figure missing"
-                rows.append({"year": 2020, "month": num,
-                             "gross_crore": _num(mm.group(1)), "source_ref": f.stem})
-
-    import pdfplumber
-    for local in GSTCOUNCIL:
-        with pdfplumber.open(RAW_DIR / local) as pdf:
-            text = re.sub(r"\s+", " ", " ".join(p.extract_text() or "" for p in pdf.pages))
-        parsed = _parse_release_text(text)
-        assert parsed, f"{local}: no gross-collection sentence found"
-        y, m, v = parsed
-        rows.append({"year": y, "month": m, "gross_crore": v, "source_ref": local})
-
-    prev_checks = []
-    for (y, m), _name in sorted(PORTAL_PDFS.items()):
-        gross, net, prev = _parse_portal_pdf(RAW_DIR / f"gstportal_{y}_{m:02d}.pdf")
-        rows.append({"year": y, "month": m, "gross_crore": gross,
-                     "net_crore": net, "source_ref": f"gstportal_{y}_{m:02d}"})
-        # From the Nov-2025 edition the PDFs restate the year-ago month ex-cess
-        # (compensation cess abolished Sep 2025) - not comparable.
-        if (y, m) < (2025, 11):
-            prev_checks.append(((y - 1, m), prev))
-
-    df = pd.DataFrame(rows)
-    # A month can appear in several releases (its own + year-to-date ones); values must
-    # agree, then keep one.
-    dup = df.groupby(["year", "month"]).gross_crore.agg(["min", "max", "count"])
-    disagree = dup[(dup["max"] - dup["min"]) > dup["max"] * 0.001]
-    assert disagree.empty, f"conflicting duplicates:\n{disagree}"
-    df = (df.sort_values("source_ref").groupby(["year", "month"], as_index=False).last())
-
-    # Continuity Aug 2017 - May 2026, values in a sane band.
-    idx = set(zip(df.year, df.month))
-    y, m = SERIES_START
-    while (y, m) <= SERIES_END:
-        assert (y, m) in idx, f"gap in GST series at {y}-{m:02d}"
-        m += 1
-        if m == 13:
-            y, m = y + 1, 1
-    assert df.gross_crore.between(30_000, 300_000).all()
-    # The portal PDFs restate the same month last year - cross-check ours (small
-    # revisions tolerated).
-    ser = {(r.year, r.month): r.gross_crore for r in df.itertuples()}
-    for key, prev in prev_checks:
-        if key in ser and prev:
-            assert abs(ser[key] - prev) / prev < 0.02, f"prev-year mismatch at {key}"
-
-    df["fy"] = df.year + (df.month >= 4)
-    df = df.sort_values(["year", "month"])[
-        ["fy", "year", "month", "gross_crore", "net_crore", "source_ref"]]
-    TIDY.parent.mkdir(parents=True, exist_ok=True)
-    df.to_parquet(TIDY, index=False)
-
-    # State-wise gross domestic collections (excludes GST on imports) from the same
-    # portal PDFs.
-    state_rows: list[dict] = []
-    prev_state: dict[tuple[int, int, str], float] = {}
-    for (y, m), _name in sorted(PORTAL_PDFS.items()):
-        parsed = _parse_state_page(RAW_DIR / f"gstportal_{y}_{m:02d}.pdf")
-        if parsed is None:
-            continue
-        basis = "ex_cess" if (y, m) >= (2025, 11) else "incl_cess"
-        for state, prev, cur in parsed:
-            state_rows.append({"year": y, "month": m, "state": state,
-                               "gross_domestic_crore": cur, "basis": basis,
-                               "source_ref": f"gstportal_{y}_{m:02d}"})
-            if basis == "incl_cess":
-                prev_state[(y - 1, m, state)] = prev
-    sdf = pd.DataFrame(state_rows)
-    # Same-basis cross-check: a month restated in the next year's edition must match
-    # what that month's own edition published (small revisions tolerated).
-    cur_map = {(r.year, r.month, r.state): r.gross_domestic_crore
-               for r in sdf[sdf.basis == "incl_cess"].itertuples()}
-    checked = 0
-    for key, prev in prev_state.items():
-        if key in cur_map and prev and cur_map[key] > 50:
-            assert abs(cur_map[key] - prev) / prev < 0.05, f"state prev-year mismatch at {key}"
-            checked += 1
-    # Jul-Oct 2025 editions restate Jul-Oct 2024, the only same-basis overlap.
-    assert checked > 100, f"too few state cross-checks ({checked})"
-    months = sorted(set(zip(sdf.year, sdf.month)))
-    assert months[0] == (2024, 7) and (2025, 10) in months, "state panel coverage drift"
-    sdf["fy"] = sdf.year + (sdf.month >= 4)
-    sdf = sdf.sort_values(["year", "month", "state"])[
-        ["fy", "year", "month", "state", "gross_domestic_crore", "basis", "source_ref"]]
-    sdf.to_parquet(TIDY_STATE, index=False)
+        if (year, month) != (newest[0] + newest[1] // 12, newest[1] % 12 + 1):
+            raise ValueError(f"the month after {newest[0]}-{newest[1]:02d} is missing")
+        totals, by_state = _read_pdf(path)
+        # The file restates the same month a year earlier. Figures before November 2025
+        # included the compensation cess, so they do not match.
+        if (year, month) >= (2026, 11):
+            before = held[(year - 1, month)]
+            if abs(before - totals["year_ago"]) / before > 0.02:
+                raise ValueError(f"{path.name}: the year-ago figure differs from the one held")
+        if set(by_state) != names:
+            raise ValueError(f"{path.name}: states changed: {set(by_state) ^ names}")
+        period = {"fy": year + (month >= 4), "year": year, "month": month}
+        national = pd.concat([national, pd.DataFrame([{
+            **period, "gross_crore": totals["gross"], "net_crore": totals["net"],
+            "source_ref": path.stem,
+        }])], ignore_index=True)
+        states = pd.concat([states, pd.DataFrame([{
+            **period, "state": state, "gross_domestic_crore": value, "basis": "ex_cess",
+            "source_ref": path.stem,
+        } for state, value in sorted(by_state.items())])], ignore_index=True)
+    national.to_parquet(TIDY, index=False)
+    states.to_parquet(TIDY_STATE, index=False)
 
 
 def register() -> None:
-    manifest = json.loads(MANIFEST.read_text())
-    access = max(e["access_date"] for e in manifest.values())
+    files = json.loads(MANIFEST.read_text())
+    year, month = _newest(pd.read_parquet(TIDY))
+    latest = f"{MONTHS[month - 1]} {year}"
+    source = files.get(f"gstportal_{year}_{month:02d}.pdf")
+    if source is None:
+        return
+    access = source["access_date"]
     catalog.register({
         "series_id": "gst.monthly_gross",
-        "name": "Gross GST collections, monthly (Aug 2017 - May 2026); net-of-refunds from Jun 2024",
+        "name": f"Gross GST collections, monthly (August 2017 to {latest}); net of refunds from June 2024",
         "pillar": "economy",
         "source": "Ministry of Finance / CBIC: PIB monthly releases, Lok Sabha answer, GST-portal monthly PDFs",
         "source_class": "admin-mis",
         "source_url": "https://pib.gov.in/Pressreleaseshare.aspx?PRID=1563556",
         "access_date": access,
-        "last_updated": "May 2026 (GST portal PDF, published 1 Jun 2026)",
+        "last_updated": f"{latest} (GST portal PDF)",
         "reporting_lag": "~1 day after month end",
         "coverage": "national",
         "revision_policy": "Figures as first published; later releases occasionally restate prior months",
@@ -369,15 +170,14 @@ def register() -> None:
     })
     catalog.register({
         "series_id": "gst.state_monthly_gross",
-        "name": "State-wise gross domestic GST collections, monthly (Jul 2024 - Oct 2025; "
-                "ex-cess basis from May 2026)",
+        "name": "State-wise gross domestic GST collections, monthly (July 2024 to October 2025; "
+                f"ex-cess basis May to {latest})",
         "pillar": "economy",
         "source": "GST portal monthly 'Gross and Net Collections' PDFs (tutorial.gst.gov.in)",
         "source_class": "admin-mis",
-        "source_url": "https://tutorial.gst.gov.in/downloads/news/"
-                      + PORTAL_PDFS[(2025, 10)],
+        "source_url": source["url"],
         "access_date": access,
-        "last_updated": "May 2026 (GST portal PDF, published 1 Jun 2026)",
+        "last_updated": f"{latest} (GST portal PDF)",
         "reporting_lag": "~1 day after month end",
         "coverage": "state",
         "revision_policy": "Year-ago month restated in each edition; cross-checked on ingest",
@@ -389,8 +189,7 @@ def register() -> None:
             "state table with SGST-settlement views; the panel resumes May 2026 on "
             "an ex-cess basis (compensation cess abolished Sep 2025) and the two "
             "bases are not comparable across that break.",
-            "Values as first published in each month's own edition; the following "
-            "year's restated figures are used only as a <5% cross-check.",
+            "Values as first published in each month's own edition.",
         ],
         "unit": "₹ crore",
         "fy_or_cy": "FY",

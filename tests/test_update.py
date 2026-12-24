@@ -26,6 +26,11 @@ class CompareTests(unittest.TestCase):
         old, new = table((2026, "June", 1.0, "a")), table((2026, "June", 1.0, "b"))
         self.assertFalse(any(update.compare(old, new).values()))
 
+    def test_periods_are_labels_even_when_they_are_numbers(self):
+        old, new = table((2026, 5, 1.0, "a")), table((2026, 5, 1.0, "a"), (2026, 6, 2.0, "a"))
+        change = update.compare(old, new)
+        self.assertEqual((len(change["added"]), change["revised"]), (1, []))
+
     def test_a_figure_that_becomes_missing_is_removed(self):
         old, new = table((2026, "June", 1.0, "a")), table((2026, "June", None, "a"))
         self.assertEqual(len(update.compare(old, new)["removed"]), 1)
@@ -51,6 +56,7 @@ class RestoreTests(unittest.TestCase):
         table((2026, "June", 1.0, "a"), (2026, "July", 2.0, "a")).to_parquet(self.table)
         self.verdicts = self.data / "verdicts.json"
         self.write_verdict("supported")
+        self.write_comparison("Later period higher")
         for name in ("site.json", "schedule.toml", "schedule.md"):
             (self.data / name).write_text("old")
         for target, name, path in (
@@ -67,9 +73,14 @@ class RestoreTests(unittest.TestCase):
         self.verdicts.write_text(json.dumps(
             {"hypotheses": [{"id": "E1", "verdict": verdict, "confidence": "high"}]}))
 
+    def write_comparison(self, label):
+        (self.data / "two_decades.json").write_text(json.dumps(
+            {"metrics": [{"id": "growth", "later": {"label": label}}], "families": []}))
+
     def run_update(self, change):
         before = {path: path.read_bytes() for path in self.data.rglob("*") if path.is_file()}
-        with mock.patch.object(update, "_update", lambda group: change()):
+        with (mock.patch.object(update, "_update", lambda group: change()),
+              mock.patch.object(update, "_update_schedule")):
             result = update.update([])
         after = {path: path.read_bytes() for path in self.data.rglob("*") if path.is_file()}
         return result, before == after
@@ -89,12 +100,16 @@ class RestoreTests(unittest.TestCase):
             (self.data / "site.json").write_text("new")
             self.write_verdict("not supported")
 
+        def change_a_comparison():
+            self.write_comparison("Broadly similar")
+
         def fail():
             self.table.unlink()
             raise ConnectionError("no answer")
 
         for change, reason in (
-            (lose_a_figure, "lost"), (change_a_finding, "findings"), (fail, "no answer"),
+            (lose_a_figure, "Figures would be lost"), (change_a_finding, "Findings"),
+            (change_a_comparison, "growth later label"), (fail, "no answer"),
         ):
             with self.subTest(change=change.__name__):
                 result, unchanged = self.run_update(change)

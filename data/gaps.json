@@ -65,7 +65,7 @@
   },
   {
    "series_id": "gst.monthly_gross",
-   "name": "Gross GST collections, monthly (Aug 2017 - May 2026); net-of-refunds from Jun 2024",
+   "name": "Gross GST collections, monthly (August 2017 to November 2026); net of refunds from June 2024",
    "reconstructed": true,
    "caveats": [
     "Gross collections (state-wise figures elsewhere are gross collection, not settlement); net-of-refund revenue available only from Jun 2024 when the GST portal PDFs began publishing it.",
@@ -76,12 +76,12 @@
   },
   {
    "series_id": "gst.state_monthly_gross",
-   "name": "State-wise gross domestic GST collections, monthly (Jul 2024 - Oct 2025; ex-cess basis from May 2026)",
+   "name": "State-wise gross domestic GST collections, monthly (July 2024 to October 2025; ex-cess basis May to November 2026)",
    "reconstructed": false,
    "caveats": [
     "Domestic collections only - excludes GST on import of goods, so state values do not sum to the national gross series.",
     "Publication gap: the Nov 2025 - Apr 2026 editions replaced the gross state table with SGST-settlement views; the panel resumes May 2026 on an ex-cess basis (compensation cess abolished Sep 2025) and the two bases are not comparable across that break.",
-    "Values as first published in each month's own edition; the following year's restated figures are used only as a <5% cross-check."
+    "Values as first published in each month's own edition."
    ]
   },
   {

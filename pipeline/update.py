@@ -17,6 +17,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from collections import Counter
 from datetime import date
 from pathlib import Path
 
@@ -27,10 +28,16 @@ from .sources import MODULES
 
 DATA = catalog.ROOT / "data"
 SITE_DATA = catalog.ROOT / "frontend" / "src" / "data" / "dashboard.json"
+# Number columns that say what a figure is about.
+NUMBERED_LABELS = {
+    "year", "month", "month_number", "fy", "end_year", "round_end_year", "round",
+    "survey_round", "number", "lok_sabha", "installment",
+}
 PROVENANCE = {"source_ref", "source_url", "access_date", "snapshot_sha256"}
 
 # The table and filter that show the newest month held for each monthly release.
 NEWEST_MONTH = {
+    "gst-monthly": ("gst_monthly", {}),
     "mospi-cpi": ("mospi_cpi_2024_current", {}),
     "mospi-iip": ("mospi_iip_2022_23_current", {"frequency": "monthly"}),
     "mospi-plfs-monthly": ("plfs_api_current", {"frequency": "monthly"}),
@@ -53,14 +60,17 @@ def _label(value) -> str:
 
 def _values(table: pd.DataFrame) -> dict[tuple, float]:
     """Return {(column, labels): value} for every figure in a table."""
-    years = {"year", "month_number", "fy", "end_year"}
     figures = [
-        name for name in table.select_dtypes("number").columns if name not in years
+        name for name in table.select_dtypes("number").columns if name not in NUMBERED_LABELS
     ]
     labels = [name for name in table.columns if name not in {*figures, *PROVENANCE}]
     result = {}
+    seen = Counter()
     for row in table.to_dict("records"):
         key = tuple(_label(row[name]) for name in labels)
+        seen[key] += 1
+        if seen[key] > 1:
+            key += (f"repeat {seen[key]}",)
         for figure in figures:
             if not pd.isna(row[figure]):
                 result[(figure, key)] = float(row[figure])
@@ -89,9 +99,26 @@ def _changes(old: Path, new: Path) -> dict[str, dict]:
     return result
 
 
-def _findings() -> dict[str, tuple]:
-    rows = json.loads((DATA / "verdicts.json").read_text())["hypotheses"]
-    return {row["id"]: (row["verdict"], row["confidence"]) for row in rows}
+def _conclusions(value, path: str) -> dict[str, str]:
+    """Return every label and classification inside a comparison result."""
+    if not isinstance(value, dict):
+        return {}
+    result = {}
+    for name, item in value.items():
+        if isinstance(item, str) and (name == "label" or name.endswith("classification")):
+            result[f"{path} {name}"] = item
+        result |= _conclusions(item, f"{path} {name}")
+    return result
+
+
+def _findings() -> dict[str, str]:
+    result = {}
+    for row in json.loads((DATA / "verdicts.json").read_text())["hypotheses"]:
+        result[row["id"]] = f"{row['verdict']}, {row['confidence']}"
+    comparison = json.loads((DATA / "two_decades.json").read_text())
+    for row in comparison["metrics"] + comparison["families"]:
+        result |= _conclusions(row, row["id"])
+    return result
 
 
 def _run(*command: str) -> None:
@@ -103,17 +130,40 @@ def _newest_month(name: str, filters: dict) -> str:
     table = pd.read_parquet(DATA / "tidy" / f"{name}.parquet")
     for column, value in filters.items():
         table = table[table[column].eq(value)]
-    year, month = max((int(row.year), MONTHS.index(row.month) + 1) for row in table.itertuples())
+    months = table.month.map(lambda month: MONTHS.index(month) + 1 if month in MONTHS else month)
+    year, month = max(zip(table.year.astype(int), months.astype(int)))
     return f"{year}-{month:02d}"
 
 
-def _set_holds(release_id: str, holds: str) -> None:
+def _set(release_id: str, field: str, value: str) -> None:
+    """Change one field of a release and keep the rest of the file as it is."""
     text = schedule.SCHEDULE_PATH.read_text()
-    pattern = rf'(id = "{re.escape(release_id)}"\n(?:(?!\[\[release\]\]).*\n)*?holds = ")[^"]*'
-    text, changed = re.subn(pattern, rf"\g<1>{holds}", text)
+    pattern = rf'(id = "{re.escape(release_id)}"\n(?:(?!\[\[release\]\]).*\n)*?{field} = ).*'
+    text, changed = re.subn(pattern, lambda match: match[1] + value, text)
     if changed != 1:
-        raise ValueError(f"cannot update the schedule for {release_id}")
+        raise ValueError(f"cannot update {field} in the schedule for {release_id}")
     schedule.SCHEDULE_PATH.write_text(text)
+
+
+def _update_schedule(group: list[dict]) -> None:
+    series = {item["series_id"]: item for item in catalog.load()["series"]}
+    for release in group:
+        if release["id"] in NEWEST_MONTH:
+            _set(release["id"], "holds", f'"{_newest_month(*NEWEST_MONTH[release["id"]])}"')
+        elif "next_release" in release:
+            entry = series[release["series"][0]]
+            try:
+                published, prefix = date.fromisoformat(entry["last_updated"]), "Update of"
+            except ValueError:
+                published, prefix = date.fromisoformat(entry["access_date"]), "As served on"
+            _set(release["id"], "holds", f'"{prefix} {published.day} {published:%B %Y}"')
+            # The publisher announces the real date later, so expect it one period on.
+            months = {"quarterly": 3, "yearly": 12}[release["frequency"]]
+            following = pd.Timestamp(release["next_release"])
+            while following.date() <= date.today():
+                following += pd.DateOffset(months=months)
+            _set(release["id"], "next_release", following.date().isoformat())
+    _run("-m", "pipeline.schedule", "--write-docs")
 
 
 def _group(releases: list[dict]) -> list[list[dict]]:
@@ -137,15 +187,11 @@ def _update(group: list[dict]) -> None:
         adapter.tidy()
         adapter.register()
     catalog.validate_all()
-    for release in group:
-        if release["id"] in NEWEST_MONTH:
-            _set_holds(release["id"], _newest_month(*NEWEST_MONTH[release["id"]]))
     _run("-m", "analysis")
-    _run("-m", "pipeline.schedule", "--write-docs")
     _run("frontend/scripts/export_data.py")
 
 
-def update(group: list[dict]) -> dict:
+def update(group: list[dict], accept_findings: bool = False) -> dict:
     """Update releases that share an adapter. Put everything back if a person needs to look first."""
     saved_files = [SITE_DATA, schedule.SCHEDULE_PATH, schedule.DOCS_PATH]
     saved_files += [path for path in DATA.glob("*.json")]
@@ -161,13 +207,17 @@ def update(group: list[dict]) -> dict:
             lost = {name: len(change["removed"]) for name, change in changes.items()
                     if change["removed"]}
             if lost:
-                raise Held(f"figures would be lost: {lost}", changes)
-            changed = {
-                key: f"{findings[key]} to {value}" for key, value in _findings().items()
-                if findings.get(key) != value
-            }
-            if changed:
-                raise Held(f"findings would change: {changed}", changes)
+                raise Held(f"Figures would be lost: {lost}", changes)
+            after = _findings()
+            findings_changed = [
+                (key, value, after.get(key)) for key, value in findings.items()
+                if after.get(key) != value
+            ]
+            if findings_changed and not accept_findings:
+                raise Held("Findings would change:\n" + "".join(
+                    f"\n- {key}: {old} → {new}" for key, old, new in findings_changed), changes)
+            if changes:
+                _update_schedule(group)
             return {"releases": group, "changes": changes, "held": None}
         except Exception as error:
             shutil.rmtree(DATA / "tidy")
@@ -210,6 +260,8 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Update series from their publishers.")
     parser.add_argument("releases", nargs="*", help="release ids from pipeline/schedule.toml")
     parser.add_argument("--due", action="store_true", help="update every overdue release")
+    parser.add_argument("--accept-findings", action="store_true",
+                        help="keep an update that changes a finding, after a person has agreed")
     parser.add_argument("--report", type=Path, help="save the report to this file")
     arguments = parser.parse_args()
 
@@ -230,7 +282,7 @@ def main() -> int:
         names = [release["id"] for release in group]
         if set(names) & set(wanted):
             print(f"updating {', '.join(names)}", flush=True)
-            results.append(update(group))
+            results.append(update(group, arguments.accept_findings))
     text = report(results)
     print(text)
     if arguments.report:

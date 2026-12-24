@@ -1,4 +1,4 @@
-"""World Bank development and governance indicators.
+"""World Bank development indicators. wgi.py uses the same code for governance.
 
 Covers India, six peers and the lower-middle-income average (XN), by calendar year.
 """
@@ -61,6 +61,7 @@ INDICATORS = {
     ]),
 }
 
+DEVELOPMENT = tuple(INDICATORS)
 ENVIRONMENT_CODES = {"EN.ATM.PM25.MC.M3"}
 
 _WGI_CAVEATS = [
@@ -107,10 +108,10 @@ def _get_with_retry(url: str, params: dict, attempts: int = 4) -> requests.Respo
     raise RuntimeError(f"WB API failed after {attempts} attempts: {url} -> {last.status_code}")
 
 
-def fetch() -> None:
+def fetch(codes: tuple[str, ...] = DEVELOPMENT) -> None:
     RAW_DIR.mkdir(parents=True, exist_ok=True)
     countries = ";".join(COUNTRIES)
-    for code in INDICATORS:
+    for code in codes:
         url = API.format(countries=countries, code=code)
         resp = _get_with_retry(
             url, {"format": "json", "per_page": "5000", "date": DATE_RANGE}
@@ -130,9 +131,10 @@ def _load_raw(code: str) -> tuple[dict, list]:
     return meta, rows
 
 
-def tidy() -> None:
+def tidy(codes: tuple[str, ...] = DEVELOPMENT) -> None:
+    """Replace the rows for these indicators and keep the others."""
     frames = []
-    for code in INDICATORS:
+    for code in codes:
         _, rows = _load_raw(code)
         df = pd.DataFrame(
             [
@@ -166,20 +168,25 @@ def tidy() -> None:
     sources = sources.rename(columns={"value": "source_count"})[
         ["iso3", "year", "indicator", "source_count"]]
     out = out.merge(sources, on=["iso3", "year", "indicator"], how="left")
+    out = out.astype({"value_lb": float, "value_ub": float, "source_count": float})
+    held = pd.read_parquet(TIDY_PATH)
+    out = pd.concat([held[~held.indicator.isin(out.indicator)], out], ignore_index=True)
+    out = out.sort_values("indicator", key=lambda names: names.map(list(INDICATORS).index),
+                          kind="stable", ignore_index=True)
     # Stop if the format has changed.
     assert set(out.columns) == {
         "iso3", "country", "year", "indicator", "value",
         "value_lb", "value_ub", "source_count"}
     assert out["value"].dtype.kind == "f", "values must be float"
-    assert out["year"].between(2000, 2026).all()
+    assert out["year"].between(2000, date.today().year).all()
     missing = {"IND"} - set(out["iso3"])
     assert not missing, f"India missing from tidy output: {missing}"
-    TIDY_PATH.parent.mkdir(parents=True, exist_ok=True)
     out.to_parquet(TIDY_PATH, index=False)
 
 
-def register() -> None:
-    for code, (name, unit, extra_caveats) in INDICATORS.items():
+def register(codes: tuple[str, ...] = DEVELOPMENT) -> None:
+    for code in codes:
+        name, unit, extra_caveats = INDICATORS[code]
         if code.endswith(("_LB", "_UB", ".SR")):
             continue  # stored with the .SC series
         meta, _ = _load_raw(code)

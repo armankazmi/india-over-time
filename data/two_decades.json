@@ -3512,9 +3512,9 @@
     ]
    },
    "later": {
-    "india_mean": 5.92,
+    "india_mean": 5.96,
     "peer_median_mean": 5.0,
-    "india_minus_peer_median": 0.92,
+    "india_minus_peer_median": 0.96,
     "peers_used": [
      "CHN",
      "IDN",
@@ -3645,47 +3645,47 @@
     {
      "period": "CY2021",
      "india": 9.69,
-     "peer_median": 4.81,
+     "peer_median": 4.64,
      "window": "later"
     },
     {
      "period": "CY2022",
-     "india": 7.61,
+     "india": 7.85,
      "peer_median": 4.22,
      "window": "later"
     },
     {
      "period": "CY2023",
-     "india": 7.21,
+     "india": 7.32,
      "peer_median": 5.02,
      "window": "later"
     },
     {
      "period": "CY2024",
-     "india": 7.1,
+     "india": 7.19,
      "peer_median": 4.59,
      "window": "later"
     }
    ],
-   "delta": 0.12,
+   "delta": 0.16,
    "label": "Broadly similar",
    "recent_update": [
     {
      "period": "CY2025",
-     "value": 7.57,
+     "value": 7.82,
      "peer_median": 4.22
     }
    ],
    "recent_update_assessment": {
     "from": {
      "period": "CY2024",
-     "value": 7.1
+     "value": 7.19
     },
     "to": {
      "period": "CY2025",
-     "value": 7.57
+     "value": 7.82
     },
-    "change": 0.47,
+    "change": 0.63,
     "classification": "Improving",
     "desirable_direction": "higher",
     "method": "latest_two_available_observations",
@@ -3970,9 +3970,9 @@
     ]
    },
    "later": {
-    "india_mean": 14.24,
+    "india_mean": 14.23,
     "peer_median_mean": 20.17,
-    "india_minus_peer_median": -5.93,
+    "india_minus_peer_median": -5.94,
     "peers_used": [
      "CHN",
      "IDN",
@@ -4108,42 +4108,42 @@
     },
     {
      "period": "CY2022",
-     "india": 13.33,
+     "india": 13.3,
      "peer_median": 20.05,
      "window": "later"
     },
     {
      "period": "CY2023",
-     "india": 13.31,
+     "india": 13.27,
      "peer_median": 20.51,
      "window": "later"
     },
     {
      "period": "CY2024",
-     "india": 13.14,
+     "india": 13.16,
      "peer_median": 20.44,
      "window": "later"
     }
    ],
-   "delta": -4.73,
+   "delta": -4.74,
    "label": "Earlier period higher",
    "recent_update": [
     {
      "period": "CY2025",
-     "value": 13.47,
+     "value": 13.52,
      "peer_median": 20.76
     }
    ],
    "recent_update_assessment": {
     "from": {
      "period": "CY2024",
-     "value": 13.14
+     "value": 13.16
     },
     "to": {
      "period": "CY2025",
-     "value": 13.47
+     "value": 13.52
     },
-    "change": 0.33,
+    "change": 0.36,
     "classification": "Improving",
     "desirable_direction": "higher",
     "method": "latest_two_available_observations",
@@ -4625,14 +4625,14 @@
     "india_minus_peer_median": null,
     "peers_used": [],
     "peer_coverage": {
-     "CHN": 1,
-     "IDN": 9,
+     "CHN": 2,
+     "IDN": 10,
      "VNM": 8,
      "BGD": 10,
-     "BRA": 8,
+     "BRA": 9,
      "ZAF": 10
     },
-    "n_years": 8,
+    "n_years": 9,
     "years": [
      2015,
      2016,
@@ -4641,7 +4641,8 @@
      2019,
      2020,
      2021,
-     2022
+     2022,
+     2023
     ]
    },
    "observations": [
@@ -4750,25 +4751,31 @@
     {
      "period": "CY2022",
      "india": 4.1,
-     "peer_median": 2.89,
+     "peer_median": 2.87,
      "window": "later"
     },
     {
      "period": "CY2023",
-     "india": null,
-     "peer_median": 3.03,
+     "india": 4.18,
+     "peer_median": 3.9,
      "window": "later"
     },
     {
      "period": "CY2024",
      "india": null,
-     "peer_median": 4.02,
+     "peer_median": 3.02,
      "window": "later"
     }
    ],
    "delta": null,
    "label": "Not sufficiently comparable",
-   "recent_update": [],
+   "recent_update": [
+    {
+     "period": "CY2025",
+     "value": null,
+     "peer_median": 1.89
+    }
+   ],
    "recent_update_assessment": null,
    "comparison_method": "window_mean_relative_to_fixed_six_peer_median",
    "reading": "Compares India's ten-year mean with the median of the same six peers' ten-year country means in each window, then compares those two relative gaps. Every peer must meet the 8-of-10 coverage rule in both windows; none is silently dropped. It answers whether India's average position relative to peers changed between decades, not whether India improved. The peer median is a reference, not a target."
