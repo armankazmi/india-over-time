@@ -1,6 +1,6 @@
 # Contributing
 
-Thank you for helping. Corrections to data are as welcome as code.
+Thank you for helping. Corrections to data are as welcome as code. Everyone who takes part follows the [code of conduct](CODE_OF_CONDUCT.md).
 
 - **Wrong number or source?** Open a [data error](https://github.com/armankazmi/india-over-time/issues/new/choose) and link the official figure.
 - **Want a new measure?** Open a new metric request before writing code.
@@ -37,8 +37,16 @@ change it.
 - List each changed value in the pull request, with the old and new figures.
 - Never estimate a missing value. Leave the gap and explain it.
 - Discuss a change to a comparison rule in an issue first, with the periods and series it affects.
-- Check the publisher's reuse terms before committing its data.
+- Check the publisher's [reuse terms](docs/DATA_SOURCES.md) before committing its data.
 - Keep raw publisher files and credentials out of Git. The only generated data in Git is the site's [prepared data](docs/ARCHITECTURE.md#prepared-data).
+
+## Writing page text
+
+- Write for someone who has never studied statistics. Use short sentences and everyday words.
+- Say what a number means before saying how it is calculated.
+- Say what the number does not show.
+- Describe the change. Do not credit or blame anyone for it.
+- Take figures from the data instead of typing them. If you must type one, add it to the [list](docs/ARCHITECTURE.md#figures-in-the-page-text).
 
 ## Changing the interface
 

@@ -1,10 +1,19 @@
 # India Over Time
 
-India Over Time tracks how India’s economy, public services and social outcomes
-have changed. It brings together long-run charts, a fixed-period comparison,
-international peers and findings tied to documented decision rules. The
-published dashboard shows source dates, gaps and breaks in comparability.
-[Visit the live dashboard](https://indiaovertime.com).
+[![Checks](https://github.com/armankazmi/india-over-time/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/armankazmi/india-over-time/actions/workflows/checks.yml)
+
+India Over Time shows how India’s economy, public services and social outcomes
+have changed, using official statistics and plain words. Every figure has its
+source and date, and gaps are shown rather than filled.
+[Visit the live site](https://indiaovertime.com).
+
+| Page | What it shows |
+| --- | --- |
+| Dashboard | 42 measures with their latest value and change. Each opens a page that explains it |
+| States | How the states compare |
+| World | India beside other countries |
+| Study | A draft study of India before and after 2014, and the questions it cannot answer |
+| Method | Sources, rules and known gaps |
 
 This repository contains the whole project: the Python pipeline that collects
 official figures, the rules that turn them into findings, the prepared data, and
@@ -28,15 +37,18 @@ The [setup guide](docs/SETUP.md) covers the data tools, checks and common proble
 | [Setup](docs/SETUP.md) | Run the site, data tools and checks |
 | [Contributing](CONTRIBUTING.md) | Take a change from an issue to the live site |
 | [Architecture and data](docs/ARCHITECTURE.md) | See how a number reaches the page |
+| [Data sources](docs/DATA_SOURCES.md) | See where the figures come from and how they may be reused |
 | [Data schedule](docs/DATA_SCHEDULE.md) | See when each series is updated |
 | [Findings](docs/FINDINGS.md) | Read the rule behind each finding |
 | [Glossary](docs/GLOSSARY.md) | Look up statistical terms and abbreviations |
 | [Decisions](docs/decisions/README.md) | Find out why something works the way it does |
+| [Maintainer guide](docs/MAINTAINING.md) | Review data updates, publish and undo a change |
 | [Agent instructions](AGENTS.md) | Work on the project with a coding agent |
 
 ## Contributing and license
 
-See [Contributing](CONTRIBUTING.md) for pull requests and [Security](SECURITY.md)
-for private vulnerability reporting. The source code is licensed under
-[Apache 2.0](LICENSE). Publisher materials and data remain subject to their
-respective terms.
+See [Contributing](CONTRIBUTING.md) for pull requests, the
+[code of conduct](CODE_OF_CONDUCT.md) for how we treat each other, and
+[Security](SECURITY.md) for private vulnerability reporting. The source code is
+licensed under [Apache 2.0](LICENSE). The data stays under
+[each publisher’s terms](docs/DATA_SOURCES.md).

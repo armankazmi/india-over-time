@@ -15,7 +15,7 @@ series, reference periods, and missing values separate.
 
 ## How a number reaches the page
 
-Take India's GDP growth on the "India & the world" page:
+Take India's GDP growth on the World page:
 
 1. The World Bank publishes it through its public API.
 2. `frontend/scripts/fetch_world.py` downloads it and writes `frontend/src/data/worldSeries.json`, with the source, unit and date fetched.
@@ -29,6 +29,8 @@ Most Indian series take a longer route, through `dashboard.json`:
 2. The adapter writes a cleaned table to `data/tidy/` and describes the series in `data/catalog.json`.
 3. `python -m analysis` recalculates the [findings](FINDINGS.md) and the fixed-period comparison.
 4. `frontend/scripts/export_data.py` combines the tables and results into `dashboard.json`.
+
+IMF series include forecasts, which the site marks and [keeps out of results](decisions/0003-keep-forecasts-out-of-results.md).
 
 The dashboard page reads only `overview.json`, a small file that
 `frontend/scripts/export_overview.py` prepares from the two files above. It also
@@ -51,6 +53,13 @@ The tests repeat steps 3 and 4 and fail if a committed file differs. `frontend/s
 3. Run `frontend/scripts/export_overview.py`, then `frontend/scripts/export_pages.py`.
 4. Check the value and the change against the publisher's own page.
 
+## Change a study chapter
+
+1. Write the words in `frontend/src/content/study.js`. Each part that states an answer names its finding, such as `G3`.
+2. Prepare its figures in `frontend/scripts/study_chapters.py`, using results that are already in `data/`.
+3. Run `frontend/scripts/export_pages.py`, then the tests. They fail if an answer does not match its finding.
+4. Put a question that cannot be answered fairly in `UNANSWERED`, and say what is missing.
+
 ## Figures in the page text
 
 The headline cards follow the data, but some written explanations still contain
@@ -61,6 +70,7 @@ figures. Check these when you refresh a series:
 | `WAGE_RECORD` and `RECORD_EXTRAS` in `public.js`, and the chart descriptions in `sinceModel.js` | When a yearly table is updated | Review with each yearly update |
 | Clinic descriptions in `todayModel.js`, and `HEALTH_FACILITIES_TODAY` and `HEALTH_SYSTEM_CONTEXT` in `public.js` | With a new edition of the health reports | Review with each edition |
 | `PUBLIC_CONTENT` in `public.js` | When a finding is recalculated | Check against `data/verdicts.json` |
+| `WGI_PRESENTATION` in `public.js`, which describes how each governance score moved | When the World Bank revises the scores | Check against `data/two_decades.json` |
 | `measures.js` and `study.js` in `frontend/src/content/`. They contain few figures, but describe patterns such as "higher in villages" | When a measure or finding changes | Read the text beside the new figures |
 | `SINCE_LAUNCH` in `public.js` | When a scheme publishes new figures | Review with each update |
 | The rest of `PRICE_RECORD` and `WORK_RECORD` in `public.js` | Rarely, because they describe closed series or past survey rounds | Leave as they are |
@@ -106,7 +116,7 @@ again with `--accept-findings`.
 GitHub runs the same command on Mondays and Thursdays
 ([update-data.yml](../.github/workflows/update-data.yml)) and opens a pull request with
 the report. It never merges. If a release needs a person, the job fails and its summary
-says why. To run it by hand, open **Actions → Update data → Run workflow**.
+says why. The [maintainer guide](MAINTAINING.md) explains what to do next. To run it by hand, open **Actions → Update data → Run workflow**.
 
 ### Files supplied by the maintainer
 

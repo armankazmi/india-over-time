@@ -9,6 +9,7 @@ India Over Time is a public dashboard of official statistics about India. Reader
 - Do not overwrite a published value silently. List the old value, the new value and the source in the pull request.
 - Do not join series that have different base years, survey designs or boundaries, unless the publisher provides the link.
 - Compute in Python and display the result in the frontend. Do not add statistical calculations to React components.
+- Show and mark forecasts, but never use them in a finding, comparison or label.
 - Describe what a number shows. Do not credit or blame a government, party or person for it.
 
 ## Ask the maintainer first
@@ -37,6 +38,8 @@ India Over Time is a public dashboard of official statistics about India. Reader
 | `pipeline/update.py` | Refreshes series and reports what changed |
 | `analysis/` | Findings, their rules and the comparisons |
 | `data/` | Cleaned tables and calculated results. Generated, so never edit it by hand |
+| `docs/DATA_SOURCES.md` | Publishers, their reuse terms and how to add one |
+| `docs/MAINTAINING.md` | Reviewing data updates, publishing and undoing |
 | `pipeline/schedule.toml` | When each series is updated, and the period the site holds |
 | `tests/`, `frontend/tests/` | Python and browser tests |
 
