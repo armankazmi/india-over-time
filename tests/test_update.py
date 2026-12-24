@@ -57,11 +57,13 @@ class RestoreTests(unittest.TestCase):
         self.verdicts = self.data / "verdicts.json"
         self.write_verdict("supported")
         self.write_comparison("Later period higher")
+        (self.data / "world.json").write_text('{"metrics": {}}')
         for name in ("site.json", "schedule.toml", "schedule.md"):
             (self.data / name).write_text("old")
         for target, name, path in (
             (update, "DATA", self.data),
             (update, "SITE_DATA", self.data / "site.json"),
+            (update, "WORLD_DATA", self.data / "world.json"),
             (update.schedule, "SCHEDULE_PATH", self.data / "schedule.toml"),
             (update.schedule, "DOCS_PATH", self.data / "schedule.md"),
         ):

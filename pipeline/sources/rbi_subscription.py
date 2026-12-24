@@ -504,7 +504,11 @@ def _state_income() -> pd.DataFrame:
             if value is not None:
                 rows.append({"fy": fy, "state": state, "value_rupees": value,
                              "price_basis": "current prices", "base": "2011-12"})
-    out = pd.DataFrame(rows).sort_values(["fy", "state"]).reset_index(drop=True)
+    # RBI prints 2011-12 twice, first on this base and then on the 2004-05 base.
+    out = pd.DataFrame(rows).drop_duplicates(["fy", "state"], keep="first")
+    out = out.sort_values(["fy", "state"]).reset_index(drop=True)
+    national = out[out.state.eq("All-India per capita NNI")].set_index("fy").value_rupees
+    assert national[2012] == 63_462
     assert out.fy.min() == 2012 and out.fy.max() >= 2026
     return out
 
@@ -530,7 +534,11 @@ def _reserves() -> pd.DataFrame:
         usd = _num(grid.iat[i, 3])
         if pd.notna(date) and usd is not None:
             rows.append({"date": date.strftime("%Y-%m-%d"), "total_usd_mn": usd})
-    out = pd.DataFrame(rows).sort_values("date").reset_index(drop=True)
+    out = pd.DataFrame(rows)
+    # Later files can leave out a week that RBI has already published, so keep it.
+    held = pd.read_parquet(PATHS["reserves"])
+    out = pd.concat([held[~held.date.isin(out.date)], out])
+    out = out.sort_values("date").reset_index(drop=True)
     assert out.date.is_unique
     return out
 

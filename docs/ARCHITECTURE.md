@@ -80,7 +80,25 @@ It reads only the schedule, so it needs Python 3.11 or later but no other packag
 The command downloads the figures, rebuilds everything that depends on them and
 prints the old and new values for the pull request. It puts a release back as it was
 if the download fails, a figure disappears or a finding would change, because those
-need a person to look first.
+need a person to look first. Once a changed finding has been agreed, run the command
+again with `--accept-findings`.
+
+GitHub runs the same command on Mondays and Thursdays
+([update-data.yml](../.github/workflows/update-data.yml)) and opens a pull request with
+the report. It never merges. If a release needs a person, the job fails and its summary
+says why. To run it by hand, open **Actions → Update data → Run workflow**.
+
+### Files supplied by the maintainer
+
+The Reserve Bank of India tables cannot be downloaded by script:
+
+1. Put the Excel files in `data/raw/rbi_subscription/` and keep the names RBI gave them,
+   such as `WSS Table No. 02 …`. Git ignores this folder.
+2. Run `.venv/bin/python -m pipeline.update rbi-reserves`, or the id of any other
+   supplied release. It reads every file in the folder and leaves the other tables alone.
+3. Delete the files, or replace them with the next delivery.
+
+`pipeline/sources/rbi_subscription.py` lists the tables that the site uses.
 
 ## Prepared data
 

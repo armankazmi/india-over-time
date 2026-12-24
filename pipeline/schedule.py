@@ -78,8 +78,10 @@ def validate(release: dict) -> None:
         raise ScheduleError(f"{name}: frequency must be one of {FREQUENCIES}")
     if release["method"] not in METHODS:
         raise ScheduleError(f"{name}: method must be one of {METHODS}")
-    if (release["method"] == "automatic") != ("adapters" in release):
-        raise ScheduleError(f"{name}: automatic releases, and only those, need adapters")
+    if release["method"] == "automatic" and "adapters" not in release:
+        raise ScheduleError(f"{name}: automatic releases need adapters")
+    if release["method"] == "manual" and "adapters" in release:
+        raise ScheduleError(f"{name}: manual releases cannot have adapters")
     if not release.get("series"):
         raise ScheduleError(f"{name}: series is empty")
     due_fields = [field for field in DUE_FIELDS if field in release]

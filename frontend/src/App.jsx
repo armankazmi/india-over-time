@@ -81,7 +81,6 @@ import {
   LMIC,
   WORLD_COPY,
   WORLD_DOMAINS,
-  WORLD_FETCHED,
   WORLD_RECENT_FROM,
   availableIsos,
   displayName,
@@ -2168,7 +2167,7 @@ function WorldPage({ page, onPage }) {
           </section>
           <section className="ticket ticket-note">
             <h3>Source</h3>
-            <p>{item.dataset}. Pulled {WORLD_FETCHED} from the publisher, not recomputed here.</p>
+            <p>{item.dataset}. Pulled {item.fetched} from the publisher, not recomputed here.</p>
           </section>
           <section className="ticket ticket-shape">
             <h3>On the chart</h3>

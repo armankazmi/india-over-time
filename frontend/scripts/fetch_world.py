@@ -1,11 +1,15 @@
 """Download World Bank and IMF series for the world page.
 
+    python frontend/scripts/fetch_world.py              # every measure
+    python frontend/scripts/fetch_world.py wdi wgi weo  # only these publishers' releases
+
 Covers India, the named peers and every lower-middle-income country. Values are
 saved as published.
 """
 from __future__ import annotations
 
 import json
+import sys
 import time
 import urllib.parse
 import urllib.request
@@ -102,7 +106,7 @@ def wdi_metadata(code: str) -> dict:
     }
 
 # Request the full record. The IMF revenue series starts in 1861.
-DATE_RANGE = "1900:2026"
+DATE_RANGE = f"1900:{date.today().year}"
 
 
 def get_json(url: str, attempts: int = 4):
@@ -227,11 +231,19 @@ def fetch_weo(code: str, keep: set[str]):
     return series, (first_projection if last_year >= first_projection else None)
 
 
-def main():
+def release_of(code: str) -> str:
+    return "weo" if code in WEO else "wgi" if code.startswith("GOV_WGI_") else "wdi"
+
+
+def main(releases: set[str]):
+    previous = json.loads(OUT.read_text()) if OUT.exists() else {}
+    old_metrics = previous.get("metrics", {})
     countries, names, keep = load_countries()
     keep_set = set(keep)
     metrics = {}
     for code, (name, unit, cluster) in WDI.items():
+        if release_of(code) not in releases:
+            continue
         print("WDI", code)
         series = fetch_wdi(code, keep_set, names)
         # country/all leaves out income groups, so request XN separately.
@@ -268,6 +280,8 @@ def main():
         print("indicator metadata unavailable, continuing without it:", exc)
         indicator_meta = {}
     for code, (name, unit, cluster) in WEO.items():
+        if "weo" not in releases:
+            continue
         print("WEO", code)
         series, projection_from = fetch_weo(code, keep_set)
         meta = indicator_meta.get(code, {})
@@ -289,9 +303,9 @@ def main():
         }
     for row in countries:
         row["name"] = names.get(row["iso"], row["name"])
-    previous = json.loads(OUT.read_text()) if OUT.exists() else {}
-    old_metrics = previous.get("metrics", {})
+    today = date.today().isoformat()
     for code, metric in metrics.items():
+        metric["fetched"] = today
         prior = old_metrics.get(code, {})
         # Keep existing text so that wording does not change on every refresh.
         published = metric.pop("publisherMeta", {}) or {}
@@ -300,9 +314,13 @@ def main():
                 metric[key] = prior[key]
             elif not metric.get(key) and published.get(key):
                 metric[key] = published[key]
+    # Keep the order of the measures, and the ones that were not downloaded.
+    metrics = {
+        code: metrics.get(code) or old_metrics[code]
+        for code in (*WDI, *WEO) if code in metrics or code in old_metrics
+    }
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps({
-        "fetched": date.today().isoformat(),
         "named_peers": list(PEERS),
         "countries": countries,
         "lmic": previous.get("lmic"),
@@ -312,4 +330,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    main(set(sys.argv[1:]) or {"wdi", "wgi", "weo"})

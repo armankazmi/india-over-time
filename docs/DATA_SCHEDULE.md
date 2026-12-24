@@ -16,7 +16,8 @@ None yet.
 
 | Release | On the site | Next update | Method | Basis | Series |
 | --- | --- | --- | --- | --- | --- |
-| [RBI Weekly Statistical Supplement](https://www.rbi.org.in/Scripts/WSSView.aspx) | 2026-08-07 | 7 days after the period ends | supplied | Dated Fridays, with figures for the Friday before | `rbi_subscription.policy`, `rbi_subscription.reserves` |
+| [RBI weekly table of foreign exchange reserves](https://www.rbi.org.in/Scripts/WSSView.aspx) | 2026-11-20 | 7 days after the period ends | supplied | Dated Fridays, with figures for the Friday before | `rbi_subscription.reserves` |
+| [RBI weekly table of policy rates](https://www.rbi.org.in/Scripts/WSSView.aspx) | 2026-08-07 | 7 days after the period ends | supplied | Dated Fridays, with figures for the Friday before | `rbi_subscription.policy` |
 
 ## Monthly (9 series)
 

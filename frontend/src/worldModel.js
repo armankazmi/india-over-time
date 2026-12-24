@@ -70,7 +70,6 @@ const SHORT = {
 export const WORLD_RECENT_FROM = 2000
 
 export const WORLD_COUNTRIES = payload.countries
-export const WORLD_FETCHED = payload.fetched
 export const LMIC = payload.lmic
 
 export const COUNTRY_NAME = Object.fromEntries(
@@ -125,6 +124,7 @@ export function worldItemsFor(domainId) {
       definition: cleanText(metric.definition),
       compiledBy: publisherLine(metric.compiledBy),
       dataset: metric.dataset || metric.source,
+      fetched: metric.fetched,
       scaleNote: metric.scaleNote || null,
       source: metric.source,
       seriesId: metric.series_id,

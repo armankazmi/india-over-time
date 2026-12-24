@@ -28,6 +28,7 @@ from .sources import MODULES
 
 DATA = catalog.ROOT / "data"
 SITE_DATA = catalog.ROOT / "frontend" / "src" / "data" / "dashboard.json"
+WORLD_DATA = SITE_DATA.with_name("worldSeries.json")
 # Number columns that say what a figure is about.
 NUMBERED_LABELS = {
     "year", "month", "month_number", "fy", "end_year", "round_end_year", "round",
@@ -35,12 +36,17 @@ NUMBERED_LABELS = {
 }
 PROVENANCE = {"source_ref", "source_url", "access_date", "snapshot_sha256"}
 
-# The table and filter that show the newest month held for each monthly release.
-NEWEST_MONTH = {
+# The table and filter that show the newest period held for each release.
+NEWEST = {
     "gst-monthly": ("gst_monthly", {}),
     "mospi-cpi": ("mospi_cpi_2024_current", {}),
     "mospi-iip": ("mospi_iip_2022_23_current", {"frequency": "monthly"}),
     "mospi-plfs-monthly": ("plfs_api_current", {"frequency": "monthly"}),
+    "rbi-reserves": ("rbi_forex_weekly", {}),
+    "rbi-policy-rate": ("rbi_policy_weekly", {}),
+    "rbi-core-cpi": ("rbi_core_cpi_monthly", {}),
+    "rbi-trade-payments": ("rbi_upi_monthly", {}),
+    "rbi-balance-of-payments": ("rbi_bop_quarterly", {}),
 }
 MONTHS = [
     "January", "February", "March", "April", "May", "June", "July",
@@ -89,6 +95,16 @@ def compare(old: pd.DataFrame, new: pd.DataFrame) -> dict[str, list]:
     }
 
 
+def _world_table(path: Path) -> pd.DataFrame:
+    """Return the figures behind the "India & the world" page as a table."""
+    metrics = json.loads(path.read_text())["metrics"]
+    return pd.DataFrame([
+        {"country": country, "measure": metric["name"], "code": code, "year": year, "value": value}
+        for code, metric in metrics.items()
+        for country, points in metric["series"].items() for year, value in points
+    ])
+
+
 def _changes(old: Path, new: Path) -> dict[str, dict]:
     result = {}
     for path in sorted(new.glob("*.parquet")):
@@ -126,10 +142,15 @@ def _run(*command: str) -> None:
                    stdout=subprocess.DEVNULL)
 
 
-def _newest_month(name: str, filters: dict) -> str:
+def _newest_period(name: str, filters: dict) -> str:
     table = pd.read_parquet(DATA / "tidy" / f"{name}.parquet")
     for column, value in filters.items():
         table = table[table[column].eq(value)]
+    if "date" in table:
+        return table.date.max()
+    if "period" in table and table.period.str.contains(":Q").all():
+        year, quarter = table.period.max().split(":Q")  # 2025-26:Q4 is January to March 2026
+        return f"{int(year[:4]) + (quarter == '4')}-Q{int(quarter) % 4 + 1}"
     months = table.month.map(lambda month: MONTHS.index(month) + 1 if month in MONTHS else month)
     year, month = max(zip(table.year.astype(int), months.astype(int)))
     return f"{year}-{month:02d}"
@@ -148,9 +169,9 @@ def _set(release_id: str, field: str, value: str) -> None:
 def _update_schedule(group: list[dict]) -> None:
     series = {item["series_id"]: item for item in catalog.load()["series"]}
     for release in group:
-        if release["id"] in NEWEST_MONTH:
-            _set(release["id"], "holds", f'"{_newest_month(*NEWEST_MONTH[release["id"]])}"')
-        elif "next_release" in release:
+        if release["id"] in NEWEST:
+            _set(release["id"], "holds", f'"{_newest_period(*NEWEST[release["id"]])}"')
+        elif release["method"] == "automatic" and "next_release" in release:
             entry = series[release["series"][0]]
             try:
                 published, prefix = date.fromisoformat(entry["last_updated"]), "Update of"
@@ -189,11 +210,13 @@ def _update(group: list[dict]) -> None:
     catalog.validate_all()
     _run("-m", "analysis")
     _run("frontend/scripts/export_data.py")
+    if world := adapters & {"wdi", "wgi", "weo"}:
+        _run("frontend/scripts/fetch_world.py", *world)
 
 
 def update(group: list[dict], accept_findings: bool = False) -> dict:
     """Update releases that share an adapter. Put everything back if a person needs to look first."""
-    saved_files = [SITE_DATA, schedule.SCHEDULE_PATH, schedule.DOCS_PATH]
+    saved_files = [SITE_DATA, WORLD_DATA, schedule.SCHEDULE_PATH, schedule.DOCS_PATH]
     saved_files += [path for path in DATA.glob("*.json")]
     with tempfile.TemporaryDirectory() as folder:
         backup = Path(folder)
@@ -204,6 +227,7 @@ def update(group: list[dict], accept_findings: bool = False) -> dict:
         try:
             _update(group)
             changes = _changes(backup / "tidy", DATA / "tidy")
+            world = compare(_world_table(backup / WORLD_DATA.name), _world_table(WORLD_DATA))
             lost = {name: len(change["removed"]) for name, change in changes.items()
                     if change["removed"]}
             if lost:
@@ -218,6 +242,9 @@ def update(group: list[dict], accept_findings: bool = False) -> dict:
                     f"\n- {key}: {old} → {new}" for key, old, new in findings_changed), changes)
             if changes:
                 _update_schedule(group)
+            # Publishers often withdraw values for a country, so that is reported, not held.
+            if any(world.values()):
+                changes["worldSeries"] = world
             return {"releases": group, "changes": changes, "held": None}
         except Exception as error:
             shutil.rmtree(DATA / "tidy")
@@ -243,8 +270,19 @@ def report(results: list[dict], limit: int = 40) -> str:
                 f"- `{name}`: {len(change['added'])} added, {len(change['revised'])} revised, "
                 f"{len(change['removed'])} removed"
             )
+        removed = [
+            f"- Removed from `{name}`: {figure}: {', '.join(filter(None, key))} ({value:g})"
+            for name, change in result["changes"].items()
+            for (figure, key), value in sorted(change["removed"], key=str)
+            if name != "worldSeries" or key[0] == "IND"
+        ]
+        if removed:
+            lines += ["", *removed[:limit]]
+            if len(removed) > limit:
+                lines.append(f"- And {len(removed) - limit} more removed figures.")
         revised = [
             (name, *row) for name, change in result["changes"].items() for row in change["revised"]
+            if name != "worldSeries" or row[0][1][0] == "IND"
         ]
         if revised:
             lines += ["", "| Table | Figure | Old | New |", "| --- | --- | --- | --- |"]
@@ -259,26 +297,27 @@ def report(results: list[dict], limit: int = 40) -> str:
 def main() -> int:
     parser = argparse.ArgumentParser(description="Update series from their publishers.")
     parser.add_argument("releases", nargs="*", help="release ids from pipeline/schedule.toml")
-    parser.add_argument("--due", action="store_true", help="update every overdue release")
+    parser.add_argument("--due", action="store_true", help="update every overdue automatic release")
     parser.add_argument("--accept-findings", action="store_true",
                         help="keep an update that changes a finding, after a person has agreed")
     parser.add_argument("--report", type=Path, help="save the report to this file")
     arguments = parser.parse_args()
 
-    automatic = {
+    releases = {
         release["id"]: release for release in schedule.load()
-        if release["method"] == "automatic" and release["frequency"] != "ended"
+        if "adapters" in release and release["frequency"] != "ended"
     }
     wanted = list(arguments.releases)
     if arguments.due:
-        wanted += [name for name, release in automatic.items()
-                   if schedule.status(release, date.today()) == "overdue"]
-    if unknown := set(wanted) - automatic.keys():
-        parser.error(f"no automatic release called {', '.join(sorted(unknown))}")
+        wanted += [name for name, release in releases.items()
+                   if release["method"] == "automatic"
+                   and schedule.status(release, date.today()) == "overdue"]
+    if unknown := set(wanted) - releases.keys():
+        parser.error(f"this command cannot update {', '.join(sorted(unknown))}")
 
     os.environ["PIPELINE_REFRESH"] = "1"
     results = []
-    for group in _group(list(automatic.values())):
+    for group in _group(list(releases.values())):
         names = [release["id"] for release in group]
         if set(names) & set(wanted):
             print(f"updating {', '.join(names)}", flush=True)

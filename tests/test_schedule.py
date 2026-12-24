@@ -10,7 +10,8 @@ DASHBOARD = Path(__file__).resolve().parents[1] / "frontend" / "src" / "data" / 
 
 # The site's tables that show how far each dated release has been loaded.
 TABLES = {
-    "rbi-weekly": ("rbi_policy", "rbi_forex_weekly"),
+    "rbi-reserves": ("rbi_forex_weekly",),
+    "rbi-policy-rate": ("rbi_policy",),
     "gst-monthly": ("gst", "gst_state"),
     "mospi-cpi": ("cpi_2024_national", "cpi_2024_states"),
     "rbi-core-cpi": ("rbi_core_cpi",),

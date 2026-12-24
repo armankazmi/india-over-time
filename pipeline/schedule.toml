@@ -3,7 +3,8 @@
 #
 #   frequency     daily, weekly, monthly, quarterly, yearly, irregular or ended
 #   method        automatic (adapter), supplied (files from the maintainer) or manual
-#   adapters      modules in pipeline/sources that download an automatic release
+#   adapters      modules in pipeline/sources that download the release, or read the
+#                 files supplied for it
 #   holds         newest period or edition on the site
 #   lag_days      days from the end of a period to its release. `holds` must be a
 #                 date, a month (2026-07) or a calendar quarter (2026-Q1)
@@ -16,16 +17,30 @@
 # After a change, run `python3 -m pipeline.schedule --write-docs`.
 
 [[release]]
-id = "rbi-weekly"
-title = "RBI Weekly Statistical Supplement"
+id = "rbi-reserves"
+title = "RBI weekly table of foreign exchange reserves"
 frequency = "weekly"
 method = "supplied"
+adapters = ["rbi_subscription"]
+holds = "2026-11-20"
+lag_days = 7
+grace_days = 7
+timing = "Dated Fridays, with figures for the Friday before"
+url = "https://www.rbi.org.in/Scripts/WSSView.aspx"
+series = ["rbi_subscription.reserves"]
+
+[[release]]
+id = "rbi-policy-rate"
+title = "RBI weekly table of policy rates"
+frequency = "weekly"
+method = "supplied"
+adapters = ["rbi_subscription"]
 holds = "2026-08-07"
 lag_days = 7
 grace_days = 7
 timing = "Dated Fridays, with figures for the Friday before"
 url = "https://www.rbi.org.in/Scripts/WSSView.aspx"
-series = ["rbi_subscription.policy", "rbi_subscription.reserves"]
+series = ["rbi_subscription.policy"]
 
 [[release]]
 id = "gst-monthly"
@@ -84,6 +99,7 @@ id = "rbi-core-cpi"
 title = "RBI table of inflation excluding food and fuel"
 frequency = "monthly"
 method = "supplied"
+adapters = ["rbi_subscription"]
 holds = "2026-06"
 lag_days = 47
 grace_days = 7
@@ -96,6 +112,7 @@ id = "rbi-trade-payments"
 title = "RBI tables of merchandise trade and UPI payments"
 frequency = "monthly"
 method = "supplied"
+adapters = ["rbi_subscription"]
 holds = "2026-05"
 lag_days = 77
 grace_days = 7
@@ -108,6 +125,7 @@ id = "rbi-balance-of-payments"
 title = "Balance of payments"
 frequency = "quarterly"
 method = "supplied"
+adapters = ["rbi_subscription"]
 holds = "2026-Q1"
 lag_days = 92
 grace_days = 7
@@ -198,6 +216,7 @@ id = "rbi-yearly-tables"
 title = "RBI yearly banking, trade, fiscal and state income tables"
 frequency = "yearly"
 method = "supplied"
+adapters = ["rbi_subscription"]
 holds = "Files supplied on 16 August 2026"
 next_release = 2027-08-31
 grace_days = 30
