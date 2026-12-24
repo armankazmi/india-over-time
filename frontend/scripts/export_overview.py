@@ -116,7 +116,7 @@ def national(series: dict, catalog: dict) -> list[dict]:
             "%", [by_fy(where(growth, base_year="2011-12"), "growth_pct"),
                   by_fy(where(growth, base_year="2022-23"), "growth_pct")],
             "mospi_nas.gdp_2022_23_base", decimals=1, provisional=True,
-            breakNote="The national accounts moved to a 2022-23 base year. The two runs are not joined.",
+            breakNote="The line is split where the ministry moved to a newer method, with 2022-23 as its base year.",
         ),
         measure(
             "inflation", "economy", "Inflation",
@@ -124,7 +124,7 @@ def national(series: dict, catalog: dict) -> list[dict]:
             "%", [by_month(series["cpi"], "inflation_yoy"),
                   by_month([r for r in series["cpi_current"] if r["growth_yoy"] is not None], "growth_yoy")],
             "mospi.cpi_2024_current", decimals=2, provisional=True,
-            breakNote="A new basket with 2024 as its base year replaced the 2012 one in January 2026.",
+            breakNote="The line is split where a new basket, with 2024 as its base year, replaced the old one in January 2026.",
         ),
         measure(
             "industrial-output", "economy", "Industrial output growth",
@@ -155,7 +155,7 @@ def national(series: dict, catalog: dict) -> list[dict]:
             [[(t, label, value / 1e5) for t, label, value in by_month(rows, "gross_crore")]
              for rows in ([r for r in gst if r["date"] < "2025-11"], [r for r in gst if r["date"] >= "2025-11"])],
             "gst.monthly_gross", decimals=2, relative=True, provisional=True,
-            breakNote="Collections before November 2025 included a compensation cess, which has since ended.",
+            breakNote="The line is split in November 2025. Collections before then included a compensation cess, which has since ended.",
         ),
         measure(
             "fiscal-deficit", "finance", "Central government deficit",
@@ -191,7 +191,7 @@ def national(series: dict, catalog: dict) -> list[dict]:
              sorted((r["round_end_year"], r["round"], r["value"]) for r in women if r["instrument"] == "PLFS"),
              [(r["year"], str(r["year"]), r["value"]) for r in women_now]],
             "mospi.plfs_current", decimals=1,
-            breakNote="The survey was replaced in 2017 and redesigned in 2025. The runs are not joined.",
+            breakNote="The line is split where the survey was replaced in 2017 and redesigned in 2025.",
         ),
         measure(
             "farm-wages", "work", "Farm wages after inflation",

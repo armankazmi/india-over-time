@@ -1,8 +1,8 @@
 import { Suspense, lazy, useState } from 'react'
 import study from '../data/study.json'
 import { formatNumber, longDate } from '../dashboardModel.js'
-import { ReadingPage, SourceLink } from '../reading.jsx'
-import { Link } from '../router.jsx'
+import { SourceLink } from '../reading.jsx'
+import { StudyChapter } from '../studyParts.jsx'
 
 const GrowthYears = lazy(() => import('../GrowthYears.jsx'))
 
@@ -29,9 +29,7 @@ export default function GrowthStudyPage() {
   const [way, setWay] = useState(ALL)
   const { before, after } = PAGE.typical
   return (
-    <ReadingPage>
-      <p className="draft-note"><strong>Draft</strong> This is a sample chapter for review. It is not a published study.</p>
-      <p className="kicker">Before and after 2014 · Economic growth</p>
+    <StudyChapter id="economic-growth" measures={['gdp-growth', 'output-per-person']}>
       <h1>Did India’s economy grow faster or slower after 2014?</h1>
       <div className="answer">
         <h2>The short answer</h2>
@@ -178,7 +176,6 @@ export default function GrowthStudyPage() {
           Checked on {longDate(PAGE.worldAccessed)}.
         </li>
       </ul>
-      <p><Link to="/measure/gdp-growth">See economic growth on the dashboard</Link></p>
-    </ReadingPage>
+    </StudyChapter>
   )
 }

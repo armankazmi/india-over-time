@@ -7,6 +7,9 @@ const COLOUR = '#155f45'
 export default function MeasureChart({ measure, fromZero = false }) {
   const option = useMemo(() => {
     const points = measure.runs.flat()
+    const first = Math.floor(points[0][0])
+    const last = Math.ceil(points.at(-1)[0])
+    const step = [1, 2, 5, 10].find((years) => (last - first) / years <= 7) ?? 20
     const labels = new Map(points.map(([when, label]) => [when, label]))
     return {
       animation: false,
@@ -21,11 +24,11 @@ export default function MeasureChart({ measure, fromZero = false }) {
       xAxis: {
         ...axis,
         type: 'value',
-        min: Math.floor(points[0][0]),
-        max: Math.ceil(points.at(-1)[0]),
-        minInterval: 1,
+        min: first,
+        max: last,
+        interval: step,
         splitLine: { show: false },
-        axisLabel: { ...axis.axisLabel, formatter: (year) => String(year) },
+        axisLabel: { ...axis.axisLabel, showMaxLabel: (last - first) % step === 0, formatter: (year) => String(year) },
       },
       yAxis: {
         ...axis,
@@ -40,9 +43,9 @@ export default function MeasureChart({ measure, fromZero = false }) {
       series: measure.runs.map((run) => ({
         type: 'line',
         data: run.map(([when, , value]) => [when, value]),
-        showSymbol: run.length <= 40,
+        showSymbol: points.length <= 40,
         symbol: 'circle',
-        symbolSize: run.length <= 15 ? 8 : 5,
+        symbolSize: points.length <= 15 ? 8 : 5,
         color: COLOUR,
         lineStyle: { width: 2, color: COLOUR },
         connectNulls: false,

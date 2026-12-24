@@ -20,6 +20,31 @@ export const formatValue = (measure, value) => (
   `${formatNumber(value, measure.decimals)}${isPercent(measure) ? '%' : ''}`
 )
 
+// A value as it reads in a sentence.
+const PHRASES = {
+  'US$ billion': (number) => `US$ ${number} billion`,
+  'US$ at 2015 prices': (number) => `US$ ${number}`,
+  '₹ lakh crore': (number) => `₹${number} lakh crore`,
+  'crore payments': (number) => `${number} crore payments`,
+  years: (number) => `${number} years`,
+  'tonnes a year': (number) => `${number} tonnes`,
+  'µg per cubic metre': (number) => `${number} µg`,
+}
+
+export const quantity = (measure, value) => (
+  PHRASES[measure.unit]?.(formatNumber(value, measure.decimals)) ?? formatValue(measure, value)
+)
+
+export const MEASURE_TITLES = Object.fromEntries(MEASURES.map(({ id, title }) => [id, title]))
+
+export const measureAt = (path) => MEASURES.find((measure) => path === `/measure/${measure.id}`)
+
+// Charts start at zero unless that would flatten the line.
+export function startsAtZero(measure) {
+  const values = measure.runs.flat().map((point) => point[2]).filter((value) => value !== null)
+  return Math.min(...values) < Math.max(...values) / 2
+}
+
 // "% of GDP" is shown as "7.7%" followed by "of GDP".
 export const unitText = (measure) => (
   isPercent(measure) ? measure.unit.slice(1).trim() : measure.unit

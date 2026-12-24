@@ -2,14 +2,19 @@ import { expect, test } from '@playwright/test'
 
 const PAGES = [
   { name: 'Dashboard' },
-  { name: 'India today' },
-  { name: 'Since 2005', charts: true },
-  { name: 'Before & after 2014', charts: true },
-  { name: 'India & the world', charts: true },
-  { name: 'Across states', map: true },
-  { name: 'The long record', charts: true },
-  { name: 'Findings' },
-  { name: 'Method & sources' },
+  { name: 'States', map: true },
+  { name: 'World', charts: true },
+  { name: 'Study' },
+  { name: 'Method' },
+]
+
+// Pages that left the menu keep their old addresses.
+const OTHER_PAGES = [
+  { path: '/today', from: '/' },
+  { path: '/since-2005', from: '/', charts: true },
+  { path: '/long-record', from: '/', charts: true },
+  { path: '/findings', from: '/study' },
+  { path: '/before-after-2014', from: '/study', charts: true },
 ]
 
 // True when at least one pixel of the canvas has been painted.
@@ -56,29 +61,61 @@ test('the navigation lists every tested page', async ({ page }) => {
   await expect((await navigation(page)).getByRole('link')).toHaveText(PAGES.map(({ name }) => name))
 })
 
-test('a measure has its own address', async ({ page }) => {
-  await page.goto('/')
-  await page.getByRole('link', { name: /^Life expectancy/ }).click()
-  await expect(page).toHaveURL(/\/measure\/life-expectancy$/)
-  const dialog = page.getByRole('dialog', { name: 'Life expectancy' })
-  await expect.poll(() => dialog.locator('canvas').first().evaluate(isPainted)).toBe(true)
-  await dialog.getByText(/published figures/).click()
-  await expect(dialog.getByRole('row')).not.toHaveCount(1)
-  await page.goBack()
-  await expect(dialog).toBeHidden()
-  await page.goto('/measure/electricity')
-  await page.getByRole('link', { name: 'Compare with other countries' }).click()
-  await expect(page.locator('main')).toContainText('Access to electricity')
+for (const { path, from, charts } of OTHER_PAGES) {
+  test(`${path} still opens and is linked from ${from}`, async ({ page }) => {
+    await page.goto(from)
+    await page.locator(`main a[href="${path}"]`).click()
+    await expect(page).toHaveURL(path)
+    await expect(page.locator('h1')).toHaveText(/\S/)
+    if (charts) {
+      await expect.poll(() => page.locator('.chart-host canvas').first().evaluate(isPainted)).toBe(true)
+    }
+  })
+}
+
+test('every study chapter opens from the cover', async ({ page }) => {
+  await page.goto('/study')
+  await page.locator('.chapters a').first().waitFor()
+  const chapters = await page.locator('.chapters h3 a').evaluateAll((links) => links.map((link) => link.getAttribute('href')))
+  expect(chapters.length).toBeGreaterThan(7)
+  for (const address of chapters) {
+    await page.goto(address)
+    await expect(page.locator('main .draft-note')).toBeVisible()
+    const text = await page.locator('main').innerText()
+    expect(text, address).not.toMatch(/undefined|NaN|null|\{/)
+  }
 })
 
-test('infant deaths opens as a full page', async ({ page }) => {
+test('a measure opens as a page that explains it', async ({ page }) => {
   await page.goto('/')
   await page.getByRole('link', { name: /^Infant deaths/ }).click()
+  await expect(page).toHaveURL(/\/measure\/infant-deaths$/)
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Infant deaths')
   await expect(page.getByRole('heading', { name: 'How is it calculated?' })).toBeVisible()
   await expect.poll(() => page.locator('.chart-host canvas').first().evaluate(isPainted)).toBe(true)
-  await page.getByRole('link', { name: 'All measures' }).click()
-  await expect(page).toHaveURL(/\/$/)
+  await page.getByText(/published figures/).click()
+  await expect(page.getByRole('row')).not.toHaveCount(1)
+  await page.getByRole('link', { name: 'Life expectancy' }).click()
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Life expectancy')
+  await page.getByRole('link', { name: 'Compare more countries' }).click()
+  await expect(page.locator('main')).toContainText('Life expectancy')
+})
+
+test('every measure page is complete', async ({ page }) => {
+  test.slow()
+  const errors = []
+  page.on('pageerror', (error) => errors.push(error.message))
+  await page.goto('/')
+  await page.locator('a.tile').first().waitFor()
+  const addresses = await page.locator('a.tile').evaluateAll((links) => links.map((link) => link.getAttribute('href')))
+  expect(addresses.length).toBeGreaterThan(40)
+  for (const address of addresses) {
+    await page.goto(address)
+    await expect(page.locator('.reading-lead strong').first()).toHaveText(/\d/)
+    const text = await page.locator('main').innerText()
+    expect(text, address).not.toMatch(/undefined|NaN|null|\{/)
+  }
+  expect(errors).toEqual([])
 })
 
 test('the growth chapter compares the years the reader chooses', async ({ page }) => {

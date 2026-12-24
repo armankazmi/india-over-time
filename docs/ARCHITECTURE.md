@@ -35,10 +35,11 @@ The dashboard page reads only `overview.json`, a small file that
 calculates how much each measure changed. The larger files load when a reader opens a
 page that needs them.
 
-A full measure page, such as `/measure/infant-deaths`, and a study chapter, such as
-`/study/economic-growth`, read `measurePages.json` and `study.json`.
-`frontend/scripts/export_pages.py` prepares both and does their calculations. A test fails
-if new data no longer supports the short answer in a chapter, so that its text is reviewed.
+Every measure has a page, such as `/measure/infant-deaths`, and the study has a chapter for
+each topic, such as `/study/health`. They read `measurePages.json` and `study.json`.
+`frontend/scripts/export_pages.py` and `study_chapters.py` prepare both and do their
+calculations. The words are in `content/measures.js` and `content/study.js`. A test fails
+if an answer in the study no longer matches its finding, so that the text is reviewed.
 
 The tests repeat steps 3 and 4 and fail if a committed file differs. `frontend/src/headlines.js` picks the figures for the "India today" cards from it, and a test fails if one is typed into the page text.
 
@@ -46,8 +47,9 @@ The tests repeat steps 3 and 4 and fail if a committed file differs. `frontend/s
 
 1. Add the measure to `national()` or `WORLD` in `frontend/scripts/export_overview.py`.
    Start a new run wherever the publisher changed the base year, survey or definition.
-2. Run `.venv/bin/python frontend/scripts/export_overview.py`.
-3. Check the value and the change against the publisher's own page.
+2. Describe it in `frontend/src/content/measures.js`, using the publisher's definition.
+3. Run `frontend/scripts/export_overview.py`, then `frontend/scripts/export_pages.py`.
+4. Check the value and the change against the publisher's own page.
 
 ## Figures in the page text
 
@@ -59,6 +61,7 @@ figures. Check these when you refresh a series:
 | `WAGE_RECORD` and `RECORD_EXTRAS` in `public.js`, and the chart descriptions in `sinceModel.js` | When a yearly table is updated | Review with each yearly update |
 | Clinic descriptions in `todayModel.js`, and `HEALTH_FACILITIES_TODAY` and `HEALTH_SYSTEM_CONTEXT` in `public.js` | With a new edition of the health reports | Review with each edition |
 | `PUBLIC_CONTENT` in `public.js` | When a finding is recalculated | Check against `data/verdicts.json` |
+| `measures.js` and `study.js` in `frontend/src/content/`. They contain few figures, but describe patterns such as "higher in villages" | When a measure or finding changes | Read the text beside the new figures |
 | `SINCE_LAUNCH` in `public.js` | When a scheme publishes new figures | Review with each update |
 | The rest of `PRICE_RECORD` and `WORK_RECORD` in `public.js` | Rarely, because they describe closed series or past survey rounds | Leave as they are |
 | `PUBLIC_READINGS` in `public.js` | Not shown on any page | Remove it, or use it |
@@ -127,7 +130,7 @@ The site reads these committed files.
 | `frontend/src/data/worldSeries.json` | International time series |
 | `frontend/src/data/overview.json` | The dashboard measures |
 | `frontend/src/data/measurePages.json`, `frontend/src/data/study.json` | Figures for full measure pages and study chapters |
-| `frontend/src/content/public.js` | Editorial copy and presentation metadata |
+| `frontend/src/content/` | Page text and presentation metadata |
 | `frontend/src/indiaStates.js` | State outlines for the map |
 
 The build fails if any of them is missing. `vercel.json` holds the deployment

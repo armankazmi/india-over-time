@@ -15,7 +15,7 @@ export function usePath() {
   return useSyncExternalStore(subscribe, () => window.location.pathname.replace(/(.)\/$/, '$1'))
 }
 
-export function navigate(to) {
+function navigate(to) {
   if (to === window.location.pathname + window.location.search) return
   window.history.pushState(null, '', to)
   window.dispatchEvent(new Event(MOVED))

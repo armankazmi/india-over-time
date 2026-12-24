@@ -112,7 +112,7 @@ class PageTests(unittest.TestCase):
             self.assertLess(abs(way["gap"]), 0.5)
 
     def test_states_with_three_year_averages_are_left_out(self):
-        states = [name for name, _ in load("measurePages.json")["infant-deaths"]["states"]]
+        states = [name for name, _ in load("measurePages.json")["infant-deaths"]["states"]["rows"]]
         self.assertIn("Kerala", states)
         self.assertNotIn("Himachal Pradesh", states)
 

@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { SiteFooter } from './SiteFooter.jsx'
 import { GENERATED } from './dashboardModel.js'
 import { Link, usePath } from './router.jsx'
-import { PAGES, pageAt } from './routes.js'
+import { MENU, pageAt } from './routes.js'
 
 export function Shell({ children, article = false }) {
   return (
@@ -23,7 +23,7 @@ function MenuBars() {
 
 export function Spine() {
   const [open, setOpen] = useState(false)
-  const current = pageAt(usePath())
+  const { menu } = pageAt(usePath())
   const close = () => setOpen(false)
   return (
     <div className="chrome">
@@ -39,14 +39,14 @@ export function Spine() {
         onClick={() => setOpen((was) => !was)}
       >
         <MenuBars />
-        <span>{current.label}</span>
+        <span>{MENU.find((row) => row.path === menu)?.label ?? 'Menu'}</span>
       </button>
       <nav id="page-nav" className={open ? 'spine is-open' : 'spine'} aria-label="Pages">
-        {PAGES.filter((row) => !row.hidden).map((row) => (
+        {MENU.map((row) => (
           <Link
             key={row.path}
             to={row.path}
-            aria-current={row === current ? 'page' : undefined}
+            aria-current={row.path === menu ? 'page' : undefined}
             onClick={close}
           >
             {row.label}

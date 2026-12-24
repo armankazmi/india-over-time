@@ -27,11 +27,11 @@ India Over Time is a public dashboard of official statistics about India. Reader
 | `frontend/src/routes.js` | The address and menu label of each page |
 | `frontend/src/pages/` | One file per page. `layout.jsx` holds the menu and page frame |
 | `frontend/scripts/export_overview.py` | The dashboard measures: wording, unit, series and change |
-| `frontend/scripts/export_pages.py` | The figures on full measure pages and study chapters |
+| `frontend/scripts/export_pages.py`, `study_chapters.py` | The figures on measure pages and study chapters |
 | `frontend/src/*Model.js` | Turns prepared data into what each page shows |
 | `frontend/src/Chart.jsx` | Charts, using ECharts |
 | `frontend/src/headlines.js` | Picks the figures on the "India today" cards from the data |
-| `frontend/src/content/public.js` | Page text |
+| `frontend/src/content/` | Page text: `measures.js`, `study.js`, and `public.js` for the other pages |
 | `frontend/src/data/` | Prepared data. Generated, so never edit it by hand |
 | `pipeline/sources/` | One adapter per source |
 | `pipeline/update.py` | Refreshes series and reports what changed |

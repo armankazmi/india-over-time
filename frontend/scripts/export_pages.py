@@ -10,6 +10,7 @@ import math
 from pathlib import Path
 
 from export_overview import fiscal_year
+from study_chapters import build_chapters, unanswered
 
 DATA = Path(__file__).resolve().parents[1] / "src" / "data"
 OUTPUTS = {"measures": DATA / "measurePages.json", "study": DATA / "study.json"}
@@ -28,7 +29,32 @@ SRS_BULLETINS = {
 }
 # The bulletin gives this state a three-year average, unlike the others in the 2024 rows.
 THREE_YEAR_AVERAGE = {"Himachal Pradesh"}
-INFANT_DEATHS_ABROAD = ["IND", "PAK", "BGD", "NPL", "LKA", "CHN", "IDN", "VNM", "BRA", "ZAF"]
+COUNTRIES = ["IND", "PAK", "BGD", "NPL", "LKA", "CHN", "IDN", "VNM", "BRA", "ZAF"]
+MIN_COUNTRIES = 7
+
+# World Bank indicators close enough to an Indian measure to show beside it. Measures that
+# come from the World Bank carry their own code.
+WORLD_CODES = {
+    "gdp-growth": "NY.GDP.MKTP.KD.ZG", "inflation": "FP.CPI.TOTL.ZG",
+    "unemployment": "SL.UEM.TOTL.ZS", "women-in-work": "SL.TLF.CACT.FE.ZS",
+    "infant-deaths": "SP.DYN.IMRT.IN", "maternal-deaths": "SH.STA.MMRT",
+    "life-expectancy": "SP.DYN.LE00.IN", "out-of-pocket": "SH.XPD.OOPC.CH.ZS",
+}
+
+# measure: (table, metric, survey round, years of the survey)
+FAMILY_SURVEY = {
+    "child-stunting": ("nfhs_nutrition", "stunting", 6, "2023-24"),
+    "electricity": ("nfhs_access", "electricity", 6, "2023-24"),
+    "drinking-water": ("nfhs_access", "improved_drinking_water", 6, "2023-24"),
+    "sanitation": ("nfhs_access", "improved_sanitation", 5, "2019-21"),
+    "clean-cooking": ("nfhs_access", "clean_cooking_fuel", 5, "2019-21"),
+}
+STATE_NAMES = {
+    "NCT of Delhi": "Delhi",
+    "Andaman And Nicobar Islands": "Andaman & Nicobar Islands",
+    "Jammu And Kashmir": "Jammu & Kashmir",
+    "The Dadra And Nagar Haveli And Daman And Diu": "Dadra & Nagar Haveli and Daman & Diu",
+}
 
 COVID_YEARS = [2021, 2022]
 CRISIS_YEAR = 2009
@@ -39,47 +65,104 @@ def one_in(rate: float) -> int:
     return round(1000 / rate)
 
 
-def infant_deaths(dashboard: dict, world: dict) -> dict:
-    national = sorted(
-        (row["period"], row["value"]) for row in dashboard["series"]["srs_vitals"]
-        if row["metric"] == "infant_mortality_rate" and row["sex"] == "total"
-    )
-    year, latest = national[-1]
-    earlier_year = str(int(year) - 10)
-    earlier = dict(national)[earlier_year]
-    detail = [row for row in dashboard["series"]["srs_state_outcomes"]
-              if row["metric"] == "infant_mortality_rate" and row["period"] == year]
+def ranked(rows: list[tuple]) -> list[list]:
+    return [[STATE_NAMES.get(name, name), value]
+            for name, value in sorted(rows, key=lambda row: (row[1], row[0]))]
 
-    def india(residence: str, sex: str) -> float:
-        return next(row["value"] for row in detail if row["entity_type"] == "national"
-                    and row["residence"] == residence and row["sex"] == sex)
 
-    states = sorted(
-        ([row["entity"], row["value"]] for row in detail
-         if row["entity_type"] == "state_or_ut" and row["entity"] not in THREE_YEAR_AVERAGE
-         and (row["residence"], row["sex"]) == ("total", "total")),
-        key=lambda row: (row[1], row[0]),
+def family_survey(series: dict, catalog: dict, id_: str) -> tuple[dict, dict]:
+    """The state list, and the village and town figures, from the National Family Health Survey."""
+    table, metric, survey_round, years = FAMILY_SURVEY[id_]
+    rows = [row for row in series[table] if (row["metric"], row["round"]) == (metric, survey_round)]
+    india = {row["sector"]: round(row["value_pct"], 1) for row in rows if row["state"] == "All India"}
+    states = ranked([(row["state"], round(row["value_pct"], 1)) for row in rows
+                     if row["sector"] == "Combined" and row["state"] != "All India"])
+    source = catalog["nfhs.nutrition" if table == "nfhs_nutrition" else "nfhs.household_access"]
+    return (
+        {"period": years, "rows": states, "national": india["Combined"],
+         "source": {"url": source["source_url"], "accessed": source["access_date"]}},
+        {"period": years, "rows": [["Villages", india["Rural"]], ["Towns and cities", india["Urban"]]]},
     )
-    abroad = world["metrics"]["SP.DYN.IMRT.IN"]
+
+
+def survey_deaths(series: dict, metric: str, period: str) -> list[tuple]:
+    """States only: the tables also hold subtotals for groups of states."""
+    return [(row["entity"], row["value"]) for row in series["srs_state_outcomes"]
+            if (row["metric"], row["period"], row["residence"], row["sex"]) == (metric, period, "total", "total")
+            and row["entity_type"] == "state_or_ut"
+            and "SUBTOTAL" not in row["entity"] and row["entity"] != "Other states"]
+
+
+def states_and_groups(series: dict, catalog: dict, id_: str, latest: list) -> dict:
+    if id_ in FAMILY_SURVEY:
+        states, groups = family_survey(series, catalog, id_)
+        return {"states": states, "groups": groups}
+    if id_ == "infant-deaths":
+        year = latest[1]
+        def india(residence: str, sex: str) -> float:
+            return next(row["value"] for row in series["srs_state_outcomes"]
+                        if (row["metric"], row["period"], row["entity_type"], row["residence"], row["sex"])
+                        == ("infant_mortality_rate", year, "national", residence, sex))
+        rows = [row for row in survey_deaths(series, "infant_mortality_rate", year)
+                if row[0] not in THREE_YEAR_AVERAGE]
+        return {
+            "states": {"period": year, "rows": ranked(rows)},
+            "groups": {"period": year, "rows": [
+                ["Villages", india("rural", "total")], ["Towns and cities", india("urban", "total")],
+                ["Boys", india("total", "male")], ["Girls", india("total", "female")],
+            ]},
+        }
+    if id_ == "maternal-deaths":
+        return {"states": {"period": latest[1], "rows": ranked(
+            survey_deaths(series, "maternal_mortality_ratio", latest[1]))}}
+    if id_ == "life-expectancy":
+        by_sex = {row["sex"]: row["value"] for row in series["srs_vitals"]
+                  if (row["metric"], row["period"]) == ("life_expectancy", latest[1])}
+        return {"groups": {"period": latest[1], "rows": [["Men", by_sex["male"]], ["Women", by_sex["female"]]]}}
+    if id_ == "inflation":
+        rows = series["cpi_2024_states"]
+        month = max(row["date"] for row in rows)
+        newest = next(row for row in rows if row["date"] == month)
+        return {"states": {"period": f"{newest['month']} {newest['year']}", "rows": ranked(
+            [(row["state"], row["inflation_yoy"]) for row in rows
+             if (row["date"], row["sector"]) == (month, "Combined") and row["inflation_yoy"] is not None])}}
+    if id_ == "school-internet":
+        values = {row["metric"]: row["value"] for row in series["schools"] if row["period"] == latest[1]}
+        return {"groups": {"period": latest[1], "rows": [
+            [label, values[metric]] for label, metric in (
+                ("Internet", "schools_internet"), ("Computers", "schools_computer"),
+                ("Electricity", "schools_electricity"), ("Girls’ toilet", "schools_girls_toilet"),
+                ("Drinking water", "schools_drinking_water"))]}}
+    return {}
+
+
+def abroad(world: dict, code: str) -> dict:
+    """The newest year with a figure for India and for most of the other countries."""
+    metric = world["metrics"][code]
     names = {country["iso"]: country["name"] for country in world["countries"]}
+    values = {iso: {year: value for year, value in metric["series"].get(iso, []) if value is not None}
+              for iso in COUNTRIES}
+    year = max(year for year in values["IND"]
+               if sum(year in values[iso] for iso in COUNTRIES) >= MIN_COUNTRIES)
     return {
-        "year": year, "value": latest, "oneIn": one_in(latest),
-        "earlierYear": earlier_year, "earlier": earlier, "earlierOneIn": one_in(earlier),
-        "fewer": earlier - latest,
-        "first": list(national[0]),
-        "groups": [
-            ["Villages", india("rural", "total")], ["Towns and cities", india("urban", "total")],
-            ["Boys", india("total", "male")], ["Girls", india("total", "female")],
-        ],
-        "states": states,
-        "countries": sorted(
-            ([names[code], dict(map(tuple, abroad["series"][code]))[int(year)], code == "IND"]
-             for code in INFANT_DEATHS_ABROAD),
-            key=lambda row: row[1],
-        ),
-        "countriesAccessed": abroad["fetched"],
-        "bulletin": SRS_BULLETINS.get(year),
+        "code": code, "year": year, "accessed": metric["fetched"],
+        "rows": sorted(([names[iso], values[iso][year], iso == "IND"] for iso in COUNTRIES if year in values[iso]),
+                       key=lambda row: row[1]),
+        "missing": [names[iso] for iso in COUNTRIES if year not in values[iso]],
     }
+
+
+def measure_page(measure: dict, dashboard: dict, world: dict) -> dict:
+    id_, latest = measure["id"], measure["latest"]
+    catalog = {entry["series_id"]: entry for entry in dashboard["catalog"]}
+    page = states_and_groups(dashboard["series"], catalog, id_, latest)
+    if code := measure.get("world") or WORLD_CODES.get(id_):
+        page["countries"] = abroad(world, code)
+    if id_ == "infant-deaths":
+        page["oneIn"] = {"latest": one_in(latest[2]), "earlier": one_in(measure["change"]["from"])}
+        if latest[1] in SRS_BULLETINS:
+            page["bulletin"] = SRS_BULLETINS[latest[1]]
+    return page
 
 
 def steady_rate(rates: list[float]) -> float:
@@ -162,9 +245,14 @@ def economic_growth(dashboard: dict, world: dict) -> dict:
 def build() -> dict:
     dashboard = json.loads((DATA / "dashboard.json").read_text())
     world = json.loads((DATA / "worldSeries.json").read_text())
+    measures = json.loads((DATA / "overview.json").read_text())["measures"]
     return {
-        "measures": {"infant-deaths": infant_deaths(dashboard, world)},
-        "study": {"economic-growth": economic_growth(dashboard, world)},
+        "measures": {measure["id"]: measure_page(measure, dashboard, world) for measure in measures},
+        "study": {
+            "economic-growth": economic_growth(dashboard, world),
+            "chapters": build_chapters(dashboard, world),
+            "unanswered": unanswered(dashboard),
+        },
     }
 
 

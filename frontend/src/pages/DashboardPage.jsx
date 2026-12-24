@@ -1,7 +1,7 @@
-import { Suspense, lazy, useEffect, useRef, useState } from 'react'
+import { useState } from 'react'
 import { Shell, Spine } from '../layout.jsx'
 import { TrendLine } from '../TrendLine.jsx'
-import { Link, navigate, usePath } from '../router.jsx'
+import { Link } from '../router.jsx'
 import { measurePath } from '../routes.js'
 import {
   GENERATED,
@@ -10,11 +10,8 @@ import {
   changeText,
   formatValue,
   longDate,
-  publishedRows,
   unitText,
 } from '../dashboardModel.js'
-
-const MeasureChart = lazy(() => import('../MeasureChart.jsx'))
 
 function Change({ measure }) {
   const change = changeText(measure)
@@ -41,72 +38,8 @@ function Tile({ measure }) {
   )
 }
 
-function MeasureDialog({ measure }) {
-  const ref = useRef(null)
-  const rows = publishedRows(measure)
-  const breaks = measure.runs.length > 1
-
-  useEffect(() => {
-    const dialog = ref.current
-    dialog.showModal()
-    return () => dialog.close()
-  }, [])
-
-  const leave = () => navigate('/')
-  return (
-    <dialog
-      ref={ref}
-      className="measure"
-      aria-labelledby="measure-title"
-      onCancel={(event) => {
-        event.preventDefault()
-        leave()
-      }}
-      onClick={(event) => event.target === ref.current && leave()}
-    >
-      <div className="measure-body">
-        <header>
-          <h2 id="measure-title">{measure.title}</h2>
-          <button type="button" onClick={leave} aria-label="Close">×</button>
-        </header>
-        <p>{measure.what}</p>
-        <p className="tile-value">
-          <strong>{formatValue(measure, measure.latest[2])}</strong> <span>{unitText(measure)}, {measure.latest[1]}</span>
-        </p>
-        <Change measure={measure} />
-        <Suspense fallback={<div className="measure-wait" />}>
-          <MeasureChart measure={measure} />
-        </Suspense>
-        {breaks && <p className="measure-break">{measure.breakNote}</p>}
-        {measure.provisional && <p>The publisher may still revise the newest figures.</p>}
-        <p>
-          Source: <a href={measure.sourceUrl} target="_blank" rel="noopener noreferrer">{measure.source}</a>.
-          {' '}Checked on {longDate(measure.accessed)}.
-          {measure.world && <> <Link to={`/world?measure=${measure.world}`}>Compare with other countries</Link></>}
-        </p>
-        <details>
-          <summary>All {rows.length.toLocaleString('en-IN')} published figures</summary>
-          <table>
-            <thead><tr><th>Period</th><th>{measure.unit}</th></tr></thead>
-            <tbody>
-              {rows.map((row, index) => (
-                <tr key={`${row.run}-${row.label}`} className={rows[index - 1] && rows[index - 1].run !== row.run ? 'is-break' : undefined}>
-                  <td>{row.label}</td>
-                  <td>{formatValue(measure, row.value)}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </details>
-      </div>
-    </dialog>
-  )
-}
-
 export default function DashboardPage() {
-  const path = usePath()
   const [groupId, setGroupId] = useState('all')
-  const opened = MEASURES.find((measure) => measurePath(measure.id) === path)
   const shown = GROUPS.filter((group) => groupId === 'all' || group.id === groupId)
 
   return (
@@ -145,8 +78,11 @@ export default function DashboardPage() {
             </ul>
           </section>
         ))}
+        <p className="more-pages">
+          More ways to look at the figures: <Link to="/today">India today</Link>,{' '}
+          <Link to="/since-2005">Since 2005</Link> and <Link to="/long-record">The long record</Link>.
+        </p>
       </main>
-      {opened && <MeasureDialog key={opened.id} measure={opened} />}
     </Shell>
   )
 }
