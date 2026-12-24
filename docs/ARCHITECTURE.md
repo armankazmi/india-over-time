@@ -5,11 +5,24 @@
 | `pipeline/` | Source adapters for World Bank WDI and WGI, IMF World Economic Outlook, and MoSPI Household Consumption Expenditure Survey. Adapters record provenance, normalize local inputs and register series metadata. |
 | `analysis/` | Peer benchmark assembly and the fixed-period comparison, including coverage checks and sensitivity calculations. |
 | `frontend/` | React interface, data models, ECharts components and a script for preparing international series. |
-| `tests/` | Offline checks using synthetic inputs. |
+| `tests/` | Offline Python checks of the calculations, adapters and prepared data. |
+| `frontend/tests/` | Browser tests that open every page of the built site. |
 
 The published interface displays prepared results. Its domain findings and
 fixed-period comparisons use independent rules. The frontend keeps reported
 series, reference periods, and missing values separate.
+
+## How a number reaches the page
+
+Take India's GDP growth on the "India & the world" page:
+
+1. The World Bank publishes it through its public API.
+2. `frontend/scripts/fetch_world.py` downloads it and writes `frontend/src/data/worldSeries.json`, with the source, unit and date fetched.
+3. A pull request shows the changed file. Checks confirm that each measure has a source, a unit and values for India.
+4. `frontend/src/worldModel.js` selects the rows for the page, and `Chart.jsx` draws them.
+5. Merging to `main` makes Vercel build and publish the site.
+
+Most Indian series arrive through `dashboard.json` instead. The pipeline that produces it is maintained separately, so this repository cannot rebuild that file yet. Headline cards are a further exception: their values are typed into `public.js` and must be updated by hand.
 
 ## Data inputs
 
@@ -25,6 +38,8 @@ the ignored `data/` directory. For international frontend series,
 `.venv/bin/python frontend/scripts/fetch_world.py` contacts the World Bank and IMF
 and writes `frontend/src/data/worldSeries.json`, which is committed. Keep
 publisher downloads local.
+
+## Prepared data
 
 The dashboard reads these committed inputs from the production data build.
 

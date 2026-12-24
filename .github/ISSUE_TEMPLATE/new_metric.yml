@@ -1,0 +1,25 @@
+name: New metric
+description: Propose a measure for the dashboard
+labels: [enhancement]
+body:
+  - type: input
+    id: measure
+    attributes: {label: Measure and unit}
+    validations: {required: true}
+  - type: textarea
+    id: why
+    attributes: {label: What it tells people about India}
+    validations: {required: true}
+  - type: input
+    id: source
+    attributes: {label: Link to the official source}
+    validations: {required: true}
+  - type: dropdown
+    id: frequency
+    attributes:
+      label: How often it is published
+      options: [Daily, Weekly, Monthly, Quarterly, Yearly, Irregular or survey, Not sure]
+    validations: {required: true}
+  - type: textarea
+    id: coverage
+    attributes: {label: Coverage and limits, description: "Years available, states covered, changes in method and reuse terms, if known"}

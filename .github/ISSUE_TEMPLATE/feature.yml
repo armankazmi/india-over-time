@@ -1,0 +1,14 @@
+name: Feature or improvement
+description: Suggest a change to the site, docs or tools
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes: {label: What is difficult or missing today}
+    validations: {required: true}
+  - type: textarea
+    id: idea
+    attributes: {label: What you suggest}
+  - type: textarea
+    id: done
+    attributes: {label: How we will know it is done}

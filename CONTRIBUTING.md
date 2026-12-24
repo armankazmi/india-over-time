@@ -1,12 +1,51 @@
 # Contributing
 
-Open a focused pull request with the reason for the change and how you checked
-it. For interface changes, run the [local checks](README.md#checks) and inspect
-the affected view in the development and production builds. Include screenshots
-for visible changes.
+Thank you for helping. Corrections to data are as welcome as code.
 
-For changes to a comparison rule or source contract, describe the proposal in an
-issue first. Include the affected periods, series and evidence requirements.
-Use synthetic inputs for tests and keep publisher files and credentials out of
-commits. Commit generated results only when they are the prepared site inputs
-listed in the [architecture guide](docs/ARCHITECTURE.md). For vulnerabilities, use [private reporting](SECURITY.md).
+- **Wrong number or source?** Open a [data error](https://github.com/armankazmi/india-over-time/issues/new/choose) and link the official figure.
+- **Want a new measure?** Open a new metric request before writing code.
+- **Security problem?** Follow [SECURITY.md](SECURITY.md). Do not open a public issue.
+
+## From idea to live site
+
+1. **Issue.** Start from an issue for anything larger than a typo. It says what is wrong or missing and when the work is done.
+2. **Branch.** Create one from an up-to-date `main`. Name it `type/short-description`, for example `fix/map-tooltip` or `data/cpi-november`.
+3. **Commits.** Keep each commit to one change (see below).
+4. **Pull request.** Fill in the template and write `Closes #12` to link the issue. Keep it small enough to review in one sitting.
+5. **Checks.** The Python and Frontend checks must pass.
+6. **Review and merge.** The maintainer reviews and merges.
+
+Merging to `main` publishes the site to [indiaovertime.com](https://indiaovertime.com).
+
+Branch types are `feat`, `fix`, `data`, `docs`, `test` and `chore`.
+
+## Commit messages
+
+Write the subject as an instruction, in 72 characters or fewer. Use the body to explain why, if the subject does not make it obvious.
+
+```text
+Read headline inflation from the prepared data
+
+The value was typed into the page text, so a data refresh did not
+change it.
+```
+
+## Changing data
+
+- Use the official publisher. News reports can help you find a figure, but they are not a source.
+- Record the source, link, period, unit and date you read it.
+- List each changed value in the pull request, with the old and new figures.
+- Never estimate a missing value. Leave the gap and explain it.
+- Discuss a change to a comparison rule in an issue first, with the periods and series it affects.
+- Check the publisher's reuse terms before committing its data.
+- Keep raw publisher files and credentials out of Git. The only generated data in Git is the site's [prepared data](docs/ARCHITECTURE.md#prepared-data).
+
+## Changing the interface
+
+- Check the page at phone and desktop widths, and with the keyboard.
+- Include before and after screenshots for visible changes.
+- Do not rely on colour alone to carry meaning.
+
+## Before you open a pull request
+
+Follow the [setup guide](docs/SETUP.md), then run the [checks](docs/SETUP.md#run-the-checks). Tests use synthetic inputs or the committed site data, never a live publisher.
