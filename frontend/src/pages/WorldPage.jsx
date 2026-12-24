@@ -147,7 +147,10 @@ export default function WorldPage() {
                 <div className="world-plot-head">
                   <p className="world-measure">
                     {item.title}
-                    <span>{item.unit}</span>
+                    <span>
+                      {item.unit}
+                      {item.projectionFrom ? ` · IMF forecasts from ${item.projectionFrom}` : ''}
+                    </span>
                   </p>
                   <div className="world-controls">
                     <div className="world-view" role="group" aria-label="How far back">

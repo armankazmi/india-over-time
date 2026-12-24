@@ -3793,7 +3793,8 @@
     {
      "period": "CY2025",
      "value": 7.82,
-     "peer_median": 4.22
+     "peer_median": 4.22,
+     "forecast": false
     }
    ],
    "recent_update_assessment": {
@@ -4022,7 +4023,8 @@
     {
      "period": "CY2025",
      "value": 2.4,
-     "peer_median": 3.26
+     "peer_median": 3.26,
+     "forecast": false
     }
    ],
    "recent_update_assessment": {
@@ -4251,7 +4253,8 @@
     {
      "period": "CY2025",
      "value": 13.52,
-     "peer_median": 20.76
+     "peer_median": 20.76,
+     "forecast": false
     }
    ],
    "recent_update_assessment": {
@@ -4480,7 +4483,8 @@
     {
      "period": "CY2025",
      "value": 4.22,
-     "peer_median": 4.2
+     "peer_median": 4.2,
+     "forecast": false
     }
    ],
    "recent_update_assessment": {
@@ -4893,7 +4897,8 @@
     {
      "period": "CY2025",
      "value": null,
-     "peer_median": 1.89
+     "peer_median": 1.89,
+     "forecast": false
     }
    ],
    "recent_update_assessment": null,
@@ -4946,9 +4951,9 @@
     ]
    },
    "later": {
-    "india_mean": 78.95,
+    "india_mean": 78.8,
     "peer_median_mean": 50.62,
-    "india_minus_peer_median": 28.33,
+    "india_minus_peer_median": 28.18,
     "peers_used": [
      "CHN",
      "IDN",
@@ -5007,90 +5012,90 @@
     {
      "period": "CY2009",
      "india": 72.7,
-     "peer_median": 33.5,
+     "peer_median": 33.45,
      "window": "earlier"
     },
     {
      "period": "CY2010",
      "india": 67.7,
-     "peer_median": 32.25,
+     "peer_median": 32.15,
      "window": "earlier"
     },
     {
      "period": "CY2011",
      "india": 68.7,
-     "peer_median": 33.95,
+     "peer_median": 33.85,
      "window": "earlier"
     },
     {
      "period": "CY2012",
      "india": 68.1,
-     "peer_median": 35.6,
+     "peer_median": 35.65,
      "window": "earlier"
     },
     {
      "period": "CY2013",
      "india": 68.0,
-     "peer_median": 38.4,
+     "peer_median": 38.5,
      "window": "earlier"
     },
     {
      "period": "CY2014",
      "india": 67.6,
-     "peer_median": 41.3,
+     "peer_median": 41.35,
      "window": "earlier"
     },
     {
      "period": "CY2015",
-     "india": 69.8,
-     "peer_median": 43.0,
+     "india": 69.7,
+     "peer_median": 43.05,
      "window": "later"
     },
     {
      "period": "CY2016",
-     "india": 69.8,
+     "india": 69.7,
      "peer_median": 47.5,
      "window": "later"
     },
     {
      "period": "CY2017",
-     "india": 70.8,
+     "india": 70.7,
      "peer_median": 47.6,
      "window": "later"
     },
     {
      "period": "CY2018",
-     "india": 71.7,
+     "india": 71.6,
      "peer_median": 47.65,
      "window": "later"
     },
     {
      "period": "CY2019",
-     "india": 76.7,
+     "india": 76.5,
      "peer_median": 48.55,
      "window": "later"
     },
     {
      "period": "CY2020",
-     "india": 90.6,
+     "india": 90.4,
      "peer_median": 55.1,
      "window": "later"
     },
     {
      "period": "CY2021",
-     "india": 85.7,
+     "india": 85.5,
      "peer_median": 54.95,
      "window": "later"
     },
     {
      "period": "CY2022",
-     "india": 84.6,
+     "india": 84.4,
      "peer_median": 55.4,
      "window": "later"
     },
     {
      "period": "CY2023",
-     "india": 85.0,
+     "india": 84.7,
      "peer_median": 56.45,
      "window": "later"
     },
@@ -5101,30 +5106,32 @@
      "window": "later"
     }
    ],
-   "delta": -12.06,
+   "delta": -12.21,
    "label": "Earlier period higher",
    "recent_update": [
     {
      "period": "CY2025",
-     "value": 84.1,
-     "peer_median": 60.3
+     "value": 84.3,
+     "peer_median": 60.2,
+     "forecast": false
     },
     {
      "period": "CY2026",
-     "value": 83.4,
-     "peer_median": 60.35
+     "value": 83.1,
+     "peer_median": 59.85,
+     "forecast": true
     }
    ],
    "recent_update_assessment": {
     "from": {
-     "period": "CY2025",
-     "value": 84.1
+     "period": "CY2024",
+     "value": 84.8
     },
     "to": {
-     "period": "CY2026",
-     "value": 83.4
+     "period": "CY2025",
+     "value": 84.3
     },
-    "change": -0.7,
+    "change": -0.5,
     "classification": "Improving",
     "desirable_direction": "lower",
     "method": "latest_two_available_observations",
@@ -5180,9 +5187,9 @@
     ]
    },
    "later": {
-    "india_mean": -8.36,
+    "india_mean": -8.32,
     "peer_median_mean": -4.63,
-    "india_minus_peer_median": -3.72,
+    "india_minus_peer_median": -3.69,
     "peers_used": [
      "CHN",
      "IDN",
@@ -5294,19 +5301,19 @@
     },
     {
      "period": "CY2018",
-     "india": -6.5,
+     "india": -6.4,
      "peer_median": -3.9,
      "window": "later"
     },
     {
      "period": "CY2019",
-     "india": -7.9,
+     "india": -7.8,
      "peer_median": -5.0,
      "window": "later"
     },
     {
      "period": "CY2020",
-     "india": -13.2,
+     "india": -13.1,
      "peer_median": -7.85,
      "window": "later"
     },
@@ -5324,7 +5331,7 @@
     },
     {
      "period": "CY2023",
-     "india": -8.4,
+     "india": -8.3,
      "peer_median": -5.0,
      "window": "later"
     },
@@ -5335,31 +5342,33 @@
      "window": "later"
     }
    ],
-   "delta": 0.85,
+   "delta": 0.88,
    "label": "Later period higher",
    "recent_update": [
     {
      "period": "CY2025",
      "value": -7.4,
-     "peer_median": -4.35
+     "peer_median": -4.35,
+     "forecast": false
     },
     {
      "period": "CY2026",
-     "value": -7.4,
-     "peer_median": -4.6
+     "value": -7.5,
+     "peer_median": -3.65,
+     "forecast": true
     }
    ],
    "recent_update_assessment": {
     "from": {
+     "period": "CY2024",
+     "value": -7.9
+    },
+    "to": {
      "period": "CY2025",
      "value": -7.4
     },
-    "to": {
-     "period": "CY2026",
-     "value": -7.4
-    },
-    "change": 0.0,
-    "classification": "Unchanged",
+    "change": 0.5,
+    "classification": "Improving",
     "desirable_direction": "higher",
     "method": "latest_two_available_observations",
     "is_fitted_trend": false,
@@ -5541,7 +5550,7 @@
     {
      "period": "CY2020",
      "india": 0.9,
-     "peer_median": 0.6,
+     "peer_median": 0.55,
      "window": "later"
     },
     {
@@ -5574,25 +5583,27 @@
    "recent_update": [
     {
      "period": "CY2025",
-     "value": -0.9,
-     "peer_median": -0.05
+     "value": -0.7,
+     "peer_median": -0.05,
+     "forecast": false
     },
     {
      "period": "CY2026",
-     "value": -2.0,
-     "peer_median": -0.75
+     "value": -1.5,
+     "peer_median": -0.5,
+     "forecast": true
     }
    ],
    "recent_update_assessment": {
     "from": {
-     "period": "CY2025",
-     "value": -0.9
+     "period": "CY2024",
+     "value": -0.6
     },
     "to": {
-     "period": "CY2026",
-     "value": -2.0
+     "period": "CY2025",
+     "value": -0.7
     },
-    "change": -1.1,
+    "change": -0.1,
     "classification": "Falling",
     "desirable_direction": null,
     "method": "latest_two_available_observations",

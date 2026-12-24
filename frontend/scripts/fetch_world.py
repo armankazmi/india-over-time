@@ -219,8 +219,8 @@ def fetch_wdi(code: str, keep: set[str], names: dict):
 def fetch_weo(code: str, keep: set[str]):
     """Return the series by country and the first projected year.
 
-    The IMF does not mark projections, so next year is taken as the first one.
-    It is None if the series ends before then.
+    The IMF does not mark projections, so the current year is taken as the first one,
+    as in pipeline/sources/weo.py. It is None if the series ends before then.
     """
     payload = get_json(f"https://www.imf.org/external/datamapper/api/v1/{code}")
     values = payload["values"][code]
@@ -239,7 +239,7 @@ def fetch_weo(code: str, keep: set[str]):
             points.sort()
             series[iso] = points
             last_year = max(last_year, points[-1][0])
-    first_projection = date.today().year + 1
+    first_projection = date.today().year
     return series, (first_projection if last_year >= first_projection else None)
 
 

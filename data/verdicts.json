@@ -332,9 +332,9 @@
     "debt_stock_context": {
      "basis": "IMF WEO general government gross debt, % of GDP (calendar year) - wider Centre-plus-states perimeter, context only",
      "cy2014_pct": 67.6,
-     "cy2020_pct": 90.6,
+     "cy2020_pct": 90.4,
      "latest_cy": 2025,
-     "latest_pct": 84.1
+     "latest_pct": 84.3
     }
    },
    "sensitivity": {

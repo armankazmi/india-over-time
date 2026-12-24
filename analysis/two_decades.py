@@ -6,7 +6,7 @@ from __future__ import annotations
 
 import json
 from datetime import date
-from math import fsum
+from math import fsum, inf
 from pathlib import Path
 from statistics import median
 
@@ -295,6 +295,7 @@ def _peer_metric(metrics: dict, mid: str, desirable: str | None) -> dict:
     def as_map(iso):
         return {int(r[0]): float(r[1]) for r in m["series"].get(iso, []) if r[1] is not None}
     india = as_map("IND")
+    first_forecast = m.get("projection_from") or inf
     rec = {"id": f"peer_{mid}", "name": m["name"], "basis": "CY", "unit": "pp",
            "classification": "Directly comparable", "desirable_direction": desirable,
            "source_series": [m.get("series_id", mid)],
@@ -351,9 +352,10 @@ def _peer_metric(metrics: dict, mid: str, desirable: str | None) -> dict:
             rec["recent_update"].append({
                 "period": f"CY{y}",
                 "value": round(india[y], 2) if y in india else None,
-                "peer_median": round(median(vals), 2) if vals else None})
+                "peer_median": round(median(vals), 2) if vals else None,
+                "forecast": y >= first_forecast})
     rec["recent_update_assessment"] = _latest_movement(
-        india, "CY", desirable)
+        {y: v for y, v in india.items() if y < first_forecast}, "CY", desirable)
     rec["comparison_method"] = "window_mean_relative_to_fixed_six_peer_median"
     rec["reading"] = (
         "Compares India's ten-year mean with the median of the same six peers' "

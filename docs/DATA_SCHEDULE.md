@@ -36,7 +36,7 @@ None yet.
 | --- | --- | --- | --- | --- | --- |
 | [Balance of payments](https://data.rbi.org.in) | 2026-Q1 | 92 days after the period ends | supplied | Within three months of the quarter, from the RBI release calendar | `rbi_subscription.bop` |
 | [World Development Indicators](https://api.worldbank.org/v2/sources/2) | Update of 16 December 2026 | 2027-01-08 | automatic | Updated in April, July, October and December, from the World Bank release notes. The values are yearly | `wdi.EG.ELC.RNEW.ZS`, `wdi.EN.ATM.PM25.MC.M3`, `wdi.FP.CPI.TOTL.ZG`, `wdi.GC.TAX.TOTL.GD.ZS`, `wdi.NV.IND.MANF.ZS`, `wdi.NY.GDP.MKTP.KD.ZG`, `wdi.SE.XPD.TOTL.GD.ZS`, `wdi.SH.XPD.GHED.GD.ZS`, `wdi.SL.UEM.TOTL.ZS` |
-| [World Economic Outlook](https://www.imf.org/external/datamapper/api/v1/) | As served on 19 July 2026 | 2026-10-13 | automatic | Editions in April and October, updates in January and July. The values are yearly | `weo.BCA_NGDPD`, `weo.GGXCNL_NGDP`, `weo.GGXWDG_NGDP`, `weo.LUR`, `weo.NGDP_RPCH`, `weo.PCPIPCH`, `weo.rev` |
+| [World Economic Outlook](https://www.imf.org/external/datamapper/api/v1/) | As served on 25 December 2026 | 2027-01-13 | automatic | Editions in April and October, updates in January and July. The values are yearly | `weo.BCA_NGDPD`, `weo.GGXCNL_NGDP`, `weo.GGXWDG_NGDP`, `weo.LUR`, `weo.NGDP_RPCH`, `weo.PCPIPCH`, `weo.rev` |
 
 ## Yearly (70 series)
 

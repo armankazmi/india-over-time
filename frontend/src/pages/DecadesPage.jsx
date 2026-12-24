@@ -199,7 +199,7 @@ export default function DecadesPage() {
             <section className="ticket ticket-earlier">
               <h3>Latest available, outside the decade averages</h3>
               <p>
-                {item.metric.recent_update.map((row) => `${row.period} ${fmt(row.value)}`).join(' · ')}
+                {item.metric.recent_update.map((row) => `${row.period} ${fmt(row.value)}${row.forecast ? ' (forecast)' : ''}`).join(' · ')}
                 {item.metric.recent_update_assessment
                   ? `. Latest movement: ${item.metric.recent_update_assessment.classification} (${item.metric.recent_update_assessment.from.period} ${fmt(item.metric.recent_update_assessment.from.value)} → ${item.metric.recent_update_assessment.to.period} ${fmt(item.metric.recent_update_assessment.to.value)}). This is a two-observation update, not a fitted trend or a change to the two-decade result.`
                   : ''}
