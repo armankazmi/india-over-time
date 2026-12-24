@@ -3,8 +3,7 @@
     python -m pipeline.schedule               show every release and its status
     python -m pipeline.schedule --write-docs  rebuild docs/DATA_SCHEDULE.md
 
-The schedule is in schedule.toml. This module reads no data and contacts no
-publisher.
+The schedule is in schedule.toml.
 """
 from __future__ import annotations
 
@@ -140,7 +139,7 @@ def docs(releases: list[dict]) -> str:
             lines.append("None yet.")
             continue
         lines += [
-            "| Release | On the site | Next update | Method | How we know | Series |",
+            "| Release | On the site | Next update | Method | Basis | Series |",
             "| --- | --- | --- | --- | --- | --- |",
         ]
         for release in group:

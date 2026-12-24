@@ -14,13 +14,13 @@ None yet.
 
 ## Weekly (2 series)
 
-| Release | On the site | Next update | Method | How we know | Series |
+| Release | On the site | Next update | Method | Basis | Series |
 | --- | --- | --- | --- | --- | --- |
 | [RBI Weekly Statistical Supplement](https://www.rbi.org.in/Scripts/WSSView.aspx) | 2026-08-07 | 7 days after the period ends | supplied | Dated Fridays, with figures for the Friday before | `rbi_subscription.policy`, `rbi_subscription.reserves` |
 
 ## Monthly (9 series)
 
-| Release | On the site | Next update | Method | How we know | Series |
+| Release | On the site | Next update | Method | Basis | Series |
 | --- | --- | --- | --- | --- | --- |
 | [GST gross and net collections](https://tutorial.gst.gov.in/downloads/news/) | 2026-05 | 1 day after the period ends | manual | Published on the 1st of the next month | `gst.monthly_gross`, `gst.state_monthly_gross` |
 | [Consumer Price Index, base 2024](https://api.mospi.gov.in/api/cpi/getCPIData) | 2026-07 | 12 days after the period ends | automatic | 12th of the next month, from the MoSPI release calendar | `mospi.cpi_2024_current`, `mospi.cpi_2024_full` |
@@ -31,7 +31,7 @@ None yet.
 
 ## Quarterly (17 series)
 
-| Release | On the site | Next update | Method | How we know | Series |
+| Release | On the site | Next update | Method | Basis | Series |
 | --- | --- | --- | --- | --- | --- |
 | [Balance of payments](https://data.rbi.org.in) | 2026-Q1 | 92 days after the period ends | supplied | Within three months of the quarter, from the RBI release calendar | `rbi_subscription.bop` |
 | [World Development Indicators](https://api.worldbank.org/v2/sources/2) | Update of 13 July 2026 | 2026-10-08 | automatic | Updated in April, July, October and December, from the World Bank release notes. The values are yearly | `wdi.EG.ELC.RNEW.ZS`, `wdi.EN.ATM.PM25.MC.M3`, `wdi.FP.CPI.TOTL.ZG`, `wdi.GC.TAX.TOTL.GD.ZS`, `wdi.NV.IND.MANF.ZS`, `wdi.NY.GDP.MKTP.KD.ZG`, `wdi.SE.XPD.TOTL.GD.ZS`, `wdi.SH.XPD.GHED.GD.ZS`, `wdi.SL.UEM.TOTL.ZS` |
@@ -39,7 +39,7 @@ None yet.
 
 ## Yearly (70 series)
 
-| Release | On the site | Next update | Method | How we know | Series |
+| Release | On the site | Next update | Method | Basis | Series |
 | --- | --- | --- | --- | --- | --- |
 | [Union Budget at a Glance](https://www.indiabudget.gov.in/) | Budget 2026-27 | 2027-02-01 | manual | Presented on 1 February | `budget_cga.deficits`, `budget_cga.expenditure_mix`, `budget_cga.receipts` |
 | [National accounts, base 2022-23](https://www.mospi.gov.in/) | FY2026 provisional estimate | 2027-01-07 | manual | First advance estimate on 7 January and revised estimates on 26 February 2027, from the MoSPI release calendar | `mospi_nas.gdp_2022_23_base`, `mospi_nas.gdp_base_overlap` |
@@ -55,14 +55,14 @@ None yet.
 | [Labour Force Survey yearly results, from the MoSPI service](https://api.mospi.gov.in/api/plfs/getData) | 2023-24 | Check by 2026-12-31 | automatic | The 2025 report is out and the 2026 report is due on 25 March 2027. The survey was redesigned in January 2025, so first check whether they can continue these series | `mospi.plfs_api_education`, `mospi.plfs_employment`, `mospi.plfs_regular_wage` |
 | [Labour Force Survey yearly report](https://www.mospi.gov.in/) | 2023-24 | Check by 2026-12-31 | manual | The 2025 report is out and the 2026 report is due on 25 March 2027. The survey was redesigned in January 2025, so first check whether they can continue these series | `mospi.plfs_earnings`, `mospi.plfs_education`, `mospi.plfs_industry`, `mospi.plfs_job_quality`, `mospi.plfs_participation`, `mospi.plfs_social_groups`, `mospi.plfs_unemployment` |
 | [National Health Accounts](https://nhsrcindia.org/) | 2022-23 | Check by 2027-05-31 | manual | No fixed date. The 2022-23 edition came out in May 2026 | `mohfw.health_accounts`, `nha.care_level_shares`, `nha.financing_indicators`, `nha.provider_shares` |
-| [Health Dynamics of India](https://www.mohfw.gov.in/) | 2023-24 | Check by 2027-03-31 | manual | No fixed date. A web search on 24 December 2026 found no newer edition | `mohfw.health_facilities`, `mohfw.health_workforce` |
+| [Health Dynamics of India](https://www.mohfw.gov.in/) | 2023-24 | Check by 2027-03-31 | manual | No fixed date. No newer edition found by 24 December 2026 | `mohfw.health_facilities`, `mohfw.health_workforce` |
 | [MGNREGA implementation records](https://mnregaweb4.dord.gov.in/) | FY2025 | Check by 2026-12-31 | manual | Live system. Not yet checked for final FY2026 figures | `nrega.demand`, `nrega.finance`, `nrega.implementation`, `nrega.payment_timeliness` |
 | [EPFO payroll data](https://labour.gov.in/en/payroll-data-epfo) | December 2024 release | Check by 2026-12-31 | manual | Published monthly, but the site uses yearly totals. Later releases exist | `epfo.net_payroll` |
 | [RSF, V-Dem and Freedom House indices](https://www.v-dem.net/) | V-Dem 2024; RSF and Freedom House 2025 | Check by 2026-12-31 | manual | Yearly editions on different dates. Not yet checked for 2026 editions | `civic.rsf_vdem_freedom_house` |
 
 ## Irregular (24 series)
 
-| Release | On the site | Next update | Method | How we know | Series |
+| Release | On the site | Next update | Method | Basis | Series |
 | --- | --- | --- | --- | --- | --- |
 | [Annual Status of Education Report](https://asercentre.org/) | 2024 | 2027-01-28 | manual | The 2026 survey is expected in January 2027. The 2024 report came out on 28 January 2025 | `aser.rural_learning` |
 | [National Family Health Survey](https://www.nfhsiips.in/) | NFHS-6 fact sheets; NFHS-5 for facility use and immunisation | Check by 2027-02-28 | manual | Survey rounds. Detailed NFHS-6 tables were not available in August 2026 | `mohfw.immunization`, `nfhs.government_facility_use`, `nfhs.health_outcomes`, `nfhs.household_access`, `nfhs.key_indicators`, `nfhs.nutrition` |
@@ -74,7 +74,7 @@ None yet.
 
 ## Ended (7 series)
 
-| Release | On the site | Next update | Method | How we know | Series |
+| Release | On the site | Next update | Method | Basis | Series |
 | --- | --- | --- | --- | --- | --- |
 | [Consumer Price Index, base 2012](https://api.mospi.gov.in/) | 2025-12 | No further updates | automatic | December 2025 was the last month before the 2024 base replaced it | `mospi.cpi_monthly` |
 | [Consumer Price Index weights, base 2024](https://www.mospi.gov.in/) | February 2026 | No further updates | manual | Published once, with the change of base | `mospi.cpi_2024_weights` |

@@ -1,29 +1,18 @@
-# When each published series is updated, and how.
+# When each published series is updated. A release is one publication that
+# updates one or more series.
 #
-# A release is one publication that updates one or more series together.
+#   frequency     daily, weekly, monthly, quarterly, yearly, irregular or ended
+#   method        automatic (adapter), supplied (files from the maintainer) or manual
+#   holds         newest period or edition on the site
+#   lag_days      days from the end of a period to its release. `holds` must be a
+#                 date, a month (2026-07) or a calendar quarter (2026-Q1)
+#   next_release  date of the first edition missing from the site
+#   check_by      date to look for a new edition, if none is announced or it may
+#                 not be comparable
+#   grace_days    days to wait before a release counts as overdue
 #
-#   frequency  daily, weekly, monthly, quarterly, yearly, irregular, or ended
-#              (the publisher will not add to it)
-#   method     automatic: an adapter downloads it from a service
-#              supplied:  the maintainer supplies files
-#              manual:    someone finds the publication and updates the adapter
-#   holds      the newest period or edition on the site
-#   timing     how we know when it is released
-#
-# Each release that has not ended has exactly one of these:
-#
-#   lag_days      days from the end of a period to its release. Needs `holds` as
-#                 a date, 2026-07 or 2026-Q1 (calendar quarters)
-#   next_release  the day the first edition missing from the site came out or is
-#                 expected
-#   check_by      no known date, or a newer edition may not be comparable, so
-#                 someone should look by this day
-#
-# grace_days (default 0) allows for weekends and late releases.
-# After a refresh, update `holds` and any `next_release` or `check_by`.
-# Then run `python -m pipeline.schedule --write-docs`.
-
-# --- Weekly -------------------------------------------------------------------
+# Use one of lag_days, next_release and check_by, or none for an ended release.
+# After a change, run `python3 -m pipeline.schedule --write-docs`.
 
 [[release]]
 id = "rbi-weekly"
@@ -36,8 +25,6 @@ grace_days = 7
 timing = "Dated Fridays, with figures for the Friday before"
 url = "https://www.rbi.org.in/Scripts/WSSView.aspx"
 series = ["rbi_subscription.policy", "rbi_subscription.reserves"]
-
-# --- Monthly ------------------------------------------------------------------
 
 [[release]]
 id = "gst-monthly"
@@ -111,8 +98,6 @@ timing = "Estimated: May 2026 was the latest month in the files supplied on 16 A
 url = "https://data.rbi.org.in"
 series = ["rbi_subscription.merchandise_trade", "rbi_subscription.upi"]
 
-# --- Quarterly ----------------------------------------------------------------
-
 [[release]]
 id = "rbi-balance-of-payments"
 title = "Balance of payments"
@@ -155,8 +140,6 @@ series = [
   "weo.BCA_NGDPD", "weo.GGXCNL_NGDP", "weo.GGXWDG_NGDP", "weo.LUR",
   "weo.NGDP_RPCH", "weo.PCPIPCH", "weo.rev",
 ]
-
-# --- Yearly -------------------------------------------------------------------
 
 [[release]]
 id = "union-budget"
@@ -358,7 +341,7 @@ frequency = "yearly"
 method = "manual"
 holds = "2023-24"
 check_by = 2027-03-31
-timing = "No fixed date. A web search on 24 December 2026 found no newer edition"
+timing = "No fixed date. No newer edition found by 24 December 2026"
 url = "https://www.mohfw.gov.in/"
 series = ["mohfw.health_facilities", "mohfw.health_workforce"]
 
@@ -397,8 +380,6 @@ check_by = 2026-12-31
 timing = "Yearly editions on different dates. Not yet checked for 2026 editions"
 url = "https://www.v-dem.net/"
 series = ["civic.rsf_vdem_freedom_house"]
-
-# --- Irregular ----------------------------------------------------------------
 
 [[release]]
 id = "aser"
@@ -485,8 +466,6 @@ check_by = 2027-02-28
 timing = "Several publications without a common schedule"
 url = "https://www.doj.gov.in/"
 series = ["justice.institutional_capacity", "ncrb.prisoners", "prs.parliament_scrutiny"]
-
-# --- Ended --------------------------------------------------------------------
 
 [[release]]
 id = "mospi-cpi-2012"
