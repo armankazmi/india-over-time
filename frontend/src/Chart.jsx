@@ -405,12 +405,8 @@ export function colourOf(iso) {
   return paletteFor([iso])[iso]
 }
 
-// `scale` exists because the same chart is drawn in a 300px panel and in a
-// full-screen modal. ECharts sizes text in absolute pixels, so an 11px axis
-// label that reads correctly inline is unreadably small once the canvas is
-// four times the size. Everything measured in px scales together — labels,
-// legend and the gutters that hold them — rather than the text alone growing
-// into a grid that no longer fits it.
+// ECharts sizes text in pixels, so `scale` enlarges labels, legend and margins
+// together in the full-screen view.
 export function WorldLines({ item, selected, names, throughYear, colours, scale = 1 }) {
   const key = selected.join('|')
   const paints = useMemo(() => colours || paletteFor(selected), [colours, key])
@@ -576,28 +572,14 @@ export function WorldBars({ item, selected, names, year, colours, floor, ceiling
 
 const NARRATIVE_START = 2005
 
-// Since 2005 shows several lines on one axis, and the narrative period still
-// begins in 2005. FullPeriodTrend's rule — earlier years hidden by default,
-// revealed on request, and drawn as context rather than as the subject —
-// applies here too, but its single grey dashed line does not: greying four
-// series would merge them into one indistinguishable band. Each line keeps its
-// own colour and its pre-2005 span is dashed instead, which carries the same
-// "this is context, not the subject" signal without collapsing the series.
+// Years before 2005 are hidden by default and dashed when shown. Each line keeps
+// its colour so that several lines stay distinguishable.
 export function SinceLines({ rows, xKey, lines, unit, log = false, gridLeft, picker }) {
   const [showHistory, setShowHistory] = useState(false)
-  // Each drawn series holds a palette slot for as long as it is drawn. Slots are
-  // allocated, never derived from a position: taking `SERIES_PALETTE[rank]` would
-  // cycle the hues for anything ranked past the eighth — the ninth category would
-  // be painted the same green as the first — and taking `SERIES_PALETTE[index in
-  // selection]` would repaint every survivor whenever one line was removed. Both
-  // are forbidden. Allocation gives a stable colour per series and guarantees the
-  // drawn set never repeats a hue.
-  // MeasureCanvas reuses this component when the reader switches measures, so
-  // React keeps the slots belonging to the chart that was here before. Those
-  // keys belong to a different series set: they match nothing, so the chart
-  // renders empty, and they still occupy the eight slots. Slots are therefore
-  // reconciled against the option set during render, the way derived state has
-  // to be, rather than only when the component first mounts.
+  // Each line keeps its colour slot while it is drawn, so removing one line does not
+  // recolour the rest.
+  // React reuses this component between measures, so drop slots that belong to the
+  // previous one.
   const signature = useMemo(
     () => (picker ? picker.options : lines).map(([key]) => key).join('|'),
     [picker, lines],
@@ -645,8 +627,7 @@ export function SinceLines({ rows, xKey, lines, unit, log = false, gridLeft, pic
 
   const option = useMemo(() => ({
     textStyle: { fontFamily: 'Bricolage Grotesque, sans-serif' },
-    // Top clears the y-axis name, which sits above the plot and was being
-    // clipped by the figure frame. Bottom clears a scrolling legend row.
+    // Leave room for the y-axis name above and the legend below.
     grid: { left: gridLeft || 64, right: 20, top: 38, bottom: active.length > 1 ? 56 : 30 },
     tooltip,
     ...(active.length > 1
@@ -774,10 +755,8 @@ export function LongRecordLines({ rows, xKey, lines, unit, log = false, gridLeft
   return <EChart option={option} fill />
 }
 
-// `leadName` names the first line. Without it the first series is named by the
-// unit, which is right for a single-line chart and wrong the moment a second
-// line arrives: the legend then reads "index, 2012 = 100" beside "Food", as
-// though the unit were one of the things being compared.
+// `leadName` names the first line. The default is the unit, which only makes sense
+// for a single line.
 export function ContextLine({ rows, xKey, yKey, unit, extra, leadName }) {
   const clean = rows.filter((row) => row[yKey] != null)
   const cats = clean.map((row) => String(row[xKey]))
@@ -830,15 +809,9 @@ export function PointBars({ points, unit }) {
   return <EChart option={option} />
 }
 
-// `zeroBased` is not decoration. A bar encodes magnitude in its length, so a
-// truncated axis overstates every difference between the bars — which matters
-// most where the bars are groups of people rather than years.
-// Group names are long ("Other Backward Classes") and there are five of them.
-// Down a category axis they collide: ECharts either drops labels silently or,
-// with `interval: 0`, overprints them — verified at 390px, where four of the
-// five ran together into one smear. `horizontal` puts the names on the value
-// axis's cross axis instead, where a label has a whole row to itself and the
-// chart reads the same at 390px as at desktop with no responsive branch.
+// `zeroBased` starts bars at zero so that their lengths compare fairly.
+// `horizontal` gives long group names a row each. They overlap on a phone
+// otherwise.
 export function GroupedYearBars({
   groups, years, unit, zeroBased = false, height = 380, horizontal = false,
 }) {

@@ -1,4 +1,4 @@
-"""Shared HTTP configuration for MoSPI's eSankhyiki API."""
+"""HTTP settings for the MoSPI API."""
 
 import os
 import ssl

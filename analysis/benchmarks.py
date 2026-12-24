@@ -1,6 +1,4 @@
-"""Precompute the peer-benchmark JSON (SCOPE §4) consumed by the dashboard's
-PeerToggle charts: per benchmark metric, one compact series per country plus
-the LMIC reference. Values rounded to 2dp; deterministic ordering."""
+"""Prepare the peer comparison data used by the site's charts."""
 from __future__ import annotations
 
 import pandas as pd
@@ -10,7 +8,7 @@ from pipeline import catalog
 TIDY = catalog.ROOT / "data" / "tidy"
 OUT = catalog.ROOT / "data" / "benchmarks.json"
 
-# indicator -> (friendly name, unit, source tag)
+# code: (name, unit, source)
 WDI_METRICS = {
     "NY.GDP.MKTP.KD.ZG": ("GDP growth", "% y/y, constant prices", "wdi"),
     "FP.CPI.TOTL.ZG": ("CPI inflation", "% y/y", "wdi"),
@@ -20,8 +18,7 @@ WDI_METRICS = {
     "NV.IND.MANF.ZS": ("Manufacturing share of GDP", "% of GDP", "wdi"),
     "GC.TAX.TOTL.GD.ZS": ("Tax revenue", "% of GDP", "wdi"),
     "EG.ELC.RNEW.ZS": ("Renewable electricity output share", "% of generation", "wdi"),
-    # Fifth pillar (docs/SCOPE.md §7.1). Modelled population-weighted exposure,
-    # never a monitoring reading; the CPCB station network stays an open gap.
+    # Modelled exposure, not station readings.
     "EN.ATM.PM25.MC.M3": ("PM2.5 exposure", "micrograms per cubic metre", "wdi"),
 }
 WGI_METRICS = {

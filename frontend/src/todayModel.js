@@ -230,9 +230,7 @@ function placedItems() {
   }))
 }
 
-// Amendment N17. These are not level cards and must never be built from
-// LEVEL_CARDS: no registered question scores them, so nothing here may carry a
-// `question` and nothing here is evidence for a finding.
+// Context only. No finding uses these, so they have no `question`.
 function financeItems() {
   return FINANCE_RECORDS.map((record) => ({
     ...record,

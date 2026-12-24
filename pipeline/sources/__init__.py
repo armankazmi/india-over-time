@@ -1,3 +1,3 @@
-"""Source adapters included in the source edition, in ingestion order."""
+"""Source adapters, in the order they run."""
 
 MODULES = ["wdi", "weo", "hces_api"]

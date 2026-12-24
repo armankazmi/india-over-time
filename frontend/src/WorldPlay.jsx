@@ -19,10 +19,7 @@ export function WorldPlay({ item, selected, names }) {
   const [playing, setPlaying] = useState(false)
   const [shape, setShape] = useState('lines')
   const [expanded, setExpanded] = useState(false)
-  // The roster is the country list down the right of the expanded view. It is
-  // useful and it is also half the width, so it can be put away when the chart
-  // is what you came to watch. Only offered when expanded, because inline the
-  // roster is not drawn at all.
+  // The country list takes half the width of the expanded view, so it can be hidden.
   const [showRoster, setShowRoster] = useState(true)
   const year = clock[index] ?? null
   const atEnd = clock.length > 0 && index >= last
@@ -130,10 +127,7 @@ export function WorldPlay({ item, selected, names }) {
     </div>
   )
 
-  // 1.45 rather than a ratio of the two canvas widths: the modal is roughly
-  // three times the inline area, and scaling type by that would swamp the
-  // chart. This is the size the labels read at across the widths the panel
-  // actually takes, checked on the page rather than derived.
+  // Chosen by eye. Scaling text with the canvas makes it too large.
   const chartScale = expanded ? 1.45 : 1
   const chart = (
     <div className="world-play-frame">

@@ -1,10 +1,6 @@
-"""Metadata catalog for every data series used by the dashboard.
+"""Source details for every series: data/catalog.json.
 
-The catalog (data/catalog.json) is the single source of truth for the
-trust system (docs/SCOPE.md §5) and the data-freshness footers (§7): the
-dashboard renders footers and evidence badges from these fields, never
-from hand-typed text. Every series ingested by pipeline/sources/* must
-be registered here and pass validate_entry().
+Adapters add their series with register().
 """
 from __future__ import annotations
 
@@ -20,8 +16,7 @@ COVERAGE = {"national", "state", "district", "international"}
 FY_OR_CY = {"FY", "CY"}
 FREQUENCIES = {"annual", "quarterly", "monthly", "survey-round", "irregular"}
 
-# Evidence-strength ratings by source class (docs/SCOPE.md §5). A series'
-# evidence_strength must equal the rating of its source_class.
+# Evidence strength for each source class.
 SOURCE_CLASS_RATINGS = {
     "national-accounts-rbi": 5,   # MOSPI NAS, RBI: statutory, revised transparently
     "large-survey": 5,            # NFHS/SRS/PLFS/HCES: independent of implementing ministries
@@ -33,10 +28,10 @@ SOURCE_CLASS_RATINGS = {
     "dashboard-counter": 3,       # cumulative counters, no archives/revision trail
     "intl-institution": 5,        # World Bank WDI/WGI, IMF WEO, ILO
     "third-party-index": 4,       # RSF/V-Dem/Freedom House: methodology published, contested
-    "press-report": 2,            # never used as evidence, only to locate primary sources
+    "press-report": 2,            # only to find primary sources, never as evidence
 }
 
-# The five freshness-footer fields (docs/SCOPE.md §7), all required as strings.
+# Shown under every chart.
 FRESHNESS_FIELDS = ("last_updated", "reporting_lag", "coverage", "revision_policy")
 
 REQUIRED_FIELDS = {
@@ -52,11 +47,11 @@ REQUIRED_FIELDS = {
     "coverage": str,         # COVERAGE
     "revision_policy": str,  # e.g. "Revised annually for 3 years"
     "evidence_strength": int,  # 1..5, must match source_class rating
-    "caveats": list,         # list[str]; feeds Tab 5 (Data Gaps) aggregation
+    "caveats": list,         # list[str]
     "unit": str,
     "fy_or_cy": str,         # FY_OR_CY
     "frequency": str,        # FREQUENCIES
-    "reconstructed": bool,   # True for Wayback/parliament reconstructions
+    "reconstructed": bool,   # True if rebuilt from archives or Parliament answers
 }
 
 
@@ -112,7 +107,7 @@ def save(catalog: dict) -> None:
 
 
 def register(entry: dict) -> None:
-    """Upsert one series entry (keyed by series_id) and save."""
+    """Add or replace a series."""
     validate_entry(entry)
     catalog = load()
     catalog["series"] = [e for e in catalog["series"] if e["series_id"] != entry["series_id"]]
@@ -128,7 +123,7 @@ def get(series_id: str) -> dict:
 
 
 def freshness_footer(series_id: str) -> str:
-    """The five-field footer string rendered under every chart (docs/SCOPE.md §7)."""
+    """Return the source line shown under a chart."""
     e = get(series_id)
     return (
         f"{e['source']} · Updated {e['last_updated']} · Lag {e['reporting_lag']} · "

@@ -48,8 +48,7 @@ const SHORT = {
   'SP.DYN.IMRT.IN': 'Infant deaths, UN estimate',
   'SH.DYN.MORT': 'Under-five deaths, UN estimate',
   'SH.STA.MMRT': 'Maternal deaths, UN estimate',
-  // "Health spending" alone is now ambiguous: one measure is what government
-  // spends, the other what households pay at the counter.
+  // Tells this apart from what households pay.
   'SH.XPD.OOPC.CH.ZS': 'Health spending, out of pocket',
   'SH.STA.STNT.ZS': 'Child stunting',
   'SE.ADT.LITR.ZS': 'Adult literacy',
@@ -67,9 +66,7 @@ const SHORT = {
   'SP.URB.TOTL.IN.ZS': 'Living in towns',
 }
 
-// Section 4 opens on the quarter-century every measure shares, and offers each
-// measure's own full record behind a control. This is the default, not a limit:
-// the file carries everything the publishers hold.
+// Default range. The full record is available through a control.
 export const WORLD_RECENT_FROM = 2000
 
 export const WORLD_COUNTRIES = payload.countries

@@ -613,8 +613,7 @@ button {
   color: var(--surface);
 }
 
-/* The span control and the chart/play control sit together, and wrap as a pair
-   rather than one of them jumping to its own line at narrow widths. */
+/* Wrap the span and play controls together. */
 .world-controls {
   display: flex;
   flex-wrap: wrap;
@@ -856,16 +855,12 @@ button {
   gap: 16px;
 }
 
-/* With the list put away the chart takes the whole panel. Without this the
-   grid keeps the empty right-hand column and the chart stays half-width. */
+/* Use the full width when the country list is hidden. */
 .world-play-modal .world-play.is-solo .world-play-stage {
   grid-template-columns: minmax(0, 1fr);
 }
 
-/* Typography for the expanded view only. The inline panel is ~300px tall and
-   its 11-12px text is right for that; the same sizes in a 92vh modal read as
-   a small chart printed large. Everything below is scoped to the modal so the
-   inline board is untouched. */
+/* Larger text for the expanded view. */
 .world-play-modal .world-play-modal-head h2 { font-size: 30px; }
 .world-play-modal .world-play-modal-head p { font-size: 15px; }
 .world-play-modal .world-play-year-label { font-size: 12px; letter-spacing: 0.12em; }
@@ -1493,10 +1488,7 @@ button {
   white-space: nowrap;
 }
 
-/* A selector with many options cannot be a single non-wrapping row. The eight
-   kinds of work measured 1348px inside a 370px panel, and because .plot-stage
-   clips on the x axis, five of them were invisible and unreachable rather than
-   merely off to one side. `is-wrap` lets the row become a block of chips. */
+/* Wrap long selectors. Otherwise .plot-stage clips the options that do not fit. */
 .variants.is-wrap {
   display: flex;
   flex-wrap: wrap;
@@ -2243,8 +2235,7 @@ button {
   .state-table td { white-space: normal; }
 }
 
-/* Phone only: the page nav and the measure index collapse behind buttons.
-   Above this width both stay open in place. */
+/* Phones: the page menu and measure list open from buttons. */
 @media (max-width: 640px) {
   .chrome {
     flex-direction: row;
@@ -2333,7 +2324,7 @@ button {
     background: var(--canvas);
   }
 
-  /* The right card's headline figure, brought up beside the collapsed list. */
+  /* Headline figure beside the closed list. */
   .index-figure {
     display: flex;
     align-items: baseline;
@@ -2345,8 +2336,7 @@ button {
     text-align: right;
   }
 
-  /* The number never shrinks; the unit gives way first, since the detail
-     card directly below always prints the figure and unit in full. */
+  /* Shorten the unit before the number. The card below shows both in full. */
   .index-figure b {
     flex: none;
     font-family: 'Fraunces', serif;
@@ -2702,8 +2692,7 @@ button {
   .rbi-inventory p:nth-child(even) { padding: 11px 0; border-right: 0; }
 }
 
-/* Since 2005 multi-line picker. The chip carries the series colour so the
-   reader can match a name to a line without hunting the legend. */
+/* Chips use the colour of their line. */
 .line-picker {
   display: flex;
   flex-wrap: wrap;

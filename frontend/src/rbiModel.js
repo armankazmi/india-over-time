@@ -6,10 +6,8 @@ export const RBI_COPY = {
   standfirst: 'Seven financial and monetary records that sit behind the headline pages. Choose a series, a measure and a cut, then read the published observations or take the rows away as a CSV.',
 }
 
-// Values are the publisher's own. Nothing here is spliced, rebased or
-// aggregated: a cut the workbook publishes separately stays a separate cut,
-// which is why every multi-population table below exposes its cut as a control
-// rather than collapsing it into one line.
+// RBI publishes these breakdowns separately, so offer them as options and do not
+// combine them.
 const asset = dashboard.series.rbi_asset_quality || []
 const stateIncome = (dashboard.series.rbi_state_income || []).filter((row) => row.fy <= 2025)
 
