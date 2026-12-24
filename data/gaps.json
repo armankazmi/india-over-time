@@ -150,7 +150,7 @@
   },
   {
    "series_id": "mospi.cpi_2024_full",
-   "name": "CPI base 2024=100 — the COICOP tree, state general index and the publisher's linked back series",
+   "name": "CPI base 2024=100 — divisions, state general index and the publisher's linked back series",
    "reconstructed": false,
    "caveats": [
     "Held as current unscored evidence; no registered rule reads this series.",
@@ -216,7 +216,7 @@
     "Held as current unscored evidence; no registered rule reads this series.",
     "Base 2022-23=100 changes the item basket, weights and sectoral coverage; this current pulse is not spliced into an older IIP series.",
     "Monthly IIP levels are seasonal and should be read against the same month a year earlier; the public chart therefore emphasizes the API's published year-on-year growth rate.",
-    "The API does not expose a per-row revision-status field. June 2026 is labelled as the quick estimate; the annual toggle identifies the API's FY2025-26 observation without inferring a status."
+    "The API does not expose a per-row revision-status field. October 2026 is labelled as the quick estimate; the annual toggle identifies the API's FY2025-26 observation without inferring a status."
    ]
   },
   {
