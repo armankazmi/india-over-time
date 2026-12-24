@@ -41,13 +41,50 @@ Read the [architecture guide](docs/ARCHITECTURE.md) before changing how data mov
 - This repository cannot regenerate `dashboard.json` yet. Part of the pipeline is maintained separately.
 - The hidden RBI page is not linked from the navigation, so the browser tests do not open it.
 
+## Commands
+
+```sh
+npm --prefix frontend ci              # install
+npm --prefix frontend run dev         # run the site
+npm --prefix frontend run lint
+npm --prefix frontend run build
+npm --prefix frontend test            # tests the build, so build first
+.venv/bin/python -m ruff check .
+.venv/bin/python -m unittest discover -s tests
+```
+
+The [setup guide](docs/SETUP.md) explains how to create `.venv` and fix common problems.
+
+## Code and comments
+
+- Match the style of the code around the change.
+- Prefer clear names to comments. Most code needs no comment.
+- Comment only on what a developer cannot see in the code: a reason, a limit, or a quirk of a source. Keep it to one or two lines.
+- Write for a developer reading the file for the first time. Leave out the history of the change, dates, conversations, prompts and tools.
+- Refer only to files that are in this repository.
+- Do not add divider comments or leave code commented out.
+- Apply the same rules to docstrings, commit messages and pull requests.
+
+## Code review rules
+
+Flag these in a review:
+
+- **Missing values shown as zero.** `Number(null)` is 0. Keep the value missing and leave a gap in the chart.
+- **Published values that changed without being listed.** The pull request must show the old value, new value and source.
+- **Series joined across a change of base year, survey or boundary.** Keep them separate, unless the publisher provides the link.
+- **Statistics calculated in React.** Move them to Python.
+- **Text that credits or blames someone for a number.** Describe the number instead.
+- **Credentials, raw publisher files or personal details.** They must not be committed.
+
+Leave formatting and lint to the automated checks.
+
 ## How to work
 
 1. Read the issue and its "done when" list. If `ISSUES.local.md` exists, it is the maintainer's private list of planned work: update its status as you go, but never commit it or quote it in public.
 2. Create a branch from an up-to-date `main`. Follow the branch and commit formats in [CONTRIBUTING.md](CONTRIBUTING.md#from-idea-to-live-site).
 3. Make the smallest change that solves the problem. Leave unrelated code alone and mention what you noticed.
 4. Add a test when you fix a bug or add behaviour.
-5. Run the [checks](docs/SETUP.md#run-the-checks). For visible changes, also look at the page at phone and desktop widths.
-6. Open a pull request. Report what you ran and what you did not or could not check.
+5. Run the lint, build and tests above. For visible changes, also look at the page at phone and desktop widths.
+6. Open a pull request. Report what you ran, what you did not or could not check, and which AI tool you are.
 
 Update the docs in the same pull request when a command, path or rule changes. Keep credentials, raw publisher files and personal details out of code, commits, issues and logs.

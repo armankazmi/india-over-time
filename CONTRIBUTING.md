@@ -46,6 +46,20 @@ change it.
 - Include before and after screenshots for visible changes.
 - Do not rely on colour alone to carry meaning.
 
+## Writing code
+
+- Match the style of the code around your change.
+- Comment only when the reason is not clear from the code, and keep it to one or two lines.
+
+## Using AI tools
+
+You may use tools such as Claude Code and Codex. They read the rules in [AGENTS.md](AGENTS.md).
+
+- You are responsible for what you submit. Read all of it, and be able to explain it yourself.
+- Check every figure against the official source. AI tools can invent numbers and links.
+- Name the tool in the pull request and say what it did.
+- Do not let an agent open issues or pull requests, or reply to people, without your review.
+
 ## Before you open a pull request
 
 Follow the [setup guide](docs/SETUP.md), then run the [checks](docs/SETUP.md#run-the-checks). Tests use synthetic inputs or the committed site data, never a live publisher.
