@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-24",
+ "generated": "2026-12-25",
  "rubrics": "docs/FINDINGS.md",
  "computed": [
   "E1",
@@ -1204,23 +1204,24 @@
    "verdict": "Data insufficient",
    "confidence": null,
    "headline": {
-    "label": "Schools with internet access, 2023-24",
-    "value": "53.9%",
+    "label": "Schools with internet access, 2025-26",
+    "value": "67.4%",
     "unit": "schools"
    },
    "statistics": {
-    "udise_2023_24": {
-     "schools_electricity": 91.8,
-     "schools_girls_toilet": 97.2,
-     "schools_internet": 53.9
+    "period": "2025-26",
+    "facilities": {
+     "schools_electricity": 95.0,
+     "schools_girls_toilet": 98.5,
+     "schools_internet": 67.4
     },
     "baseline_available": false,
     "scored_as": "one composite of three indicators"
    },
    "counter_metric": null,
-   "narrative": "UDISE+ reports functional electricity in 91.8% of schools, a functional girls' toilet in 97.2% and internet access in 53.9% in 2023-24 — near-universal on the first two, but just over half on connectivity. The registered test is the direction of the three-indicator composite from a comparable FY2015 baseline, which was not acquired (acquisition gap udise_baseline), so these are levels without a direction and the question stays Data insufficient.",
+   "narrative": "UDISE+ reports electricity in 95.0% of schools, a girls' toilet in 98.5% and internet access in 67.4% in 2025-26 — near-universal on the first two, but about two-thirds on connectivity. The registered test is the direction of the three-indicator composite from a comparable FY2015 baseline, which was not acquired (acquisition gap udise_baseline), so these are levels without a direction and the question stays Data insufficient.",
    "series_ids": [
-    "udise.school_education"
+    "udise.national_trends"
    ],
    "computed": false,
    "pending_inputs": [

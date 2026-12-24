@@ -24,7 +24,7 @@ function gstDates(basis) {
   return { first: dates.reduce((a, b) => (a < b ? a : b)), latest: dates.reduce((a, b) => (a > b ? a : b)) }
 }
 
-const GST_BASIS = 'incl_cess'
+const GST_BASIS = 'ex_cess'
 const GST_SPAN = gstDates(GST_BASIS)
 
 // Base labels and periods come from the data.
@@ -368,9 +368,9 @@ export const STATE_ITEMS = [
     kind: 'gst',
     format: 'crore',
     desirable: 'higher',
-    note: 'Domestic collections only, so states do not sum to the national GST series. Import GST is excluded. Compensation-cess months after this basis are a different series and are not mixed in. Centre jurisdiction is not a state and is omitted.',
+    note: 'Domestic collections only, so states do not sum to the national GST series. Import GST is excluded. Months up to October 2025 included the compensation cess, so they are a different series and are not mixed in. Centre jurisdiction is not a state and is omitted.',
     what: 'Gross GST collected in the state that month, as the GST portal table prints it.',
-    how: `Including compensation cess, ${GST_SPAN.first} to ${GST_SPAN.latest}. Each cell is that month’s published gross figure.`,
+    how: `Without the compensation cess, ${GST_SPAN.first} to ${GST_SPAN.latest}. Each cell is that month’s published gross figure.`,
   },
   {
     id: 'pmkisan',

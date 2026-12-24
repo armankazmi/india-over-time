@@ -274,10 +274,20 @@ id = "udise"
 title = "UDISE+ school census"
 frequency = "yearly"
 method = "manual"
+holds = "2025-26"
+next_release = 2027-07-07
+grace_days = 30
+timing = "The 2025-26 report came out on 7 July 2026. Set the new press release in udise.py"
+url = "https://udiseplus.gov.in/#/en/page/publications"
+series = ["udise.national_trends"]
+
+[[release]]
+id = "udise-higher-secondary"
+title = "UDISE+ higher secondary enrolment"
+frequency = "ended"
+method = "manual"
 holds = "2023-24"
-next_release = 2026-07-07
-grace_days = 14
-timing = "The 2025-26 report came out on 7 July 2026"
+timing = "Later reports count Classes 9 to 12 as one stage"
 url = "https://dashboard.udiseplus.gov.in/"
 series = ["udise.school_education"]
 

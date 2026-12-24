@@ -2359,6 +2359,28 @@
       "reconstructed": true
     },
     {
+      "series_id": "udise.national_trends",
+      "name": "School facilities, enrolment and retention, national, 2022-23 onwards",
+      "pillar": "social",
+      "source": "Ministry of Education UDISE+, press release",
+      "source_class": "admin-mis",
+      "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2282141&reg=48&lang=1",
+      "access_date": "2026-12-25",
+      "last_updated": "UDISE+ 2025-26",
+      "reporting_lag": "Annual administrative school census",
+      "coverage": "national",
+      "revision_policy": "Each release restates the three earlier years",
+      "evidence_strength": 4,
+      "caveats": [
+        "Schools report these figures themselves.",
+        "A comparable FY2015 infrastructure baseline was not acquired."
+      ],
+      "unit": "%",
+      "fy_or_cy": "FY",
+      "frequency": "annual",
+      "reconstructed": false
+    },
+    {
       "series_id": "udise.school_education",
       "name": "UDISE+ enrollment and school infrastructure",
       "pillar": "social",

@@ -49,7 +49,7 @@ None yet.
 | [RBI Handbook of Statistics on Indian States](https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64075) | 2024-25 | 2026-11-30 | manual | The 2025-26 edition came out on 30 November 2026 | `rbi_states.rural_wages`, `rbi_states.srs_vitals` |
 | [RBI Annual Report](https://www.rbi.org.in/) | 2024-25 | 2026-05-29 | manual | The 2025-26 report came out on 29 May 2026, according to press reports | `rbi.digital_fraud` |
 | [Sample Registration System reports](https://censusindia.gov.in/) | 2024 and 2022-24 | 2027-05-20 | manual | Expected a year after the last reports, which came out on 18 and 20 May 2026 | `orgi.srs_health`, `orgi.srs_life_expectancy`, `orgi.srs_primary_vitals`, `orgi.srs_state_outcomes` |
-| [UDISE+ school census](https://dashboard.udiseplus.gov.in/) | 2023-24 | 2026-07-07 | manual | The 2025-26 report came out on 7 July 2026 | `udise.school_education` |
+| [UDISE+ school census](https://udiseplus.gov.in/#/en/page/publications) | 2025-26 | 2027-07-07 | manual | The 2025-26 report came out on 7 July 2026. Set the new press release in udise.py | `udise.national_trends` |
 | [Road Accidents in India](https://morth.nic.in/) | 2023 | 2026-06-12 | manual | The 2024 report was out by 12 June 2026, according to press reports | `morth.road_safety` |
 | [Crime in India](https://www.ncrb.gov.in/) | 2022 | 2026-05-06 | manual | The 2024 report came out on 6 May 2026, according to press reports | `ncrb.crime_disposal` |
 | [Worldwide Governance Indicators](https://api.worldbank.org/v2/sources/3) | Update of 18 March 2026 | 2026-09-25 | automatic | The World Bank service reports an update on 25 September 2026 | `wdi.GOV_WGI_CC.SC`, `wdi.GOV_WGI_GE.SC`, `wdi.GOV_WGI_PV.SC`, `wdi.GOV_WGI_RL.SC`, `wdi.GOV_WGI_RQ.SC`, `wdi.GOV_WGI_VA.SC` |
@@ -73,10 +73,11 @@ None yet.
 | [Scheme figures from ministries and Parliament answers](https://sansad.in/) | Various dates, October 2019 to April 2026 | Check by 2027-02-28 | manual | No fixed schedule. Parliament sessions are the usual source | `gstn.taxpayer_base`, `jjm.tap_water_coverage`, `nrega.pending_liabilities`, `pmjay.cards_admissions`, `pmjay.vay_vandana`, `pmkisan.beneficiaries`, `pmuy.lpg_coverage`, `saubhagya.household_electrification`, `sbm.sanitation_coverage` |
 | [Courts, police, prisons and Parliament records](https://www.doj.gov.in/) | Various dates, 2014 to March 2026 | Check by 2027-02-28 | manual | Several publications without a common schedule | `justice.institutional_capacity`, `ncrb.prisoners`, `prs.parliament_scrutiny` |
 
-## Ended (7 series)
+## Ended (8 series)
 
 | Release | On the site | Next update | Method | Basis | Series |
 | --- | --- | --- | --- | --- | --- |
+| [UDISE+ higher secondary enrolment](https://dashboard.udiseplus.gov.in/) | 2023-24 | No further updates | manual | Later reports count Classes 9 to 12 as one stage | `udise.school_education` |
 | [Consumer Price Index, base 2012](https://api.mospi.gov.in/) | 2025-12 | No further updates | automatic | December 2025 was the last month before the 2024 base replaced it | `mospi.cpi_monthly` |
 | [Consumer Price Index weights, base 2024](https://www.mospi.gov.in/) | February 2026 | No further updates | manual | Published once, with the change of base | `mospi.cpi_2024_weights` |
 | [National accounts back-series, base 2011-12](https://www.mospi.gov.in/) | November 2018 | No further updates | manual | Published once | `mospi_nas.backseries_gva_activity`, `mospi_nas.backseries_key_aggregates`, `mospi_nas.backseries_per_capita` |

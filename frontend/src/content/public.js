@@ -1177,11 +1177,11 @@ export const PUBLIC_CONTENT = {
   },
   D3b: {
     question: 'Do schools have the facilities to teach in?',
-    what: 'Combines three official school-record measures — working electricity, a working girls’ toilet, and internet access — into one facilities measure.',
+    what: 'Combines three official school-record measures — electricity, a girls’ toilet, and internet access — into one facilities measure.',
     why: 'Facilities are what makes a school usable day to day, and connectivity increasingly shapes what can be taught.',
     lookingFor: 'The three facilities together improving from a comparable FY2015 starting point.',
     baseline: 'A comparable FY2015 school-records figure, which has not been obtained.',
-    result: 'In 2023-24, 91.8% of schools had working electricity and 97.2% a working girls’ toilet, but only 53.9% had internet access. These are current levels only: without a comparable FY2015 figure the direction cannot be scored, so the question cannot be answered yet.',
+    result: 'In 2025-26, 95.0% of schools had electricity and 98.5% a girls’ toilet, but only 67.4% had internet access. These are current levels only: without a comparable FY2015 figure the direction cannot be scored, so the question cannot be answered yet.',
   },
   D3c: {
     question: 'Are rural learning outcomes improving?',
@@ -1299,7 +1299,7 @@ export const PUBLIC_HEADLINE_LABELS = {
   E9: 'Available short-window indicators moving favourably (consumption inequality; multidimensional poverty)',
   E10: 'Direct taxes as a share of the Centre’s net tax revenue, FY2014 compared with FY2025',
   D3a: 'Share of higher-secondary-age children enrolled at that level, 2023-24',
-  D3b: 'Share of schools with internet access, 2023-24 (lowest of the three facilities measures)',
+  D3b: 'Share of schools with internet access, 2025-26 (lowest of the three facilities measures)',
   D3c: 'Rural learning measures at or above their 2014 level',
   D4: 'Registered health outcomes that improved on their FY2014-era baselines (SRS mortality and life expectancy; NFHS births and vaccination)',
   D5: 'Life expectancy gained per year after 2014, against the 2004–14 decade, for each sex',
@@ -1622,7 +1622,7 @@ export const PUBLIC_READINGS = {
   },
   D3b: {
     headline: 'Basic school facilities are close to universal and connectivity is not — but with no comparable earlier figures, none of it can be read as progress or decline.',
-    post_2014_assessment: 'Registered question test: Cannot conclude. Internet access reached 53.9% of schools in 2023-24, alongside much higher electricity and girls’ toilet coverage. The registered test is the direction of the three-indicator composite from a comparable FY2015 baseline, which is an open acquisition gap.',
+    post_2014_assessment: 'Registered question test: Cannot conclude. Internet access reached 67.4% of schools in 2025-26, alongside much higher electricity and girls’ toilet coverage. The registered test is the direction of the three-indicator composite from a comparable FY2015 baseline, which is an open acquisition gap.',
     decade_comparison: 'No admitted two-decade metric, for the same reason: the collection system changed across the boundary.',
     sensitivity: 'No alternative treatment is registered: the question returns no scored result, so there is nothing to test differently.',
     why_they_differ: 'Not applicable — only one owner speaks to this question.',

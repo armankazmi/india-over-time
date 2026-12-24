@@ -935,6 +935,15 @@
    ]
   },
   {
+   "series_id": "udise.national_trends",
+   "name": "School facilities, enrolment and retention, national, 2022-23 onwards",
+   "reconstructed": false,
+   "caveats": [
+    "Schools report these figures themselves.",
+    "A comparable FY2015 infrastructure baseline was not acquired."
+   ]
+  },
+  {
    "series_id": "udise.school_education",
    "name": "UDISE+ enrollment and school infrastructure",
    "reconstructed": false,

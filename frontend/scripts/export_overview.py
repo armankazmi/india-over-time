@@ -42,6 +42,7 @@ PUBLISHERS = {
     "nha": "National Health Accounts",
     "aser": "ASER Centre",
     "niti": "NITI Aayog",
+    "udise": "Ministry of Education, UDISE+",
 }
 
 
@@ -91,6 +92,10 @@ def national(series: dict, catalog: dict) -> list[dict]:
     def vital(metric):
         rows = where(series["srs_vitals"], metric=metric, sex="total")
         return sorted((row["end_year"], row["period"], row["value"]) for row in rows)
+
+    def school(metric):
+        rows = where(series["schools"], metric=metric)
+        return sorted((int(row["period"][:4]) + 1, row["period"], row["value"]) for row in rows)
 
     growth = series["gdp_growth"]
     plfs = series["plfs_current"]
@@ -233,6 +238,18 @@ def national(series: dict, catalog: dict) -> list[dict]:
             [sorted((int(r["period"]), r["period"], r["value"])
                     for r in where(series["education"], metric="std5_read_std2"))],
             "aser.rural_learning", decimals=1,
+        ),
+        measure(
+            "school-retention", "education", "Pupils who stay until Class 12",
+            "Pupils still in school at the end of secondary, out of those who started Class 1.",
+            "% of pupils", [school("retention_secondary")],
+            "udise.national_trends", decimals=1,
+        ),
+        measure(
+            "school-internet", "education", "Schools with internet",
+            "Schools that report having an internet connection.",
+            "% of schools", [school("schools_internet")],
+            "udise.national_trends", decimals=1,
         ),
         measure(
             "poverty", "living", "People in multidimensional poverty",

@@ -206,6 +206,7 @@ def build() -> dict:
     pmjay = pd.read_parquet(DATA / "tidy" / "pmjay_state.parquet")
     pmjay_vay = pd.read_parquet(DATA / "tidy" / "pmjay_vay.parquet")
     education = pd.read_parquet(DATA / "tidy" / "education_outcomes.parquet")
+    schools = pd.read_parquet(DATA / "tidy" / "udise_national.parquet")
     capacity = pd.read_parquet(DATA / "tidy" / "institutional_capacity.parquet")
     parliament = pd.read_parquet(DATA / "tidy" / "parliament_scrutiny.parquet")
     context_social = pd.read_parquet(DATA / "tidy" / "context_social.parquet")
@@ -570,6 +571,7 @@ def build() -> dict:
                 "state_code", "state_name", "cards_lakh", "admissions_lakh", "tier"]),
             "pmjay_vay": records(pmjay_vay, ["as_of", "cards", "admissions", "tier"]),
             "education": records(education.round(2), ["source", "period", "metric", "value"]),
+            "schools": records(schools, ["period", "metric", "value"]),
             "institutional_capacity": records(capacity.round(2), [
                 "metric", "period", "value", "comparable", "source_ref"]),
             "parliament_scrutiny": records(parliament.round(2), [

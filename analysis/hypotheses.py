@@ -1913,27 +1913,29 @@ def d3a() -> dict:
 
 def d3b() -> dict:
     """Scored as one composite of three indicators, as originally registered."""
-    latest = _udise_latest()
-    indicators = {key: latest[key] for key in
+    schools = pd.read_parquet(TIDY / "udise_national.parquet")
+    period = schools.period.max()
+    latest = schools[schools.period == period].set_index("metric").value
+    indicators = {key: float(latest[key]) for key in
                   ("schools_electricity", "schools_girls_toilet", "schools_internet")}
     return {
         "id": "D3b", "pillar": "social",
         "question": "Do schools have the facilities to teach in?",
         "verdict": "Data insufficient", "confidence": None,
-        "headline": {"label": "Schools with internet access, 2023-24",
+        "headline": {"label": f"Schools with internet access, {period}",
                      "value": f"{latest['schools_internet']:.1f}%", "unit": "schools"},
-        "statistics": {"udise_2023_24": indicators, "baseline_available": False,
+        "statistics": {"period": period, "facilities": indicators, "baseline_available": False,
                        "scored_as": "one composite of three indicators"},
         "counter_metric": None,
         "narrative": (
-            f"UDISE+ reports functional electricity in {latest['schools_electricity']:.1f}% of "
-            f"schools, a functional girls' toilet in {latest['schools_girls_toilet']:.1f}% and "
-            f"internet access in {latest['schools_internet']:.1f}% in 2023-24 — near-universal "
-            "on the first two, but just over half on connectivity. The registered test is the "
+            f"UDISE+ reports electricity in {latest['schools_electricity']:.1f}% of "
+            f"schools, a girls' toilet in {latest['schools_girls_toilet']:.1f}% and "
+            f"internet access in {latest['schools_internet']:.1f}% in {period} — near-universal "
+            "on the first two, but about two-thirds on connectivity. The registered test is the "
             "direction of the three-indicator composite from a comparable FY2015 baseline, which "
             "was not acquired (acquisition gap udise_baseline), so these are levels without a "
             "direction and the question stays Data insufficient."),
-        "series_ids": ["udise.school_education"], "computed": False,
+        "series_ids": ["udise.national_trends"], "computed": False,
         "pending_inputs": ["udise_fy2015_comparable_baseline"],
     }
 
