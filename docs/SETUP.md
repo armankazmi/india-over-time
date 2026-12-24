@@ -38,7 +38,7 @@ npm --prefix frontend run build
 npm --prefix frontend test
 ```
 
-The tests open every page of the production build in Chrome at desktop and phone sizes, so build before you test.
+The tests check the headline cards, then open every page of the production build in Chrome at desktop and phone sizes. Build before you test.
 
 Run the Python checks for any change to Python code or data:
 

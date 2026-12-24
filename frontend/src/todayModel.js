@@ -12,6 +12,9 @@ import {
   SURVEY_TODAY,
 } from './content/public.js'
 import { contextTodayItems } from './domainContext.js'
+import { buildHeadlines, withHeadline } from './headlines.js'
+
+const HEADLINES = buildHeadlines(dashboard)
 
 const SURVEY_SECTORS = ['Combined', 'Rural', 'Urban']
 
@@ -222,7 +225,7 @@ function surveyBySlug(rows) {
 
 function placedItems() {
   return LEVEL_CARDS.map((card) => ({
-    ...card,
+    ...withHeadline(card, HEADLINES),
     kind: 'placed',
     domainId: card.group,
     short: CARD_SHORT[card.id] || card.label,
@@ -233,7 +236,7 @@ function placedItems() {
 // Context only. No finding uses these, so they have no `question`.
 function financeItems() {
   return FINANCE_RECORDS.map((record) => ({
-    ...record,
+    ...withHeadline(record, HEADLINES),
     kind: 'finance',
     domainId: record.group,
     short: CARD_SHORT[record.id] || record.label,
@@ -340,7 +343,7 @@ function facilityItems() {
       kind: 'facility',
       domainId: 'facilities',
       group: HEALTH_FACILITIES_TODAY.title,
-      cluster: 'Counted on 31 March 2024',
+      cluster: `Counted on 31 March ${latest}`,
       label: spec.label,
       short: spec.label,
       source: HEALTH_SYSTEM_CONTEXT.capacity.sourceLabel,
