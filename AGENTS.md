@@ -27,7 +27,8 @@ India Over Time is a public dashboard of official statistics about India. Reader
 | `frontend/src/App.jsx` | All pages and their layout |
 | `frontend/src/*Model.js` | Turns prepared data into what each page shows |
 | `frontend/src/Chart.jsx` | Charts, using ECharts |
-| `frontend/src/content/public.js` | Page text. It also holds headline values typed by hand (see below) |
+| `frontend/src/headlines.js` | Picks the figures on the "India today" cards from the data |
+| `frontend/src/content/public.js` | Page text |
 | `frontend/src/data/` | Prepared data. Generated, so never edit it by hand |
 | `pipeline/`, `analysis/` | Source adapters and comparisons |
 | `pipeline/schedule.toml` | When each series is updated, and the period the site holds |
@@ -37,7 +38,7 @@ Read the [architecture guide](docs/ARCHITECTURE.md) before changing how data mov
 
 ## Known traps
 
-- Headline cards in `public.js` (`LEVEL_CARDS` and `FINANCE_RECORDS`) hold typed values and dates. Refreshing `dashboard.json` does not change them, so check both.
+- Some explanations in the page text contain figures that a refresh does not change. Check the [list](docs/ARCHITECTURE.md#figures-in-the-page-text) when you update a series.
 - `dashboard.json` and `worldSeries.json` are about 4 MB each, on a single line. Query them with a script instead of printing them.
 - After refreshing a series, or adding one, update `pipeline/schedule.toml` and run `python3 -m pipeline.schedule --write-docs`. The tests fail if the schedule and the data disagree.
 - This repository cannot regenerate `dashboard.json` yet. Part of the pipeline is maintained separately.
@@ -50,7 +51,7 @@ npm --prefix frontend ci              # install
 npm --prefix frontend run dev         # run the site
 npm --prefix frontend run lint
 npm --prefix frontend run build
-npm --prefix frontend test            # tests the build, so build first
+npm --prefix frontend test            # card and browser tests, so build first
 .venv/bin/python -m ruff check .
 .venv/bin/python -m unittest discover -s tests
 ```

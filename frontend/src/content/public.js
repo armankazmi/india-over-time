@@ -45,8 +45,8 @@ export const SECTION_OF_ROUTE = Object.fromEntries(
     ...(section.children || []).map(([id]) => [id, section.id]),
   ]),
 )
-// Cards for "India today". Each states a value, date, unit and source, and compares
-// it with an anchor:
+// Cards for "India today". headlines.js adds the value, date and anchor sentence from
+// the data. The kinds of anchor are:
 //   own_earliest    an earlier value of the same series
 //   within_release  another breakdown in the same release
 //   peers           the six peer countries
@@ -56,11 +56,9 @@ export const SECTION_OF_ROUTE = Object.fromEntries(
 export const LEVEL_CARDS = [
   {
     id: 'gdp_growth', group: 'Economy', question: 'E1', record: 'series:gdp_2022_23_base',
-    label: 'Real GDP growth', value: '7.7%', unit: 'a year',
-    asOf: 'FY2026 provisional estimate', source: 'MOSPI National Accounts', sourceId: 'mospi_nas.gdp_2022_23_base',
-    designNote: '2022-23 base · provisional estimate',
+    label: 'Real GDP growth', unit: 'a year',
+    source: 'MOSPI National Accounts', sourceId: 'mospi_nas.gdp_2022_23_base',
     anchorType: 'own_earliest',
-    anchor: 'The same 2022-23-base series reports 7.2% for FY2024.',
     plain: {
       what: 'How much the country produces and earns in a year, and how fast that total is expanding.',
       how: 'The national statistics office adds up output across the economy and strips out price rises, so what is left is a change in activity rather than in prices.',
@@ -68,10 +66,9 @@ export const LEVEL_CARDS = [
   },
   {
     id: 'interest_burden', group: 'Economy', question: 'E7', record: 'question',
-    label: 'Interest payments as a share of revenue receipts', value: '36.7%', unit: 'of revenue receipts',
-    asOf: 'FY2025 actuals', source: 'RBI Handbook of Statistics',
+    label: 'Interest payments as a share of revenue receipts', unit: 'of revenue receipts',
+    source: 'RBI Handbook of Statistics',
     anchorType: 'own_earliest',
-    anchor: 'The same ratio was 36.3% in FY2020.',
     plain: {
       what: 'The part of the government’s yearly income that is already promised to lenders as interest, before a rupee is spent on schools, roads or hospitals.',
       how: 'Interest paid during the year, divided by the revenue the Centre actually collected that year, taken from audited accounts.',
@@ -79,10 +76,9 @@ export const LEVEL_CARDS = [
   },
   {
     id: 'union_debt', group: 'Economy', question: 'E7', record: 'question',
-    label: "Total liabilities of the Union government", value: '56.8%', unit: 'of GDP',
-    asOf: 'FY2025', source: 'RBI Handbook of Statistics, Table 239',
+    label: "Total liabilities of the Union government", unit: 'of GDP',
+    source: 'RBI Handbook of Statistics, Table 239',
     anchorType: 'own_earliest',
-    anchor: 'The same measure was 52.2% of GDP in FY2014, and peaked at 62.6% in FY2021.',
     plain: {
       what: 'Everything the central government still owes, set against the size of the economy that has to carry it.',
       how: 'The Reserve Bank totals the Centre’s outstanding liabilities at the close of the financial year and expresses them as a share of GDP. State government debt is not included.',
@@ -90,10 +86,9 @@ export const LEVEL_CARDS = [
   },
   {
     id: 'direct_tax_share', group: 'Economy', question: 'E10', record: 'question',
-    label: "Direct taxes as a share of the Centre's net tax revenue", value: '56.3%', unit: 'of net tax revenue',
-    asOf: 'FY2025', source: 'RBI Handbook of Statistics',
+    label: "Direct taxes as a share of the Centre's net tax revenue", unit: 'of net tax revenue',
+    source: 'RBI Handbook of Statistics',
     anchorType: 'own_earliest',
-    anchor: 'The same share was 55.9% in FY2014. It fell as low as 40.9% in FY2021 in between.',
     plain: {
       what: 'How much of the Centre’s tax comes from taxes on income and company profits, rather than from taxes added to the price of things people buy.',
       how: 'Income and corporate tax collections, divided by the Centre’s net tax revenue for the year.',
@@ -101,9 +96,8 @@ export const LEVEL_CARDS = [
   },
   {
     id: 'headline_inflation', group: 'Economy', question: 'E6', record: 'series:cpi_current',
-    label: 'Consumer price inflation', value: '4.45%', unit: 'in July, from a year earlier',
-    asOf: 'July 2026 provisional', source: 'MoSPI CPI API', sourceId: 'mospi.cpi_2024_current',
-    designNote: 'Monthly reading, July 2025 to July 2026 · base 2024=100 · index 107.94',
+    label: 'Consumer price inflation',
+    source: 'MoSPI CPI API', sourceId: 'mospi.cpi_2024_current',
     anchorType: 'external',
     anchor: 'The RBI inflation target is 4%, with a tolerance range of 2–6%.',
     plain: {
@@ -113,25 +107,21 @@ export const LEVEL_CARDS = [
   },
   {
     id: 'industrial_production', group: 'Economy', question: 'E1', record: 'series:iip_current',
-    label: 'Industrial production growth', value: '7.3%', unit: 'from a year earlier',
-    asOf: 'June 2026 quick estimate', source: 'MoSPI IIP API', sourceId: 'mospi.iip_2022_23_current',
-    designNote: 'Monthly headline IIP · base 2022-23=100 · index 123.1',
+    label: 'Industrial production growth', unit: 'from a year earlier',
+    source: 'MoSPI IIP API', sourceId: 'mospi.iip_2022_23_current',
     anchorType: 'own_earliest',
-    anchor: 'The same month a year earlier had an index of 114.7.',
     defaultVariant: 'monthly',
     variants: {
       monthly: {
-        label: 'Monthly', value: '7.3%', unit: 'from a year earlier',
-        asOf: 'June 2026 quick estimate', source: 'MoSPI IIP API', sourceId: 'mospi.iip_2022_23_current',
-        designNote: 'Monthly headline IIP · base 2022-23=100 · index 123.1',
-        anchorType: 'own_earliest', anchor: 'The same month a year earlier had an index of 114.7.',
+        label: 'Monthly', unit: 'from a year earlier',
+        source: 'MoSPI IIP API', sourceId: 'mospi.iip_2022_23_current',
+        anchorType: 'own_earliest',
         how: 'The index combines physical output from mining, manufacturing, electricity and gas, and water and waste services. Monthly growth compares the published index with the same month a year earlier, which avoids treating ordinary seasonal differences as growth.',
       },
       annual: {
-        label: 'Annual', value: '4.3%', unit: 'during the financial year',
-        asOf: 'FY2026', source: 'MoSPI IIP API', sourceId: 'mospi.iip_2022_23_current',
-        designNote: 'Annual headline IIP · base 2022-23=100 · index 117.7 · API status not exposed',
-        anchorType: 'own_earliest', anchor: 'The preceding financial year had an index of 112.9.',
+        label: 'Annual', unit: 'during the financial year',
+        source: 'MoSPI IIP API', sourceId: 'mospi.iip_2022_23_current',
+        anchorType: 'own_earliest',
         how: 'The annual index combines the same industrial sectors over the full April-to-March financial year. This is MoSPI’s published annual observation, not an average calculated by this website.',
       },
     },
@@ -142,25 +132,24 @@ export const LEVEL_CARDS = [
   },
   {
     id: 'lfpr', group: 'Economy', question: 'E5', record: 'series:plfs_current',
-    label: 'Labour-force participation rate, age 15 and above', value: '54.4%', unit: 'of people aged 15+',
-    asOf: 'June 2026', source: 'MoSPI PLFS API', sourceId: 'mospi.plfs_current',
+    label: 'Labour-force participation rate, age 15 and above', unit: 'of people aged 15+',
+    source: 'MoSPI PLFS API', sourceId: 'mospi.plfs_current',
     designNote: 'Redesigned monthly series · current weekly status',
     anchorType: 'own_earliest',
-    anchor: 'The same monthly series began at 55.6% in April 2025.',
     defaultVariant: 'monthly',
     variants: {
       monthly: {
-        label: 'Monthly', value: '54.4%', unit: 'of people aged 15+', asOf: 'June 2026',
+        label: 'Monthly', unit: 'of people aged 15+',
         source: 'MoSPI PLFS API', sourceId: 'mospi.plfs_current',
         designNote: 'Redesigned monthly series · current weekly status',
-        anchorType: 'own_earliest', anchor: 'The same monthly series began at 55.6% in April 2025.',
+        anchorType: 'own_earliest',
         how: 'The survey asks what people did for work during the preceding seven days. Someone working or looking for work in that reference week is in the labour force.',
       },
       annual: {
-        label: 'Annual', value: '59.3%', unit: 'of people aged 15+', asOf: 'Calendar year 2025',
+        label: 'Annual', unit: 'of people aged 15+',
         source: 'MoSPI PLFS API', sourceId: 'mospi.plfs_current',
         designNote: 'Redesigned annual series · usual status (principal plus subsidiary)',
-        anchorType: 'within_release', anchor: 'The same annual release reports 40.0% for women and 79.1% for men.',
+        anchorType: 'within_release',
         how: 'The survey classifies a person by their main activity over the preceding year and also counts subsidiary work carried out for a substantial part of that year.',
       },
     },
@@ -172,25 +161,24 @@ export const LEVEL_CARDS = [
   // Newest published rate. The finding uses the yearly rate instead.
   {
     id: 'unemployment', group: 'Economy', question: 'E5', record: 'series:plfs_current',
-    label: 'Unemployment rate, age 15 and above', value: '5.5%', unit: 'of the labour force',
-    asOf: 'June 2026', source: 'MoSPI PLFS API', sourceId: 'mospi.plfs_current',
+    label: 'Unemployment rate, age 15 and above', unit: 'of the labour force',
+    source: 'MoSPI PLFS API', sourceId: 'mospi.plfs_current',
     designNote: 'Redesigned monthly series · current weekly status',
     anchorType: 'own_earliest',
-    anchor: 'The same monthly series began at 5.1% in April 2025.',
     defaultVariant: 'monthly',
     variants: {
       monthly: {
-        label: 'Monthly', value: '5.5%', unit: 'of the labour force', asOf: 'June 2026',
+        label: 'Monthly', unit: 'of the labour force',
         source: 'MoSPI PLFS API', sourceId: 'mospi.plfs_current',
         designNote: 'Redesigned monthly series · current weekly status',
-        anchorType: 'own_earliest', anchor: 'The same monthly series began at 5.1% in April 2025.',
+        anchorType: 'own_earliest',
         how: 'The survey counts people who had no work during the preceding seven days, were available for work and sought or were available for work, as a share of that week’s labour force.',
       },
       annual: {
-        label: 'Annual', value: '3.1%', unit: 'of the labour force', asOf: 'Calendar year 2025',
+        label: 'Annual', unit: 'of the labour force',
         source: 'MoSPI PLFS API', sourceId: 'mospi.plfs_current',
         designNote: 'Redesigned annual series · usual status (principal plus subsidiary)',
-        anchorType: 'within_release', anchor: 'The same annual release reports 3.1% for women and 3.1% for men.',
+        anchorType: 'within_release',
         how: 'The survey classifies people by their usual activity over the preceding year and reports those without work but seeking or available for work as a share of the usual-status labour force.',
       },
     },
@@ -201,25 +189,24 @@ export const LEVEL_CARDS = [
   },
   {
     id: 'household_consumption', group: 'Economy', question: 'E9', record: 'series:hces',
-    label: 'Average monthly consumption per person', value: '₹4,247', unit: 'per person per month',
-    asOf: 'HCES 2023-24 (August 2023–July 2024)', source: 'MoSPI HCES API', sourceId: 'mospi.hces_mpce',
+    label: 'Average monthly consumption per person', unit: 'per person per month',
+    source: 'MoSPI HCES API', sourceId: 'mospi.hces_mpce',
     designNote: 'Rural · with imputation of specified welfare items',
     anchorType: 'within_release',
-    anchor: 'The same release reports ₹7,078 per urban resident per month on the same imputation basis.',
     defaultVariant: 'rural', variantAriaLabel: 'sector',
     variants: {
       rural: {
-        label: 'Rural', value: '₹4,247', unit: 'per person per month',
-        asOf: 'HCES 2023-24 (August 2023–July 2024)', source: 'MoSPI HCES API', sourceId: 'mospi.hces_mpce',
+        label: 'Rural', unit: 'per person per month',
+        source: 'MoSPI HCES API', sourceId: 'mospi.hces_mpce',
         designNote: 'Rural · with imputation of specified welfare items',
-        anchorType: 'within_release', anchor: 'The same release reports ₹7,078 per urban resident per month on the same imputation basis.',
+        anchorType: 'within_release',
         how: 'The annual household survey totals reported consumption for each person and expresses it as a monthly average. This view includes assigned values for specified goods received free through welfare programmes; free health and education services are not assigned a value.',
       },
       urban: {
-        label: 'Urban', value: '₹7,078', unit: 'per person per month',
-        asOf: 'HCES 2023-24 (August 2023–July 2024)', source: 'MoSPI HCES API', sourceId: 'mospi.hces_mpce',
+        label: 'Urban', unit: 'per person per month',
+        source: 'MoSPI HCES API', sourceId: 'mospi.hces_mpce',
         designNote: 'Urban · with imputation of specified welfare items',
-        anchorType: 'within_release', anchor: 'The same release reports ₹4,247 per rural resident per month on the same imputation basis.',
+        anchorType: 'within_release',
         how: 'The annual household survey totals reported consumption for each person and expresses it as a monthly average. This view includes assigned values for specified goods received free through welfare programmes; free health and education services are not assigned a value.',
       },
     },
@@ -230,10 +217,9 @@ export const LEVEL_CARDS = [
   },
   {
     id: 'life_expectancy', group: 'Health and living conditions', question: 'D4', record: 'question',
-    label: 'Life expectancy at birth', value: '70.6', unit: 'years',
-    asOf: 'SRS 2020-24 window', source: 'Sample Registration System', sourceId: 'orgi.srs_life_expectancy',
+    label: 'Life expectancy at birth', unit: 'years',
+    source: 'Sample Registration System', sourceId: 'orgi.srs_life_expectancy',
     anchorType: 'own_earliest',
-    anchor: 'The same series recorded 67.9 years for the 2010-14 window.',
     plain: {
       what: 'How long a baby born now could expect to live if the death rates recorded today stayed the same for the whole of its life. It is a summary of current conditions, not a forecast for any individual.',
       how: 'Calculated from deaths by age recorded continuously in a large national sample of villages and urban blocks, and published as a five-year window rather than a single year.',
@@ -241,10 +227,9 @@ export const LEVEL_CARDS = [
   },
   {
     id: 'imr', group: 'Health and living conditions', question: 'D4', record: 'question',
-    label: 'Infant mortality rate', value: '24', unit: 'per 1,000 live births',
-    asOf: '2024', source: 'Sample Registration System', sourceId: 'orgi.srs_primary_vitals',
+    label: 'Infant mortality rate', unit: 'per 1,000 live births',
+    source: 'Sample Registration System', sourceId: 'orgi.srs_primary_vitals',
     anchorType: 'own_earliest',
-    anchor: 'The same series recorded 39 per 1,000 in 2014.',
     plain: {
       what: 'Out of every thousand babies born alive, how many do not reach their first birthday.',
       how: 'Births and infant deaths are registered continuously in the same national sample of villages and urban blocks, and counted against each other.',
@@ -252,10 +237,9 @@ export const LEVEL_CARDS = [
   },
   {
     id: 'mmr', group: 'Health and living conditions', question: 'D4', record: 'question',
-    label: 'Maternal mortality ratio', value: '87', unit: 'per 100,000 live births',
-    asOf: '2022-24 window', source: 'Sample Registration System', sourceId: 'orgi.srs_primary_vitals',
+    label: 'Maternal mortality ratio', unit: 'per 100,000 live births',
+    source: 'Sample Registration System', sourceId: 'orgi.srs_primary_vitals',
     anchorType: 'own_earliest',
-    anchor: 'The same series recorded 130 per 100,000 for the 2014-16 window.',
     plain: {
       what: 'How many women die from causes connected to pregnancy or childbirth, for every hundred thousand babies born alive.',
       how: 'Deaths of women of childbearing age in the national sample registration survey are followed up to establish the cause, and pooled over three years because such deaths are rare.',
@@ -263,35 +247,31 @@ export const LEVEL_CARDS = [
   },
   {
     id: 'insurance', group: 'Health and living conditions', question: 'D7', record: 'question',
-    label: 'Households with any member covered by health insurance or a health scheme', value: '60.2%', unit: 'of households',
-    asOf: 'NFHS-6 (2023-24)', source: 'National Family Health Survey', sourceId: 'nfhs.key_indicators',
+    label: 'Households with any member covered by health insurance or a health scheme', unit: 'of households',
+    source: 'National Family Health Survey', sourceId: 'nfhs.key_indicators',
     anchorType: 'own_earliest',
-    anchor: 'The same question returned 28.7% of households at NFHS-4 (2015-16).',
     // All three sectors are published. Do not combine them.
     defaultVariant: 'all', variantAriaLabel: 'sector',
     variants: {
       all: {
-        label: 'All', value: '60.2%', unit: 'of households',
-        asOf: 'NFHS-6 (2023-24)', source: 'National Family Health Survey',
+        label: 'All', unit: 'of households',
+        source: 'National Family Health Survey',
         sourceId: 'nfhs.key_indicators', designNote: 'All households',
         anchorType: 'own_earliest',
-        anchor: 'The same question returned 28.7% of households at NFHS-4 (2015-16).',
         how: 'A nationwide health survey asks households whether any member is covered. It records cover on paper — not whether the household ever used it, or what it paid when it did.',
       },
       rural: {
-        label: 'Rural', value: '62.0%', unit: 'of rural households',
-        asOf: 'NFHS-6 (2023-24)', source: 'National Family Health Survey',
+        label: 'Rural', unit: 'of rural households',
+        source: 'National Family Health Survey',
         sourceId: 'nfhs.key_indicators', designNote: 'Rural households',
         anchorType: 'own_earliest',
-        anchor: 'The same question returned 29.0% of rural households at NFHS-4 (2015-16).',
         how: 'A nationwide health survey asks households whether any member is covered. It records cover on paper — not whether the household ever used it, or what it paid when it did.',
       },
       urban: {
-        label: 'Urban', value: '56.4%', unit: 'of urban households',
-        asOf: 'NFHS-6 (2023-24)', source: 'National Family Health Survey',
+        label: 'Urban', unit: 'of urban households',
+        source: 'National Family Health Survey',
         sourceId: 'nfhs.key_indicators', designNote: 'Urban households',
         anchorType: 'own_earliest',
-        anchor: 'The same question returned 28.2% of urban households at NFHS-4 (2015-16).',
         how: 'A nationwide health survey asks households whether any member is covered. It records cover on paper — not whether the household ever used it, or what it paid when it did.',
       },
     },
@@ -302,10 +282,9 @@ export const LEVEL_CARDS = [
   },
   {
     id: 'vaccination', group: 'Health and living conditions', question: 'D4', record: 'question',
-    label: 'Children aged 12–23 months who are fully vaccinated', value: '82.6%', unit: 'of children aged 12–23 months',
-    asOf: 'NFHS-6 (2023-24)', source: 'National Family Health Survey',
+    label: 'Children aged 12–23 months who are fully vaccinated', unit: 'of children aged 12–23 months',
+    source: 'National Family Health Survey',
     anchorType: 'own_earliest',
-    anchor: 'The same measure was 62.0% at NFHS-4 (2015-16).',
     plain: {
       what: 'The share of toddlers who have had the full set of childhood vaccines the national schedule calls for.',
       how: 'Survey teams read the vaccination card where the family has kept one, and otherwise record what the mother reports, for children aged 12 to 23 months.',
@@ -313,10 +292,9 @@ export const LEVEL_CARDS = [
   },
   {
     id: 'aser_reading', group: 'Schooling', question: 'D3c', record: 'question',
-    label: 'Rural Standard V children who can read a Standard II text', value: '48.8%', unit: 'of rural Std-V children',
-    asOf: 'ASER 2024', source: 'Annual Status of Education Report',
+    label: 'Rural Standard V children who can read a Standard II text', unit: 'of rural Std-V children',
+    source: 'Annual Status of Education Report',
     anchorType: 'own_earliest',
-    anchor: 'The same measure was 48.0% in 2014, and fell to 42.8% in 2022 in between.',
     plain: {
       what: 'Whether children in their fifth year of school can read a short passage set for the second year — a plain check on what years in a classroom have added up to.',
       how: 'Volunteers test children at home, village by village, with the same short reading task each round. Rural households only, and it reaches children whether or not they are enrolled.',
@@ -324,10 +302,9 @@ export const LEVEL_CARDS = [
   },
   {
     id: 'health_spending', group: 'Health and living conditions', question: 'D6', record: 'question',
-    label: 'Government spending on health', value: '1.30%', unit: 'of GDP',
-    asOf: '2023', source: 'World Development Indicators',
+    label: 'Government spending on health', unit: 'of GDP',
+    source: 'World Development Indicators',
     anchorType: 'peers',
-    anchor: 'Second-lowest of the seven economies compared here. The median of the six fixed peers is 2.71% of GDP.',
     plain: {
       what: 'What government at every level spends on health care — hospitals, staff, medicines and public health — measured against the size of the economy.',
       how: 'Compiled by the World Bank on one definition applied to every country, which is what makes the figure comparable with the peer economies beside it.',
@@ -337,11 +314,10 @@ export const LEVEL_CARDS = [
   {
     id: 'govt_health_share', group: 'Health and living conditions', question: 'D6',
     record: 'series:nha_financing',
-    label: 'Government’s share of all health spending in India', value: '43.7%',
+    label: 'Government’s share of all health spending in India',
     unit: 'of total health expenditure',
-    asOf: 'National Health Accounts 2022-23', source: 'National Health Accounts, MoHFW',
+    source: 'National Health Accounts, MoHFW',
     anchorType: 'own_earliest',
-    anchor: 'The same accounts put it at 28.6% in their first round, 2013-14.',
     plain: {
       what: 'Of every rupee spent on health care in the country — by governments, households, employers and insurers together — the part that came from the public purse.',
       how: 'The health ministry compiles a full account of health spending each year from budgets, insurance claims and household surveys, and reports what share each source paid.',
@@ -350,11 +326,10 @@ export const LEVEL_CARDS = [
   {
     id: 'govt_health_per_person', group: 'Health and living conditions', question: 'D6',
     record: 'series:nha_financing',
-    label: 'Government health spending per person', value: '₹2,786',
+    label: 'Government health spending per person',
     unit: 'per person, per year',
-    asOf: 'National Health Accounts 2022-23', source: 'National Health Accounts, MoHFW',
+    source: 'National Health Accounts, MoHFW',
     anchorType: 'own_earliest',
-    anchor: 'The same accounts report ₹1,753 per person for 2017-18, the earliest year they print this figure.',
     plain: {
       what: 'What all governments together spent on health care in a year, divided by the number of people in the country.',
       how: 'Total public spending on health from the national health accounts, divided by the official population projection for that year. It is in the money of the day and is not adjusted for price rises.',
@@ -363,11 +338,10 @@ export const LEVEL_CARDS = [
   {
     id: 'out_of_pocket', group: 'Health and living conditions', question: 'D7',
     record: 'series:nha_financing',
-    label: 'Health spending paid directly by households at the point of care', value: '43.4%',
+    label: 'Health spending paid directly by households at the point of care',
     unit: 'of total health expenditure',
-    asOf: 'National Health Accounts 2022-23', source: 'National Health Accounts, MoHFW',
+    source: 'National Health Accounts, MoHFW',
     anchorType: 'own_earliest',
-    anchor: 'The same accounts put it at 64.2% in 2013-14 and 39.4% in 2021-22.',
     plain: {
       what: 'The part of the country’s health bill that people paid themselves at the moment they were treated — cash at a counter, rather than through a tax, a premium or a scheme.',
       how: 'The health ministry estimates household payments for treatment, tests and medicines from consumption surveys and provider records, and sets them against all health spending in the same year.',
@@ -376,30 +350,27 @@ export const LEVEL_CARDS = [
   {
     id: 'rural_phcs', group: 'Health and living conditions', question: 'D4',
     record: 'series:health_facilities',
-    label: 'Primary health centres functioning', value: '25,785',
+    label: 'Primary health centres functioning',
     unit: 'centres',
-    asOf: 'As on 31 March 2024', source: 'Health Dynamics of India, MoHFW',
+    source: 'Health Dynamics of India, MoHFW',
     sourceId: 'mohfw.health_facilities',
     anchorType: 'own_earliest',
-    anchor: 'The same annual count recorded 23,236 in 2005, and puts the requirement under its own population norm at 30,154.',
     // Rural and urban are published without a total, so do not add them. The urban
     // count has no 2005 figure.
     defaultVariant: 'rural', variantAriaLabel: 'area',
     variants: {
       rural: {
-        label: 'Rural', value: '25,785', unit: 'centres in rural areas',
-        asOf: 'As on 31 March 2024', source: 'Health Dynamics of India, MoHFW',
+        label: 'Rural', unit: 'centres in rural areas',
+        source: 'Health Dynamics of India, MoHFW',
         sourceId: 'mohfw.health_facilities', designNote: 'Rural areas',
         anchorType: 'own_earliest',
-        anchor: 'The same annual count recorded 23,236 in 2005, and puts the requirement under its own population norm at 30,154.',
         how: 'States report the centres they operate to the health ministry each year. The count records that a centre exists and reports; whether it is staffed is a separate question, answered by the staffing tables on the health page.',
       },
       urban: {
-        label: 'Urban', value: '6,300', unit: 'centres in urban areas',
-        asOf: 'As on 31 March 2024', source: 'Health Dynamics of India, MoHFW',
+        label: 'Urban', unit: 'centres in urban areas',
+        source: 'Health Dynamics of India, MoHFW',
         sourceId: 'mohfw.health_facilities', designNote: 'Urban areas',
         anchorType: 'within_release',
-        anchor: 'The same count reports 25,785 such centres in rural areas. The urban count carries no 2005 column, so it is placed against the rural figure in its own release rather than against its own past.',
         how: 'States report the centres they operate to the health ministry each year. The count records that a centre exists and reports; whether it is staffed is a separate question, answered by the staffing tables on the health page.',
       },
     },
@@ -411,11 +382,10 @@ export const LEVEL_CARDS = [
   {
     id: 'phc_doctors', group: 'Health and living conditions', question: 'D4',
     record: 'series:health_workforce',
-    label: 'Doctors in position at rural primary health centres', value: '29,949',
+    label: 'Doctors in position at rural primary health centres',
     unit: 'doctors',
-    asOf: 'As on 31 March 2024', source: 'Health Dynamics of India, MoHFW',
+    source: 'Health Dynamics of India, MoHFW',
     anchorType: 'own_earliest',
-    anchor: 'The same count recorded 20,308 in 2005, against 39,714 posts sanctioned in 2024.',
     plain: {
       what: 'How many allopathic doctors were actually working at rural primary health centres on the day of the count — not how many posts exist for them.',
       how: 'States report posts sanctioned and posts filled to the health ministry each year. Sanctioned posts and filled posts are reported separately, so the difference between them is visible rather than assumed.',
@@ -423,10 +393,9 @@ export const LEVEL_CARDS = [
   },
   {
     id: 'pm25', group: 'Environment', question: 'R1', record: 'question',
-    label: 'Population-weighted exposure to fine particulate matter (PM2.5)', value: '54.1', unit: 'µg/m³',
-    asOf: '2023', source: 'World Development Indicators (modelled exposure)',
+    label: 'Population-weighted exposure to fine particulate matter (PM2.5)', unit: 'µg/m³',
+    source: 'World Development Indicators (modelled exposure)',
     anchorType: 'external',
-    anchor: 'The World Health Organization guideline is 5 µg/m³. This is 10.8 times that level.',
     plain: {
       what: 'The fine particles in the air people breathe, small enough to pass from the lungs into the bloodstream.',
       how: 'A modelled estimate that combines satellite readings, ground monitors and atmospheric models, then weights each place by how many people live there. It is not a reading from India’s own monitoring stations.',
@@ -887,11 +856,9 @@ export const FINANCE_RECORDS = [
   {
     id: 'fiscal_deficit', group: 'Economy', cluster: 'Public finance',
     record: 'series:rbi_fiscal_ratios',
-    label: "The Centre's gross fiscal deficit", value: '4.8%', unit: 'of GDP',
-    asOf: 'FY2025 accounts', source: 'RBI Handbook of Statistics, Table 237', sourceId: 'rbi_subscription.fiscal_ratios',
-    designNote: 'FY2026 is the publisher’s revised estimate (4.4%) and FY2027 its budget estimate (4.3%). Neither is shown here as the latest figure',
+    label: "The Centre's gross fiscal deficit", unit: 'of GDP',
+    source: 'RBI Handbook of Statistics, Table 237', sourceId: 'rbi_subscription.fiscal_ratios',
     anchorType: 'own_earliest',
-    anchor: 'The same deficit was 4.5% of GDP in FY2014.',
     plain: {
       what: 'How much more the central government spent in the year than it raised, set against the size of the economy that has to carry the borrowing.',
       how: 'The Reserve Bank divides the Centre’s gross fiscal deficit for the year by GDP for the same year. Only years the publisher reports as accounts are used; its own revised and budget estimates are labelled and kept separate, because an estimate of a year not yet closed is not a reading of it.',
@@ -900,11 +867,10 @@ export const FINANCE_RECORDS = [
   {
     id: 'bank_credit_growth', group: 'Economy', cluster: 'Banking and credit',
     record: 'series:rbi_bank_growth',
-    label: 'Growth in bank credit', value: '17.1%', unit: 'over the year',
-    asOf: 'FY2026', source: 'RBI Handbook of Statistics, Table 232', sourceId: 'rbi_subscription.bank_growth',
+    label: 'Growth in bank credit', unit: 'over the year',
+    source: 'RBI Handbook of Statistics, Table 232', sourceId: 'rbi_subscription.bank_growth',
     designNote: 'Credit outstanding on scheduled commercial banks’ books, year on year. The publisher moved its reporting date from the last reporting Friday of March to the last day of March from FY2026',
     anchorType: 'own_earliest',
-    anchor: 'The same measure grew 13.9% in FY2014, and 11.0% in FY2025.',
     plain: {
       what: 'How much more money banks had lent out by the end of the year than a year earlier.',
       how: 'The Reserve Bank compares the total credit outstanding on scheduled commercial banks’ books at the close of one financial year with the close of the year before. It counts how much was lent, not whether it was repaid or what it was spent on.',
@@ -913,11 +879,10 @@ export const FINANCE_RECORDS = [
   {
     id: 'gross_npa', group: 'Economy', cluster: 'Banking and credit',
     record: 'series:rbi_asset_quality',
-    label: 'Bad loans as a share of bank lending', value: '2.2%', unit: 'of gross advances',
-    asOf: 'FY2025', source: 'RBI Handbook of Statistics, Table 50', sourceId: 'rbi_subscription.asset_quality',
+    label: 'Bad loans as a share of bank lending', unit: 'of gross advances',
+    source: 'RBI Handbook of Statistics, Table 50', sourceId: 'rbi_subscription.asset_quality',
     designNote: 'All scheduled commercial banks at end-March. The publisher’s five other bank-group panels are different populations and are in the RBI data explorer',
     anchorType: 'own_earliest',
-    anchor: 'The same ratio was 3.8% in FY2014, and peaked at 11.2% in FY2018.',
     plain: {
       what: 'The share of everything the banks have lent out that borrowers have stopped repaying.',
       how: 'Loans classified as non-performing at the end of March, divided by all lending outstanding on the same date. A fall can come from recoveries, from bad loans being written off, or simply from new lending growing faster — so it does not by itself say how carefully banks are lending now.',
@@ -926,11 +891,10 @@ export const FINANCE_RECORDS = [
   {
     id: 'forex_reserves', group: 'Economy', cluster: 'External economy',
     record: 'series:rbi_forex_weekly',
-    label: 'Foreign-exchange reserves', value: 'US$707.0 billion', unit: 'held',
-    asOf: 'Week ending 7 August 2026', source: 'RBI Weekly Statistical Supplement, Table 2', sourceId: 'rbi_subscription.reserves',
+    label: 'Foreign-exchange reserves', unit: 'held',
+    source: 'RBI Weekly Statistical Supplement, Table 2', sourceId: 'rbi_subscription.reserves',
     designNote: 'Reported weekly · foreign currency assets, gold, Special Drawing Rights and the reserve position at the IMF',
     anchorType: 'own_earliest',
-    anchor: 'The same reserves stood at US$293.1 billion in the first week of January 2014.',
     plain: {
       what: 'The store of foreign currency and gold the Reserve Bank holds to pay for imports and to steady the rupee when it moves sharply.',
       how: 'Reported every week in US dollars. Movement from one week to the next mixes money actually arriving with the effect of exchange rates and the gold price changing what the existing holdings are worth, so a rise is not always an inflow.',
@@ -939,11 +903,10 @@ export const FINANCE_RECORDS = [
   {
     id: 'trade_balance', group: 'Economy', cluster: 'External economy',
     record: 'series:rbi_merchandise_trade',
-    label: 'Merchandise trade balance', value: '−US$28.3 billion', unit: 'in the month',
-    asOf: 'May 2026', source: 'RBI Handbook of Statistics, Table 193', sourceId: 'rbi_subscription.merchandise_trade',
+    label: 'Merchandise trade balance', unit: 'in the month',
+    source: 'RBI Handbook of Statistics, Table 193', sourceId: 'rbi_subscription.merchandise_trade',
     designNote: 'Goods only · services are not counted here · monthly and not seasonally adjusted',
     anchorType: 'own_earliest',
-    anchor: 'The same month a year earlier the gap was US$22.6 billion. In May 2014 it was US$11.0 billion.',
     plain: {
       what: 'The gap between what India sold abroad and what it bought from abroad during the month, counting goods only.',
       how: 'Merchandise exports less merchandise imports in US dollars, from the Reserve Bank’s monthly oil and non-oil series, with the subtraction done in the data layer rather than on this page. Services, which India sells more of than it buys, are not in this figure, so it is not the whole picture of what India earns abroad.',
@@ -952,12 +915,9 @@ export const FINANCE_RECORDS = [
   {
     id: 'foreign_investment', group: 'Economy', cluster: 'External economy',
     record: 'series:rbi_foreign_investment',
-    label: 'Foreign investment coming in', value: 'US$22.8 billion', unit: 'in the year',
-    asOf: 'FY2023 — the publisher has not extended this table since',
+    label: 'Foreign investment coming in', unit: 'in the year',
     source: 'RBI Handbook of Statistics, Table 143', sourceId: 'rbi_subscription.foreign_investment',
-    designNote: 'Direct investment plus portfolio investment. This is the oldest reading on the page and is shown with its own date rather than dropped',
     anchorType: 'own_earliest',
-    anchor: 'The same total was US$26.4 billion in FY2014.',
     plain: {
       what: 'Money brought into India from abroad during the year, both to own and run businesses here and to buy shares and bonds.',
       how: 'The Reserve Bank adds direct investment to portfolio investment for the financial year. The table it comes from has not been extended for three years, and the Bulletin series that might have replaced it stops even earlier, so this reading is deliberately older than everything else on the page.',

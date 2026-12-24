@@ -22,7 +22,22 @@ Take India's GDP growth on the "India & the world" page:
 4. `frontend/src/worldModel.js` selects the rows for the page, and `Chart.jsx` draws them.
 5. Merging to `main` makes Vercel build and publish the site.
 
-Most Indian series arrive through `dashboard.json` instead. The pipeline that produces it is maintained separately, so this repository cannot rebuild that file yet. Headline cards are a further exception: their values are typed into `public.js` and must be updated by hand.
+Most Indian series arrive through `dashboard.json` instead. The pipeline that produces it is maintained separately, so this repository cannot rebuild that file yet. `frontend/src/headlines.js` picks the figures for the "India today" cards from it, and a test fails if one is typed into the page text.
+
+## Figures in the page text
+
+The headline cards follow the data, but some written explanations still contain
+figures. Check these when you refresh a series:
+
+| Text | Goes out of date | Plan |
+| --- | --- | --- |
+| `PRICE_RECORD.current` and `WORK_RECORD.latest` in `public.js` | Every month | Take the figures from the data before the next price or labour refresh |
+| `WAGE_RECORD` and `RECORD_EXTRAS` in `public.js`, and the chart descriptions in `sinceModel.js` | When a yearly table is updated | Review with each yearly update |
+| Clinic descriptions in `todayModel.js`, and `HEALTH_FACILITIES_TODAY` and `HEALTH_SYSTEM_CONTEXT` in `public.js` | With a new edition of the health reports | Review with each edition |
+| `PUBLIC_CONTENT` in `public.js` | When a finding is recalculated | Check against the results once the pipeline is in this repository |
+| `SINCE_LAUNCH` in `public.js` | When a scheme publishes new figures | Review with each update |
+| The rest of `PRICE_RECORD` and `WORK_RECORD` in `public.js` | Rarely, because they describe closed series or past survey rounds | Leave as they are |
+| `PUBLIC_READINGS` in `public.js` | Not shown on any page | Remove it, or use it |
 
 ## Data inputs
 
