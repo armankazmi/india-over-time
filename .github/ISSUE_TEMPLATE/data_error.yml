@@ -1,0 +1,26 @@
+name: Data error
+description: Report a wrong, outdated or badly sourced number
+labels: [bug]
+body:
+  - type: input
+    id: measure
+    attributes: {label: Measure and page, placeholder: Inflation on India today}
+    validations: {required: true}
+  - type: input
+    id: period
+    attributes: {label: Period and place, placeholder: "November 2026, all India"}
+    validations: {required: true}
+  - type: input
+    id: shown
+    attributes: {label: Value shown on the site}
+    validations: {required: true}
+  - type: input
+    id: official
+    attributes: {label: Official value}
+  - type: input
+    id: source
+    attributes: {label: Link to the official source}
+    validations: {required: true}
+  - type: textarea
+    id: notes
+    attributes: {label: Anything else, description: For example a revision or a change of base year}

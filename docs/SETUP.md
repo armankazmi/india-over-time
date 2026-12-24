@@ -1,0 +1,59 @@
+# Setup
+
+You need Git, Node.js 22 and Google Chrome. The data tools also need Python 3.11 or later.
+
+## Run the site
+
+```sh
+git clone https://github.com/armankazmi/india-over-time.git
+cd india-over-time
+npm --prefix frontend ci
+npm --prefix frontend run dev
+```
+
+Open <http://localhost:5173>. The page updates as you save. You do not need Python or any keys, because the site's data is in the repository.
+
+## Set up the data tools
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements-dev.txt
+```
+
+On Ubuntu, install `python3-venv` first if the first command fails:
+
+```sh
+sudo apt install python3-venv
+```
+
+The MoSPI adapter can read an optional `MOSPI_API_TOKEN` from your shell. See [the environment template](../.env.example).
+
+## Run the checks
+
+Run the frontend checks for any change to the site:
+
+```sh
+npm --prefix frontend run lint
+npm --prefix frontend run build
+npm --prefix frontend test
+```
+
+The tests open every page of the production build in Chrome at desktop and phone sizes, so build before you test.
+
+Run the Python checks for any change to Python code or data:
+
+```sh
+.venv/bin/python -m ruff check .
+.venv/bin/python -m unittest discover -s tests
+```
+
+GitHub runs the same checks on every pull request.
+
+## Common problems
+
+| Problem | Fix |
+| --- | --- |
+| `Port 4173 is already in use` | Stop the other preview server, then run the tests again |
+| `Chromium distribution 'chrome' is not found` | Install Google Chrome |
+| Tests show an old version of the page | Run the build again before the tests |
+| A `_vercel/insights` request fails locally | Ignore it. Vercel serves that script only on the live site |

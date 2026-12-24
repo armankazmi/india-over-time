@@ -1,11 +1,16 @@
-## Changes
+Closes #
 
-Describe the change and link any related issue.
+## What changed and why
 
-## Verification
+## How it was checked
 
-List the commands you ran and their results. For visible changes, include the
-routes and viewport sizes you checked.
+List the commands you ran and what you looked at. Add before and after screenshots for visible changes.
 
-For data or methodology changes, link the source and document the vintage,
-affected comparisons, and local verification.
+## Data changes
+
+Delete this section if no published value changes.
+
+| Measure | Period | Old | New | Source |
+| --- | --- | --- | --- | --- |
+
+Merging publishes the site.

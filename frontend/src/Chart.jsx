@@ -611,7 +611,6 @@ export function SinceLines({ rows, xKey, lines, unit, log = false, gridLeft, pic
   const setSlots = (update) => setHeld((current) => ({
     signature, slots: update(current.signature === signature ? current.slots : openingSlots()),
   }))
-  const chosen = useMemo(() => [...slots.keys()], [slots])
 
   const addSeries = (key) => setSlots((current) => {
     const taken = new Set(current.values())

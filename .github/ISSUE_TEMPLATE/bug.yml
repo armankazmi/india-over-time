@@ -1,0 +1,19 @@
+name: Site or code bug
+description: Report something that is broken or hard to use
+labels: [bug]
+body:
+  - type: input
+    id: where
+    attributes: {label: Where it happened, placeholder: Page or command}
+    validations: {required: true}
+  - type: textarea
+    id: steps
+    attributes: {label: Steps to reproduce it}
+    validations: {required: true}
+  - type: textarea
+    id: result
+    attributes: {label: What you expected and what happened, description: Screenshots help}
+    validations: {required: true}
+  - type: input
+    id: device
+    attributes: {label: Browser and device}
