@@ -657,7 +657,6 @@ export const WORK_RECORD = {
 }
 
 export const SINCE_2005 = {
-  eyebrow: 'Section 2',
   title: 'How has India changed since 2005?',
   standfirst: 'The long view, one measure at a time. Each chart shows the whole defensible record, so the shape of the run stays visible: a decade average can hide an improvement followed by a decline, a one-time step, or a collapse and a recovery, and these are not the same thing.',
   contextRule: 'Some of these records begin well before 2005. Those years are drawn as a grey dashed line, separate from the measure’s own colour, because they are context and not the subject: this site’s narrative period begins in 2005, and no statistic anywhere is computed over a span starting earlier unless a registered rule already does so.',
@@ -687,7 +686,6 @@ export const PEER_COMPARISONS = {
 }
 
 export const WORLD = {
-  eyebrow: 'Section 4',
   title: 'How does India compare with relevant international economies?',
   standfirst: 'India is compared with six economies fixed in advance — China, Indonesia, Vietnam, Bangladesh, Brazil and South Africa — plus the lower-middle-income average. The comparison group was chosen before any value was looked at, and no country may be dropped or substituted once results are visible.',
   rules: [
@@ -715,7 +713,6 @@ export const STATE_INDICATORS = [
 ]
 
 export const STATES = {
-  eyebrow: 'Section 6',
   title: 'How do outcomes and progress differ across states?',
   standfirst: 'India’s national figures are averages over states that differ enormously. This section shows that spread directly, keeping each source on its own dates and definitions.',
   boundaryTitle: 'One health outcome now crosses the 2014 boundary',
@@ -737,7 +734,6 @@ export const STATES = {
 
 // Limits of the data. Explain them here and keep findings in the domain pages.
 export const EVIDENCE = {
-  eyebrow: 'Section 7',
   title: 'Where the evidence is incomplete',
   standfirst: 'Every finding on this site rests on a rule written down before the answer was known, and on official data that is sometimes missing, sometimes redefined, and sometimes published on a schedule that does not fit the question. This section is the record of what is missing: which questions cannot be answered and why, which official sources were sought and not obtained, and which limitations affect more than one finding.',
   role: 'It reports what is incomplete. It does not re-argue any finding: where a limit is serious enough to change a result, the change belongs in the rule that produced it, not in an explanation attached afterwards.',
@@ -932,7 +928,6 @@ export const LEVEL_ANCHOR_LABELS = {
 }
 
 export const INDIA_TODAY = {
-  eyebrow: 'Section 1',
   title: 'Where does India stand today?',
   standfirst: 'The most recent published value for a set of national measures, each with the date it refers to and the source that published it. These are levels, not results: a level says where something stands, not whether it improved, and nothing on this page is a judgement.',
   // {count} and {groups} are filled in from LEVEL_CARDS.

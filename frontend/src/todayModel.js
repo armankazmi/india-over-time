@@ -400,5 +400,3 @@ export function clusterIndex(items) {
   }
   return order.map((name) => ({ name, items: byCluster.get(name) }))
 }
-
-export const GENERATED = dashboard.meta.generated

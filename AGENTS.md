@@ -24,7 +24,9 @@ India Over Time is a public dashboard of official statistics about India. Reader
 
 | Path | Contents |
 | --- | --- |
-| `frontend/src/App.jsx` | All pages and their layout |
+| `frontend/src/routes.js` | The address and menu label of each page |
+| `frontend/src/pages/` | One file per page. `layout.jsx` holds the menu and page frame |
+| `frontend/scripts/export_overview.py` | The dashboard measures: wording, unit, series and change |
 | `frontend/src/*Model.js` | Turns prepared data into what each page shows |
 | `frontend/src/Chart.jsx` | Charts, using ECharts |
 | `frontend/src/headlines.js` | Picks the figures on the "India today" cards from the data |
@@ -42,7 +44,7 @@ Read the [architecture guide](docs/ARCHITECTURE.md) before changing how data mov
 ## Known traps
 
 - Some explanations in the page text contain figures that a refresh does not change. Check the [list](docs/ARCHITECTURE.md#figures-in-the-page-text) when you update a series.
-- `dashboard.json` and `worldSeries.json` are about 4 MB each, on a single line. Query them with a script instead of printing them.
+- `dashboard.json` and `worldSeries.json` are about 5 MB each, on a single line. Query them with a script instead of printing them.
 - `pipeline.update` updates the schedule for monthly releases. For any other series, update `pipeline/schedule.toml` and run `python3 -m pipeline.schedule --write-docs`. The tests fail if the schedule and the data disagree.
 - Reserve Bank of India tables come only from files the maintainer supplies. Do not download them by script.
 - The hidden RBI page is not linked from the navigation, so the browser tests do not open it.

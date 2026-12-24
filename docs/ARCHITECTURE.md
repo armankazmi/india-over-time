@@ -30,7 +30,19 @@ Most Indian series take a longer route, through `dashboard.json`:
 3. `python -m analysis` recalculates the [findings](FINDINGS.md) and the fixed-period comparison.
 4. `frontend/scripts/export_data.py` combines the tables and results into `dashboard.json`.
 
+The dashboard page reads only `overview.json`, a small file that
+`frontend/scripts/export_overview.py` prepares from the two files above. It also
+calculates how much each measure changed. The larger files load when a reader opens a
+page that needs them.
+
 The tests repeat steps 3 and 4 and fail if a committed file differs. `frontend/src/headlines.js` picks the figures for the "India today" cards from it, and a test fails if one is typed into the page text.
+
+## Add a measure to the dashboard
+
+1. Add the measure to `national()` or `WORLD` in `frontend/scripts/export_overview.py`.
+   Start a new run wherever the publisher changed the base year, survey or definition.
+2. Run `.venv/bin/python frontend/scripts/export_overview.py`.
+3. Check the value and the change against the publisher's own page.
 
 ## Figures in the page text
 

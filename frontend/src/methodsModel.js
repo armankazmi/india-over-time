@@ -10,7 +10,6 @@ import {
 import { publicLanguage } from './content/language.js'
 
 export const METHOD_COPY = {
-  eyebrow: 'Reference',
   title: 'Method and sources',
   standfirst:
     'How questions are chosen, how a comparison is kept honest, what the five result words mean, and where every displayed series comes from. Findings stay on the Findings page. This page is the record behind them.',

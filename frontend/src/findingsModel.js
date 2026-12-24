@@ -60,7 +60,6 @@ const TONE = {
 }
 
 export const FINDINGS_COPY = {
-  eyebrow: 'Section 5',
   title: 'How has India performed across major domains?',
   standfirst: 'This is the only page that states a finding. Each question was written down before it was scored. The other pages show the numbers; this one says what the registered test concluded.',
   onlyHere: 'A current level, a trajectory, a two-decade comparison or an international ranking is evidence. Whether that evidence supports the question is answered only here, in the five words the rulebook allows.',
