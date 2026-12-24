@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import json
 from datetime import date
+from math import fsum
 from pathlib import Path
 from statistics import median
 
@@ -35,17 +36,17 @@ def _geomean_growth(rates: list[float]) -> float:
 
 
 def _mean(values: list[float]) -> float:
-    return sum(values) / len(values)
+    return fsum(values) / len(values)
 
 
 def _stdev(values: list[float]) -> float:
     m = _mean(values)
-    return (sum((v - m) ** 2 for v in values) / len(values)) ** 0.5
+    return (fsum((v - m) ** 2 for v in values) / len(values)) ** 0.5
 
 
 def _sample_stdev(values: list[float]) -> float:
     m = _mean(values)
-    return (sum((v - m) ** 2 for v in values) / (len(values) - 1)) ** 0.5
+    return (fsum((v - m) ** 2 for v in values) / (len(values) - 1)) ** 0.5
 
 
 def _ols_slope(series: dict[int, float]) -> float:
@@ -53,8 +54,8 @@ def _ols_slope(series: dict[int, float]) -> float:
     xs = sorted(series)
     x_mean = _mean(xs)
     y_mean = _mean([series[x] for x in xs])
-    denominator = sum((x - x_mean) ** 2 for x in xs)
-    return sum((x - x_mean) * (series[x] - y_mean) for x in xs) / denominator
+    denominator = fsum((x - x_mean) ** 2 for x in xs)
+    return fsum((x - x_mean) * (series[x] - y_mean) for x in xs) / denominator
 
 
 def _mean_abs_change(series: dict[int, float]) -> float:
