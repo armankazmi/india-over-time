@@ -1,11 +1,25 @@
 import { formatNumber } from './dashboardModel.js'
+import { byName, t } from './i18n.jsx'
 import prepared from './data/world.json'
 
 const FILES = import.meta.glob('./data/world/*.json')
 
-export const {
-  groups: WORLD_GROUPS, measures: WORLD_MEASURES, countries: COUNTRIES, averages: AVERAGES, sets: COUNTRY_SETS,
-} = prepared
+// Readers can also search for a country by its English name.
+const localName = (row) => ({ ...row, name: t(row.name), english: row.name })
+const localLabel = (row) => ({ ...row, label: t(row.label) })
+export const WORLD_GROUPS = prepared.groups.map(localLabel)
+export const COUNTRY_SETS = prepared.sets.map(localLabel)
+export const AVERAGES = prepared.averages.map(localName)
+export const COUNTRIES = prepared.countries.map(localName).sort(byName)
+export const WORLD_MEASURES = prepared.measures.map((measure) => ({
+  ...measure,
+  question: t(measure.question),
+  what: t(measure.what),
+  careful: measure.careful && t(measure.careful),
+  shown: t(measure.shown),
+  source: t(measure.source),
+  sign: measure.shown.match(/US\$|%/)?.[0] ?? '',
+}))
 export const INDIA = 'IND'
 export const RECENT_FROM = 2000
 const FIRST_SHOWN = 'SP.DYN.LE00.IN'
@@ -30,6 +44,12 @@ export const measureFor = (id) => (
 export const formatFigure = (measure, value) => (
   measure.shown.replace('{}', formatNumber(value / measure.divide, measure.decimals))
 )
+
+// The figure with its sign and without its unit, for the scale of a chart.
+export function plainNumber({ divide, sign }, value) {
+  const number = formatNumber(value / divide, value % divide ? 1 : 0)
+  return sign === '%' ? `${number}%` : sign ? `${sign} ${number}` : number
+}
 
 // The address holds the added countries, such as `?with=CHN,USA`.
 export function chosenFrom(text) {

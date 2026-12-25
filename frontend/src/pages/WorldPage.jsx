@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { YEAR_MS, WorldChart } from '../WorldChart.jsx'
-import { longDate } from '../dashboardModel.js'
+import { Text, isEnglish, longDate, t } from '../i18n.jsx'
 import { Shell, Spine } from '../layout.jsx'
 import { Link, navigate, useQuery } from '../router.jsx'
 import { measurePath, worldPath } from '../routes.js'
@@ -58,7 +58,7 @@ function useFigures(measure) {
 function QuestionSelect({ measure, onChange }) {
   return (
     <label className="state-select">
-      Question
+      {t('Question')}
       <select value={measure.id} onChange={(event) => onChange(event.target.value)}>
         {WORLD_GROUPS.map((group) => (
           <optgroup key={group.id} label={group.label}>
@@ -79,9 +79,9 @@ function AddCountry({ measure, series, chosen, onAdd }) {
   const full = chosen.filter((id) => !isAverage(id)).length >= MOST_COUNTRIES
   const typed = searchable(text.trim())
   const found = [...(measure.isTotal ? [] : AVERAGES), ...COUNTRIES]
-    .filter(({ id, name }) => id !== INDIA && !chosen.includes(id) && searchable(name).includes(typed))
-    .map((row) => ({ ...row, reason: !series[row.id] ? 'no figure' : full && !isAverage(row.id) ? 'remove one first' : '' }))
-  const starts = ({ name }) => searchable(name).startsWith(typed)
+    .filter(({ id, name, english }) => id !== INDIA && !chosen.includes(id) && searchable(`${name} ${english}`).includes(typed))
+    .map((row) => ({ ...row, reason: !series[row.id] ? t('no figure') : full && !isAverage(row.id) ? t('remove one first') : '' }))
+  const starts = ({ name, english }) => [name, english].some((called) => searchable(called).startsWith(typed))
   const matches = typed ? [...found.filter(starts), ...found.filter((row) => !starts(row))] : found
   const current = Math.min(active, matches.length - 1)
 
@@ -113,12 +113,12 @@ function AddCountry({ measure, series, chosen, onAdd }) {
 
   return (
     <div className="state-select world-add">
-      <label htmlFor="add-country">Add a country</label>
+      <label htmlFor="add-country">{t('Add a country')}</label>
       <input
         id="add-country"
         role="combobox"
         autoComplete="off"
-        placeholder={full ? 'Remove one to add another' : 'Type a name, such as Japan'}
+        placeholder={full ? t('Remove one to add another') : t('Type a name, such as Japan')}
         value={text}
         aria-expanded={open}
         aria-controls="add-list"
@@ -130,7 +130,7 @@ function AddCountry({ measure, series, chosen, onAdd }) {
       />
       {open && (
         // Pressing the mouse button would close the list before the click arrives.
-        <ul id="add-list" role="listbox" aria-label="Countries" onMouseDown={(event) => event.preventDefault()}>
+        <ul id="add-list" role="listbox" aria-label={t('Countries')} onMouseDown={(event) => event.preventDefault()}>
           {matches.map((row, index) => (
             <li
               key={row.id}
@@ -143,7 +143,7 @@ function AddCountry({ measure, series, chosen, onAdd }) {
               {row.name}{row.reason && <small> {row.reason}</small>}
             </li>
           ))}
-          {matches.length === 0 && <li>No country with this name</li>}
+          {matches.length === 0 && <li>{t('No country with this name')}</li>}
         </ul>
       )}
     </div>
@@ -187,21 +187,21 @@ function Player({ years, year, onYear }) {
         <svg viewBox="0 0 12 12" aria-hidden="true">
           <path d={playing ? 'M2 1h3v10H2zM7 1h3v10H7z' : 'M2 0.5l9 5.5-9 5.5z'} />
         </svg>
-        {playing ? 'Pause' : 'Play'}
+        {playing ? t('Pause') : t('Play')}
       </button>
       <input
         type="range"
-        aria-label="Year"
+        aria-label={t('Year')}
         min={0}
         max={latest}
         value={index}
-        aria-valuetext={year === null ? 'Latest' : String(year)}
+        aria-valuetext={year === null ? t('Latest') : String(year)}
         onChange={(event) => {
           setPlaying(false)
           goTo(Number(event.target.value))
         }}
       />
-      <strong>{year ?? 'Latest'}</strong>
+      <strong>{year ?? t('Latest')}</strong>
     </div>
   )
 }
@@ -211,7 +211,7 @@ function CountryList({ measure, data, year, colours, onFocus, onRemove }) {
   const newest = Math.max(...rows.filter(({ value }) => value !== null).map((row) => row.year))
   return (
     <div className="world-list">
-      <h3>{year ?? `Latest figures${Number.isFinite(newest) ? `, ${newest}` : ''}`}</h3>
+      <h3>{year ?? (Number.isFinite(newest) ? t('Latest figures, {year}', { year: newest }) : t('Latest figures'))}</h3>
       <ul>
         {rows.map(({ id, value, year: at }) => (
           <li
@@ -223,10 +223,10 @@ function CountryList({ measure, data, year, colours, onFocus, onRemove }) {
             <i className={isAverage(id) ? 'is-average' : undefined} style={{ color: colours[id] }} />
             <span>{nameOf(id)}</span>
             {value === null
-              ? <em>No figure</em>
+              ? <em>{t('No figure')}</em>
               : <strong>{formatFigure(measure, value)}{at !== newest && year === null && <small>{at}</small>}</strong>}
             {id !== INDIA && (
-              <button type="button" onClick={() => onRemove(id)} aria-label={`Remove ${nameOf(id)}`}>×</button>
+              <button type="button" onClick={() => onRemove(id)} aria-label={t('Remove {country}', { country: nameOf(id) })}>×</button>
             )}
           </li>
         ))}
@@ -243,25 +243,29 @@ function Explanation({ measure, definition, countries }) {
   return (
     <div className="world-notes">
       <section>
-        <h2>About these figures</h2>
+        <h2>{t('About these figures')}</h2>
         <p>{measure.careful}</p>
         <p>
-          International agencies adjust figures so that countries can be compared. They can differ from India’s own.
-          {measure.ownPage && <> <Link to={measurePath(measure.ownPage)}>See this measure for India</Link>.</>}
+          {t('International agencies adjust figures so that countries can be compared. They can differ from India’s own.')}
+          {measure.ownPage && <> <Link to={measurePath(measure.ownPage)}>{t('See this measure for India')}</Link></>}
         </p>
         {definition && (
           <details>
-            <summary>The publisher’s definition</summary>
-            <p>{plainText(definition)}</p>
+            <summary>{isEnglish() ? 'The publisher’s definition' : t('The publisher’s definition, in English')}</summary>
+            <p lang="en" dir="ltr">{plainText(definition)}</p>
           </details>
         )}
         <p className="state-note">
-          Source: <a href={measure.sourceUrl}>{measure.source}</a>, read on {longDate(measure.accessed)}. A year without
-          a figure is left empty.
+          <Text
+            of="Source: <a>{source}</a>, read on {date}."
+            tags={{ a: (text) => <a href={measure.sourceUrl}>{text}</a> }}
+            values={{ source: measure.source, date: longDate(measure.accessed) }}
+          />
+          {' '}{t('A year without a figure is left empty.')}
         </p>
       </section>
-      <nav aria-label="More questions">
-        <h2>More on {topic.label.toLowerCase()}</h2>
+      <nav aria-label={t('More questions')}>
+        <h2>{t('More on {topic}', { topic: topic.label.toLowerCase() })}</h2>
         <ul>
           {next.map(({ id, question }) => <li key={id}><Link to={worldPath(id, countries)}>{question}</Link></li>)}
         </ul>
@@ -298,13 +302,13 @@ function Board({ loaded, chosen, onChange }) {
         <h2>{measure.question}</h2>
         <p>{measure.what}</p>
         <div className="world-choices">
-          <Choice label="Chart" value={shape} onChange={setShape} options={[['lines', 'Lines'], ['bars', 'Bars']]} />
+          <Choice label={t('Chart')} value={shape} onChange={setShape} options={[['lines', t('Lines')], ['bars', t('Bars')]]} />
           {firstYear < RECENT_FROM && (
             <Choice
-              label="Years"
+              label={t('Years')}
               value={from}
               onChange={setFrom}
-              options={[[RECENT_FROM, `Since ${RECENT_FROM}`], [0, `Since ${firstYear}`]]}
+              options={[RECENT_FROM, 0].map((id) => [id, t('Since {year}', { year: id || firstYear })])}
             />
           )}
         </div>
@@ -324,7 +328,7 @@ function Board({ loaded, chosen, onChange }) {
             />
             <Player key={`${measure.id} ${from}`} years={data.playable} year={drawnYear} onYear={setYear} />
           </div>
-        ) : <p>These countries have no figure for these years.</p>}
+        ) : <p>{t('These countries have no figure for these years.')}</p>}
         <CountryList
           measure={measure}
           data={data}
@@ -350,8 +354,8 @@ export default function WorldPage() {
       <header className="top is-menu-only"><Spine /></header>
       <main className="dashboard">
         <div>
-          <h1>How does India compare?</h1>
-          <p>Choose a question, add any country and press Play to watch the years go by.</p>
+          <h1>{t('How does India compare?')}</h1>
+          <p>{t('Choose a question, add any country and press Play to watch the years go by.')}</p>
           <div className="world-pickers">
             <QuestionSelect measure={measure} onChange={(id) => navigate(worldPath(id, address))} />
             <AddCountry
@@ -361,8 +365,8 @@ export default function WorldPage() {
               onAdd={(id) => open([...chosen, id])}
             />
           </div>
-          <div className="world-sets" role="group" aria-label="Countries to show with India">
-            <span>Compare India with</span>
+          <div className="world-sets" role="group" aria-label={t('Countries to show with India')}>
+            <span>{t('Compare India with')}</span>
             {COUNTRY_SETS.map(({ id, label, countries }) => {
               const picked = [...chosen.filter(isAverage), ...countries]
               return (
@@ -378,7 +382,7 @@ export default function WorldPage() {
               )
             })}
           </div>
-          {failed && <p role="alert">The figures could not be loaded. Check your connection and open the page again.</p>}
+          {failed && <p role="alert">{t('The figures could not be loaded. Check your connection and open the page again.')}</p>}
           {loaded && <Board loaded={loaded} chosen={chosen} onChange={open} />}
           {loaded && <Explanation measure={loaded.measure} definition={loaded.definition} countries={address} />}
         </div>

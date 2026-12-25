@@ -4,9 +4,10 @@ import { Shell, Spine } from '../layout.jsx'
 import { TopicPicture } from '../TopicPicture.jsx'
 import { TrendLine } from '../TrendLine.jsx'
 import { MEASURE_TEXT } from '../content/measures.js'
+import { Answer, Text, longDate, t } from '../i18n.jsx'
 import { Link, useQuery } from '../router.jsx'
 import { measurePath, topicPath } from '../routes.js'
-import { GENERATED, GROUPS, MEASURES, formatValue, longDate, trendOf } from '../dashboardModel.js'
+import { GENERATED, GROUPS, MEASURES, formatValue, trendOf } from '../dashboardModel.js'
 
 // The styles hide questions after the fourth on a phone until the reader asks for all of them.
 const SHOWN_FIRST = 6
@@ -16,12 +17,12 @@ function History({ measure }) {
   const [low, high] = trendOf(measure).range
   return (
     <div className="question-history">
-      <p><span>Highest {formatValue(measure, high)}</span><span>Lowest {formatValue(measure, low)}</span></p>
+      <p><span>{t('Highest {value}', { value: formatValue(measure, high) })}</span><span>{t('Lowest {value}', { value: formatValue(measure, low) })}</span></p>
       <TrendLine measure={measure} />
-      <p>{MEASURE_TEXT[measure.id].tells}</p>
-      <small>{measure.breakNote} Source: {measure.source}.</small>
+      <p>{t(MEASURE_TEXT[measure.id].tells)}</p>
+      <small>{measure.breakNote} {t('Source: {source}.', { source: measure.source })}</small>
       <Link to={measurePath(measure.id)}>
-        Read the full explanation<span className="visually-hidden"> of {measure.title}</span>
+        {t('Read the full explanation')}<span className="visually-hidden">: {measure.title}</span>
       </Link>
     </div>
   )
@@ -34,22 +35,21 @@ function ThenAndNow({ measure }) {
   return (
     <>
       <AnswerPicture picture={picture} rows={rows} />
-      {!change && <p className="not-compared">Earlier surveys asked in a different way, so we do not compare.</p>}
+      {!change && <p className="not-compared">{t('Earlier surveys asked in a different way, so we do not compare.')}</p>}
     </>
   )
 }
 
 function Question({ measure }) {
   const [open, setOpen] = useState(false)
-  const [before, bold, after] = measure.answer
   return (
     <li className="question">
       <h2>{measure.question}</h2>
-      <p>{before}<strong>{bold}</strong>{after}</p>
+      <p><Answer {...measure.answer} /></p>
       <div className="question-figures">
         {open ? <History measure={measure} /> : <ThenAndNow measure={measure} />}
         <button type="button" aria-expanded={open} onClick={() => setOpen((was) => !was)}>
-          {open ? 'Close' : 'See how it changed'}
+          {open ? t('Close') : t('See how it changed')}
           <span className="visually-hidden">: {measure.question}</span>
         </button>
       </div>
@@ -71,10 +71,10 @@ function Questions({ topic, next, onNext }) {
       <div className="question-links">
         {!all && measures.length > SHOWN_FIRST_ON_PHONE && (
           <button type="button" className={onlyOnPhone ? 'only-on-phone' : undefined} onClick={() => setAll(true)}>
-            Show all {measures.length} questions
+            {t('Show all {count} questions', { count: measures.length })}
           </button>
         )}
-        <Link to={topicPath(next.id)} onClick={onNext}>Next: {next.label}</Link>
+        <Link to={topicPath(next.id)} onClick={onNext}>{t('Next: {topic}', { topic: next.label })}</Link>
       </div>
     </>
   )
@@ -91,9 +91,9 @@ export default function DashboardPage() {
       <header className="top is-menu-only"><Spine /></header>
       <main className="dashboard" ref={page}>
         <div>
-          <h1>How is India doing?</h1>
-          <p>Choose a topic. Every answer comes from official figures.</p>
-          <nav className="topics" aria-label="Topics">
+          <h1>{t('How is India doing?')}</h1>
+          <p>{t('Choose a topic. Every answer comes from official figures.')}</p>
+          <nav className="topics" aria-label={t('Topics')}>
             {GROUPS.map((group) => (
               <Link key={group.id} to={topicPath(group.id)} aria-current={group === topic ? 'true' : undefined}>
                 <TopicPicture id={group.id} />
@@ -108,9 +108,15 @@ export default function DashboardPage() {
             onNext={() => page.current.scrollTo(0, 0)}
           />
           <p className="more-pages">
-            More ways to look at the figures: <Link to="/today">India today</Link>,{' '}
-            <Link to="/since-2005">Since 2005</Link> and <Link to="/long-record">The long record</Link>.
-            Last checked on {longDate(GENERATED)}.
+            <Text
+              of="More ways to look at the figures: <today>India today</today>, <since>Since 2005</since> and <long>The long record</long>. Last checked on {date}."
+              tags={{
+                today: (text) => <Link to="/today">{text}</Link>,
+                since: (text) => <Link to="/since-2005">{text}</Link>,
+                long: (text) => <Link to="/long-record">{text}</Link>,
+              }}
+              values={{ date: longDate(GENERATED) }}
+            />
           </p>
         </div>
       </main>

@@ -91,6 +91,33 @@ The tests repeat steps 3 and 4 and fail if a committed file differs. `frontend/s
 3. Run `frontend/scripts/export_pages.py`, then the tests. They fail if an answer does not match its finding.
 4. Put a question that cannot be answered fairly in `UNANSWERED`, and say what is missing.
 
+## Languages
+
+The site is written in English. `frontend/src/locales/<code>.json` holds one language as a list
+of English texts and their translations, and `frontend/src/i18n.jsx` looks each text up. A text
+without a translation is shown in English. The browser downloads only the chosen language, and
+`?lang=hi` at the end of an address opens a page in that language.
+
+Figures are never translated by hand. Python writes an answer as a sentence with fields, such as
+`{About}*{whole} out of 100* people`, and the page fills the fields in every language. A
+translation can move a field or the bold words, but must keep them.
+
+To correct a translation, find the English text in the language's file and change the text beside it.
+
+To add or change English text:
+
+1. Wrap it in `t('...')`, or in `<Text of="...">` when it holds a link or bold words. Text in
+   `frontend/src/content/` and in the prepared data is found without this.
+2. Run `node frontend/scripts/translations.js` to see what each language lacks.
+3. Run `node frontend/scripts/translations.js hi > new.json`, fill in the file, and add it with
+   `node frontend/scripts/translations.js hi new.json`. This also drops texts that are no longer used.
+
+To add a language, create its file with `{}` in it, add it to `LANGUAGES` in `i18n.jsx` with a font that
+has its letters, and follow steps 2 and 3. The tests check that each translation keeps its fields
+and numbers, and that no English is left on the main pages.
+
+The older detailed pages, such as `/findings`, and the publishers' own definitions stay in English and say so.
+
 ## Figures in the page text
 
 The headline cards follow the data, but some written explanations still contain
