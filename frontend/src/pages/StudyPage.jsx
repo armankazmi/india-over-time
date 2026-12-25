@@ -101,12 +101,8 @@ export default function StudyPage() {
           <ul>
             <li><Link to="/findings">Every question</Link>, with its rule, result and figures.</li>
             <li><Link to="/before-after-2014">Every ten-year comparison</Link>, year by year.</li>
-            <li><Link to="/method">Our method and sources</Link>.</li>
+            <li><Link to="/method#study">How we made the study</Link>.</li>
           </ul>
-        </section>
-        <section>
-          <h2>How we worked it out</h2>
-          <ul>{STUDY.how.map((step) => <li key={step}>{step}</li>)}</ul>
         </section>
         <section>
           <h2>What this cannot tell you</h2>

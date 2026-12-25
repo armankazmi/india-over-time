@@ -270,6 +270,12 @@ for (const { id, label } of WORLD.groups) {
   })
 }
 
+test('the study page opens its own section of the method page', async ({ page }) => {
+  await page.goto('/study')
+  await page.getByRole('link', { name: 'How we made the study' }).click()
+  await expect(page.getByRole('heading', { name: 'How we made the study' })).toBeInViewport()
+})
+
 test('going back from a measure returns to its topic', async ({ page }) => {
   await page.goto('/')
   await page.getByRole('link', { name: 'Next: Government and banks' }).click()
