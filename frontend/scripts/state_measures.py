@@ -144,7 +144,7 @@ MEASURES = [
         note="A yearly figure, based on what people did for most of the year. The dashboard’s monthly "
              "figure looks at one week, so it is higher."),
     StateMeasure(
-        "women-in-work", "work", "How many women work?",
+        "women-in-work", "work", "How many women work or want to?",
         OUT_OF_100 + "women aged 15 and over had a job or wanted one.", "{}%", JOBS),
     StateMeasure(
         "monthly-pay", "work", "How much does a regular job pay?",

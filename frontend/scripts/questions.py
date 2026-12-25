@@ -149,7 +149,7 @@ QUESTIONS = {
         "How much does a regular job pay?",
         "*₹{value} a month* on average."),
     "women-in-work": Question(
-        "How many women work?",
+        "How many women work or want to?",
         "{About}*{whole} out of 100* women had a job or wanted one."),
     "farm-jobs": Question(
         "How many workers are in farming?",
