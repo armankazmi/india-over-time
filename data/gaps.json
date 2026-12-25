@@ -372,11 +372,12 @@
   },
   {
    "series_id": "mospi_nas.gdp_2022_23_base",
-   "name": "Real GDP, constant 2022-23 prices (FY2023-FY2026 PE)",
+   "name": "Real GDP, constant 2022-23 prices (FY2023-FY2026)",
    "reconstructed": false,
    "caveats": [
-    "Full 2022-23-base back series is expected in December 2026; levels begin at FY2023.",
-    "Constant-price levels must not be joined to the 2011-12-base level series."
+    "Levels begin at FY2023, until the ministry publishes a longer series on this base.",
+    "Constant-price levels must not be joined to the 2011-12-base level series.",
+    "Advance estimates are left out, because they are made before the year is over."
    ]
   },
   {
@@ -384,8 +385,8 @@
    "name": "Old/new GDP growth-rate overlap for the 2022-23 base revision",
    "reconstructed": false,
    "caveats": [
-    "Official comparison covers only FY2024 and FY2025 growth rates.",
-    "E1 switches annual growth-rate source at FY2024; it does not splice level indices."
+    "Covers only FY2024 and FY2025, the complete years published on both bases.",
+    "The new-base rates follow the ministry's later revisions."
    ]
   },
   {
@@ -396,6 +397,15 @@
     "mospi.gov.in and rbidocs block scripted downloads; artifacts retrieved as original bytes from Internet Archive snapshots (XLSX magic verified), timestamps in data/raw/mospi_nas/manifest.json.",
     "Stitched across official vintages (newest edition wins per FY): back-series FY1951-2012, HBS 2018-19/2019-20/2022-23 editions FY2013-18, HBS 2024-25 FY2019-25; cross-edition revisions at the seams asserted <2%.",
     "The 2022-23-base levels are stored separately and are never joined to this level series."
+   ]
+  },
+  {
+   "series_id": "mospi_nas.gdp_quarterly_growth",
+   "name": "Real GDP growth by quarter, from the same quarter a year earlier",
+   "reconstructed": false,
+   "caveats": [
+    "The 2011-12-base and 2022-23-base rates are separate series and are never joined.",
+    "Recent quarters are revised several times."
    ]
   },
   {

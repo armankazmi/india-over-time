@@ -42,13 +42,13 @@
    "confidence": "Medium",
    "headline": {
     "label": "Real GDP growth, FY2015–FY2026 ex-COVID vs FY2005–FY2014",
-    "value": "7.0% vs 6.8%",
+    "value": "7.1% vs 6.8%",
     "unit": "geometric mean of official annual growth rates"
    },
    "statistics": {
     "pre2014_geomean_pct": 6.8,
-    "post2014_geomean_ex_covid_pct": 7.03,
-    "post2014_geomean_incl_all_pct": 6.12,
+    "post2014_geomean_ex_covid_pct": 7.06,
+    "post2014_geomean_incl_all_pct": 6.14,
     "latest_fy": 2026,
     "excluded_years": [
      2021,
@@ -59,8 +59,8 @@
      "new_base_from_fy": 2024
     },
     "overlap_revisions_pp": {
-     "2024": -2.0,
-     "2025": 0.6
+     "2024": -1.9,
+     "2025": 0.7
     },
     "latest_estimate_status": "Provisional estimate"
    },
@@ -70,16 +70,16 @@
      {
       "id": "include_covid_years",
       "label": "Include FY2021 and FY2022 rather than excluding them",
-      "statistic": "6.12% vs 6.80%",
-      "gap_pp": -0.68,
+      "statistic": "6.14% vs 6.80%",
+      "gap_pp": -0.65,
       "verdict": "Not supported",
       "verdict_changes": true
      },
      {
       "id": "symmetric_crisis_exclusion",
       "label": "Also exclude the earlier decade's crisis year (FY2009)",
-      "statistic": "7.03% vs 7.22%",
-      "gap_pp": -0.18,
+      "statistic": "7.06% vs 7.22%",
+      "gap_pp": -0.15,
       "verdict": "Partially supported",
       "verdict_changes": true
      }
@@ -88,7 +88,7 @@
     "empty_reason": null
    },
    "counter_metric": null,
-   "narrative": "Excluding the FY2021 COVID collapse and FY2022 rebound, official real-GDP growth rates average 7.0% geometrically over FY2015–FY2026, against 6.8% over FY2005–FY2014 — a gap of +0.2 percentage points. The calculation uses 2011-12-base annual rates through FY2023 and 2022-23-base rates from FY2024; constant-price levels are never joined. In the official overlap, FY2024 growth was revised from 9.2% to 7.2% and FY2025 from 6.5% to 7.1%. Including all years gives 6.1%. FY2026 is provisional and the full new-base back series is due in December 2026, so confidence remains Medium.",
+   "narrative": "Excluding the FY2021 COVID collapse and FY2022 rebound, official real-GDP growth rates average 7.1% geometrically over FY2015–FY2026, against 6.8% over FY2005–FY2014 — a gap of +0.3 percentage points. The calculation uses 2011-12-base annual rates through FY2023 and 2022-23-base rates from FY2024; constant-price levels are never joined. The new base changes FY2024 growth from 9.2% to 7.3% and FY2025 growth from 6.5% to 7.2%. Including all years gives 6.1%. FY2026 is a provisional estimate and the new base has no figures before FY2023, so confidence remains Medium.",
    "series_ids": [
     "mospi_nas.gdp_long_stitched",
     "mospi_nas.backseries_key_aggregates",

@@ -6,7 +6,7 @@ import pandas as pd
 
 from analysis import hypotheses, rules, two_decades
 from pipeline import catalog
-from pipeline.sources import MODULES
+from pipeline.sources import MODULES, mospi_gdp
 
 
 def read(name):
@@ -55,6 +55,18 @@ class PipelineTests(unittest.TestCase):
 
     def test_rules_page_matches_the_registry(self):
         self.assertEqual(rules.PAGE.read_text(), rules.render())
+
+    def test_the_newest_gdp_estimate_is_used_and_forecasts_are_not(self):
+        def row(year, revision, value):
+            return {"base_year": "2022-23", "year": year, "revision": revision, "constant_price": value}
+        table = mospi_gdp.newest_estimates(pd.DataFrame([
+            row("2024-25", "First Revised Estimates", "7.2"),
+            row("2024-25", "Provisional Estimates", "7.0"),
+            row("2025-26", "Second Advance Estimates", "7.6"),
+        ]))
+        self.assertEqual(table.constant_price.tolist(), ["7.2"])
+        with self.assertRaisesRegex(ValueError, "unknown GDP estimates"):
+            mospi_gdp.newest_estimates(pd.DataFrame([row("2024-25", "New Estimates", "7.2")]))
 
     def test_every_adapter_can_be_loaded(self):
         for name in MODULES:

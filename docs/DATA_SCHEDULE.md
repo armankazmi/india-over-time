@@ -30,20 +30,20 @@ None yet.
 | [RBI table of inflation excluding food and fuel](https://data.rbi.org.in) | 2026-06 | 47 days after the period ends | supplied | Estimated: June 2026 was in the files supplied on 16 August 2026 | `rbi_subscription.core_cpi` |
 | [RBI tables of merchandise trade and UPI payments](https://data.rbi.org.in) | 2026-05 | 77 days after the period ends | supplied | Estimated: May 2026 was the latest month in the files supplied on 16 August 2026 | `rbi_subscription.merchandise_trade`, `rbi_subscription.upi` |
 
-## Quarterly (17 series)
+## Quarterly (20 series)
 
 | Release | On the site | Next update | Method | Basis | Series |
 | --- | --- | --- | --- | --- | --- |
 | [Balance of payments](https://data.rbi.org.in) | 2026-Q1 | 92 days after the period ends | supplied | Within three months of the quarter, from the RBI release calendar | `rbi_subscription.bop` |
+| [National accounts, base 2022-23](https://api.mospi.gov.in/api/nas/getNASData) | 2026-Q3 | 60 days after the period ends | automatic | About two months after each quarter: 26 February 2027 for October to December, from the MoSPI release calendar. Yearly figures are revised in the same releases | `mospi_nas.gdp_2022_23_base`, `mospi_nas.gdp_base_overlap`, `mospi_nas.gdp_quarterly_growth` |
 | [World Development Indicators](https://api.worldbank.org/v2/sources/2) | Update of 16 December 2026 | 2027-01-08 | automatic | Updated in April, July, October and December, from the World Bank release notes. The values are yearly | `wdi.EG.ELC.RNEW.ZS`, `wdi.EN.ATM.PM25.MC.M3`, `wdi.FP.CPI.TOTL.ZG`, `wdi.GC.TAX.TOTL.GD.ZS`, `wdi.NV.IND.MANF.ZS`, `wdi.NY.GDP.MKTP.KD.ZG`, `wdi.SE.XPD.TOTL.GD.ZS`, `wdi.SH.XPD.GHED.GD.ZS`, `wdi.SL.UEM.TOTL.ZS` |
 | [World Economic Outlook](https://www.imf.org/external/datamapper/api/v1/) | As served on 25 December 2026 | 2027-01-13 | automatic | Editions in April and October, updates in January and July. The values are yearly | `weo.BCA_NGDPD`, `weo.GGXCNL_NGDP`, `weo.GGXWDG_NGDP`, `weo.LUR`, `weo.NGDP_RPCH`, `weo.PCPIPCH`, `weo.rev` |
 
-## Yearly (70 series)
+## Yearly (68 series)
 
 | Release | On the site | Next update | Method | Basis | Series |
 | --- | --- | --- | --- | --- | --- |
 | [Union Budget at a Glance](https://www.indiabudget.gov.in/) | Budget 2026-27 | 2027-02-01 | manual | Presented on 1 February | `budget_cga.deficits`, `budget_cga.expenditure_mix`, `budget_cga.receipts` |
-| [National accounts, base 2022-23](https://www.mospi.gov.in/) | FY2026 provisional estimate | 2027-01-07 | manual | First advance estimate on 7 January and revised estimates on 26 February 2027, from the MoSPI release calendar | `mospi_nas.gdp_2022_23_base`, `mospi_nas.gdp_base_overlap` |
 | [RBI Handbook of Statistics on the Indian Economy, tables still on the 2024-25 edition](https://www.rbi.org.in/) | 2024-25 | 2026-07-31 | supplied | The 2024-25 edition came out on 29 August 2025 and the 2025-26 edition on 31 July 2026 | `mospi_nas.gdp_long_stitched`, `mospi_nas.hbs_t2_vintages`, `rbi_hbs.centre_capex_budgetary`, `rbi_hbs.centre_deficits`, `rbi_hbs.centre_expenditure`, `rbi_hbs.centre_fiscal_ratios`, `rbi_hbs.centre_liabilities`, `rbi_hbs.centre_receipts`, `rbi_hbs.cpi_annual`, `rbi_hbs.cpi_monthly`, `rbi_hbs.forex_reserves`, `rbi_hbs.gcf`, `rbi_hbs.govt_debt_ratios`, `rbi_hbs.growth_rates_constant`, `rbi_hbs.gva_components`, `rbi_hbs.inr_rates`, `rbi_hbs.macro_constant`, `rbi_hbs.scb_aggregates` |
 | [RBI yearly banking, trade, fiscal and state income tables](https://data.rbi.org.in) | Files supplied on 16 August 2026 | 2027-08-31 | supplied | Expected with the next Handbook, which came out between late July and late August in 2025 and 2026. Foreign investment ends at FY2023 | `rbi_subscription.asset_quality`, `rbi_subscription.bank_branches`, `rbi_subscription.bank_growth`, `rbi_subscription.exports_commodity`, `rbi_subscription.fiscal`, `rbi_subscription.fiscal_ratios`, `rbi_subscription.foreign_investment`, `rbi_subscription.population_group_banking`, `rbi_subscription.state_income` |
 | [RBI Handbook of Statistics on Indian States](https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64075) | 2024-25 | 2026-11-30 | manual | The 2025-26 edition came out on 30 November 2026 | `rbi_states.rural_wages`, `rbi_states.srs_vitals` |

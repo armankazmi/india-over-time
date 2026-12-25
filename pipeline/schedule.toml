@@ -134,6 +134,22 @@ url = "https://data.rbi.org.in"
 series = ["rbi_subscription.bop"]
 
 [[release]]
+id = "mospi-gdp"
+title = "National accounts, base 2022-23"
+frequency = "quarterly"
+method = "automatic"
+adapters = ["mospi_gdp"]
+holds = "2026-Q3"
+lag_days = 60
+grace_days = 10
+timing = "About two months after each quarter: 26 February 2027 for October to December, from the MoSPI release calendar. Yearly figures are revised in the same releases"
+url = "https://api.mospi.gov.in/api/nas/getNASData"
+series = [
+  "mospi_nas.gdp_2022_23_base", "mospi_nas.gdp_base_overlap",
+  "mospi_nas.gdp_quarterly_growth",
+]
+
+[[release]]
 id = "world-bank-wdi"
 title = "World Development Indicators"
 frequency = "quarterly"
@@ -177,18 +193,6 @@ grace_days = 14
 timing = "Presented on 1 February"
 url = "https://www.indiabudget.gov.in/"
 series = ["budget_cga.deficits", "budget_cga.expenditure_mix", "budget_cga.receipts"]
-
-[[release]]
-id = "mospi-gdp"
-title = "National accounts, base 2022-23"
-frequency = "yearly"
-method = "manual"
-holds = "FY2026 provisional estimate"
-next_release = 2027-01-07
-grace_days = 14
-timing = "First advance estimate on 7 January and revised estimates on 26 February 2027, from the MoSPI release calendar"
-url = "https://www.mospi.gov.in/"
-series = ["mospi_nas.gdp_2022_23_base", "mospi_nas.gdp_base_overlap"]
 
 [[release]]
 id = "rbi-handbook-2024-25"

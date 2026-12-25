@@ -466,8 +466,8 @@ export const RECORD_EXTRAS = {
     title: 'What changed when the base year moved',
     standfirst: 'The national accounts moved their base year from 2011-12 to 2022-23. Two years were published on both, and they do not agree.',
     what: 'A base year is the year whose prices are used to strip inflation out of the growth figure. When it moves, the whole series is recalculated, and growth already published for past years can change. These are the only two years for which both the old and the new calculation exist side by side.',
-    shape: 'For 2023-24 the old base gives 9.2 per cent growth and the new base 7.2 \u2014 two full percentage points lower. For 2024-25 the new base is higher, 7.1 against 6.5.',
-    caveat: 'Neither figure is a correction of the other and there is no third figure that settles it. Both are the statistics office\u2019s own published output on the method in force at the time. Two years is also too few to say which way the change pushes growth in general \u2014 here it pushes one year down and the next year up.',
+    shape: 'For 2023-24 the old base gives 9.2 per cent growth and the new base 7.3 \u2014 1.9 percentage points lower. For 2024-25 the new base is higher, 7.2 against 6.5.',
+    caveat: 'Neither figure is a correction of the other and there is no third figure that settles it. Both are the statistics office\u2019s own published output. The new-base figures shown are its latest revision. Two years is also too few to say which way the change pushes growth in general \u2014 here it pushes one year down and the next year up.',
   },
   courts: {
     title: 'Empty posts and pending appeals',
@@ -1045,7 +1045,7 @@ export const PUBLIC_CONTENT = {
     why: 'Economic growth affects incomes, jobs, tax revenue and the resources available for public services.',
     lookingFor: 'Post-FY2014 growth that is at least as high as the FY2005–FY2014 average. The two exceptional COVID years are shown separately.',
     baseline: 'The FY2005–FY2014 decade, when official real GDP growth averaged 6.8% a year.',
-    result: 'Yes, narrowly. Growth averaged 7.0% a year after FY2014 once the two COVID-disrupted years are excluded, against 6.8% in the previous decade. Including those two years lowers the later average to 6.1%.',
+    result: 'Yes, narrowly. Growth averaged 7.1% a year after FY2014 once the two COVID-disrupted years are excluded, against 6.8% in the previous decade. Including those two years lowers the later average to 6.1%.',
   },
   E2: {
     question: 'Has public spending shifted towards long-term investment while deficits stayed on track?',
@@ -1478,9 +1478,9 @@ export const TWO_DECADES_GROUP_OF = {
 export const PUBLIC_READINGS = {
   E1: {
     headline: 'India’s underlying growth pace after 2014 was close to the preceding decade, but the decade as actually experienced was slower. Which of those is “the answer” depends on whether the pandemic years are counted.',
-    post_2014_assessment: 'Registered question test: Yes — evidence supports this. Growth averaged 7.03% a year over FY2015–FY2026 excluding FY2021 and FY2022, against 6.8% over FY2005–FY2014. Medium confidence.',
+    post_2014_assessment: 'Registered question test: Yes — evidence supports this. Growth averaged 7.06% a year over FY2015–FY2026 excluding FY2021 and FY2022, against 6.8% over FY2005–FY2014. Medium confidence.',
     decade_comparison: 'Two-decade comparison: Earlier period higher. FY2015–FY2024 averaged 6.06% against 6.8% in FY2005–FY2014.',
-    sensitivity: 'Both rules turn on the same choice, independently. Two-decade, FY2015–FY2024: 6.06% including the pandemic years and 7.19% excluding them — the published label moves to Broadly similar. Question test, FY2015–FY2026: 6.12% including all years and 7.03% excluding FY2021 and FY2022. A further asymmetry is disclosed but not resolved: the earlier decade keeps its own crisis year, FY2009, while the later decade drops FY2021 and FY2022. Treated alike, the comparison is 7.03% against 7.22%.',
+    sensitivity: 'Both rules turn on the same choice, independently. Two-decade, FY2015–FY2024: 6.06% including the pandemic years and 7.19% excluding them — the published label moves to Broadly similar. Question test, FY2015–FY2026: 6.14% including all years and 7.06% excluding FY2021 and FY2022. A further asymmetry is disclosed but not resolved: the earlier decade keeps its own crisis year, FY2009, while the later decade drops FY2021 and FY2022. Treated alike, the comparison is 7.03% against 7.22%.',
     why_they_differ: 'Different windows and different rules. The question test runs to FY2026 and excludes the pandemic years by registered rule; the two-decade comparison uses fixed ten-year windows ending FY2024 and includes them. Figures from the two are not interchangeable and are never paired.',
     attribution_boundary: 'A descriptive comparison across a governing boundary. Growth in either period reflects global conditions, the commodity cycle, demonetisation in 2016, GST in 2017 and the pandemic. The comparison does not establish that any government caused it.',
   },

@@ -130,6 +130,7 @@ def build() -> dict:
     gdp = gdp[gdp.fy >= 2004].sort_values("fy")
     gdp_new = pd.read_parquet(DATA / "tidy" / "gdp_2022_23_base.parquet")
     gdp_overlap = pd.read_parquet(DATA / "tidy" / "gdp_base_overlap.parquet")
+    gdp_quarterly = pd.read_parquet(DATA / "tidy" / "gdp_quarterly_growth.parquet")
     old_growth = gdp[gdp.fy <= 2023][["fy", "growth_pct"]].assign(base_year="2011-12")
     new_growth = gdp_new[gdp_new.fy >= 2024][["fy", "growth_pct"]].assign(base_year="2022-23")
     gdp_growth = pd.concat([old_growth, new_growth], ignore_index=True).sort_values("fy")
@@ -525,7 +526,8 @@ def build() -> dict:
             "gdp": records(gdp.round(2), ["fy", "value", "growth_pct", "vintage"]),
             "gdp_growth": records(gdp_growth.round(2), ["fy", "growth_pct", "base_year"]),
             "gdp_2022_23_base": records(gdp_new.round(2), [
-                "fy", "value", "growth_pct", "base_year", "estimate", "source_release"]),
+                "fy", "value", "growth_pct", "base_year", "estimate_stage"]),
+            "gdp_quarterly_growth": records(gdp_quarterly, ["period", "base_year", "growth_pct"]),
             "gdp_base_overlap": records(gdp_overlap.round(2), [
                 "fy", "old_base_growth_pct", "new_base_growth_pct", "revision_pp"]),
             "capex": records(capex.round(2), ["fy", "estimate", "share_pct"]),

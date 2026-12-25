@@ -36,13 +36,15 @@ NUMBERED_LABELS = {
     "year", "month", "month_number", "fy", "end_year", "round_end_year", "round",
     "survey_round", "number", "lok_sabha", "installment",
 }
-PROVENANCE = {"source_ref", "source_url", "access_date", "snapshot_sha256"}
+# These can change while the figure stays the same, so they do not identify it.
+PROVENANCE = {"source_ref", "source_url", "access_date", "snapshot_sha256", "estimate_stage"}
 
 # The table and filter that show the newest period held for each release.
 NEWEST = {
     "gst-monthly": ("gst_monthly", {}),
     "mospi-cpi": ("mospi_cpi_2024_current", {}),
     "mospi-iip": ("mospi_iip_2022_23_current", {"frequency": "monthly"}),
+    "mospi-gdp": ("gdp_quarterly_growth", {}),
     "mospi-plfs-monthly": ("plfs_api_current", {"frequency": "monthly"}),
     "rbi-reserves": ("rbi_forex_weekly", {}),
     "rbi-policy-rate": ("rbi_policy_weekly", {}),

@@ -63,12 +63,14 @@ class ScheduleFileTests(unittest.TestCase):
                     latest = max(month(row) for row in self.dashboard["series"][table])
                     self.assertEqual(holds[name], latest)
 
-    def test_held_balance_of_payments_quarter_matches_the_site_data(self):
+    def test_held_quarters_match_the_site_data(self):
         holds = {item["id"]: item["holds"] for item in self.releases}
-        latest = max(row["period"] for row in self.dashboard["series"]["rbi_bop"])
-        year, quarter = int(latest[:4]), int(latest[-1])  # 2025-26:Q4 is January to March 2026
-        expected = f"{year + 1}-Q1" if quarter == 4 else f"{year}-Q{quarter + 1}"
-        self.assertEqual(holds["rbi-balance-of-payments"], expected)
+        for name, table in (("rbi-balance-of-payments", "rbi_bop"), ("mospi-gdp", "gdp_quarterly_growth")):
+            with self.subTest(release=name):
+                latest = max(row["period"] for row in self.dashboard["series"][table])
+                year, quarter = int(latest[:4]), int(latest[-1])  # 2025-26:Q4 is January to March 2026
+                expected = f"{year + 1}-Q1" if quarter == 4 else f"{year}-Q{quarter + 1}"
+                self.assertEqual(holds[name], expected)
 
     def test_docs_page_is_up_to_date(self):
         self.assertEqual(
