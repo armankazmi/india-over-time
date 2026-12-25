@@ -30,7 +30,7 @@ DATA = catalog.ROOT / "data"
 SITE_DATA = catalog.ROOT / "frontend" / "src" / "data" / "dashboard.json"
 WORLD_DATA = SITE_DATA.with_name("worldSeries.json")
 OVERVIEW_DATA = SITE_DATA.with_name("overview.json")
-PAGE_DATA = [SITE_DATA.with_name(name) for name in ("measurePages.json", "study.json")]
+PAGE_DATA = [SITE_DATA.with_name(name) for name in ("measurePages.json", "study.json", "states.json")]
 # Number columns that say what a figure is about.
 NUMBERED_LABELS = {
     "year", "month", "month_number", "fy", "end_year", "round_end_year", "round",
@@ -218,6 +218,7 @@ def _update(group: list[dict]) -> None:
         _run("frontend/scripts/fetch_world.py", *world)
     _run("frontend/scripts/export_overview.py")
     _run("frontend/scripts/export_pages.py")
+    _run("frontend/scripts/export_states.py")
 
 
 def update(group: list[dict], accept_findings: bool = False) -> dict:

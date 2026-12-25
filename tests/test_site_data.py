@@ -52,6 +52,60 @@ class WorldDataTests(unittest.TestCase):
                 self.assertTrue(metric["series"].get("IND"), "no values for India")
 
 
+class StatePageTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        sys.path.insert(0, str(ROOT / "frontend" / "scripts"))
+        import export_states
+        cls.script = export_states
+        cls.prepared = load("states.json")
+        cls.measures = {measure["id"]: measure for measure in cls.prepared["measures"]}
+
+    def test_the_page_matches_the_tables(self):
+        self.assertEqual(self.script.build(), self.prepared)
+
+    def test_each_question_is_complete(self):
+        self.assertEqual(len(self.measures), len(self.prepared["measures"]))
+        names = {state["id"] for state in self.prepared["states"]}
+        self.assertEqual(len(names), 36)
+        for measure in self.measures.values():
+            with self.subTest(measure=measure["id"]):
+                for field in ("question", "period", "gap", "source", "sourceUrl", "accessed"):
+                    self.assertTrue(measure[field].strip(), f"{field} is empty")
+                self.assertLessEqual(measure["states"].keys(), names)
+                self.assertEqual(measure["india"] is None, measure["isTotal"])
+                for state in measure["states"].values():
+                    self.assertEqual(len(state["answer"]), 3)
+
+    def test_missing_figures_are_left_out(self):
+        self.assertNotIn("manipur", self.measures["electricity"]["states"])
+        self.assertNotIn("goa", self.measures["life-expectancy"]["states"])
+
+    def test_health_insurance_is_not_compared_between_states(self):
+        self.assertFalse([id_ for id_ in self.measures if "insurance" in id_])
+
+    def test_earlier_figures_need_the_same_boundary(self):
+        self.assertNotIn("earlier", self.measures["electricity"]["states"]["jammu-and-kashmir"])
+        self.assertNotIn("earlier", self.measures["under-five-deaths"]["states"]["andhra-pradesh"])
+        self.assertIn("earlier", self.measures["under-five-deaths"]["states"]["kerala"])
+
+    def test_three_year_averages_are_marked(self):
+        deaths = self.measures["infant-deaths"]["states"]
+        self.assertEqual({deaths[id_]["period"] for id_ in ("goa", "himachal-pradesh")}, {"2022-24"})
+        self.assertNotIn("period", deaths["kerala"])
+        self.assertNotIn("earlier", self.measures["under-five-deaths"]["states"]["himachal-pradesh"])
+
+    def test_two_figures_for_one_state_are_refused(self):
+        rows = self.script.pd.DataFrame({"state": ["Delhi", "NCT of Delhi"], "value": [1.0, 2.0]})
+        with self.assertRaisesRegex(ValueError, "Two figures"):
+            self.script.by_state(rows)
+
+    def test_shares_close_to_none_or_all_are_worded_with_care(self):
+        measure = next(row for row in self.script.MEASURES if row.id == "electricity")
+        for value, words in ((99.7, "Almost all"), (100.0, "100 out of 100"), (0.3, "Fewer than 1 out of 100")):
+            self.assertEqual(self.script.sentence(measure, value, "2025")[1], words)
+
+
 class OverviewTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

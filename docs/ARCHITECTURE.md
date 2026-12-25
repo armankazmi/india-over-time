@@ -45,6 +45,10 @@ each topic, such as `/study/health`. They read `measurePages.json` and `study.js
 calculations. The words are in `content/measures.js` and `content/study.js`. A test fails
 if an answer in the study no longer matches its finding, so that the text is reviewed.
 
+Each state has a page, such as `/states?state=kerala`, and `/states?show=women-in-work`
+colours the map by one measure. Both read `states.json`, which
+`frontend/scripts/export_states.py` prepares from the tables in `data/tidy`.
+
 The tests repeat steps 3 and 4 and fail if a committed file differs. `frontend/src/headlines.js` picks the figures for the "India today" cards from it, and a test fails if one is typed into the page text.
 
 ## Add a measure to the dashboard
@@ -55,6 +59,15 @@ The tests repeat steps 3 and 4 and fail if a committed file differs. `frontend/s
 3. Describe it in `frontend/src/content/measures.js`, using the publisher's definition.
 4. Run `frontend/scripts/export_overview.py`, then `frontend/scripts/export_pages.py`.
 5. Check the value and the change against the publisher's own page.
+
+## Add a measure to the state pages
+
+1. Write its question and answer in `frontend/scripts/state_measures.py`. The figure is shown
+   right after the question, so it must answer it. Mark totals, which are not compared between states.
+2. Read its figures in `frontend/scripts/export_states.py`, and say why a state can be missing.
+   Keep an earlier figure only if the survey and the state's boundary are the same.
+3. Check [the findings](FINDINGS.md) for a limit on comparing states. Health insurance has one.
+4. Run `frontend/scripts/export_states.py`, then the tests.
 
 ## Change a study chapter
 

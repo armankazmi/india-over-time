@@ -10,6 +10,7 @@ import math
 from pathlib import Path
 
 from export_overview import SCALES, fiscal_year
+from questions import rounded
 from study_chapters import build_chapters, unanswered
 
 DATA = Path(__file__).resolve().parents[1] / "src" / "data"
@@ -74,8 +75,8 @@ def family_survey(series: dict, catalog: dict, id_: str) -> tuple[dict, dict]:
     """The state list, and the village and town figures, from the National Family Health Survey."""
     table, metric, survey_round, years = FAMILY_SURVEY[id_]
     rows = [row for row in series[table] if (row["metric"], row["round"]) == (metric, survey_round)]
-    india = {row["sector"]: round(row["value_pct"], 1) for row in rows if row["state"] == "All India"}
-    states = ranked([(row["state"], round(row["value_pct"], 1)) for row in rows
+    india = {row["sector"]: float(rounded(row["value_pct"], 1)) for row in rows if row["state"] == "All India"}
+    states = ranked([(row["state"], float(rounded(row["value_pct"], 1))) for row in rows
                      if row["sector"] == "Combined" and row["state"] != "All India"])
     source = catalog["nfhs.nutrition" if table == "nfhs_nutrition" else "nfhs.household_access"]
     return (

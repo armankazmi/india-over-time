@@ -10,7 +10,7 @@ source and date, and gaps are shown rather than filled.
 | Page | What it shows |
 | --- | --- |
 | Dashboard | 60 everyday questions in eight topics, answered in plain words. Each links to a page that explains the measure |
-| States | How the states compare |
+| States | Each state’s figures next to India’s, opened from a map or a list |
 | World | India beside other countries |
 | Study | A draft study of India before and after 2014, and the questions it cannot answer |
 | Method | Sources, rules and known gaps |
