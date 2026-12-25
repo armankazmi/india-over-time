@@ -28,6 +28,11 @@ const PHRASES = {
   'crore payments': (number) => `${number} crore payments`,
   years: (number) => `${number} years`,
   'tonnes a year': (number) => `${number} tonnes`,
+  '₹ a month': (number) => `₹${number}`,
+  'units (kWh) a year': (number) => `${number} units (kWh)`,
+  'kg per hectare': (number) => `${number} kg`,
+  'crore people': (number) => `${number} crore people`,
+  children: (number) => `${number} children`,
   'µg per cubic metre': (number) => `${number} µg`,
 }
 

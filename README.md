@@ -9,7 +9,7 @@ source and date, and gaps are shown rather than filled.
 
 | Page | What it shows |
 | --- | --- |
-| Dashboard | 42 measures with their latest value and change. Each opens a page that explains it |
+| Dashboard | 60 measures with their latest value and change. Each opens a page that explains it |
 | States | How the states compare |
 | World | India beside other countries |
 | Study | A draft study of India before and after 2014, and the questions it cannot answer |

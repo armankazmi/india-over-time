@@ -79,7 +79,7 @@ lag_days = 15
 grace_days = 3
 timing = "15th of the next month, from the MoSPI release calendar"
 url = "https://api.mospi.gov.in/api/plfs/getData"
-series = ["mospi.plfs_current"]
+series = ["mospi.plfs_current", "mospi.plfs_youth"]
 
 [[release]]
 id = "mospi-iip"
@@ -334,6 +334,19 @@ series = [
   "wdi.GOV_WGI_CC.SC", "wdi.GOV_WGI_GE.SC", "wdi.GOV_WGI_PV.SC",
   "wdi.GOV_WGI_RL.SC", "wdi.GOV_WGI_RQ.SC", "wdi.GOV_WGI_VA.SC",
 ]
+
+[[release]]
+id = "mospi-plfs-pay"
+title = "Labour Force Survey yearly pay"
+frequency = "yearly"
+method = "automatic"
+adapters = ["plfs_api"]
+holds = "As served on 25 December 2026"
+next_release = 2027-03-25
+grace_days = 14
+timing = "The figures for 2026 are due with the yearly report on 25 March 2027. Checked with each monthly update"
+url = "https://api.mospi.gov.in/api/plfs/getData"
+series = ["mospi.plfs_yearly_pay"]
 
 [[release]]
 id = "plfs-yearly-api"

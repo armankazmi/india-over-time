@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { expect, test } from '@playwright/test'
 
 const PAGES = [
@@ -7,6 +8,10 @@ const PAGES = [
   { name: 'Study' },
   { name: 'Method' },
 ]
+
+const { measures } = JSON.parse(readFileSync(new URL('../src/data/overview.json', import.meta.url), 'utf8'))
+const MEASURES = Object.groupBy(measures, (measure) => measure.group)
+for (const group in MEASURES) MEASURES[group] = MEASURES[group].map((measure) => measure.id)
 
 // Pages that left the menu keep their old addresses.
 const OTHER_PAGES = [
@@ -101,21 +106,25 @@ test('a measure opens as a page that explains it', async ({ page }) => {
   await expect(page.locator('main')).toContainText('Life expectancy')
 })
 
-test('every measure page is complete', async ({ page }) => {
-  test.slow()
-  const errors = []
-  page.on('pageerror', (error) => errors.push(error.message))
+for (const [group, ids] of Object.entries(MEASURES)) {
+  test(`every ${group} measure page is complete`, async ({ page }) => {
+    const errors = []
+    page.on('pageerror', (error) => errors.push(error.message))
+    for (const id of ids) {
+      await page.goto(`/measure/${id}`)
+      await expect(page.locator('.reading-lead strong').first()).toHaveText(/\d/)
+      const text = await page.locator('main').innerText()
+      expect(text, id).not.toMatch(/undefined|NaN|null|\{/)
+    }
+    expect(errors).toEqual([])
+  })
+}
+
+test('the dashboard links to every measure', async ({ page }) => {
   await page.goto('/')
   await page.locator('a.tile').first().waitFor()
   const addresses = await page.locator('a.tile').evaluateAll((links) => links.map((link) => link.getAttribute('href')))
-  expect(addresses.length).toBeGreaterThan(40)
-  for (const address of addresses) {
-    await page.goto(address)
-    await expect(page.locator('.reading-lead strong').first()).toHaveText(/\d/)
-    const text = await page.locator('main').innerText()
-    expect(text, address).not.toMatch(/undefined|NaN|null|\{/)
-  }
-  expect(errors).toEqual([])
+  expect(addresses.sort()).toEqual(Object.values(MEASURES).flat().map((id) => `/measure/${id}`).sort())
 })
 
 test('the growth chapter compares the years the reader chooses', async ({ page }) => {

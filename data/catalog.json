@@ -578,7 +578,7 @@
       "source": "MoSPI PLFS API (eSankhyiki)",
       "source_class": "large-survey",
       "source_url": "https://api.mospi.gov.in/api/plfs/getData",
-      "access_date": "2026-12-24",
+      "access_date": "2026-12-25",
       "last_updated": "Calendar year 2025; monthly through November 2026",
       "reporting_lag": "Monthly, quarterly and annual PLFS releases",
       "coverage": "national",
@@ -807,6 +807,53 @@
         "Usual status and current weekly status are different measures of the same population and are stored separately; they are never averaged or substituted.",
         "The unemployed as a share of population is published alongside the rate and is carried with it: a falling rate with a falling participation rate is not more work."
       ]
+    },
+    {
+      "series_id": "mospi.plfs_yearly_pay",
+      "name": "Average monthly earnings from regular wage or salaried work",
+      "pillar": "economy",
+      "source": "MoSPI PLFS API (eSankhyiki)",
+      "source_class": "large-survey",
+      "source_url": "https://api.mospi.gov.in/api/plfs/getData",
+      "access_date": "2026-12-25",
+      "last_updated": "Calendar year 2025",
+      "reporting_lag": "Monthly and annual PLFS releases",
+      "coverage": "national",
+      "revision_policy": "API snapshots are content-hashed; later source revisions require review",
+      "evidence_strength": 5,
+      "caveats": [
+        "Held as unscored evidence; no registered rule reads this series.",
+        "Rupees of each year, not adjusted for price rises.",
+        "The survey was redesigned in January 2025, so 2025 onwards is a separate series.",
+        "Leaves out casual workers and the self-employed."
+      ],
+      "unit": "₹ a month",
+      "fy_or_cy": "CY",
+      "frequency": "annual",
+      "reconstructed": false
+    },
+    {
+      "series_id": "mospi.plfs_youth",
+      "name": "Unemployment among people aged 15-29, by month",
+      "pillar": "economy",
+      "source": "MoSPI PLFS API (eSankhyiki)",
+      "source_class": "large-survey",
+      "source_url": "https://api.mospi.gov.in/api/plfs/getData",
+      "access_date": "2026-12-25",
+      "last_updated": "Monthly through November 2026",
+      "reporting_lag": "Monthly and annual PLFS releases",
+      "coverage": "national",
+      "revision_policy": "API snapshots are content-hashed; later source revisions require review",
+      "evidence_strength": 5,
+      "caveats": [
+        "Held as unscored evidence; no registered rule reads this series.",
+        "Uses work status in the past seven days, so it is not comparable with yearly rates based on usual status.",
+        "The survey was redesigned in January 2025, and monthly figures start in April 2025."
+      ],
+      "unit": "%",
+      "fy_or_cy": "CY",
+      "frequency": "monthly",
+      "reconstructed": false
     },
     {
       "series_id": "mospi.sas_agricultural_households",

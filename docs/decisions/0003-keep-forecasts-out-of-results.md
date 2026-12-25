@@ -10,6 +10,8 @@ The International Monetary Fund publishes past values and forecasts in one serie
 
 Treat the current year and later as forecasts in IMF series. Show and mark them, but do not use them in a finding, a comparison or a label.
 
+Leave out the statistics ministry's advance estimates of yearly GDP, which it makes before the year is over. Use the figure once the provisional estimate is published.
+
 ## Consequences
 
 - A label describes only years that have ended.

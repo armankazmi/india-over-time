@@ -18,7 +18,7 @@ TABLES = {
     "rbi-trade-payments": ("rbi_upi",),
     "mospi-cpi-2012": ("cpi",),
     "mospi-iip": ("iip_current",),
-    "mospi-plfs-monthly": ("plfs_current",),
+    "mospi-plfs-monthly": ("plfs_current", "plfs_youth"),
 }
 MONTHS = [
     "January", "February", "March", "April", "May", "June", "July",
@@ -29,7 +29,7 @@ MONTHS = [
 def month(row):
     if "date" in row:
         return row["date"]
-    if row.get("frequency") != "monthly":
+    if row.get("frequency", "monthly") != "monthly":
         return ""
     return f"{row['year']:.0f}-{MONTHS.index(row['month']) + 1:02d}"
 

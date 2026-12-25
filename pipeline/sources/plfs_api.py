@@ -1,7 +1,6 @@
-"""Monthly employment figures, from the MoSPI labour-force survey API.
+"""Monthly employment figures and yearly pay, from the MoSPI labour-force survey API.
 
-The API no longer returns yearly results, so the yearly rows and tables already in
-data/tidy are kept as they are.
+The yearly employment rows and tables already in data/tidy are kept as they are.
 """
 from __future__ import annotations
 
@@ -23,6 +22,8 @@ MANIFEST = RAW_DIR / "manifest.json"
 OLD_TIDY = catalog.ROOT / "data" / "tidy" / "plfs_api_old_design.parquet"
 EDUCATION_TIDY = catalog.ROOT / "data" / "tidy" / "plfs_api_education.parquet"
 CURRENT_TIDY = catalog.ROOT / "data" / "tidy" / "plfs_api_current.parquet"
+YOUTH_TIDY = catalog.ROOT / "data" / "tidy" / "plfs_api_youth.parquet"
+PAY_TIDY = catalog.ROOT / "data" / "tidy" / "plfs_api_pay.parquet"
 
 INDICATORS = {
     1: ("lfpr", "LFPR (Labour Force Participation Rate, in per cent)"),
@@ -55,6 +56,29 @@ def _specs() -> list[dict]:
         }
         for year in range(2025, date.today().year + 1) for indicator in INDICATORS
     ]
+
+
+def _youth_specs() -> list[dict]:
+    return [
+        {
+            "id": _query_id("youth_monthly", year=year), "indicator": 3,
+            "params": {
+                "indicator_code": 3, "year": year, "frequency_code": 3, "state_code": 99,
+                "age_code": 2, "limit": 200, "Format": "JSON",
+            },
+        }
+        for year in range(2025, date.today().year + 1)
+    ]
+
+
+PAY_SPEC = {
+    "id": "yearly_pay", "indicator": 6,
+    "params": {
+        "indicator_code": 6, "frequency_code": 1, "state_code": 99, "limit": 200, "Format": "JSON",
+    },
+}
+PAY_LABEL = ("Average wage/salary earnings (Rs. 0.00) during the preceding calendar month "
+             "from regular wage/salaried employment")
 
 
 def _raw_path(spec: dict) -> Path:
@@ -101,7 +125,7 @@ def fetch() -> None:
     session = open_session("MOSPI_PLFS_API_TOKEN")
     manifest = {}
     force_refresh = refreshing()
-    for spec in _specs():
+    for spec in (*_specs(), *_youth_specs(), PAY_SPEC):
         path = _raw_path(spec)
         stale_query = False
         if path.exists():
@@ -176,8 +200,63 @@ def _current_frame() -> pd.DataFrame:
     return frame
 
 
+def _rows(spec: dict, label: str) -> pd.DataFrame:
+    raw = _load(spec)
+    table = pd.DataFrame(raw["rows"])
+    if set(table.indicator) != {label} or set(table.state) != {"All India"}:
+        raise ValueError(f"{spec['id']}: unexpected indicator or state")
+    return table.assign(
+        value=table.value.astype(float), source_ref=_raw_path(spec).name, source_url=API_URL,
+        access_date=raw["access_date"], snapshot_sha256=raw["sha256"])
+
+
+def _unique(table: pd.DataFrame, key: list[str], columns: list[str]) -> pd.DataFrame:
+    """Drop rows the API returned twice, and stop if two of them disagree."""
+    if (table.groupby(key).value.nunique() > 1).any():
+        raise ValueError(f"conflicting values for the same {', '.join(key)}")
+    provenance = ["source_ref", "source_url", "access_date", "snapshot_sha256"]
+    return table.drop_duplicates(key)[[*columns, *provenance]].reset_index(drop=True)
+
+
+def _youth_frame() -> pd.DataFrame:
+    table = pd.concat([_rows(spec, INDICATORS[3][1]) for spec in _youth_specs()], ignore_index=True)
+    if set(table.AgeGroup) != {"15-29 years"}:
+        raise ValueError("youth unemployment covers other ages")
+    table["year"] = table.year.astype(int)
+    table["month_number"] = table.month.map(MONTH_ORDER)
+    table = table.sort_values(["gender", "sector", "year", "month_number"])
+    key = ["gender", "sector", "year", "month"]
+    table = _unique(table, key, [*key, "month_number", "value"])
+    for (gender, sector), rows in table.groupby(["gender", "sector"]):
+        months = (rows.year * 12 + rows.month_number).tolist()
+        if months != list(range(months[0], months[0] + len(months))):
+            raise ValueError(f"a month of youth unemployment is missing for {gender}, {sector}")
+    return table
+
+
+def _pay_frame() -> pd.DataFrame:
+    table = _rows(PAY_SPEC, PAY_LABEL)
+    if set(table.year_type) != {"Calendar Year"}:
+        raise ValueError("yearly pay no longer covers calendar years")
+    table["year"] = table.year.str.removeprefix("PLFS ").astype(int)
+    key = ["gender", "sector", "year"]
+    table = _unique(table.sort_values(key), key, [*key, "value"])
+    years = sorted(table.year.unique())
+    if years != list(range(years[0], years[-1] + 1)) or len(table) != 9 * len(years):
+        raise ValueError("yearly pay has a gap")
+    return table
+
+
 def tidy() -> None:
-    _current_frame().to_parquet(CURRENT_TIDY, index=False)
+    current, youth = _current_frame(), _youth_frame()
+    monthly = current[current.frequency.eq("monthly")]
+    newest = max(zip(monthly.year, monthly.month.map(MONTH_ORDER)))
+    if newest != max(zip(youth.year, youth.month_number)):
+        raise ValueError("youth unemployment and the headline figures end in different months")
+    pay = _pay_frame()
+    current.to_parquet(CURRENT_TIDY, index=False)
+    youth.to_parquet(YOUTH_TIDY, index=False)
+    pay.to_parquet(PAY_TIDY, index=False)
 
 
 def register() -> None:
@@ -210,6 +289,30 @@ def register() -> None:
         "unit": "%", "fy_or_cy": "CY", "frequency": "monthly",
         "reconstructed": False,
     })
+    pay_year = int(pd.read_parquet(PAY_TIDY).year.max())
+    for series_id, name, updated, frequency, unit, caveats in (
+        ("mospi.plfs_youth", "Unemployment among people aged 15-29, by month",
+         f"Monthly through {month}", "monthly", "%",
+         ["Uses work status in the past seven days, so it is not comparable with yearly rates "
+          "based on usual status.",
+          "The survey was redesigned in January 2025, and monthly figures start in April 2025."]),
+        ("mospi.plfs_yearly_pay", "Average monthly earnings from regular wage or salaried work",
+         f"Calendar year {pay_year}", "annual", "₹ a month",
+         ["Rupees of each year, not adjusted for price rises.",
+          "The survey was redesigned in January 2025, so 2025 onwards is a separate series.",
+          "Leaves out casual workers and the self-employed."]),
+    ):
+        catalog.register({
+            "series_id": series_id, "name": name,
+            "pillar": "economy", "source": "MoSPI PLFS API (eSankhyiki)",
+            "source_class": "large-survey", "source_url": API_URL,
+            "access_date": access, "last_updated": updated,
+            "reporting_lag": "Monthly and annual PLFS releases", "coverage": "national",
+            "revision_policy": "API snapshots are content-hashed; later source revisions require review",
+            "evidence_strength": catalog.SOURCE_CLASS_RATINGS["large-survey"],
+            "caveats": ["Held as unscored evidence; no registered rule reads this series.", *caveats],
+            "unit": unit, "fy_or_cy": "CY", "frequency": frequency, "reconstructed": False,
+        })
     catalog.register({
         "series_id": "mospi.plfs_api_education",
         "name": "PLFS national labour-force participation, work and unemployment by educational attainment",

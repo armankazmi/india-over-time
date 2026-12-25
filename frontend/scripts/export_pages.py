@@ -9,7 +9,7 @@ import json
 import math
 from pathlib import Path
 
-from export_overview import fiscal_year
+from export_overview import SCALES, fiscal_year
 from study_chapters import build_chapters, unanswered
 
 DATA = Path(__file__).resolve().parents[1] / "src" / "data"
@@ -126,6 +126,14 @@ def states_and_groups(series: dict, catalog: dict, id_: str, latest: list) -> di
         return {"states": {"period": f"{newest['month']} {newest['year']}", "rows": ranked(
             [(row["state"], row["inflation_yoy"]) for row in rows
              if (row["date"], row["sector"]) == (month, "Combined") and row["inflation_yoy"] is not None])}}
+    if id_ in ("youth-unemployment", "monthly-pay"):
+        rows = series["plfs_youth" if id_ == "youth-unemployment" else "plfs_pay"]
+        year, month = int(latest[0]), latest[1].split()[0]
+        value = {(row["gender"], row["sector"]): row["value"] for row in rows
+                 if row["year"] == year and row.get("month", month) == month}
+        return {"groups": {"period": latest[1], "rows": [
+            ["Men", value["male", "rural + urban"]], ["Women", value["female", "rural + urban"]],
+            ["Villages", value["person", "rural"]], ["Towns and cities", value["person", "urban"]]]}}
     if id_ == "school-internet":
         values = {row["metric"]: row["value"] for row in series["schools"] if row["period"] == latest[1]}
         return {"groups": {"period": latest[1], "rows": [
@@ -140,7 +148,8 @@ def abroad(world: dict, code: str) -> dict:
     """The newest year with a figure for India and for most of the other countries."""
     metric = world["metrics"][code]
     names = {country["iso"]: country["name"] for country in world["countries"]}
-    values = {iso: {year: value for year, value in metric["series"].get(iso, []) if value is not None}
+    scale = SCALES.get(code, 1)
+    values = {iso: {year: value / scale for year, value in metric["series"].get(iso, []) if value is not None}
               for iso in COUNTRIES}
     year = max(year for year in values["IND"]
                if sum(year in values[iso] for iso in COUNTRIES) >= MIN_COUNTRIES)

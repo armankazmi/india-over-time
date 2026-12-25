@@ -74,6 +74,14 @@ const SHORT = {
   'FX.OWN.TOTL.ZS': 'Bank accounts',
   'SG.GEN.PARL.ZS': 'Women in parliament',
   'VC.IHR.PSRC.P5': 'Homicides',
+  'BX.KLT.DINV.WD.GD.ZS': 'Foreign investment',
+  'SL.AGR.EMPL.ZS': 'Jobs in farming',
+  'SH.IMM.IDPT': 'Vaccinated children',
+  'SH.ANM.ALLW.ZS': 'Anaemia among women',
+  'SN.ITK.DEFC.ZS': 'Undernourishment',
+  'SP.POP.TOTL': 'Population',
+  'EG.USE.ELEC.KH.PC': 'Electricity use per person',
+  'EG.ELC.LOSS.ZS': 'Electricity lost in supply',
 }
 
 // Default range. The full record is available through a control.

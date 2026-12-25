@@ -338,6 +338,27 @@
    ]
   },
   {
+   "series_id": "mospi.plfs_yearly_pay",
+   "name": "Average monthly earnings from regular wage or salaried work",
+   "reconstructed": false,
+   "caveats": [
+    "Held as unscored evidence; no registered rule reads this series.",
+    "Rupees of each year, not adjusted for price rises.",
+    "The survey was redesigned in January 2025, so 2025 onwards is a separate series.",
+    "Leaves out casual workers and the self-employed."
+   ]
+  },
+  {
+   "series_id": "mospi.plfs_youth",
+   "name": "Unemployment among people aged 15-29, by month",
+   "reconstructed": false,
+   "caveats": [
+    "Held as unscored evidence; no registered rule reads this series.",
+    "Uses work status in the past seven days, so it is not comparable with yearly rates based on usual status.",
+    "The survey was redesigned in January 2025, and monthly figures start in April 2025."
+   ]
+  },
+  {
    "series_id": "mospi.sas_agricultural_households",
    "name": "SAS 2019 agricultural households",
    "reconstructed": false,

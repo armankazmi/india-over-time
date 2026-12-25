@@ -19,13 +19,13 @@ None yet.
 | [RBI weekly table of foreign exchange reserves](https://www.rbi.org.in/Scripts/WSSView.aspx) | 2026-11-20 | 7 days after the period ends | supplied | Dated Fridays, with figures for the Friday before | `rbi_subscription.reserves` |
 | [RBI weekly table of policy rates](https://www.rbi.org.in/Scripts/WSSView.aspx) | 2026-08-07 | 7 days after the period ends | supplied | Dated Fridays, with figures for the Friday before | `rbi_subscription.policy` |
 
-## Monthly (9 series)
+## Monthly (10 series)
 
 | Release | On the site | Next update | Method | Basis | Series |
 | --- | --- | --- | --- | --- | --- |
 | [GST gross and net collections](https://www.gst.gov.in/newsandupdates/) | 2026-11 | 1 day after the period ends | automatic | Published on the 1st of the next month | `gst.monthly_gross`, `gst.state_monthly_gross` |
 | [Consumer Price Index, base 2024](https://api.mospi.gov.in/api/cpi/getCPIData) | 2026-11 | 12 days after the period ends | automatic | 12th of the next month, from the MoSPI release calendar | `mospi.cpi_2024_current`, `mospi.cpi_2024_full` |
-| [Labour Force Survey monthly bulletin](https://api.mospi.gov.in/api/plfs/getData) | 2026-11 | 15 days after the period ends | automatic | 15th of the next month, from the MoSPI release calendar | `mospi.plfs_current` |
+| [Labour Force Survey monthly bulletin](https://api.mospi.gov.in/api/plfs/getData) | 2026-11 | 15 days after the period ends | automatic | 15th of the next month, from the MoSPI release calendar | `mospi.plfs_current`, `mospi.plfs_youth` |
 | [Index of Industrial Production, base 2022-23](https://api.mospi.gov.in/api/iip/getIIPMonthly) | 2026-10 | 28 days after the period ends | automatic | 28th of the next month, from the MoSPI release calendar | `mospi.iip_2022_23_current` |
 | [RBI table of inflation excluding food and fuel](https://data.rbi.org.in) | 2026-06 | 47 days after the period ends | supplied | Estimated: June 2026 was in the files supplied on 16 August 2026 | `rbi_subscription.core_cpi` |
 | [RBI tables of merchandise trade and UPI payments](https://data.rbi.org.in) | 2026-05 | 77 days after the period ends | supplied | Estimated: May 2026 was the latest month in the files supplied on 16 August 2026 | `rbi_subscription.merchandise_trade`, `rbi_subscription.upi` |
@@ -39,7 +39,7 @@ None yet.
 | [World Development Indicators](https://api.worldbank.org/v2/sources/2) | Update of 16 December 2026 | 2027-01-08 | automatic | Updated in April, July, October and December, from the World Bank release notes. The values are yearly | `wdi.EG.ELC.RNEW.ZS`, `wdi.EN.ATM.PM25.MC.M3`, `wdi.FP.CPI.TOTL.ZG`, `wdi.GC.TAX.TOTL.GD.ZS`, `wdi.NV.IND.MANF.ZS`, `wdi.NY.GDP.MKTP.KD.ZG`, `wdi.SE.XPD.TOTL.GD.ZS`, `wdi.SH.XPD.GHED.GD.ZS`, `wdi.SL.UEM.TOTL.ZS` |
 | [World Economic Outlook](https://www.imf.org/external/datamapper/api/v1/) | As served on 25 December 2026 | 2027-01-13 | automatic | Editions in April and October, updates in January and July. The values are yearly | `weo.BCA_NGDPD`, `weo.GGXCNL_NGDP`, `weo.GGXWDG_NGDP`, `weo.LUR`, `weo.NGDP_RPCH`, `weo.PCPIPCH`, `weo.rev` |
 
-## Yearly (68 series)
+## Yearly (69 series)
 
 | Release | On the site | Next update | Method | Basis | Series |
 | --- | --- | --- | --- | --- | --- |
@@ -53,6 +53,7 @@ None yet.
 | [Road Accidents in India](https://morth.nic.in/) | 2023 | 2026-06-12 | manual | The 2024 report was out by 12 June 2026, according to press reports | `morth.road_safety` |
 | [Crime in India](https://www.ncrb.gov.in/) | 2022 | 2026-05-06 | manual | The 2024 report came out on 6 May 2026, according to press reports | `ncrb.crime_disposal` |
 | [Worldwide Governance Indicators](https://api.worldbank.org/v2/sources/3) | Update of 25 September 2026 | 2027-09-25 | automatic | The World Bank service reports an update on 25 September 2026 | `wdi.GOV_WGI_CC.SC`, `wdi.GOV_WGI_GE.SC`, `wdi.GOV_WGI_PV.SC`, `wdi.GOV_WGI_RL.SC`, `wdi.GOV_WGI_RQ.SC`, `wdi.GOV_WGI_VA.SC` |
+| [Labour Force Survey yearly pay](https://api.mospi.gov.in/api/plfs/getData) | As served on 25 December 2026 | 2027-03-25 | automatic | The figures for 2026 are due with the yearly report on 25 March 2027. Checked with each monthly update | `mospi.plfs_yearly_pay` |
 | [Labour Force Survey yearly results, from the MoSPI service](https://api.mospi.gov.in/api/plfs/getData) | 2023-24 | Check by 2026-12-31 | manual | The service no longer returns yearly results. The 2025 report is out and the 2026 report is due on 25 March 2027. The survey was redesigned in January 2025, so first check whether they can continue these series | `mospi.plfs_api_education`, `mospi.plfs_employment`, `mospi.plfs_regular_wage` |
 | [Labour Force Survey yearly report](https://www.mospi.gov.in/) | 2023-24 | Check by 2026-12-31 | manual | The 2025 report is out and the 2026 report is due on 25 March 2027. The survey was redesigned in January 2025, so first check whether they can continue these series | `mospi.plfs_earnings`, `mospi.plfs_education`, `mospi.plfs_industry`, `mospi.plfs_job_quality`, `mospi.plfs_participation`, `mospi.plfs_social_groups`, `mospi.plfs_unemployment` |
 | [National Health Accounts](https://nhsrcindia.org/) | 2022-23 | Check by 2027-05-31 | manual | No fixed date. The 2022-23 edition came out in May 2026 | `mohfw.health_accounts`, `nha.care_level_shares`, `nha.financing_indicators`, `nha.provider_shares` |

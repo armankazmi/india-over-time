@@ -376,6 +376,8 @@ def build() -> dict:
     plfs_api_education = pd.read_parquet(
         DATA / "tidy" / "plfs_api_education.parquet")
     plfs_api_current = pd.read_parquet(DATA / "tidy" / "plfs_api_current.parquet")
+    plfs_youth = pd.read_parquet(DATA / "tidy" / "plfs_api_youth.parquet")
+    plfs_pay = pd.read_parquet(DATA / "tidy" / "plfs_api_pay.parquet")
 
     # The base-2012 cost-of-living panels.
     LEGACY_SUBGROUPS = {
@@ -691,6 +693,9 @@ def build() -> dict:
                 "metric", "year", "frequency", "month", "gender", "sector",
                 "age_band", "status", "education_level", "value", "unit",
                 "survey_design"]),
+            "plfs_youth": records(plfs_youth, [
+                "year", "month", "month_number", "gender", "sector", "value"]),
+            "plfs_pay": records(plfs_pay, ["year", "gender", "sector", "value"]),
             "cpi_legacy_national": records(cpi_legacy.round(2), [
                 "date", "year", "month", "sector", "measure", "index",
                 "inflation_yoy", "base_year", "status"]),

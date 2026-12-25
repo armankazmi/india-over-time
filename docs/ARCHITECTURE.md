@@ -71,7 +71,7 @@ figures. Check these when you refresh a series:
 | Clinic descriptions in `todayModel.js`, and `HEALTH_FACILITIES_TODAY` and `HEALTH_SYSTEM_CONTEXT` in `public.js` | With a new edition of the health reports | Review with each edition |
 | `PUBLIC_CONTENT` in `public.js` | When a finding is recalculated | Check against `data/verdicts.json` |
 | `WGI_PRESENTATION` in `public.js`, which describes how each governance score moved | When the World Bank revises the scores | Check against `data/two_decades.json` |
-| `measures.js` and `study.js` in `frontend/src/content/`. They contain few figures, but describe patterns such as "higher in villages" | When a measure or finding changes | Read the text beside the new figures |
+| `measures.js` and `study.js` in `frontend/src/content/`. They contain few figures, but describe patterns such as "higher in villages", or an event such as the 2021 rebound in quarterly growth | When a measure or finding changes | Read the text beside the new figures |
 | `SINCE_LAUNCH` in `public.js` | When a scheme publishes new figures | Review with each update |
 | The rest of `PRICE_RECORD` and `WORK_RECORD` in `public.js` | Rarely, because they describe closed series or past survey rounds | Leave as they are |
 | `PUBLIC_READINGS` in `public.js` | Not shown on any page | Remove it, or use it |

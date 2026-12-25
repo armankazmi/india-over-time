@@ -75,6 +75,17 @@ class OverviewTests(unittest.TestCase):
                 times = [point[0] for run in measure["runs"] for point in run]
                 self.assertEqual(times, sorted(set(times)))
 
+    def test_quarters_of_the_financial_year_get_their_calendar_months(self):
+        rows = [{"period": "2025-26:Q4", "rate": 8.6}, {"period": "2026-27:Q1", "rate": 7.8}]
+        self.assertEqual(self.script.by_quarter(rows, "rate"), [
+            (2026.0, "January to March 2026", 8.6), (2026.25, "April to June 2026", 7.8),
+        ])
+
+    def test_population_is_shown_in_crore(self):
+        published = load("worldSeries.json")["metrics"]["SP.POP.TOTL"]["series"]["IND"][-1]
+        shown = next(row for row in self.overview["measures"] if row["id"] == "population")["latest"]
+        self.assertEqual((shown[0], shown[2]), (published[0], round(published[1] / 1e7, 6)))
+
     def test_changes_stay_within_one_run(self):
         yearly = [[2010, "2010", 9.0], [2014, "2014", 5.0], [2024, "2024", 6.26]]
         self.assertEqual(
