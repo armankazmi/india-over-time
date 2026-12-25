@@ -701,37 +701,6 @@ export const WORLD = {
   unavailable: 'Two peer indicators were candidates for comparison and did not qualify, and are listed rather than quietly dropped. **Government education spending** cannot be compared across the two periods because China has no usable observation in the earlier window at all and Vietnam has seven of ten — comparing anyway would mean silently changing the peer group between periods. **Tax revenue** has five of ten later-window years and only five of the six peers. Both are recorded as *Not sufficiently comparable*, which is a result about the evidence, not about India.',
 }
 
-// State comparisons: NFHS measures published for states in both rounds 4 and 6, and
-// ORGI's average infant mortality for 2012-14 and 2022-24. Health insurance is left
-// out because the two NFHS-5 sources differ by up to 10 points for some states.
-export const STATE_INDICATORS = [
-  { id: 'stunting', table: 'nfhs_nutrition', question: 'D2', label: 'Children under five who are stunted', unit: '% of children under 5', desirable: 'lower' },
-  { id: 'underweight', table: 'nfhs_nutrition', question: 'D2', label: 'Children under five who are underweight', unit: '% of children under 5', desirable: 'lower' },
-  { id: 'wasting', table: 'nfhs_nutrition', question: 'D2', label: 'Children under five who are wasted', unit: '% of children under 5', desirable: 'lower' },
-  { id: 'electricity', table: 'nfhs_access', question: 'D1', label: 'Households with electricity', unit: '% of households', desirable: 'higher' },
-  { id: 'improved_drinking_water', table: 'nfhs_access', question: 'D1', label: 'Households with an improved drinking-water source', unit: '% of households', desirable: 'higher' },
-]
-
-export const STATES = {
-  title: 'How do outcomes and progress differ across states?',
-  standfirst: 'India’s national figures are averages over states that differ enormously. This section shows that spread directly, keeping each source on its own dates and definitions.',
-  boundaryTitle: 'One health outcome now crosses the 2014 boundary',
-  boundaryIntro: 'The Sample Registration System publishes its own state comparison of average infant mortality in 2012-14 and 2022-24. That exact comparison is shown here for states whose geography did not change. Andhra Pradesh with Telangana, and Jammu & Kashmir with Ladakh, are retained in the source table but excluded from the comparison; neither legacy geography is reconstructed.',
-  whyLimited: 'The household-survey measures below remain a different comparison: NFHS-4 (2015-16) to NFHS-6 (2023-24), both after 2014. NFHS-3 is held for All India only; rural wages and GST collections begin inside the later window or after it. State price indices do reach back before 2014, but they are shown as how far each state’s prices travelled from its own 2014-15, which is a rise measured from the boundary, not a comparison across it. One qualifying SRS measure does not turn the rest of the state evidence into a before-and-after comparison.',
-  noMap: 'No map is shown. A choropleth colours area, and the reader infers population — Rajasthan is large and Kerala is not. A ranked list makes the same comparison without that distortion, and a validated official geometry contract does not yet exist in any case.',
-  role: 'This section shows spread. It states no verdict: whether a measure improved enough is answered by the registered question behind it, linked under each chart.',
-  excluded: 'Household health-insurance coverage is not shown here, and its absence is a rule, not an oversight. The two official sources for the NFHS-5 figure agree nationally to within 0.01 percentage points but differ by as much as 10.01 points at state level. Until the publisher explains that, the registered rule scores the national series and prohibits publishing a state comparison.',
-  manipur: 'NFHS-6 does not cover Manipur, so it has a 2015-16 value and no current one. It is listed with its earlier value and no change, rather than dropped.',
-  // Count the questions instead of typing the number.
-  matrixTitle: 'What can and cannot be shown by state',
-  srsTitle: 'Average infant mortality, before and after 2014',
-  srsDescription: 'ORGI’s published averages for 2012-14 and 2022-24, ranked by the later period. Only unchanged geographies enter this comparison; the All-India average is a reference, not a state.',
-  srsNote: 'These are the publisher’s own three-year averages and percentage changes. The dashboard does not average annual rows. Lower is fewer infant deaths per 1,000 live births. Andhra Pradesh/Telangana and Jammu & Kashmir/Ladakh are omitted because their boundaries changed inside the comparison.',
-  nfhsTitle: 'Measures that begin after 2014',
-  nfhsDescription: 'Each state’s value at NFHS-4 (2015-16) and NFHS-6 (2023-24), ranked by where it stands now. These survey rounds do not form a before-and-after-2014 comparison.',
-  matrixBody: 'A global “show me one state” view is still not offered. Two registered questions permit local state comparisons, and one additional SRS outcome has a valid source-owned period comparison; the remaining questions do not have comparable state evidence across their registered boundaries. Per-measure views state their own coverage instead of implying a depth the evidence does not have.',
-}
-
 // Limits of the data. Explain them here and keep findings in the domain pages.
 export const EVIDENCE = {
   title: 'Where the evidence is incomplete',

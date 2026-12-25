@@ -235,25 +235,28 @@ def grouped(value: Decimal) -> str:
     return ",".join([*pairs, tail]) + (f".{fraction}" if fraction else "")
 
 
-def answer(measure: dict) -> list[str]:
+def fill(template: str, latest: float, decimals: int, **words) -> list[str]:
     """The answer as three parts: before the bold words, the bold words, and after them."""
+    value, whole = rounded(latest, decimals), rounded(latest, 0)
+    if value < 0 and "{after}" not in template:
+        raise ValueError(f"No wording for a figure below zero: {template}")
+    about = "" if value == whole else "about "
+    return template.format(
+        value=grouped(value), whole=whole, about=about, About=about.capitalize(),
+        rupees=f"{value:.2f}", paise=f"{value * 100:.0f}", after=f"{100 + value:.2f}", **words,
+    ).split("*")
+
+
+def answer(measure: dict) -> list[str]:
     question = QUESTIONS[measure["id"]]
     _, period, latest = measure["latest"]
-    change = measure["change"]
-    value, whole = rounded(latest, measure["decimals"]), rounded(latest, 0)
-    if value < 0 and "{after}" not in question.answer:
-        raise ValueError(f"The answer for {measure['id']} has no wording for a figure below zero")
-    template = question.answer
-    if question.almost_all and value < whole == 100:
+    change, template = measure["change"], question.answer
+    if question.almost_all and rounded(latest, measure["decimals"]) < rounded(latest, 0) == 100:
         template = question.almost_all
-    about = "" if value == whole else "about "
-    text = template.format(
-        value=grouped(value), whole=whole, about=about, About=about.capitalize(), period=period,
-        rupees=f"{value:.2f}", paise=f"{value * 100:.0f}", after=f"{100 + value:.2f}",
-        since=change and change["since"],
+    return fill(
+        template, latest, measure["decimals"], period=period, since=change and change["since"],
         more=change and f"{abs(change['amount'])}% {'less' if change['amount'] < 0 else 'more'}",
     )
-    return text.split("*")
 
 
 def picture(measure: dict) -> dict | None:
