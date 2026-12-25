@@ -34,7 +34,7 @@ function economy(series, statistics) {
   const gdpRows = series.gdp_2022_23_base.filter((row) => row.growth_pct != null)
   const gdp = newest(gdpRows, 'fy')
   const firstGdp = oldest(gdpRows, 'fy')
-  const gdpStatus = `${gdp.estimate.replaceAll('_', ' ')} estimate`
+  const gdpStatus = `${gdp.estimate_stage.replaceAll('_', ' ')} estimate`
 
   const interest = statistics.E7
   const debt = interest.union_debt_to_gdp

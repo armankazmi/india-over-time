@@ -52,6 +52,60 @@ class WorldDataTests(unittest.TestCase):
                 self.assertTrue(metric["series"].get("IND"), "no values for India")
 
 
+class StatePageTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        sys.path.insert(0, str(ROOT / "frontend" / "scripts"))
+        import export_states
+        cls.script = export_states
+        cls.prepared = load("states.json")
+        cls.measures = {measure["id"]: measure for measure in cls.prepared["measures"]}
+
+    def test_the_page_matches_the_tables(self):
+        self.assertEqual(self.script.build(), self.prepared)
+
+    def test_each_question_is_complete(self):
+        self.assertEqual(len(self.measures), len(self.prepared["measures"]))
+        names = {state["id"] for state in self.prepared["states"]}
+        self.assertEqual(len(names), 36)
+        for measure in self.measures.values():
+            with self.subTest(measure=measure["id"]):
+                for field in ("question", "period", "gap", "source", "sourceUrl", "accessed"):
+                    self.assertTrue(measure[field].strip(), f"{field} is empty")
+                self.assertLessEqual(measure["states"].keys(), names)
+                self.assertEqual(measure["india"] is None, measure["isTotal"])
+                for state in measure["states"].values():
+                    self.assertEqual(len(state["answer"]), 3)
+
+    def test_missing_figures_are_left_out(self):
+        self.assertNotIn("manipur", self.measures["electricity"]["states"])
+        self.assertNotIn("goa", self.measures["life-expectancy"]["states"])
+
+    def test_health_insurance_is_not_compared_between_states(self):
+        self.assertFalse([id_ for id_ in self.measures if "insurance" in id_])
+
+    def test_earlier_figures_need_the_same_boundary(self):
+        self.assertNotIn("earlier", self.measures["electricity"]["states"]["jammu-and-kashmir"])
+        self.assertNotIn("earlier", self.measures["under-five-deaths"]["states"]["andhra-pradesh"])
+        self.assertIn("earlier", self.measures["under-five-deaths"]["states"]["kerala"])
+
+    def test_three_year_averages_are_marked(self):
+        deaths = self.measures["infant-deaths"]["states"]
+        self.assertEqual({deaths[id_]["period"] for id_ in ("goa", "himachal-pradesh")}, {"2022-24"})
+        self.assertNotIn("period", deaths["kerala"])
+        self.assertNotIn("earlier", self.measures["under-five-deaths"]["states"]["himachal-pradesh"])
+
+    def test_two_figures_for_one_state_are_refused(self):
+        rows = self.script.pd.DataFrame({"state": ["Delhi", "NCT of Delhi"], "value": [1.0, 2.0]})
+        with self.assertRaisesRegex(ValueError, "Two figures"):
+            self.script.by_state(rows)
+
+    def test_shares_close_to_none_or_all_are_worded_with_care(self):
+        measure = next(row for row in self.script.MEASURES if row.id == "electricity")
+        for value, words in ((99.7, "Almost all"), (100.0, "100 out of 100"), (0.3, "Fewer than 1 out of 100")):
+            self.assertEqual(self.script.sentence(measure, value, "2025")[1], words)
+
+
 class OverviewTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -75,6 +129,17 @@ class OverviewTests(unittest.TestCase):
                 times = [point[0] for run in measure["runs"] for point in run]
                 self.assertEqual(times, sorted(set(times)))
 
+    def test_quarters_of_the_financial_year_get_their_calendar_months(self):
+        rows = [{"period": "2025-26:Q4", "rate": 8.6}, {"period": "2026-27:Q1", "rate": 7.8}]
+        self.assertEqual(self.script.by_quarter(rows, "rate"), [
+            (2026.0, "January to March 2026", 8.6), (2026.25, "April to June 2026", 7.8),
+        ])
+
+    def test_population_is_shown_in_crore(self):
+        published = load("worldSeries.json")["metrics"]["SP.POP.TOTL"]["series"]["IND"][-1]
+        shown = next(row for row in self.overview["measures"] if row["id"] == "population")["latest"]
+        self.assertEqual((shown[0], shown[2]), (published[0], round(published[1] / 1e7, 6)))
+
     def test_changes_stay_within_one_run(self):
         yearly = [[2010, "2010", 9.0], [2014, "2014", 5.0], [2024, "2024", 6.26]]
         self.assertEqual(
@@ -82,6 +147,52 @@ class OverviewTests(unittest.TestCase):
             {"amount": 1.3, "kind": "points", "since": "2014", "from": 5.0},
         )
         self.assertIsNone(self.script.change(yearly[-1:], 1, False))
+
+
+class QuestionTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        sys.path.insert(0, str(ROOT / "frontend" / "scripts"))
+        import questions
+        cls.script = questions
+
+    def measure(self, id_, value, decimals=1, earlier=None, unit="% of people"):
+        change = earlier and {"amount": round(value - earlier, 1), "since": "2014", "from": earlier}
+        return {"id": id_, "latest": [2024, "2024", value], "decimals": decimals, "change": change, "unit": unit}
+
+    def say(self, *args, **options):
+        return "".join(self.script.answer(self.measure(*args, **options)))
+
+    def test_every_measure_has_a_question(self):
+        ids = {measure["id"] for measure in load("overview.json")["measures"]}
+        self.assertEqual(set(self.script.QUESTIONS), ids)
+
+    def test_a_rounded_share_says_about(self):
+        self.assertTrue(self.say("clean-cooking", 81.0).startswith("81 out of 100"))
+        self.assertTrue(self.say("clean-cooking", 81.4).startswith("About 81 out of 100"))
+
+    def test_almost_all_is_not_written_as_all(self):
+        self.assertIn("Almost everyone", self.say("electricity", 99.9))
+        self.assertIn("100 out of 100", self.say("electricity", 100.0))
+        self.assertIn("About 99 out of 100", self.say("electricity", 99.4))
+
+    def test_a_fall_is_described_as_a_fall(self):
+        self.assertIn("₹94.20", self.say("gdp-growth", -5.8, unit="%"))
+        self.assertIn("2.0% less", self.say("farm-wages", 98.0, earlier=100.0, unit="index"))
+        with self.assertRaises(ValueError):
+            self.say("foreign-investment", -0.2, unit="% of GDP")
+
+    def test_numbers_are_rounded_and_grouped_as_on_the_site(self):
+        self.assertIn("3,633 kg", self.say("grain-harvest", 3632.5, decimals=0, unit="kg per hectare"))
+        self.assertEqual(self.script.grouped(self.script.rounded(1234567.85, 1)), "12,34,567.9")
+        self.assertEqual(self.script.grouped(self.script.rounded(87, 0)), "87")
+
+    def test_pictures_compare_shares_with_the_whole_and_sizes_with_each_other(self):
+        share = self.script.picture(self.measure("clean-cooking", 81.0, earlier=46.0))
+        self.assertEqual(share, {"kind": "people", "filled": [0.46, 0.81]})
+        size = self.script.picture(self.measure("upi", 200.0, earlier=100.0, unit="crore payments"))
+        self.assertEqual(size, {"kind": "size", "filled": [0.5, 1.0]})
+        self.assertIsNone(self.script.picture(self.measure("industrial-output", 13.2, earlier=-0.9, unit="%")))
 
 
 

@@ -79,7 +79,7 @@ lag_days = 15
 grace_days = 3
 timing = "15th of the next month, from the MoSPI release calendar"
 url = "https://api.mospi.gov.in/api/plfs/getData"
-series = ["mospi.plfs_current"]
+series = ["mospi.plfs_current", "mospi.plfs_youth"]
 
 [[release]]
 id = "mospi-iip"
@@ -134,6 +134,22 @@ url = "https://data.rbi.org.in"
 series = ["rbi_subscription.bop"]
 
 [[release]]
+id = "mospi-gdp"
+title = "National accounts, base 2022-23"
+frequency = "quarterly"
+method = "automatic"
+adapters = ["mospi_gdp"]
+holds = "2026-Q3"
+lag_days = 60
+grace_days = 10
+timing = "About two months after each quarter: 26 February 2027 for October to December, from the MoSPI release calendar. Yearly figures are revised in the same releases"
+url = "https://api.mospi.gov.in/api/nas/getNASData"
+series = [
+  "mospi_nas.gdp_2022_23_base", "mospi_nas.gdp_base_overlap",
+  "mospi_nas.gdp_quarterly_growth",
+]
+
+[[release]]
 id = "world-bank-wdi"
 title = "World Development Indicators"
 frequency = "quarterly"
@@ -177,18 +193,6 @@ grace_days = 14
 timing = "Presented on 1 February"
 url = "https://www.indiabudget.gov.in/"
 series = ["budget_cga.deficits", "budget_cga.expenditure_mix", "budget_cga.receipts"]
-
-[[release]]
-id = "mospi-gdp"
-title = "National accounts, base 2022-23"
-frequency = "yearly"
-method = "manual"
-holds = "FY2026 provisional estimate"
-next_release = 2027-01-07
-grace_days = 14
-timing = "First advance estimate on 7 January and revised estimates on 26 February 2027, from the MoSPI release calendar"
-url = "https://www.mospi.gov.in/"
-series = ["mospi_nas.gdp_2022_23_base", "mospi_nas.gdp_base_overlap"]
 
 [[release]]
 id = "rbi-handbook-2024-25"
@@ -332,13 +336,26 @@ series = [
 ]
 
 [[release]]
+id = "mospi-plfs-pay"
+title = "Labour Force Survey yearly pay and state figures"
+frequency = "yearly"
+method = "automatic"
+adapters = ["plfs_api"]
+holds = "As served on 25 December 2026"
+next_release = 2027-03-25
+grace_days = 14
+timing = "The figures for 2026 are due with the yearly report on 25 March 2027. Checked with each monthly update"
+url = "https://api.mospi.gov.in/api/plfs/getData"
+series = ["mospi.plfs_yearly_pay", "mospi.plfs_states"]
+
+[[release]]
 id = "plfs-yearly-api"
 title = "Labour Force Survey yearly results, from the MoSPI service"
 frequency = "yearly"
 method = "manual"
 holds = "2023-24"
 check_by = 2026-12-31
-timing = "The service no longer returns yearly results. The 2025 report is out and the 2026 report is due on 25 March 2027. The survey was redesigned in January 2025, so first check whether they can continue these series"
+timing = "The service now returns yearly results by calendar year only. The survey was redesigned in January 2025, so first check whether they can continue these series"
 url = "https://api.mospi.gov.in/api/plfs/getData"
 series = ["mospi.plfs_api_education", "mospi.plfs_employment", "mospi.plfs_regular_wage"]
 
@@ -454,7 +471,7 @@ holds = "2023-24"
 check_by = 2027-03-31
 timing = "Survey rounds. None is listed in the MoSPI release calendar for 2026-27"
 url = "https://api.mospi.gov.in/"
-series = ["mospi.hces_inequality", "mospi.hces_mpce"]
+series = ["mospi.hces_inequality", "mospi.hces_mpce", "mospi.hces_states"]
 
 [[release]]
 id = "agricultural-households"

@@ -6,7 +6,7 @@ import pandas as pd
 
 from analysis import hypotheses, rules, two_decades
 from pipeline import catalog
-from pipeline.sources import MODULES
+from pipeline.sources import MODULES, mospi_gdp
 
 
 def read(name):
@@ -56,12 +56,44 @@ class PipelineTests(unittest.TestCase):
     def test_rules_page_matches_the_registry(self):
         self.assertEqual(rules.PAGE.read_text(), rules.render())
 
+    def test_the_newest_gdp_estimate_is_used_and_forecasts_are_not(self):
+        def row(year, revision, value):
+            return {"base_year": "2022-23", "year": year, "revision": revision, "constant_price": value}
+        table = mospi_gdp.newest_estimates(pd.DataFrame([
+            row("2024-25", "First Revised Estimates", "7.2"),
+            row("2024-25", "Provisional Estimates", "7.0"),
+            row("2025-26", "Second Advance Estimates", "7.6"),
+        ]))
+        self.assertEqual(table.constant_price.tolist(), ["7.2"])
+        with self.assertRaisesRegex(ValueError, "unknown GDP estimates"):
+            mospi_gdp.newest_estimates(pd.DataFrame([row("2024-25", "New Estimates", "7.2")]))
+
     def test_every_adapter_can_be_loaded(self):
         for name in MODULES:
             with self.subTest(adapter=name):
                 adapter = importlib.import_module(f"pipeline.sources.{name}")
                 for step in ("fetch", "tidy", "register"):
                     self.assertTrue(callable(getattr(adapter, step)))
+
+    def test_state_figures_cover_every_state_and_agree_with_the_national_ones(self):
+        def table(name):
+            return pd.read_parquet(catalog.ROOT / "data/tidy" / f"{name}.parquet")
+        survey = [
+            ("plfs_api_states", "plfs_api_pay", {"metric": "regular_pay"}, {"sector": "rural + urban"},
+             ["year", "gender"]),
+            ("hces_api_states", "hces_api", {}, {"metric": "mpce"}, ["year", "sector", "imputation_type"]),
+        ]
+        for states, national, in_states, in_national, key in survey:
+            with self.subTest(table=states):
+                rows = table(states)
+                for column, value in in_states.items():
+                    rows = rows[rows[column].eq(value)]
+                expected = table(national)
+                for column, value in in_national.items():
+                    expected = expected[expected[column].eq(value)]
+                self.assertTrue(rows.groupby(key).state.nunique().eq(37).all())
+                india = rows[rows.state.eq("All India")].set_index(key).value
+                self.assertEqual(india.to_dict(), expected.set_index(key).value.loc[india.index].to_dict())
 
     def test_tables_have_rows_and_no_duplicates(self):
         for path in sorted((catalog.ROOT / "data/tidy").glob("*.parquet")):

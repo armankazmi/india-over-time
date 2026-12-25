@@ -46,7 +46,7 @@ export default function IndiaMap({
           preserveAspectRatio={values ? 'xMidYMid meet' : 'xMidYMax meet'}
           role="img"
           aria-label={values
-            ? 'Indian states filled by the published figure for the selected year'
+            ? 'Map of India. Each state is coloured by its figure'
             : 'India with the selected national figure projected on the country'}
         >
         <defs>
@@ -125,7 +125,7 @@ export default function IndiaMap({
         {values && tip && tipPos && (
           <div className="map-tip" style={{ left: tipPos.x, top: tipPos.y }}>
             <strong>{tip.name}</strong>
-            <span>{tip.value || 'No published row'}</span>
+            <span>{tip.value || 'No figure'}</span>
           </div>
         )}
       </div>

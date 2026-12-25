@@ -34,7 +34,9 @@ IMF series include forecasts, which the site marks and [keeps out of results](de
 
 The dashboard page reads only `overview.json`, a small file that
 `frontend/scripts/export_overview.py` prepares from the two files above. It also
-calculates how much each measure changed. The larger files load when a reader opens a
+calculates how much each measure changed. `questions.py` turns each figure into a question
+and a short answer, such as "81 out of 100 people cook with gas, electricity or another clean
+fuel", so an answer changes with its figure. The larger files load when a reader opens a
 page that needs them.
 
 Every measure has a page, such as `/measure/infant-deaths`, and the study has a chapter for
@@ -43,15 +45,29 @@ each topic, such as `/study/health`. They read `measurePages.json` and `study.js
 calculations. The words are in `content/measures.js` and `content/study.js`. A test fails
 if an answer in the study no longer matches its finding, so that the text is reviewed.
 
+Each state has a page, such as `/states?state=kerala`, and `/states?show=women-in-work`
+colours the map by one measure. Both read `states.json`, which
+`frontend/scripts/export_states.py` prepares from the tables in `data/tidy`.
+
 The tests repeat steps 3 and 4 and fail if a committed file differs. `frontend/src/headlines.js` picks the figures for the "India today" cards from it, and a test fails if one is typed into the page text.
 
 ## Add a measure to the dashboard
 
 1. Add the measure to `national()` or `WORLD` in `frontend/scripts/export_overview.py`.
    Start a new run wherever the publisher changed the base year, survey or definition.
-2. Describe it in `frontend/src/content/measures.js`, using the publisher's definition.
-3. Run `frontend/scripts/export_overview.py`, then `frontend/scripts/export_pages.py`.
-4. Check the value and the change against the publisher's own page.
+2. Write its question and answer in `frontend/scripts/questions.py`. Their order there is the order on the page.
+3. Describe it in `frontend/src/content/measures.js`, using the publisher's definition.
+4. Run `frontend/scripts/export_overview.py`, then `frontend/scripts/export_pages.py`.
+5. Check the value and the change against the publisher's own page.
+
+## Add a measure to the state pages
+
+1. Write its question and answer in `frontend/scripts/state_measures.py`. The figure is shown
+   right after the question, so it must answer it. Mark totals, which are not compared between states.
+2. Read its figures in `frontend/scripts/export_states.py`, and say why a state can be missing.
+   Keep an earlier figure only if the survey and the state's boundary are the same.
+3. Check [the findings](FINDINGS.md) for a limit on comparing states. Health insurance has one.
+4. Run `frontend/scripts/export_states.py`, then the tests.
 
 ## Change a study chapter
 
@@ -71,7 +87,7 @@ figures. Check these when you refresh a series:
 | Clinic descriptions in `todayModel.js`, and `HEALTH_FACILITIES_TODAY` and `HEALTH_SYSTEM_CONTEXT` in `public.js` | With a new edition of the health reports | Review with each edition |
 | `PUBLIC_CONTENT` in `public.js` | When a finding is recalculated | Check against `data/verdicts.json` |
 | `WGI_PRESENTATION` in `public.js`, which describes how each governance score moved | When the World Bank revises the scores | Check against `data/two_decades.json` |
-| `measures.js` and `study.js` in `frontend/src/content/`. They contain few figures, but describe patterns such as "higher in villages" | When a measure or finding changes | Read the text beside the new figures |
+| `measures.js` and `study.js` in `frontend/src/content/`. They contain few figures, but describe patterns such as "higher in villages", or an event such as the 2021 rebound in quarterly growth | When a measure or finding changes | Read the text beside the new figures |
 | `SINCE_LAUNCH` in `public.js` | When a scheme publishes new figures | Review with each update |
 | The rest of `PRICE_RECORD` and `WORK_RECORD` in `public.js` | Rarely, because they describe closed series or past survey rounds | Leave as they are |
 | `PUBLIC_READINGS` in `public.js` | Not shown on any page | Remove it, or use it |

@@ -1,4 +1,6 @@
+import { readFileSync } from 'node:fs'
 import { expect, test } from '@playwright/test'
+import { STATES as MAP_STATES } from '../src/indiaStates.js'
 
 const PAGES = [
   { name: 'Dashboard' },
@@ -7,6 +9,14 @@ const PAGES = [
   { name: 'Study' },
   { name: 'Method' },
 ]
+
+const { groups, measures } = JSON.parse(readFileSync(new URL('../src/data/overview.json', import.meta.url), 'utf8'))
+const { states: STATES, measures: STATE_MEASURES } = JSON.parse(readFileSync(new URL('../src/data/states.json', import.meta.url), 'utf8'))
+const MEASURES = Object.groupBy(measures, (measure) => measure.group)
+for (const group in MEASURES) MEASURES[group] = MEASURES[group].map((measure) => measure.id)
+
+const MAP_ORDER = MAP_STATES.map((state) => state.name)
+const MAP_IDS = MAP_STATES.map((state) => state.id)
 
 // Pages that left the menu keep their old addresses.
 const OTHER_PAGES = [
@@ -88,7 +98,9 @@ test('every study chapter opens from the cover', async ({ page }) => {
 
 test('a measure opens as a page that explains it', async ({ page }) => {
   await page.goto('/')
-  await page.getByRole('link', { name: /^Infant deaths/ }).click()
+  await page.getByRole('link', { name: 'Health', exact: true }).click()
+  await page.getByRole('button', { name: /How many babies die/ }).click()
+  await page.getByRole('link', { name: 'Read the full explanation of Infant deaths' }).click()
   await expect(page).toHaveURL(/\/measure\/infant-deaths$/)
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Infant deaths')
   await expect(page.getByRole('heading', { name: 'How is it calculated?' })).toBeVisible()
@@ -101,21 +113,115 @@ test('a measure opens as a page that explains it', async ({ page }) => {
   await expect(page.locator('main')).toContainText('Life expectancy')
 })
 
-test('every measure page is complete', async ({ page }) => {
-  test.slow()
+for (const [group, ids] of Object.entries(MEASURES)) {
+  test(`every ${group} measure page is complete`, async ({ page }) => {
+    const errors = []
+    page.on('pageerror', (error) => errors.push(error.message))
+    for (const id of ids) {
+      await page.goto(`/measure/${id}`)
+      await expect(page.locator('.reading-lead strong').first()).toHaveText(/\d/)
+      const text = await page.locator('main').innerText()
+      expect(text, id).not.toMatch(/undefined|NaN|null|\{/)
+    }
+    expect(errors).toEqual([])
+  })
+}
+
+test('the dashboard answers a question for every measure', async ({ page }) => {
+  await page.goto('/')
+  const topics = page.getByRole('navigation', { name: 'Topics' }).getByRole('link')
+  await expect(topics).toHaveText(groups.map((group) => group.label))
+  for (const [index, group] of groups.entries()) {
+    await topics.nth(index).click()
+    await expect(topics.nth(index)).toHaveAttribute('aria-current', 'true')
+    const showAll = page.getByRole('button', { name: /^Show all/ })
+    if (await showAll.isVisible()) await showAll.click()
+    const expected = measures.filter((measure) => measure.group === group.id)
+    await expect(page.locator('.question h2')).toHaveText(expected.map((measure) => measure.question))
+    for (const [row, measure] of expected.entries()) {
+      const question = page.locator('.question').nth(row)
+      await expect(question.locator('> p')).toHaveText(measure.answer.join(''))
+      await question.getByRole('button').click()
+      await expect(question.getByRole('link')).toHaveAttribute('href', `/measure/${measure.id}`)
+    }
+    expect(await page.locator('main').innerText()).not.toMatch(/undefined|NaN|null|\{/)
+  }
+})
+
+test('a state opens from the list and from the map', async ({ page }) => {
+  await page.goto('/states')
+  await page.getByLabel('Your state').selectOption('Kerala')
+  await expect(page).toHaveURL('/states?state=kerala')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('How is Kerala doing?')
+  await page.getByLabel('Change state').selectOption('Bihar')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('How is Bihar doing?')
+  await page.goBack()
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('How is Kerala doing?')
+
+  await page.getByRole('link', { name: /Map of all states/ }).click()
+  await page.locator('.india-map .state').nth(MAP_ORDER.indexOf('Rajasthan')).click()
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('How is Rajasthan doing?')
+})
+
+test('every state on the map has a page with all its figures', async ({ page }) => {
   const errors = []
   page.on('pageerror', (error) => errors.push(error.message))
-  await page.goto('/')
-  await page.locator('a.tile').first().waitFor()
-  const addresses = await page.locator('a.tile').evaluateAll((links) => links.map((link) => link.getAttribute('href')))
-  expect(addresses.length).toBeGreaterThan(40)
-  for (const address of addresses) {
-    await page.goto(address)
-    await expect(page.locator('.reading-lead strong').first()).toHaveText(/\d/)
+  expect([...MAP_IDS].sort()).toEqual(STATES.map((state) => state.id).sort())
+  for (const { id, name } of STATES) {
+    await page.goto(`/states?state=${id}`)
+    await expect(page.locator('h1')).toHaveText(`How is ${name} doing?`)
+    const answered = STATE_MEASURES.filter((measure) => id in measure.states)
+    await expect(page.locator('.state-answer')).toHaveCount(answered.length)
     const text = await page.locator('main').innerText()
-    expect(text, address).not.toMatch(/undefined|NaN|null|\{/)
+    expect(text, id).not.toMatch(/undefined|NaN|null|\{/)
+    for (const { question } of STATE_MEASURES.filter((measure) => !(id in measure.states))) {
+      expect(text, id).toContain(question)
+    }
   }
   expect(errors).toEqual([])
+})
+
+test('every answer for a state can be opened', async ({ page }) => {
+  await page.goto('/states?state=kerala')
+  await expect(page.locator('.state-answer')).toHaveCount(STATE_MEASURES.length)
+  const closed = page.locator('.state-topics details:not([open]) summary')
+  while (await closed.count()) await closed.first().press('Enter')
+  for (const [index, measure] of STATE_MEASURES.entries()) {
+    const row = page.locator('.state-topics li').nth(index)
+    await row.getByRole('button').click()
+    await expect(row.getByRole('button')).toContainText(measure.question)
+    await expect(row.locator('.state-detail p').first()).toHaveText(measure.states.kerala.answer.join(''))
+  }
+})
+
+test('the map can show any measure that states can be compared on', async ({ page }) => {
+  await page.goto('/states')
+  const options = page.getByLabel('Colour the map by').locator('option')
+  await expect(options).toHaveText(STATE_MEASURES.filter((measure) => !measure.isTotal).map((measure) => measure.question))
+  await page.getByLabel('Colour the map by').selectOption('life-expectancy')
+  await expect(page).toHaveURL('/states?show=life-expectancy')
+  await expect(page.locator('.state-figures > p').first()).toContainText('about 70.6 years')
+  await expect(page.locator('.state-figures li').first()).toHaveText(/Kerala\s*75\.6 years/)
+  await expect(page.locator('.state-figures')).toContainText('No figure for Andaman & Nicobar Islands')
+})
+
+test('going back from a measure returns to its topic', async ({ page }) => {
+  await page.goto('/')
+  await page.getByRole('link', { name: 'Next: Government and banks' }).click()
+  await page.getByRole('button', { name: /How much GST/ }).click()
+  await page.getByRole('link', { name: /Read the full explanation/ }).click()
+  await expect(page).toHaveURL('/measure/gst')
+  await page.goBack()
+  await expect(page.getByRole('heading', { name: 'How much GST is collected?' })).toBeVisible()
+})
+
+test('the dashboard fits the width of the screen', async ({ page }) => {
+  for (const { id } of groups) {
+    await page.goto(`/?topic=${id}`)
+    const main = page.locator('main.dashboard')
+    await main.waitFor()
+    expect(await main.evaluate((element) => element.scrollWidth - element.clientWidth), id).toBe(0)
+  }
 })
 
 test('the growth chapter compares the years the reader chooses', async ({ page }) => {
@@ -125,10 +231,4 @@ test('the growth chapter compares the years the reader chooses', async ({ page }
   await page.getByRole('button', { name: 'Leave out the COVID years' }).click()
   await expect(result).toContainText('faster after 2014')
   await expect.poll(() => page.locator('.chart-host canvas').first().evaluate(isPainted)).toBe(true)
-})
-
-test('a topic shows only its own measures', async ({ page }) => {
-  await page.goto('/')
-  await page.getByRole('button', { name: 'Health', exact: true }).click()
-  await expect(page.locator('main h2')).toHaveText(['Health'])
 })

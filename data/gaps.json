@@ -209,6 +209,18 @@
    ]
   },
   {
+   "series_id": "mospi.hces_states",
+   "name": "Average monthly spending per person in each state, villages and towns",
+   "reconstructed": false,
+   "caveats": [
+    "Held as unscored evidence; no registered rule reads this series.",
+    "HCES 2022-23 and 2023-24 use the current survey design and are not joined to CES 2011-12; no decade-long consumption growth or inequality trend is inferred.",
+    "Rural and urban estimates are publisher-defined sectors and are retained separately; no synthetic combined national value is calculated.",
+    "With-imputation estimates add assigned values for specified items received free through social-welfare programmes; free health and education services are not imputed.",
+    "Rupees of the survey year, not adjusted for differences in prices between states."
+   ]
+  },
+  {
    "series_id": "mospi.iip_2022_23_current",
    "name": "Index of Industrial Production current series (base 2022-23=100)",
    "reconstructed": false,
@@ -327,6 +339,17 @@
    ]
   },
   {
+   "series_id": "mospi.plfs_states",
+   "name": "Labour force, unemployment and regular pay in each state, by year",
+   "reconstructed": false,
+   "caveats": [
+    "Held as unscored evidence; no registered rule reads this series.",
+    "Uses usual work status over a year, so it is not comparable with monthly figures.",
+    "Starts in 2025, when the survey was redesigned. Earlier years are a separate series.",
+    "Figures for small states come from small samples and move more from year to year."
+   ]
+  },
+  {
    "series_id": "mospi.plfs_unemployment",
    "name": "PLFS/NSS unemployment rates by status, education level and youth band (1972-73 to 2023-24)",
    "reconstructed": false,
@@ -335,6 +358,27 @@
     "Held as evidence and read by no registered rule; it enters no verdict, confidence rating, headline value or counter-metric.",
     "Usual status and current weekly status are different measures of the same population and are stored separately; they are never averaged or substituted.",
     "The unemployed as a share of population is published alongside the rate and is carried with it: a falling rate with a falling participation rate is not more work."
+   ]
+  },
+  {
+   "series_id": "mospi.plfs_yearly_pay",
+   "name": "Average monthly earnings from regular wage or salaried work",
+   "reconstructed": false,
+   "caveats": [
+    "Held as unscored evidence; no registered rule reads this series.",
+    "Rupees of each year, not adjusted for price rises.",
+    "The survey was redesigned in January 2025, so 2025 onwards is a separate series.",
+    "Leaves out casual workers and the self-employed."
+   ]
+  },
+  {
+   "series_id": "mospi.plfs_youth",
+   "name": "Unemployment among people aged 15-29, by month",
+   "reconstructed": false,
+   "caveats": [
+    "Held as unscored evidence; no registered rule reads this series.",
+    "Uses work status in the past seven days, so it is not comparable with yearly rates based on usual status.",
+    "The survey was redesigned in January 2025, and monthly figures start in April 2025."
    ]
   },
   {
@@ -372,11 +416,12 @@
   },
   {
    "series_id": "mospi_nas.gdp_2022_23_base",
-   "name": "Real GDP, constant 2022-23 prices (FY2023-FY2026 PE)",
+   "name": "Real GDP, constant 2022-23 prices (FY2023-FY2026)",
    "reconstructed": false,
    "caveats": [
-    "Full 2022-23-base back series is expected in December 2026; levels begin at FY2023.",
-    "Constant-price levels must not be joined to the 2011-12-base level series."
+    "Levels begin at FY2023, until the ministry publishes a longer series on this base.",
+    "Constant-price levels must not be joined to the 2011-12-base level series.",
+    "Advance estimates are left out, because they are made before the year is over."
    ]
   },
   {
@@ -384,8 +429,8 @@
    "name": "Old/new GDP growth-rate overlap for the 2022-23 base revision",
    "reconstructed": false,
    "caveats": [
-    "Official comparison covers only FY2024 and FY2025 growth rates.",
-    "E1 switches annual growth-rate source at FY2024; it does not splice level indices."
+    "Covers only FY2024 and FY2025, the complete years published on both bases.",
+    "The new-base rates follow the ministry's later revisions."
    ]
   },
   {
@@ -396,6 +441,15 @@
     "mospi.gov.in and rbidocs block scripted downloads; artifacts retrieved as original bytes from Internet Archive snapshots (XLSX magic verified), timestamps in data/raw/mospi_nas/manifest.json.",
     "Stitched across official vintages (newest edition wins per FY): back-series FY1951-2012, HBS 2018-19/2019-20/2022-23 editions FY2013-18, HBS 2024-25 FY2019-25; cross-edition revisions at the seams asserted <2%.",
     "The 2022-23-base levels are stored separately and are never joined to this level series."
+   ]
+  },
+  {
+   "series_id": "mospi_nas.gdp_quarterly_growth",
+   "name": "Real GDP growth by quarter, from the same quarter a year earlier",
+   "reconstructed": false,
+   "caveats": [
+    "The 2011-12-base and 2022-23-base rates are separate series and are never joined.",
+    "Recent quarters are revised several times."
    ]
   },
   {
@@ -586,6 +640,7 @@
    "caveats": [
     "Every printed source row is retained, but comparisons crossing reorganisation exclude Andhra Pradesh/Telangana and Jammu & Kashmir/Ladakh.",
     "No predecessor geography is split, backcast, added or interpolated; measure-specific state panels are retained.",
+    "Life expectancy covers the bigger states and is a five-year window, 2020-24, which overlaps COVID-19.",
     "The public state comparison uses ORGI's printed 2012-14 and 2022-24 averages and printed percentage changes, not project-calculated averages."
    ]
   },

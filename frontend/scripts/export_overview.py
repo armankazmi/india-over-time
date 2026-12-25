@@ -9,6 +9,8 @@ import json
 from datetime import date
 from pathlib import Path
 
+from questions import QUESTIONS, answer, picture
+
 DATA = Path(__file__).resolve().parents[1] / "src" / "data"
 OUTPUT = DATA / "overview.json"
 
@@ -17,15 +19,16 @@ MONTHS = ["January", "February", "March", "April", "May", "June", "July",
 YEARS_BACK = 10
 NFHS_YEARS = {3: "2005-06", 4: "2015-16", 5: "2019-21", 6: "2023-24"}
 
+# Listed in the order the dashboard shows them.
 GROUPS = [
-    ("economy", "Economy"),
-    ("finance", "Public money and banks"),
-    ("work", "Work and pay"),
+    ("economy", "Prices and growth"),
+    ("finance", "Government and banks"),
     ("health", "Health"),
     ("education", "Education"),
-    ("living", "Living standards"),
-    ("environment", "Energy and environment"),
-    ("society", "Safety and society"),
+    ("work", "Jobs and pay"),
+    ("living", "Home"),
+    ("society", "People and safety"),
+    ("environment", "Energy and nature"),
 ]
 
 
@@ -75,6 +78,17 @@ def by_day(rows: list[dict], field: str) -> list[tuple]:
     return sorted(points)
 
 
+def by_quarter(rows: list[dict], field: str) -> list[tuple]:
+    """Read a quarter of the financial year, such as 2026-27:Q2 for July to September 2026."""
+    points = []
+    for row in rows:
+        quarter = int(row["period"][-1])
+        year, start = int(row["period"][:4]) + quarter // 4, quarter * 3 % 12
+        label = f"{MONTHS[start]} to {MONTHS[start + 2]} {year}"
+        points.append((round(year + start / 12, 4), label, row[field]))
+    return sorted(points)
+
+
 def where(rows: list[dict], **match) -> list[dict]:
     return [row for row in rows if all(row[key] == value for key, value in match.items())]
 
@@ -106,6 +120,12 @@ def national(series: dict, catalog: dict) -> list[dict]:
     out_of_pocket = {
         row["fy"]: row for row in where(series["nha_financing"], indicator_slug="oope_pct_the")
     }
+    youth = where(series["plfs_youth"], gender="person", sector="rural + urban")
+    pay = sorted((row["year"], str(row["year"]), row["value"])
+                 for row in where(series["plfs_pay"], gender="person", sector="rural + urban"))
+    food = where(series["cpi_legacy_national"], measure="food", sector="Combined")
+    food_now = where(series["cpi_2024_national"], division="Food and beverages", sector="Combined")
+    quarters = series["gdp_quarterly_growth"]
     women = where(series["plfs_participation"], metric="lfpr", sex="female", category="15+")
     women_now = where(plfs, metric="lfpr", frequency="annual", gender="female")
 
@@ -119,11 +139,27 @@ def national(series: dict, catalog: dict) -> list[dict]:
             breakNote="The line is split where the ministry moved to a newer method, with 2022-23 as its base year.",
         ),
         measure(
+            "quarterly-growth", "economy", "Economic growth by quarter",
+            "How much more the economy produced in three months than in the same months a year earlier.",
+            "%", [by_quarter([r for r in where(quarters, base_year="2011-12") if r["period"] < "2023-24"], "growth_pct"),
+                  by_quarter(where(quarters, base_year="2022-23"), "growth_pct")],
+            "mospi_nas.gdp_quarterly_growth", decimals=1, provisional=True,
+            breakNote="The line is split where the ministry moved to a newer method, with 2022-23 as its base year.",
+        ),
+        measure(
             "inflation", "economy", "Inflation",
             "How much more a typical basket of goods and services cost than a year earlier.",
             "%", [by_month(series["cpi"], "inflation_yoy"),
                   by_month([r for r in series["cpi_current"] if r["growth_yoy"] is not None], "growth_yoy")],
             "mospi.cpi_2024_current", decimals=2, provisional=True,
+            breakNote="The line is split where a new basket, with 2024 as its base year, replaced the old one in January 2026.",
+        ),
+        measure(
+            "food-prices", "economy", "Rise in food prices",
+            "How much more a typical basket of food and drinks cost than a year earlier.",
+            "%", [by_month([r for r in rows if r["inflation_yoy"] is not None], "inflation_yoy")
+                  for rows in (food, food_now)],
+            "mospi.cpi_2024_full", decimals=2, provisional=True,
             breakNote="The line is split where a new basket, with 2024 as its base year, replaced the old one in January 2026.",
         ),
         measure(
@@ -182,6 +218,20 @@ def national(series: dict, catalog: dict) -> list[dict]:
             "People looking for work in the past week, as a share of those working or looking.",
             "% of workforce", [by_month(jobless, "value")],
             "mospi.plfs_current", decimals=1,
+        ),
+        measure(
+            "youth-unemployment", "work", "Unemployment among young people",
+            "People aged 15 to 29 looking for work in the past week, as a share of those working or looking.",
+            "% of young workforce", [by_month(youth, "value")],
+            "mospi.plfs_youth", decimals=1,
+        ),
+        measure(
+            "monthly-pay", "work", "Monthly pay in regular jobs",
+            "Average earnings of people with a regular wage or salary. Price rises are not removed.",
+            "₹ a month",
+            [[point for point in pay if point[0] < 2025], [point for point in pay if point[0] >= 2025]],
+            "mospi.plfs_yearly_pay", decimals=0, relative=True,
+            breakNote="The line is split where the survey was redesigned in 2025.",
         ),
         measure(
             "women-in-work", "work", "Women working or looking for work",
@@ -271,6 +321,33 @@ WORLD = {
                        "Spending on buildings, machines, roads and stocks of goods.", "% of GDP", 1),
     "NE.EXP.GNFS.ZS": ("exports", "economy", "Exports",
                        "Goods and services sold to other countries.", "% of GDP", 1),
+    "NV.IND.MANF.ZS": ("manufacturing", "economy", "Manufacturing",
+                       "What factories and workshops add to the economy.", "% of GDP", 1),
+    "BX.KLT.DINV.WD.GD.ZS": ("foreign-investment", "economy", "Foreign investment",
+                             "Money that foreign companies put into businesses in India, minus what they took out.",
+                             "% of GDP", 1),
+    "BX.TRF.PWKR.DT.GD.ZS": ("money-from-abroad", "economy", "Money sent home from abroad",
+                             "Money sent to families in India, and pay earned abroad for a short time.",
+                             "% of GDP", 1),
+    "AG.YLD.CREL.KG": ("grain-harvest", "economy", "Grain harvest",
+                       "Rice, wheat, maize and other grains harvested from each hectare of land.",
+                       "kg per hectare", 0),
+    "SL.AGR.EMPL.ZS": ("farm-jobs", "work", "Workers in farming",
+                       "Estimated share of working people whose job is in farming, forestry or fishing.",
+                       "% of workers", 1),
+    "SE.XPD.TOTL.GD.ZS": ("education-spending", "education", "Government spending on education",
+                          "Spending by central, state and local governments.", "% of GDP", 1),
+    "SH.XPD.GHED.GD.ZS": ("health-spending", "health", "Government spending on health",
+                          "Spending by central, state and local governments.", "% of GDP", 1),
+    "SH.IMM.IDPT": ("vaccination", "health", "Vaccinated children",
+                    "One-year-olds who had three doses of the vaccine against diphtheria, whooping cough and tetanus.",
+                    "% of children", 0),
+    "SH.ANM.ALLW.ZS": ("anaemia", "health", "Women with anaemia",
+                       "Estimated share of women aged 15 to 49 with too little haemoglobin in their blood.",
+                       "% of women", 1),
+    "SN.ITK.DEFC.ZS": ("undernourishment", "health", "People who do not get enough food",
+                       "Estimated share of people who regularly eat less than a healthy life needs.",
+                       "% of people", 1),
     "GB.XPD.RSDV.GD.ZS": ("research", "education", "Spending on research",
                           "Public and private spending on research and development.", "% of GDP", 2),
     "SH.TBS.INCD": ("tuberculosis", "health", "New tuberculosis cases",
@@ -308,6 +385,12 @@ WORLD = {
     "EN.GHG.CO2.PC.CE.AR5": ("carbon", "environment", "Carbon dioxide per person",
                              "Emissions from fuel and industry divided by the population.",
                              "tonnes a year", 2),
+    "EG.USE.ELEC.KH.PC": ("electricity-use", "environment", "Electricity used per person",
+                          "Electricity used by homes, farms, offices and factories, divided by the population.",
+                          "units (kWh) a year", 0),
+    "EG.ELC.LOSS.ZS": ("electricity-losses", "environment", "Electricity lost in supply",
+                       "Electricity that is made but lost in the wires or stolen on the way to users.",
+                       "% of electricity", 1),
     "AG.LND.FRST.ZS": ("forest", "environment", "Forest area",
                        "Land under natural or planted trees, not counting orchards and city parks.",
                        "% of land", 1),
@@ -315,9 +398,19 @@ WORLD = {
                        "People killed on purpose by another person.", "per 1 lakh people", 2),
     "SG.GEN.PARL.ZS": ("women-in-parliament", "society", "Women in the Lok Sabha",
                        "Share of seats in the lower house of parliament held by women.", "% of seats", 1),
+    "SP.POP.TOTL": ("population", "society", "Population",
+                    "Estimated number of people living in India in the middle of the year.", "crore people", 1),
+    "SP.DYN.TFRT.IN": ("births-per-woman", "society", "Births per woman",
+                       "Children a woman would have in her life at today’s birth rates.", "children", 2),
     "SP.URB.TOTL.IN.ZS": ("urban", "society", "People living in towns and cities",
                           "Share of the population living in places classed as urban.", "% of people", 1),
 }
+
+
+# Measures whose change is given in per cent, because the figure itself is not a share.
+RELATIVE = {"NY.GDP.PCAP.KD", "SP.POP.TOTL", "EG.USE.ELEC.KH.PC", "AG.YLD.CREL.KG"}
+# Divide the published figure by this to get the unit shown.
+SCALES = {"SP.POP.TOTL": 1e7}
 
 
 def international(metrics: dict) -> list[dict]:
@@ -325,10 +418,10 @@ def international(metrics: dict) -> list[dict]:
     rows = []
     for code, (id_, group, title, what, unit, decimals) in WORLD.items():
         metric = metrics[code]
-        points = [(year, str(year), value) for year, value in metric["series"]["IND"] if value is not None]
+        points = [(year, str(year), value / SCALES.get(code, 1)) for year, value in metric["series"]["IND"] if value is not None]
         rows.append({
             "id": id_, "group": group, "title": title, "what": what, "unit": unit,
-            "runs": [points], "decimals": decimals, "relative": code == "NY.GDP.PCAP.KD",
+            "runs": [points], "decimals": decimals, "relative": code in RELATIVE,
             "source": f"World Bank, {metric['dataset']}", "sourceUrl": f"https://data.worldbank.org/indicator/{code}?locations=IN",
             "accessed": metric["fetched"], "world": code,
         })
@@ -363,7 +456,8 @@ def build() -> dict:
     catalog = {entry["series_id"]: entry for entry in dashboard["catalog"]}
     measures = national(dashboard["series"], catalog) + international(world["metrics"])
     order = [group for group, _ in GROUPS]
-    measures.sort(key=lambda row: order.index(row["group"]))
+    questions = list(QUESTIONS)
+    measures.sort(key=lambda row: (order.index(row["group"]), questions.index(row["id"])))
     for row in measures:
         row["runs"] = [
             [[when, label, None if value is None else round(value, 6)] for when, label, value in run]
@@ -371,6 +465,9 @@ def build() -> dict:
         ]
         row["latest"] = row["runs"][-1][-1]
         row["change"] = change(row["runs"][-1], row["decimals"], row.pop("relative", False))
+        row["question"] = QUESTIONS[row["id"]].text
+        row["answer"] = answer(row)
+        row["picture"] = picture(row)
     return {
         "generated": max(row["accessed"] for row in measures),
         "groups": [{"id": group, "label": label} for group, label in GROUPS],

@@ -52,6 +52,7 @@ def e1() -> dict:
         return (np.exp(np.log1p(rates / 100).mean()) - 1) * 100
 
     latest = int(new.index.max())
+    stage = new.loc[latest, "estimate_stage"].replace("_", " ")
     pre = geometric_mean(list(range(2005, 2015)))
     post_years = list(range(2015, latest + 1))
     ex_years = [y for y in post_years if y not in (2021, 2022)]
@@ -93,7 +94,7 @@ def e1() -> dict:
                                    "new_base_from_fy": 2024},
             "overlap_revisions_pp": {
                 int(r.fy): round(float(r.revision_pp), 1) for r in overlap.itertuples()},
-            "latest_estimate_status": "Provisional estimate",
+            "latest_estimate_status": f"{stage.capitalize()} estimate",
         },
         "sensitivity": sensitivity,
         "counter_metric": None,
@@ -102,10 +103,13 @@ def e1() -> dict:
             f"rates average {post_ex:.1f}% geometrically over FY2015–FY{latest}, against "
             f"{pre:.1f}% over FY2005–FY2014 — a gap of {diff:+.1f} percentage points. The "
             f"calculation uses 2011-12-base annual rates through FY2023 and 2022-23-base rates "
-            f"from FY2024; constant-price levels are never joined. In the official overlap, "
-            f"FY2024 growth was revised from 9.2% to 7.2% and FY2025 from 6.5% to 7.1%. "
-            f"Including all years gives {post_incl:.1f}%. FY2026 is provisional and the full "
-            f"new-base back series is due in December 2026, so confidence remains Medium."),
+            f"from FY2024; constant-price levels are never joined. The new base changes "
+            + " and ".join(
+                f"FY{int(row.fy)} growth from {row.old_base_growth_pct}% to {row.new_base_growth_pct}%"
+                for row in overlap.itertuples())
+            + ". "
+            f"Including all years gives {post_incl:.1f}%. FY{latest} is a {stage} estimate "
+            f"and the new base has no figures before FY2023, so confidence remains Medium."),
         "series_ids": ["mospi_nas.gdp_long_stitched", "mospi_nas.backseries_key_aggregates",
                        "mospi_nas.gdp_2022_23_base", "mospi_nas.gdp_base_overlap"],
         "computed": True, "pending_inputs": [],

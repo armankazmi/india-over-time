@@ -15,6 +15,7 @@ MODULES: list[str] = [
     "mospi_cpi_weights",
     "hces_api",
     "mospi_nas",  # needs rbi_hbs
+    "mospi_gdp",
     "budget_cga",
     "gst",
     "nfhs",

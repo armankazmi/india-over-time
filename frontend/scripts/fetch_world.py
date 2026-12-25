@@ -59,6 +59,10 @@ WDI = {
     "SE.TER.ENRR": ("College and university enrolment", "% gross", "social"),
     "SP.DYN.TFRT.IN": ("Fertility rate", "births per woman", "social"),
     "SH.TBS.INCD": ("New tuberculosis cases", "per 100,000 people", "social"),
+    "SH.IMM.IDPT": ("Children vaccinated with DPT", "% of children aged 12-23 months", "social"),
+    "SH.ANM.ALLW.ZS": ("Anaemia among women", "% of women aged 15-49", "social"),
+    "SN.ITK.DEFC.ZS": ("Undernourishment", "% of population", "social"),
+    "SP.POP.TOTL": ("Population", "people", "social"),
 
     "NY.GDP.PCAP.KD": ("Output per person", "constant 2015 US$", "economy"),
     "NE.GDI.TOTL.ZS": ("Investment", "% of GDP", "economy"),
@@ -68,9 +72,13 @@ WDI = {
     "AG.YLD.CREL.KG": ("Cereal yield", "kg per hectare", "economy"),
     "GB.XPD.RSDV.GD.ZS": ("Research and development spending", "% of GDP", "economy"),
     "BX.TRF.PWKR.DT.GD.ZS": ("Money sent home from abroad", "% of GDP", "economy"),
+    "BX.KLT.DINV.WD.GD.ZS": ("Foreign direct investment", "% of GDP", "economy"),
+    "SL.AGR.EMPL.ZS": ("Employment in agriculture (ILO modeled)", "% of employment", "economy"),
 
     "EN.GHG.CO2.PC.CE.AR5": ("Carbon dioxide per person", "tonnes a year", "environment"),
     "EG.USE.PCAP.KG.OE": ("Energy use per person", "kg of oil equivalent", "environment"),
+    "EG.USE.ELEC.KH.PC": ("Electricity use per person", "kWh a year", "environment"),
+    "EG.ELC.LOSS.ZS": ("Electricity lost in supply", "% of output", "environment"),
     "AG.LND.FRST.ZS": ("Forest area", "% of land area", "environment"),
 
     "EG.ELC.ACCS.ZS": ("Access to electricity", "% of population", "living"),

@@ -466,8 +466,8 @@ export const RECORD_EXTRAS = {
     title: 'What changed when the base year moved',
     standfirst: 'The national accounts moved their base year from 2011-12 to 2022-23. Two years were published on both, and they do not agree.',
     what: 'A base year is the year whose prices are used to strip inflation out of the growth figure. When it moves, the whole series is recalculated, and growth already published for past years can change. These are the only two years for which both the old and the new calculation exist side by side.',
-    shape: 'For 2023-24 the old base gives 9.2 per cent growth and the new base 7.2 \u2014 two full percentage points lower. For 2024-25 the new base is higher, 7.1 against 6.5.',
-    caveat: 'Neither figure is a correction of the other and there is no third figure that settles it. Both are the statistics office\u2019s own published output on the method in force at the time. Two years is also too few to say which way the change pushes growth in general \u2014 here it pushes one year down and the next year up.',
+    shape: 'For 2023-24 the old base gives 9.2 per cent growth and the new base 7.3 \u2014 1.9 percentage points lower. For 2024-25 the new base is higher, 7.2 against 6.5.',
+    caveat: 'Neither figure is a correction of the other and there is no third figure that settles it. Both are the statistics office\u2019s own published output. The new-base figures shown are its latest revision. Two years is also too few to say which way the change pushes growth in general \u2014 here it pushes one year down and the next year up.',
   },
   courts: {
     title: 'Empty posts and pending appeals',
@@ -699,37 +699,6 @@ export const WORLD = {
   dualOwner: 'Government health spending appears in both lists above, and it is the one series both rule owners read. They ask different things of it: the question owner asks whether India is putting more money in and closing the gap with its peers, and the period owner asks whether India’s position relative to the same peers changed between the two decades. They score different windows under different rules and publish in different vocabularies. Each states its own answer in its own section — the question on its card, the period label in section 3 — and neither is derived from the other. Where they read differently, that is the two rules disagreeing about a genuinely difficult series, not one of them being wrong.',
   contextIntro: 'The underlying series for every indicator held here, including those no rule scores. Read these as context: a line on a chart is not a finding, and nothing on this page assigns a direction to an indicator that no registered rule has tested.',
   unavailable: 'Two peer indicators were candidates for comparison and did not qualify, and are listed rather than quietly dropped. **Government education spending** cannot be compared across the two periods because China has no usable observation in the earlier window at all and Vietnam has seven of ten — comparing anyway would mean silently changing the peer group between periods. **Tax revenue** has five of ten later-window years and only five of the six peers. Both are recorded as *Not sufficiently comparable*, which is a result about the evidence, not about India.',
-}
-
-// State comparisons: NFHS measures published for states in both rounds 4 and 6, and
-// ORGI's average infant mortality for 2012-14 and 2022-24. Health insurance is left
-// out because the two NFHS-5 sources differ by up to 10 points for some states.
-export const STATE_INDICATORS = [
-  { id: 'stunting', table: 'nfhs_nutrition', question: 'D2', label: 'Children under five who are stunted', unit: '% of children under 5', desirable: 'lower' },
-  { id: 'underweight', table: 'nfhs_nutrition', question: 'D2', label: 'Children under five who are underweight', unit: '% of children under 5', desirable: 'lower' },
-  { id: 'wasting', table: 'nfhs_nutrition', question: 'D2', label: 'Children under five who are wasted', unit: '% of children under 5', desirable: 'lower' },
-  { id: 'electricity', table: 'nfhs_access', question: 'D1', label: 'Households with electricity', unit: '% of households', desirable: 'higher' },
-  { id: 'improved_drinking_water', table: 'nfhs_access', question: 'D1', label: 'Households with an improved drinking-water source', unit: '% of households', desirable: 'higher' },
-]
-
-export const STATES = {
-  title: 'How do outcomes and progress differ across states?',
-  standfirst: 'India’s national figures are averages over states that differ enormously. This section shows that spread directly, keeping each source on its own dates and definitions.',
-  boundaryTitle: 'One health outcome now crosses the 2014 boundary',
-  boundaryIntro: 'The Sample Registration System publishes its own state comparison of average infant mortality in 2012-14 and 2022-24. That exact comparison is shown here for states whose geography did not change. Andhra Pradesh with Telangana, and Jammu & Kashmir with Ladakh, are retained in the source table but excluded from the comparison; neither legacy geography is reconstructed.',
-  whyLimited: 'The household-survey measures below remain a different comparison: NFHS-4 (2015-16) to NFHS-6 (2023-24), both after 2014. NFHS-3 is held for All India only; rural wages and GST collections begin inside the later window or after it. State price indices do reach back before 2014, but they are shown as how far each state’s prices travelled from its own 2014-15, which is a rise measured from the boundary, not a comparison across it. One qualifying SRS measure does not turn the rest of the state evidence into a before-and-after comparison.',
-  noMap: 'No map is shown. A choropleth colours area, and the reader infers population — Rajasthan is large and Kerala is not. A ranked list makes the same comparison without that distortion, and a validated official geometry contract does not yet exist in any case.',
-  role: 'This section shows spread. It states no verdict: whether a measure improved enough is answered by the registered question behind it, linked under each chart.',
-  excluded: 'Household health-insurance coverage is not shown here, and its absence is a rule, not an oversight. The two official sources for the NFHS-5 figure agree nationally to within 0.01 percentage points but differ by as much as 10.01 points at state level. Until the publisher explains that, the registered rule scores the national series and prohibits publishing a state comparison.',
-  manipur: 'NFHS-6 does not cover Manipur, so it has a 2015-16 value and no current one. It is listed with its earlier value and no change, rather than dropped.',
-  // Count the questions instead of typing the number.
-  matrixTitle: 'What can and cannot be shown by state',
-  srsTitle: 'Average infant mortality, before and after 2014',
-  srsDescription: 'ORGI’s published averages for 2012-14 and 2022-24, ranked by the later period. Only unchanged geographies enter this comparison; the All-India average is a reference, not a state.',
-  srsNote: 'These are the publisher’s own three-year averages and percentage changes. The dashboard does not average annual rows. Lower is fewer infant deaths per 1,000 live births. Andhra Pradesh/Telangana and Jammu & Kashmir/Ladakh are omitted because their boundaries changed inside the comparison.',
-  nfhsTitle: 'Measures that begin after 2014',
-  nfhsDescription: 'Each state’s value at NFHS-4 (2015-16) and NFHS-6 (2023-24), ranked by where it stands now. These survey rounds do not form a before-and-after-2014 comparison.',
-  matrixBody: 'A global “show me one state” view is still not offered. Two registered questions permit local state comparisons, and one additional SRS outcome has a valid source-owned period comparison; the remaining questions do not have comparable state evidence across their registered boundaries. Per-measure views state their own coverage instead of implying a depth the evidence does not have.',
 }
 
 // Limits of the data. Explain them here and keep findings in the domain pages.
@@ -1045,7 +1014,7 @@ export const PUBLIC_CONTENT = {
     why: 'Economic growth affects incomes, jobs, tax revenue and the resources available for public services.',
     lookingFor: 'Post-FY2014 growth that is at least as high as the FY2005–FY2014 average. The two exceptional COVID years are shown separately.',
     baseline: 'The FY2005–FY2014 decade, when official real GDP growth averaged 6.8% a year.',
-    result: 'Yes, narrowly. Growth averaged 7.0% a year after FY2014 once the two COVID-disrupted years are excluded, against 6.8% in the previous decade. Including those two years lowers the later average to 6.1%.',
+    result: 'Yes, narrowly. Growth averaged 7.1% a year after FY2014 once the two COVID-disrupted years are excluded, against 6.8% in the previous decade. Including those two years lowers the later average to 6.1%.',
   },
   E2: {
     question: 'Has public spending shifted towards long-term investment while deficits stayed on track?',
@@ -1478,9 +1447,9 @@ export const TWO_DECADES_GROUP_OF = {
 export const PUBLIC_READINGS = {
   E1: {
     headline: 'India’s underlying growth pace after 2014 was close to the preceding decade, but the decade as actually experienced was slower. Which of those is “the answer” depends on whether the pandemic years are counted.',
-    post_2014_assessment: 'Registered question test: Yes — evidence supports this. Growth averaged 7.03% a year over FY2015–FY2026 excluding FY2021 and FY2022, against 6.8% over FY2005–FY2014. Medium confidence.',
+    post_2014_assessment: 'Registered question test: Yes — evidence supports this. Growth averaged 7.06% a year over FY2015–FY2026 excluding FY2021 and FY2022, against 6.8% over FY2005–FY2014. Medium confidence.',
     decade_comparison: 'Two-decade comparison: Earlier period higher. FY2015–FY2024 averaged 6.06% against 6.8% in FY2005–FY2014.',
-    sensitivity: 'Both rules turn on the same choice, independently. Two-decade, FY2015–FY2024: 6.06% including the pandemic years and 7.19% excluding them — the published label moves to Broadly similar. Question test, FY2015–FY2026: 6.12% including all years and 7.03% excluding FY2021 and FY2022. A further asymmetry is disclosed but not resolved: the earlier decade keeps its own crisis year, FY2009, while the later decade drops FY2021 and FY2022. Treated alike, the comparison is 7.03% against 7.22%.',
+    sensitivity: 'Both rules turn on the same choice, independently. Two-decade, FY2015–FY2024: 6.06% including the pandemic years and 7.19% excluding them — the published label moves to Broadly similar. Question test, FY2015–FY2026: 6.14% including all years and 7.06% excluding FY2021 and FY2022. A further asymmetry is disclosed but not resolved: the earlier decade keeps its own crisis year, FY2009, while the later decade drops FY2021 and FY2022. Treated alike, the comparison is 7.03% against 7.22%.',
     why_they_differ: 'Different windows and different rules. The question test runs to FY2026 and excludes the pandemic years by registered rule; the two-decade comparison uses fixed ten-year windows ending FY2024 and includes them. Figures from the two are not interchangeable and are never paired.',
     attribution_boundary: 'A descriptive comparison across a governing boundary. Growth in either period reflects global conditions, the commodity cycle, demonetisation in 2016, GST in 2017 and the pandemic. The comparison does not establish that any government caused it.',
   },
