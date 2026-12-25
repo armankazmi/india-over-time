@@ -9,6 +9,13 @@ from pipeline.catalog import validate_entry
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "frontend" / "src" / "data"
+sys.path.insert(0, str(ROOT / "frontend" / "scripts"))
+
+import export_world  # noqa: E402
+import fetch_world  # noqa: E402
+import world_data  # noqa: E402
+
+WORLD = world_data.load()
 
 
 def load(name):
@@ -45,11 +52,56 @@ class DashboardDataTests(unittest.TestCase):
 
 class WorldDataTests(unittest.TestCase):
     def test_each_measure_has_a_source_unit_and_indian_values(self):
-        for code, metric in load("worldSeries.json")["metrics"].items():
+        for code, metric in WORLD["metrics"].items():
             with self.subTest(metric=code):
                 for field in ("name", "unit", "source"):
                     self.assertTrue(metric[field].strip(), f"{field} is empty")
                 self.assertTrue(metric["series"].get("IND"), "no values for India")
+
+    def test_the_page_matches_the_figures(self):
+        self.assertEqual(export_world.build(), load("world.json"))
+
+    def test_every_measure_has_a_question(self):
+        self.assertEqual(export_world.MEASURES.keys(), WORLD["metrics"].keys())
+        for code, measure in export_world.MEASURES.items():
+            with self.subTest(measure=code):
+                self.assertTrue(measure.question.endswith("?"))
+                self.assertTrue(measure.what.endswith("."))
+                self.assertEqual(measure.shown.count("{}"), 1)
+        questions = [measure.question for measure in export_world.MEASURES.values()]
+        self.assertEqual(len(questions), len(set(questions)))
+
+    def test_totals_have_no_average(self):
+        for code in export_world.TOTALS:
+            self.assertFalse(export_world.GROUP_NAMES.keys() & WORLD["metrics"][code]["series"].keys(), code)
+
+    def test_figures_that_cannot_be_right_are_left_out(self):
+        for code, metric in WORLD["metrics"].items():
+            series = json.loads(json.dumps(metric["series"]))
+            fetch_world.drop_errors(code, series)
+            self.assertEqual(series, metric["series"], code)
+        coal = {"A": [[2023, 60], [2024, 61]], "B": [[2023, 10], [2024, 9], [2025, 9]],
+                "C": [[2023, 20], [2024, 20]], "WLD": [[2023, 35], [2024, 34], [2025, 9]]}
+        fetch_world.drop_errors("EG.ELC.COAL.ZS", coal)
+        self.assertEqual(coal["WLD"], [[2023, 35], [2024, 34]])
+        research = {"IND": [[2016, 0.7]], "VEN": [[2016, 7_851_616_267]], "WLD": [[2016, 12_716_471], [2017, 2.1]]}
+        fetch_world.drop_errors("GB.XPD.RSDV.GD.ZS", research)
+        self.assertEqual(research, {"IND": [[2016, 0.7]], "WLD": [[2017, 2.1]]})
+
+    def test_forecasts_are_marked_and_explained(self):
+        for code, metric in WORLD["metrics"].items():
+            with self.subTest(measure=code):
+                newest = max(points[-1][0] for points in metric["series"].values())
+                if metric.get("projection_from"):
+                    self.assertIn("forecast", export_world.MEASURES[code].careful)
+                else:
+                    self.assertLess(newest, date.fromisoformat(metric["fetched"]).year)
+
+    def test_country_sets_name_known_countries_and_leave_out_india(self):
+        page = load("world.json")
+        known = {country["id"] for country in page["countries"]}
+        for group in page["sets"]:
+            self.assertLessEqual(set(group["countries"]), known - {"IND"})
 
 
 class StatePageTests(unittest.TestCase):
@@ -136,7 +188,7 @@ class OverviewTests(unittest.TestCase):
         ])
 
     def test_population_is_shown_in_crore(self):
-        published = load("worldSeries.json")["metrics"]["SP.POP.TOTL"]["series"]["IND"][-1]
+        published = WORLD["metrics"]["SP.POP.TOTL"]["series"]["IND"][-1]
         shown = next(row for row in self.overview["measures"] if row["id"] == "population")["latest"]
         self.assertEqual((shown[0], shown[2]), (published[0], round(published[1] / 1e7, 6)))
 

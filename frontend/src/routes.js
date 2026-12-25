@@ -21,6 +21,7 @@ export const measurePath = (id) => `/measure/${id}`
 export const chapterPath = (id) => `/study/${id}`
 export const topicPath = (id) => `/?topic=${id}`
 export const statePath = (id) => `/states?state=${id}`
+export const worldPath = (measure, countries) => `/world?measure=${measure}${countries ? `&with=${countries}` : ''}`
 export const stateMapPath = (measure) => `/states?show=${measure}`
 
 // These pages are not in the menu. `menu` is the menu item they belong to, if any.

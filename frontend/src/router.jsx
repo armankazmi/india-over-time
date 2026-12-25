@@ -19,9 +19,9 @@ export function useQuery(name) {
   return useSyncExternalStore(subscribe, () => new URLSearchParams(window.location.search).get(name))
 }
 
-export function navigate(to) {
+export function navigate(to, { replace = false } = {}) {
   if (to === window.location.pathname + window.location.search) return
-  window.history.pushState(null, '', to)
+  window.history[replace ? 'replaceState' : 'pushState'](null, '', to)
   window.dispatchEvent(new Event(MOVED))
 }
 

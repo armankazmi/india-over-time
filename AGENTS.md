@@ -30,6 +30,7 @@ India Over Time is a public dashboard of official statistics about India. Reader
 | `frontend/scripts/export_overview.py` | The dashboard topics and measures: wording, unit, series and change |
 | `frontend/scripts/questions.py` | The question each measure answers, and its answer in plain words |
 | `frontend/scripts/state_measures.py`, `export_states.py` | The questions on the state pages, and their figures |
+| `frontend/scripts/world_measures.py`, `fetch_world.py` | The questions on the World page, and the download of their figures |
 | `frontend/scripts/export_pages.py`, `study_chapters.py` | The figures on measure pages and study chapters |
 | `frontend/src/*Model.js` | Turns prepared data into what each page shows |
 | `frontend/src/Chart.jsx` | Charts, using ECharts |
@@ -50,7 +51,7 @@ Read the [architecture guide](docs/ARCHITECTURE.md) before changing how data mov
 ## Known traps
 
 - Some explanations in the page text contain figures that a refresh does not change. Check the [list](docs/ARCHITECTURE.md#figures-in-the-page-text) when you update a series.
-- `dashboard.json` and `worldSeries.json` are about 5 MB each, on a single line. Query them with a script instead of printing them.
+- `dashboard.json` is about 5 MB and the files in `data/world` can be 250 KB, each on a single line. Query them with a script instead of printing them.
 - `pipeline.update` updates the schedule for monthly releases. For any other series, update `pipeline/schedule.toml` and run `python3 -m pipeline.schedule --write-docs`. The tests fail if the schedule and the data disagree.
 - Reserve Bank of India tables come only from files the maintainer supplies. Do not download them by script.
 - The hidden RBI page is not linked from the navigation, so the browser tests do not open it.

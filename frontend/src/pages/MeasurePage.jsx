@@ -15,7 +15,7 @@ import {
 } from '../dashboardModel.js'
 import { Bars, DotGrid, ReadingPage, SourceLink } from '../reading.jsx'
 import { Link, usePath } from '../router.jsx'
-import { measurePath, topicPath } from '../routes.js'
+import { measurePath, topicPath, worldPath } from '../routes.js'
 
 const MeasureChart = lazy(() => import('../MeasureChart.jsx'))
 
@@ -124,7 +124,7 @@ function Countries({ countries, measure, text }) {
         {unitNote(measure)}, {countries.year}. India’s neighbours and a few other large developing countries.
         {countries.missing.length > 0 && ` No figure for that year: ${countries.missing.join(', ')}.`}
         {text.countriesNote && ` ${text.countriesNote}`}
-        {' '}<Link to={`/world?measure=${countries.code}`}>Compare more countries</Link>.
+        {' '}<Link to={worldPath(countries.code)}>Compare more countries</Link>.
       </p>
     </>
   )

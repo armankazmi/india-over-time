@@ -28,7 +28,8 @@ export const tooltip = {
   textStyle: { color: INK, fontSize: 12 },
 }
 
-export function EChart({ option, height = 380, fill = false }) {
+// `moving` animates from the figures already drawn instead of drawing a new chart.
+export function EChart({ option, height = 380, fill = false, moving = false }) {
   const ref = useRef(null)
   const chart = useRef(null)
   useEffect(() => {
@@ -43,8 +44,8 @@ export function EChart({ option, height = 380, fill = false }) {
     }
   }, [])
   useEffect(() => {
-    chart.current?.setOption(option, true)
-  }, [option])
+    chart.current?.setOption(option, moving ? { replaceMerge: ['series'] } : true)
+  }, [option, moving])
   return <div ref={ref} className="chart-host" style={fill ? { height: '100%' } : { height }} role="img" />
 }
 
@@ -370,204 +371,6 @@ export function TwoDecadesTrend({ metric }) {
   }
   if (!obs.length) return <p className="place-note">No annual series is published for this measure.</p>
   return <EChart option={option} height={isWgi ? 320 : 300} />
-}
-
-const PAINT = [
-  '#155f45', '#c28b2a', '#3d6ea8', '#8b3d7a', '#a04a3f', '#1d7a6c', '#b45a1a',
-  '#5c5c7a', '#2f6b2f', '#8c1d3a', '#1f4e79', '#c46b1a', '#4a3f73', '#0e6b8a',
-  '#7a4c2e', '#6b2d5c', '#2a6f7c', '#9a4e1a', '#355c7d', '#6a4c2b',
-  '#d45d7a', '#3d8b6e', '#7d5a1a', '#4e6fa8', '#a33d5c', '#2d6b4a',
-  '#c45c32', '#5a4e8c', '#1a7a8c', '#8c3a32', '#4a6b2f', '#7a3d6b',
-  '#2a5f8c', '#b87a1a', '#5c3d2a', '#3a6b7a', '#8c5a1a', '#4d5c8a',
-  '#6b1d3a', '#1d6b5a', '#a05a3a', '#3d4a7a', '#7a6b1a', '#5a2d4a',
-]
-
-export function paletteFor(selected) {
-  const map = {}
-  const taken = new Set()
-  let next = 1
-  if (selected.includes('IND')) {
-    map.IND = PAINT[0]
-    taken.add(PAINT[0])
-  }
-  for (const iso of selected) {
-    if (iso === 'IND') continue
-    while (taken.has(PAINT[next % PAINT.length])) next += 1
-    const colour = PAINT[next % PAINT.length]
-    map[iso] = colour
-    taken.add(colour)
-    next += 1
-  }
-  return map
-}
-
-export function colourOf(iso) {
-  return paletteFor([iso])[iso]
-}
-
-// ECharts sizes text in pixels, so `scale` enlarges labels, legend and margins
-// together in the full-screen view.
-export function WorldLines({ item, selected, names, throughYear, colours, scale = 1 }) {
-  const key = selected.join('|')
-  const paints = useMemo(() => colours || paletteFor(selected), [colours, key])
-  const option = useMemo(() => {
-    const years = [...new Set(
-      selected.flatMap((iso) => (item.series[iso] || []).map((row) => row[0])),
-    )].sort((a, b) => a - b)
-    const playing = throughYear != null
-    const found = playing ? years.indexOf(throughYear) : -2
-    const until = found < 0 ? years.length - 1 : found
-    const year = years[until]
-    return {
-      color: selected.map((iso) => paints[iso]),
-      textStyle: { fontFamily: 'Bricolage Grotesque, sans-serif' },
-      tooltip: {
-        ...tooltip,
-        trigger: 'axis',
-        valueFormatter: (value) => (
-          value == null ? '—' : `${Number(value).toFixed(2)} ${item.unit}`
-        ),
-      },
-      legend: {
-        show: true,
-        type: 'scroll',
-        bottom: 0,
-        textStyle: {
-          color: MUTED, fontSize: Math.round(11 * scale), fontFamily: 'Bricolage Grotesque, sans-serif',
-        },
-      },
-      grid: {
-        left: Math.round(48 * scale),
-        right: Math.round(18 * scale),
-        top: Math.round(10 * scale),
-        bottom: Math.round(52 * scale),
-      },
-      xAxis: { ...axis, axisLabel: { ...axis.axisLabel, fontSize: Math.round(11 * scale) }, type: 'category', data: years },
-      yAxis: {
-        ...axis, axisLabel: { ...axis.axisLabel, fontSize: Math.round(11 * scale) }, type: 'value', scale: true,
-      },
-      series: selected.map((iso, seriesIndex) => {
-        const map = new Map(item.series[iso] || [])
-        const colour = paints[iso]
-        const india = iso === 'IND'
-        const aggregate = iso === 'XN'
-        return {
-          type: 'line',
-          name: names[iso] || iso,
-          data: years.map((at, i) => (i <= until ? (map.get(at) ?? null) : null)),
-          connectNulls: false,
-          showSymbol: playing,
-          symbol: 'circle',
-          symbolSize: (value, params) => (
-            playing && params.dataIndex === until && value != null ? (india ? 9 : 7) : 0
-          ),
-          z: india ? 6 : aggregate ? 5 : 2,
-          lineStyle: {
-            width: india ? 3.2 : 1.6,
-            color: colour,
-            type: aggregate ? 'dashed' : 'solid',
-          },
-          itemStyle: { color: colour },
-          ...(seriesIndex === 0 && playing && year != null ? {
-            markLine: {
-              silent: true,
-              symbol: 'none',
-              animation: false,
-              label: {
-                formatter: String(year),
-                color: INK,
-                fontSize: 11,
-                fontWeight: 700,
-                fontFamily: 'Bricolage Grotesque, sans-serif',
-              },
-              lineStyle: { color: colour, type: 'dashed', width: 1.4 },
-              data: [{ xAxis: year }],
-            },
-          } : {}),
-        }
-      }),
-    }
-  }, [item, selected, names, throughYear, paints])
-
-  if (!selected.length) {
-    return <p className="place-note">Add a country from the list to draw a line.</p>
-  }
-  return <EChart option={option} fill />
-}
-
-export function WorldBars({ item, selected, names, year, colours, floor, ceiling, scale = 1 }) {
-  const key = selected.join('|')
-  const paints = useMemo(() => colours || paletteFor(selected), [colours, key])
-  const option = useMemo(() => {
-    const labels = selected.map((iso) => names[iso] || iso)
-    const values = selected.map((iso) => {
-      const map = new Map(item.series[iso] || [])
-      return year == null ? null : (map.get(year) ?? null)
-    })
-    return {
-      color: selected.map((iso) => paints[iso]),
-      textStyle: { fontFamily: 'Bricolage Grotesque, sans-serif' },
-      tooltip: {
-        ...tooltip,
-        trigger: 'axis',
-        axisPointer: { type: 'shadow' },
-        valueFormatter: (value) => (
-          value == null ? 'No figure' : `${Number(value).toFixed(2)} ${item.unit}`
-        ),
-      },
-      grid: {
-        left: Math.round(152 * scale),
-        right: Math.round(64 * scale),
-        top: Math.round(8 * scale),
-        bottom: Math.round(32 * scale),
-      },
-      xAxis: {
-        ...axis,
-        axisLabel: { ...axis.axisLabel, fontSize: Math.round(11 * scale) },
-        type: 'value',
-        scale: true,
-        min: floor,
-        max: ceiling,
-      },
-      yAxis: {
-        ...axis,
-        type: 'category',
-        data: labels,
-        inverse: true,
-        axisLabel: {
-          color: INK,
-          fontSize: Math.round(12 * scale),
-          interval: 0,
-          width: Math.round(140 * scale),
-          overflow: 'truncate',
-        },
-      },
-      series: [{
-        type: 'bar',
-        data: values.map((value, i) => ({
-          value,
-          itemStyle: { color: paints[selected[i]] },
-        })),
-        barMaxWidth: Math.round(28 * scale),
-        label: {
-          show: true,
-          position: 'right',
-          color: INK,
-          fontSize: Math.round(11 * scale),
-          fontWeight: 650,
-          fontFamily: 'Bricolage Grotesque, sans-serif',
-          formatter: (params) => (
-            params.value == null ? 'No figure' : Number(params.value).toFixed(Math.abs(params.value) >= 10 ? 1 : 2)
-          ),
-        },
-      }],
-    }
-  }, [item, selected, names, year, paints, floor, ceiling, scale])
-
-  if (!selected.length) {
-    return <p className="place-note">Add a country from the list to draw a bar.</p>
-  }
-  return <EChart option={option} fill />
 }
 
 const NARRATIVE_START = 2005
