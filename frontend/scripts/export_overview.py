@@ -1,4 +1,4 @@
-"""Prepare the dashboard page from dashboard.json and worldSeries.json.
+"""Prepare the dashboard page from dashboard.json and the world figures.
 
 A measure can have several runs. A new run starts where the publisher changed the base
 year, survey or definition, and changes are only calculated within one run.
@@ -9,6 +9,7 @@ import json
 from datetime import date
 from pathlib import Path
 
+import world_data
 from questions import QUESTIONS, answer, picture
 
 DATA = Path(__file__).resolve().parents[1] / "src" / "data"
@@ -452,7 +453,7 @@ def change(run: list, decimals: int, relative: bool) -> dict | None:
 
 def build() -> dict:
     dashboard = json.loads((DATA / "dashboard.json").read_text())
-    world = json.loads((DATA / "worldSeries.json").read_text())
+    world = world_data.load()
     catalog = {entry["series_id"]: entry for entry in dashboard["catalog"]}
     measures = national(dashboard["series"], catalog) + international(world["metrics"])
     order = [group for group, _ in GROUPS]

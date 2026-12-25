@@ -11,7 +11,7 @@ source and date, and gaps are shown rather than filled.
 | --- | --- |
 | Dashboard | 60 everyday questions in eight topics, answered in plain words. Each links to a page that explains the measure |
 | States | Each state’s figures next to India’s, opened from a map or a list |
-| World | India beside other countries |
+| World | India beside any country, on charts that play through the years |
 | Study | A draft study of India before and after 2014, and the questions it cannot answer |
 | Method | Sources, rules and known gaps |
 

@@ -12,6 +12,7 @@ const PAGES = [
 
 const { groups, measures } = JSON.parse(readFileSync(new URL('../src/data/overview.json', import.meta.url), 'utf8'))
 const { states: STATES, measures: STATE_MEASURES } = JSON.parse(readFileSync(new URL('../src/data/states.json', import.meta.url), 'utf8'))
+const WORLD = JSON.parse(readFileSync(new URL('../src/data/world.json', import.meta.url), 'utf8'))
 const MEASURES = Object.groupBy(measures, (measure) => measure.group)
 for (const group in MEASURES) MEASURES[group] = MEASURES[group].map((measure) => measure.id)
 
@@ -204,6 +205,70 @@ test('the map can show any measure that states can be compared on', async ({ pag
   await expect(page.locator('.state-figures li').first()).toHaveText(/Kerala\s*75\.6 years/)
   await expect(page.locator('.state-figures')).toContainText('No figure for Andaman & Nicobar Islands')
 })
+
+test('a reader can choose the countries to compare', async ({ page }) => {
+  await page.goto('/world?measure=SP.DYN.TFRT.IN')
+  const listed = page.locator('.world-list li')
+  await expect(listed).toHaveCount(6)
+  const search = page.getByLabel('Add a country')
+  await search.pressSequentially('Jap')
+  await search.press('Enter')
+  await expect(page).toHaveURL(/with=.*JPN/)
+  await expect(listed).toHaveCount(7)
+  await search.fill('cote')
+  await page.getByRole('option', { name: 'Côte d’Ivoire' }).click()
+  await expect(listed).toHaveCount(8)
+  await expect(listed.filter({ hasText: 'Japan' })).toContainText('children')
+  await page.getByRole('button', { name: 'Remove Japan' }).click()
+  await expect(listed.filter({ hasText: 'Japan' })).toHaveCount(0)
+
+  await page.getByRole('button', { name: 'South Asia' }).click()
+  await expect(listed.filter({ hasText: 'Sri Lanka' })).toHaveCount(1)
+  await search.fill('Japan')
+  await expect(page.getByRole('option', { name: 'Japan' })).toHaveAttribute('aria-disabled', 'true')
+  await search.press('Escape')
+  await page.getByLabel(/^Question/).selectOption('How many adults have a bank account?')
+  await expect(page).toHaveURL(/measure=FX\.OWN\.TOTL\.ZS&with=.*LKA/)
+  await expect(listed.filter({ hasText: 'Sri Lanka' })).toContainText('%')
+
+  const remove = page.getByRole('button', { name: /^Remove/ })
+  while (await remove.count()) await remove.first().click()
+  await expect(listed).toHaveCount(1)
+  await page.reload()
+  await expect(listed).toHaveCount(1)
+})
+
+test('the world chart plays through the years', async ({ page }) => {
+  await page.goto('/world?measure=GGXWDG_NGDP&with=CHN')
+  const year = page.locator('.world-player strong')
+  await expect(year).toHaveText('Latest')
+  await page.getByRole('button', { name: 'Bars' }).click()
+  await page.getByRole('button', { name: 'Play' }).click()
+  await expect(year).toHaveText('2002')
+  await page.getByRole('button', { name: 'Pause' }).click()
+  await expect(page.locator('.world-list h3')).toHaveText(await year.textContent())
+  // Forecasts are drawn on the lines but cannot be chosen as a year.
+  const { forecastFrom } = WORLD.measures.find((measure) => measure.id === 'GGXWDG_NGDP')
+  await page.getByLabel('Year', { exact: true }).press('End')
+  await page.getByLabel('Year', { exact: true }).press('ArrowLeft')
+  expect(Number(await year.textContent())).toBeLessThan(forecastFrom)
+})
+
+for (const { id, label } of WORLD.groups) {
+  test(`every world question on ${label.toLowerCase()} has a chart`, async ({ page }) => {
+    const errors = []
+    page.on('pageerror', (error) => errors.push(error.message))
+    await page.goto('/world')
+    for (const measure of WORLD.measures.filter((row) => row.group === id)) {
+      await page.getByLabel(/^Question/).selectOption(measure.id)
+      await expect(page.getByRole('heading', { level: 2, name: measure.question })).toBeAttached()
+      await expect(page.locator('.world-board canvas')).toBeVisible()
+      await expect(page.locator('.world-list li.is-india strong')).toHaveText(/\d/)
+      expect(await page.locator('main').innerText(), measure.id).not.toMatch(/undefined|NaN|null|Infinity|\{/)
+    }
+    expect(errors).toEqual([])
+  })
+}
 
 test('going back from a measure returns to its topic', async ({ page }) => {
   await page.goto('/')

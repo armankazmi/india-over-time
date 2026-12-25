@@ -18,9 +18,9 @@ series, reference periods, and missing values separate.
 Take India's GDP growth on the World page:
 
 1. The World Bank publishes it through its public API.
-2. `frontend/scripts/fetch_world.py` downloads it and writes `frontend/src/data/worldSeries.json`, with the source, unit and date fetched.
+2. `frontend/scripts/fetch_world.py` downloads it and writes `frontend/src/data/world/NY.GDP.MKTP.KD.ZG.json`, with the source, unit and date fetched. It leaves out figures that cannot be right, and says why.
 3. A pull request shows the changed file. Checks confirm that each measure has a source, a unit and values for India.
-4. `frontend/src/worldModel.js` selects the rows for the page, and `Chart.jsx` draws them.
+4. `frontend/src/worldModel.js` selects the rows for the page, and `WorldChart.jsx` draws them. The page loads only the measure the reader chose.
 5. Merging to `main` makes Vercel build and publish the site.
 
 Most Indian series take a longer route, through `dashboard.json`:
@@ -49,6 +49,10 @@ Each state has a page, such as `/states?state=kerala`, and `/states?show=women-i
 colours the map by one measure. Both read `states.json`, which
 `frontend/scripts/export_states.py` prepares from the tables in `data/tidy`.
 
+The address of the World page holds the measure and the added countries, such as
+`/world?measure=SP.DYN.LE00.IN&with=CHN,WLD`. `frontend/scripts/export_world.py` prepares
+its list of questions and countries in `world.json`.
+
 The tests repeat steps 3 and 4 and fail if a committed file differs. `frontend/src/headlines.js` picks the figures for the "India today" cards from it, and a test fails if one is typed into the page text.
 
 ## Add a measure to the dashboard
@@ -68,6 +72,17 @@ The tests repeat steps 3 and 4 and fail if a committed file differs. `frontend/s
    Keep an earlier figure only if the survey and the state's boundary are the same.
 3. Check [the findings](FINDINGS.md) for a limit on comparing states. Health insurance has one.
 4. Run `frontend/scripts/export_states.py`, then the tests.
+
+## Add a measure to the World page
+
+1. Check that the publisher allows open reuse. The World Bank shows the licence of each indicator,
+   and some belong to other publishers with their own terms.
+2. Add its code, name and unit to `WDI` or `WEO` in `frontend/scripts/fetch_world.py`. Add it to `TOTALS`
+   if the World Bank adds it up for groups of countries.
+3. Write its question in `frontend/scripts/world_measures.py`, without naming India.
+4. Run `frontend/scripts/fetch_world.py` with the code, then `frontend/scripts/export_world.py`.
+5. Compare the world figure and a few countries with the publisher's page. If a figure cannot be right,
+   leave it out in `drop_errors()` and say why.
 
 ## Change a study chapter
 
@@ -101,7 +116,7 @@ tables are read from Excel files that the maintainer supplies.
 
 For international frontend series,
 `.venv/bin/python frontend/scripts/fetch_world.py` contacts the World Bank and IMF
-and writes `frontend/src/data/worldSeries.json`, which is committed. Keep
+and writes one file for each measure in `frontend/src/data/world/`, which is committed. Keep
 publisher downloads local.
 
 ## Update schedule
@@ -153,7 +168,8 @@ The site reads these committed files.
 | Path | Contents |
 | --- | --- |
 | `frontend/src/data/dashboard.json` | Prepared readings, comparison results, and source metadata |
-| `frontend/src/data/worldSeries.json` | International time series |
+| `frontend/src/data/world/`, `worldCountries.json` | International time series, one file for each measure, and the countries they cover |
+| `frontend/src/data/world.json` | The questions and countries on the World page |
 | `frontend/src/data/overview.json` | The dashboard measures |
 | `frontend/src/data/measurePages.json`, `frontend/src/data/study.json` | Figures for full measure pages and study chapters |
 | `frontend/src/content/` | Page text and presentation metadata |
