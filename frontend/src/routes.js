@@ -19,6 +19,7 @@ const OWN_CHAPTER_PAGES = {
 
 export const measurePath = (id) => `/measure/${id}`
 export const chapterPath = (id) => `/study/${id}`
+export const topicPath = (id) => `/?topic=${id}`
 
 // These pages are not in the menu. `menu` is the menu item they belong to, if any.
 const OTHER_PAGES = [

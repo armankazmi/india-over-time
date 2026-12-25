@@ -95,6 +95,52 @@ class OverviewTests(unittest.TestCase):
         self.assertIsNone(self.script.change(yearly[-1:], 1, False))
 
 
+class QuestionTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        sys.path.insert(0, str(ROOT / "frontend" / "scripts"))
+        import questions
+        cls.script = questions
+
+    def measure(self, id_, value, decimals=1, earlier=None, unit="% of people"):
+        change = earlier and {"amount": round(value - earlier, 1), "since": "2014", "from": earlier}
+        return {"id": id_, "latest": [2024, "2024", value], "decimals": decimals, "change": change, "unit": unit}
+
+    def say(self, *args, **options):
+        return "".join(self.script.answer(self.measure(*args, **options)))
+
+    def test_every_measure_has_a_question(self):
+        ids = {measure["id"] for measure in load("overview.json")["measures"]}
+        self.assertEqual(set(self.script.QUESTIONS), ids)
+
+    def test_a_rounded_share_says_about(self):
+        self.assertTrue(self.say("clean-cooking", 81.0).startswith("81 out of 100"))
+        self.assertTrue(self.say("clean-cooking", 81.4).startswith("About 81 out of 100"))
+
+    def test_almost_all_is_not_written_as_all(self):
+        self.assertIn("Almost everyone", self.say("electricity", 99.9))
+        self.assertIn("100 out of 100", self.say("electricity", 100.0))
+        self.assertIn("About 99 out of 100", self.say("electricity", 99.4))
+
+    def test_a_fall_is_described_as_a_fall(self):
+        self.assertIn("₹94.20", self.say("gdp-growth", -5.8, unit="%"))
+        self.assertIn("2.0% less", self.say("farm-wages", 98.0, earlier=100.0, unit="index"))
+        with self.assertRaises(ValueError):
+            self.say("foreign-investment", -0.2, unit="% of GDP")
+
+    def test_numbers_are_rounded_and_grouped_as_on_the_site(self):
+        self.assertIn("3,633 kg", self.say("grain-harvest", 3632.5, decimals=0, unit="kg per hectare"))
+        self.assertEqual(self.script.grouped(self.script.rounded(1234567.85, 1)), "12,34,567.9")
+        self.assertEqual(self.script.grouped(self.script.rounded(87, 0)), "87")
+
+    def test_pictures_compare_shares_with_the_whole_and_sizes_with_each_other(self):
+        share = self.script.picture(self.measure("clean-cooking", 81.0, earlier=46.0))
+        self.assertEqual(share, {"kind": "people", "filled": [0.46, 0.81]})
+        size = self.script.picture(self.measure("upi", 200.0, earlier=100.0, unit="crore payments"))
+        self.assertEqual(size, {"kind": "size", "filled": [0.5, 1.0]})
+        self.assertIsNone(self.script.picture(self.measure("industrial-output", 13.2, earlier=-0.9, unit="%")))
+
+
 
 class PageTests(unittest.TestCase):
     @classmethod

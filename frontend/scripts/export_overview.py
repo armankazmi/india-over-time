@@ -9,6 +9,8 @@ import json
 from datetime import date
 from pathlib import Path
 
+from questions import QUESTIONS, answer, picture
+
 DATA = Path(__file__).resolve().parents[1] / "src" / "data"
 OUTPUT = DATA / "overview.json"
 
@@ -17,15 +19,16 @@ MONTHS = ["January", "February", "March", "April", "May", "June", "July",
 YEARS_BACK = 10
 NFHS_YEARS = {3: "2005-06", 4: "2015-16", 5: "2019-21", 6: "2023-24"}
 
+# Listed in the order the dashboard shows them.
 GROUPS = [
-    ("economy", "Economy"),
-    ("finance", "Public money and banks"),
-    ("work", "Work and pay"),
+    ("economy", "Prices and growth"),
+    ("finance", "Government and banks"),
     ("health", "Health"),
     ("education", "Education"),
-    ("living", "Living standards"),
-    ("environment", "Energy and environment"),
-    ("society", "Safety and society"),
+    ("work", "Jobs and pay"),
+    ("living", "Home"),
+    ("society", "People and safety"),
+    ("environment", "Energy and nature"),
 ]
 
 
@@ -453,7 +456,8 @@ def build() -> dict:
     catalog = {entry["series_id"]: entry for entry in dashboard["catalog"]}
     measures = national(dashboard["series"], catalog) + international(world["metrics"])
     order = [group for group, _ in GROUPS]
-    measures.sort(key=lambda row: order.index(row["group"]))
+    questions = list(QUESTIONS)
+    measures.sort(key=lambda row: (order.index(row["group"]), questions.index(row["id"])))
     for row in measures:
         row["runs"] = [
             [[when, label, None if value is None else round(value, 6)] for when, label, value in run]
@@ -461,6 +465,9 @@ def build() -> dict:
         ]
         row["latest"] = row["runs"][-1][-1]
         row["change"] = change(row["runs"][-1], row["decimals"], row.pop("relative", False))
+        row["question"] = QUESTIONS[row["id"]].text
+        row["answer"] = answer(row)
+        row["picture"] = picture(row)
     return {
         "generated": max(row["accessed"] for row in measures),
         "groups": [{"id": group, "label": label} for group, label in GROUPS],

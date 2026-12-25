@@ -2,6 +2,7 @@ import { Suspense, lazy } from 'react'
 import { MEASURE_TEXT } from '../content/measures.js'
 import pages from '../data/measurePages.json'
 import {
+  GROUPS,
   MEASURES,
   changeText,
   formatNumber,
@@ -14,7 +15,7 @@ import {
 } from '../dashboardModel.js'
 import { Bars, DotGrid, ReadingPage, SourceLink } from '../reading.jsx'
 import { Link, usePath } from '../router.jsx'
-import { measurePath } from '../routes.js'
+import { measurePath, topicPath } from '../routes.js'
 
 const MeasureChart = lazy(() => import('../MeasureChart.jsx'))
 
@@ -139,7 +140,7 @@ export default function MeasurePage() {
   const related = MEASURES.filter((row) => row.group === measure.group && row !== measure)
   return (
     <ReadingPage>
-      <p className="reading-back"><Link to="/">← All measures</Link></p>
+      <p className="reading-back"><Link to={topicPath(measure.group)}>← {GROUPS.find((group) => group.id === measure.group).label}</Link></p>
       <h1>{measure.title}</h1>
       <Lead measure={measure} text={text} />
       {(text.dots || page.oneIn) && <Dots measure={measure} page={page} text={text} />}

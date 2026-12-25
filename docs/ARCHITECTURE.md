@@ -34,7 +34,9 @@ IMF series include forecasts, which the site marks and [keeps out of results](de
 
 The dashboard page reads only `overview.json`, a small file that
 `frontend/scripts/export_overview.py` prepares from the two files above. It also
-calculates how much each measure changed. The larger files load when a reader opens a
+calculates how much each measure changed. `questions.py` turns each figure into a question
+and a short answer, such as "81 out of 100 people cook with gas, electricity or another clean
+fuel", so an answer changes with its figure. The larger files load when a reader opens a
 page that needs them.
 
 Every measure has a page, such as `/measure/infant-deaths`, and the study has a chapter for
@@ -49,9 +51,10 @@ The tests repeat steps 3 and 4 and fail if a committed file differs. `frontend/s
 
 1. Add the measure to `national()` or `WORLD` in `frontend/scripts/export_overview.py`.
    Start a new run wherever the publisher changed the base year, survey or definition.
-2. Describe it in `frontend/src/content/measures.js`, using the publisher's definition.
-3. Run `frontend/scripts/export_overview.py`, then `frontend/scripts/export_pages.py`.
-4. Check the value and the change against the publisher's own page.
+2. Write its question and answer in `frontend/scripts/questions.py`. Their order there is the order on the page.
+3. Describe it in `frontend/src/content/measures.js`, using the publisher's definition.
+4. Run `frontend/scripts/export_overview.py`, then `frontend/scripts/export_pages.py`.
+5. Check the value and the change against the publisher's own page.
 
 ## Change a study chapter
 

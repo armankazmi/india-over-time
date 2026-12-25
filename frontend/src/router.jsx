@@ -15,6 +15,10 @@ export function usePath() {
   return useSyncExternalStore(subscribe, () => window.location.pathname.replace(/(.)\/$/, '$1'))
 }
 
+export function useQuery(name) {
+  return useSyncExternalStore(subscribe, () => new URLSearchParams(window.location.search).get(name))
+}
+
 function navigate(to) {
   if (to === window.location.pathname + window.location.search) return
   window.history.pushState(null, '', to)

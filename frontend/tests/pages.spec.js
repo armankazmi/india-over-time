@@ -9,7 +9,7 @@ const PAGES = [
   { name: 'Method' },
 ]
 
-const { measures } = JSON.parse(readFileSync(new URL('../src/data/overview.json', import.meta.url), 'utf8'))
+const { groups, measures } = JSON.parse(readFileSync(new URL('../src/data/overview.json', import.meta.url), 'utf8'))
 const MEASURES = Object.groupBy(measures, (measure) => measure.group)
 for (const group in MEASURES) MEASURES[group] = MEASURES[group].map((measure) => measure.id)
 
@@ -93,7 +93,9 @@ test('every study chapter opens from the cover', async ({ page }) => {
 
 test('a measure opens as a page that explains it', async ({ page }) => {
   await page.goto('/')
-  await page.getByRole('link', { name: /^Infant deaths/ }).click()
+  await page.getByRole('link', { name: 'Health', exact: true }).click()
+  await page.getByRole('button', { name: /How many babies die/ }).click()
+  await page.getByRole('link', { name: 'Read the full explanation of Infant deaths' }).click()
   await expect(page).toHaveURL(/\/measure\/infant-deaths$/)
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Infant deaths')
   await expect(page.getByRole('heading', { name: 'How is it calculated?' })).toBeVisible()
@@ -120,11 +122,44 @@ for (const [group, ids] of Object.entries(MEASURES)) {
   })
 }
 
-test('the dashboard links to every measure', async ({ page }) => {
+test('the dashboard answers a question for every measure', async ({ page }) => {
   await page.goto('/')
-  await page.locator('a.tile').first().waitFor()
-  const addresses = await page.locator('a.tile').evaluateAll((links) => links.map((link) => link.getAttribute('href')))
-  expect(addresses.sort()).toEqual(Object.values(MEASURES).flat().map((id) => `/measure/${id}`).sort())
+  const topics = page.getByRole('navigation', { name: 'Topics' }).getByRole('link')
+  await expect(topics).toHaveText(groups.map((group) => group.label))
+  for (const [index, group] of groups.entries()) {
+    await topics.nth(index).click()
+    await expect(topics.nth(index)).toHaveAttribute('aria-current', 'true')
+    const showAll = page.getByRole('button', { name: /^Show all/ })
+    if (await showAll.isVisible()) await showAll.click()
+    const expected = measures.filter((measure) => measure.group === group.id)
+    await expect(page.locator('.question h2')).toHaveText(expected.map((measure) => measure.question))
+    for (const [row, measure] of expected.entries()) {
+      const question = page.locator('.question').nth(row)
+      await expect(question.locator('> p')).toHaveText(measure.answer.join(''))
+      await question.getByRole('button').click()
+      await expect(question.getByRole('link')).toHaveAttribute('href', `/measure/${measure.id}`)
+    }
+    expect(await page.locator('main').innerText()).not.toMatch(/undefined|NaN|null|\{/)
+  }
+})
+
+test('going back from a measure returns to its topic', async ({ page }) => {
+  await page.goto('/')
+  await page.getByRole('link', { name: 'Next: Government and banks' }).click()
+  await page.getByRole('button', { name: /How much GST/ }).click()
+  await page.getByRole('link', { name: /Read the full explanation/ }).click()
+  await expect(page).toHaveURL('/measure/gst')
+  await page.goBack()
+  await expect(page.getByRole('heading', { name: 'How much GST is collected?' })).toBeVisible()
+})
+
+test('the dashboard fits the width of the screen', async ({ page }) => {
+  for (const { id } of groups) {
+    await page.goto(`/?topic=${id}`)
+    const main = page.locator('main.dashboard')
+    await main.waitFor()
+    expect(await main.evaluate((element) => element.scrollWidth - element.clientWidth), id).toBe(0)
+  }
 })
 
 test('the growth chapter compares the years the reader chooses', async ({ page }) => {
@@ -134,10 +169,4 @@ test('the growth chapter compares the years the reader chooses', async ({ page }
   await page.getByRole('button', { name: 'Leave out the COVID years' }).click()
   await expect(result).toContainText('faster after 2014')
   await expect.poll(() => page.locator('.chart-host canvas').first().evaluate(isPainted)).toBe(true)
-})
-
-test('a topic shows only its own measures', async ({ page }) => {
-  await page.goto('/')
-  await page.getByRole('button', { name: 'Health', exact: true }).click()
-  await expect(page.locator('main h2')).toHaveText(['Health'])
 })
