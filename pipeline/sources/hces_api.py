@@ -22,6 +22,7 @@ LIBRARY_URL = "https://github.com/nso-india/mospi-esankhyiki"
 RAW_DIR = catalog.ROOT / "data" / "raw" / "hces_api"
 MANIFEST = RAW_DIR / "manifest.json"
 TIDY = catalog.ROOT / "data" / "tidy" / "hces_api.parquet"
+STATES_TIDY = catalog.ROOT / "data" / "tidy" / "hces_api_states.parquet"
 
 MPCE = "Average monthly per capita consumption expenditure (MPCE)"
 GINI = "Gini Coefficient for Per Capita Consumption Expenditure"
@@ -34,13 +35,13 @@ def _specs() -> list[dict]:
     ]
 
 
+STATES_SPEC = {"id": "mpce_states", "metric": "mpce", "indicator": MPCE, "every_state": True}
+STATES_AND_INDIA = 37
+
+
 def _params(spec: dict) -> dict:
-    return {
-        "indicator_code": spec["indicator"],
-        "state_code": 99,
-        "limit": 100,
-        "Format": "JSON",
-    }
+    params = {"indicator_code": spec["indicator"], "limit": 100, "Format": "JSON"}
+    return params if spec.get("every_state") else {**params, "state_code": 99}
 
 
 def _raw_path(spec: dict) -> Path:
@@ -85,7 +86,7 @@ def fetch() -> None:
     session = open_session()
     manifest = {}
     refresh = refreshing()
-    for spec in _specs():
+    for spec in (*_specs(), STATES_SPEC):
         path = _raw_path(spec)
         expected = _params(spec)
         stale = path.exists() and (
@@ -156,9 +157,34 @@ def _frame() -> pd.DataFrame:
     return frame
 
 
+def _states_frame(national: pd.DataFrame) -> pd.DataFrame:
+    raw = json.loads(_raw_path(STATES_SPEC).read_text())
+    table = pd.DataFrame(raw["rows"])
+    if set(table.indicator) != {MPCE}:
+        raise ValueError("HCES state indicator filter drifted")
+    key = ["year", "state", "sector", "imputation_type"]
+    frame = table.assign(
+        value=table.value.astype(float), unit="₹ per person per month",
+        source_ref=_raw_path(STATES_SPEC).name, source_url=API,
+        access_date=raw["access_date"], snapshot_sha256=raw["sha256"],
+    ).drop_duplicates([*key, "value"]).sort_values(key).reset_index(drop=True)
+    if frame.duplicated(key).any():
+        raise ValueError("HCES state rows disagree for the same state")
+    if not frame.groupby(["year", "sector", "imputation_type"]).state.nunique().eq(STATES_AND_INDIA).all():
+        raise ValueError("HCES state rows do not cover every state")
+    india = frame[frame.state.eq("All India")].set_index(["year", "sector", "imputation_type"]).value
+    expected = national[national.metric.eq("mpce")].set_index(["year", "sector", "imputation_type"]).value
+    if not india.sort_index().equals(expected.sort_index()):
+        raise ValueError("spending for all India differs between the state and national tables")
+    return frame[[*key, "value", "unit", "source_ref", "source_url", "access_date", "snapshot_sha256"]]
+
+
 def tidy() -> None:
     TIDY.parent.mkdir(parents=True, exist_ok=True)
-    _frame().to_parquet(TIDY, index=False)
+    national = _frame()
+    states = _states_frame(national)
+    national.to_parquet(TIDY, index=False)
+    states.to_parquet(STATES_TIDY, index=False)
 
 
 def register() -> None:
@@ -199,6 +225,23 @@ def register() -> None:
             "Held as current household-resources context; no registered rule reads this series.",
             *shared_caveats,
             "MPCE is nominal rupees per person per month over an annual survey round; it is not a monthly time series and is not household income.",
+        ],
+        "unit": "₹ per person per month", "fy_or_cy": "FY",
+        "frequency": "annual", "reconstructed": False,
+    })
+    catalog.register({
+        "series_id": "mospi.hces_states",
+        "name": "Average monthly spending per person in each state, villages and towns",
+        "pillar": "economy", "source": "MoSPI HCES API (eSankhyiki)",
+        "source_class": "large-survey", "source_url": API,
+        "access_date": access, "last_updated": "HCES 2023-24",
+        "reporting_lag": "Annual publication for the current survey round",
+        "coverage": "state", "revision_policy": "Publication-specific; API snapshots are content-hashed",
+        "evidence_strength": catalog.SOURCE_CLASS_RATINGS["large-survey"],
+        "caveats": [
+            "Held as unscored evidence; no registered rule reads this series.",
+            *shared_caveats,
+            "Rupees of the survey year, not adjusted for differences in prices between states.",
         ],
         "unit": "₹ per person per month", "fy_or_cy": "FY",
         "frequency": "annual", "reconstructed": False,

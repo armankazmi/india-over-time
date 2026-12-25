@@ -480,7 +480,7 @@
       "source": "MoSPI HCES API (eSankhyiki)",
       "source_class": "large-survey",
       "source_url": "https://api.mospi.gov.in/api/hces/getHcesRecords",
-      "access_date": "2026-08-02",
+      "access_date": "2026-12-25",
       "last_updated": "HCES 2023-24",
       "reporting_lag": "Annual publication for the current survey round",
       "coverage": "national",
@@ -505,7 +505,7 @@
       "source": "MoSPI HCES API (eSankhyiki)",
       "source_class": "large-survey",
       "source_url": "https://api.mospi.gov.in/api/hces/getHcesRecords",
-      "access_date": "2026-08-02",
+      "access_date": "2026-12-25",
       "last_updated": "HCES 2023-24",
       "reporting_lag": "Annual publication for the current survey round",
       "coverage": "national",
@@ -517,6 +517,31 @@
         "Rural and urban estimates are publisher-defined sectors and are retained separately; no synthetic combined national value is calculated.",
         "With-imputation estimates add assigned values for specified items received free through social-welfare programmes; free health and education services are not imputed.",
         "MPCE is nominal rupees per person per month over an annual survey round; it is not a monthly time series and is not household income."
+      ],
+      "unit": "₹ per person per month",
+      "fy_or_cy": "FY",
+      "frequency": "annual",
+      "reconstructed": false
+    },
+    {
+      "series_id": "mospi.hces_states",
+      "name": "Average monthly spending per person in each state, villages and towns",
+      "pillar": "economy",
+      "source": "MoSPI HCES API (eSankhyiki)",
+      "source_class": "large-survey",
+      "source_url": "https://api.mospi.gov.in/api/hces/getHcesRecords",
+      "access_date": "2026-12-25",
+      "last_updated": "HCES 2023-24",
+      "reporting_lag": "Annual publication for the current survey round",
+      "coverage": "state",
+      "revision_policy": "Publication-specific; API snapshots are content-hashed",
+      "evidence_strength": 5,
+      "caveats": [
+        "Held as unscored evidence; no registered rule reads this series.",
+        "HCES 2022-23 and 2023-24 use the current survey design and are not joined to CES 2011-12; no decade-long consumption growth or inequality trend is inferred.",
+        "Rural and urban estimates are publisher-defined sectors and are retained separately; no synthetic combined national value is calculated.",
+        "With-imputation estimates add assigned values for specified items received free through social-welfare programmes; free health and education services are not imputed.",
+        "Rupees of the survey year, not adjusted for differences in prices between states."
       ],
       "unit": "₹ per person per month",
       "fy_or_cy": "FY",
@@ -783,6 +808,30 @@
         "Group labels are the publisher's own and both lists are closed. The 'all' row is MoSPI's own residual-inclusive aggregate — it includes groups the report does not name separately and cases where the group was not reported — so it is not the sum of the rows above it and is never re-derived as one.",
         "The group rates begin at 2017-18: participation by religious group is published for 2017-18, and the full set of rates for 2021-22, 2022-23 and 2023-24. The population shares run back to 2004-05. No round carries both before 2014, so this series supports no before-and-after comparison."
       ]
+    },
+    {
+      "series_id": "mospi.plfs_states",
+      "name": "Labour force, unemployment and regular pay in each state, by year",
+      "pillar": "economy",
+      "source": "MoSPI PLFS API (eSankhyiki)",
+      "source_class": "large-survey",
+      "source_url": "https://api.mospi.gov.in/api/plfs/getData",
+      "access_date": "2026-12-25",
+      "last_updated": "Calendar year 2025",
+      "reporting_lag": "Monthly and annual PLFS releases",
+      "coverage": "state",
+      "revision_policy": "API snapshots are content-hashed; later source revisions require review",
+      "evidence_strength": 5,
+      "caveats": [
+        "Held as unscored evidence; no registered rule reads this series.",
+        "Uses usual work status over a year, so it is not comparable with monthly figures.",
+        "Starts in 2025, when the survey was redesigned. Earlier years are a separate series.",
+        "Figures for small states come from small samples and move more from year to year."
+      ],
+      "unit": "%; ₹ a month",
+      "fy_or_cy": "CY",
+      "frequency": "annual",
+      "reconstructed": false
     },
     {
       "pillar": "economy",
@@ -1456,7 +1505,7 @@
       "source_class": "large-survey",
       "source": "Office of the Registrar General, Sample Registration System",
       "source_url": "https://censusindia.gov.in/nada/index.php/catalog/47148",
-      "access_date": "2026-08-16",
+      "access_date": "2026-12-25",
       "last_updated": "SRS Abridged Life Tables 2020-24; released 18 May 2026",
       "reporting_lag": "Five-year window 2020-24 released May 2026",
       "revision_policy": "Successive five-year abridged life-table windows; native window retained",
@@ -1478,7 +1527,7 @@
       "source_class": "large-survey",
       "source": "Office of the Registrar General, Sample Registration System",
       "source_url": "https://censusindia.gov.in/nada/index.php/catalog/47152",
-      "access_date": "2026-08-16",
+      "access_date": "2026-12-25",
       "last_updated": "SRS 2024 and MMR 2022-24; released 20 May 2026",
       "reporting_lag": "Current 2024 estimates released May 2026",
       "revision_policy": "Annual statistical report; rolling MMR bulletin; source vintages retained",
@@ -1501,7 +1550,7 @@
       "source_class": "large-survey",
       "source": "Office of the Registrar General, Sample Registration System",
       "source_url": "https://censusindia.gov.in/nada/index.php/catalog/47152",
-      "access_date": "2026-08-16",
+      "access_date": "2026-12-25",
       "last_updated": "SRS 2024 and MMR 2022-24; released 20 May 2026",
       "reporting_lag": "Current 2024 estimates released May 2026",
       "revision_policy": "Annual statistical report; rolling MMR bulletin; source vintages retained",
@@ -1515,9 +1564,10 @@
       "caveats": [
         "Every printed source row is retained, but comparisons crossing reorganisation exclude Andhra Pradesh/Telangana and Jammu & Kashmir/Ladakh.",
         "No predecessor geography is split, backcast, added or interpolated; measure-specific state panels are retained.",
+        "Life expectancy covers the bigger states and is a five-year window, 2020-24, which overlaps COVID-19.",
         "The public state comparison uses ORGI's printed 2012-14 and 2022-24 averages and printed percentage changes, not project-calculated averages."
       ],
-      "unit": "per 1,000 live births; per 100,000 live births; births per woman"
+      "unit": "per 1,000 live births; per 100,000 live births; births per woman; years"
     },
     {
       "series_id": "pmjay.cards_admissions",
