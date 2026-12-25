@@ -75,6 +75,26 @@ class PipelineTests(unittest.TestCase):
                 for step in ("fetch", "tidy", "register"):
                     self.assertTrue(callable(getattr(adapter, step)))
 
+    def test_state_figures_cover_every_state_and_agree_with_the_national_ones(self):
+        def table(name):
+            return pd.read_parquet(catalog.ROOT / "data/tidy" / f"{name}.parquet")
+        survey = [
+            ("plfs_api_states", "plfs_api_pay", {"metric": "regular_pay"}, {"sector": "rural + urban"},
+             ["year", "gender"]),
+            ("hces_api_states", "hces_api", {}, {"metric": "mpce"}, ["year", "sector", "imputation_type"]),
+        ]
+        for states, national, in_states, in_national, key in survey:
+            with self.subTest(table=states):
+                rows = table(states)
+                for column, value in in_states.items():
+                    rows = rows[rows[column].eq(value)]
+                expected = table(national)
+                for column, value in in_national.items():
+                    expected = expected[expected[column].eq(value)]
+                self.assertTrue(rows.groupby(key).state.nunique().eq(37).all())
+                india = rows[rows.state.eq("All India")].set_index(key).value
+                self.assertEqual(india.to_dict(), expected.set_index(key).value.loc[india.index].to_dict())
+
     def test_tables_have_rows_and_no_duplicates(self):
         for path in sorted((catalog.ROOT / "data/tidy").glob("*.parquet")):
             with self.subTest(table=path.name):

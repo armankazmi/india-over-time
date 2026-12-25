@@ -337,7 +337,7 @@ series = [
 
 [[release]]
 id = "mospi-plfs-pay"
-title = "Labour Force Survey yearly pay"
+title = "Labour Force Survey yearly pay and state figures"
 frequency = "yearly"
 method = "automatic"
 adapters = ["plfs_api"]
@@ -346,7 +346,7 @@ next_release = 2027-03-25
 grace_days = 14
 timing = "The figures for 2026 are due with the yearly report on 25 March 2027. Checked with each monthly update"
 url = "https://api.mospi.gov.in/api/plfs/getData"
-series = ["mospi.plfs_yearly_pay"]
+series = ["mospi.plfs_yearly_pay", "mospi.plfs_states"]
 
 [[release]]
 id = "plfs-yearly-api"
@@ -355,7 +355,7 @@ frequency = "yearly"
 method = "manual"
 holds = "2023-24"
 check_by = 2026-12-31
-timing = "The service no longer returns yearly results. The 2025 report is out and the 2026 report is due on 25 March 2027. The survey was redesigned in January 2025, so first check whether they can continue these series"
+timing = "The service now returns yearly results by calendar year only. The survey was redesigned in January 2025, so first check whether they can continue these series"
 url = "https://api.mospi.gov.in/api/plfs/getData"
 series = ["mospi.plfs_api_education", "mospi.plfs_employment", "mospi.plfs_regular_wage"]
 
@@ -471,7 +471,7 @@ holds = "2023-24"
 check_by = 2027-03-31
 timing = "Survey rounds. None is listed in the MoSPI release calendar for 2026-27"
 url = "https://api.mospi.gov.in/"
-series = ["mospi.hces_inequality", "mospi.hces_mpce"]
+series = ["mospi.hces_inequality", "mospi.hces_mpce", "mospi.hces_states"]
 
 [[release]]
 id = "agricultural-households"

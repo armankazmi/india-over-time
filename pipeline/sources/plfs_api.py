@@ -1,4 +1,4 @@
-"""Monthly employment figures and yearly pay, from the MoSPI labour-force survey API.
+"""Monthly employment figures, yearly pay and yearly state figures, from the MoSPI labour-force survey API.
 
 The yearly employment rows and tables already in data/tidy are kept as they are.
 """
@@ -24,6 +24,7 @@ EDUCATION_TIDY = catalog.ROOT / "data" / "tidy" / "plfs_api_education.parquet"
 CURRENT_TIDY = catalog.ROOT / "data" / "tidy" / "plfs_api_current.parquet"
 YOUTH_TIDY = catalog.ROOT / "data" / "tidy" / "plfs_api_youth.parquet"
 PAY_TIDY = catalog.ROOT / "data" / "tidy" / "plfs_api_pay.parquet"
+STATES_TIDY = catalog.ROOT / "data" / "tidy" / "plfs_api_states.parquet"
 
 INDICATORS = {
     1: ("lfpr", "LFPR (Labour Force Participation Rate, in per cent)"),
@@ -80,6 +81,29 @@ PAY_SPEC = {
 PAY_LABEL = ("Average wage/salary earnings (Rs. 0.00) during the preceding calendar month "
              "from regular wage/salaried employment")
 
+# metric: (indicator, publisher's age group or None, unit)
+STATE_METRICS = {
+    "labour_force": (1, "15 years and above", "%"),
+    "unemployment": (3, "15 years and above", "%"),
+    "youth_unemployment": (3, "15-29 years", "%"),
+    "regular_pay": (6, None, "₹ a month"),
+}
+AGE_CODES = {"15 years and above": 1, "15-29 years": 2}
+STATES_AND_INDIA = 37
+# Yearly results before 2025 come from the earlier survey design.
+FIRST_REDESIGNED_YEAR = 2025
+
+
+def _state_specs() -> dict[str, dict]:
+    specs = {}
+    for metric, (indicator, age, _unit) in STATE_METRICS.items():
+        params = {"indicator_code": indicator, "frequency_code": 1, "sector_code": 3,
+                  "gender_code": "1,2,3", "limit": 200, "Format": "JSON"}
+        if age:
+            params |= {"age_code": AGE_CODES[age], "weekly_status_code": 1}
+        specs[metric] = {"id": f"states_{metric}", "indicator": indicator, "params": params}
+    return specs
+
 
 def _raw_path(spec: dict) -> Path:
     return RAW_DIR / f"{spec['id']}.json"
@@ -125,7 +149,7 @@ def fetch() -> None:
     session = open_session("MOSPI_PLFS_API_TOKEN")
     manifest = {}
     force_refresh = refreshing()
-    for spec in (*_specs(), *_youth_specs(), PAY_SPEC):
+    for spec in (*_specs(), *_youth_specs(), PAY_SPEC, *_state_specs().values()):
         path = _raw_path(spec)
         stale_query = False
         if path.exists():
@@ -247,6 +271,38 @@ def _pay_frame() -> pd.DataFrame:
     return table
 
 
+def _states_frame(pay: pd.DataFrame) -> pd.DataFrame:
+    """Yearly figures for each state and all India, for villages and towns together."""
+    tables = []
+    breakdowns = ["religion", "socialGroup", "General_Education"]
+    for metric, spec in _state_specs().items():
+        _indicator, age, unit = STATE_METRICS[metric]
+        raw = _load(spec)
+        table = pd.DataFrame(raw["rows"])
+        for column in set(breakdowns) & set(table):
+            table = table[table[column].isna() | table[column].eq("all")]
+        if age and (set(table.AgeGroup) != {age} or set(table.weekly_status) != {"PS+SS"}):
+            raise ValueError(f"{spec['id']}: the age group or work status changed")
+        if set(table.year_type) != {"Calendar Year"} or set(table.sector) != {"rural + urban"}:
+            raise ValueError(f"{spec['id']}: the year type or area changed")
+        tables.append(table.assign(
+            metric=metric, unit=unit, value=table.value.astype(float),
+            year=table.year.str.removeprefix("PLFS ").astype(int),
+            source_ref=_raw_path(spec).name, source_url=API_URL,
+            access_date=raw["access_date"], snapshot_sha256=raw["sha256"]))
+    frame = pd.concat(tables, ignore_index=True)
+    frame = frame[frame.year >= FIRST_REDESIGNED_YEAR]
+    key = ["metric", "year", "gender", "state"]
+    frame = _unique(frame.sort_values(key), key, [*key, "value", "unit"])
+    if not frame.groupby(["metric", "year", "gender"]).state.nunique().eq(STATES_AND_INDIA).all():
+        raise ValueError("yearly state figures do not cover every state")
+    india = frame[frame.metric.eq("regular_pay") & frame.state.eq("All India")]
+    national = pay[pay.sector.eq("rural + urban")].set_index(["year", "gender"]).value
+    if any(national[row.year, row.gender] != row.value for row in india.itertuples()):
+        raise ValueError("pay for all India differs between the state and national tables")
+    return frame
+
+
 def tidy() -> None:
     current, youth = _current_frame(), _youth_frame()
     monthly = current[current.frequency.eq("monthly")]
@@ -254,9 +310,11 @@ def tidy() -> None:
     if newest != max(zip(youth.year, youth.month_number)):
         raise ValueError("youth unemployment and the headline figures end in different months")
     pay = _pay_frame()
+    states = _states_frame(pay)
     current.to_parquet(CURRENT_TIDY, index=False)
     youth.to_parquet(YOUTH_TIDY, index=False)
     pay.to_parquet(PAY_TIDY, index=False)
+    states.to_parquet(STATES_TIDY, index=False)
 
 
 def register() -> None:
@@ -290,6 +348,7 @@ def register() -> None:
         "reconstructed": False,
     })
     pay_year = int(pd.read_parquet(PAY_TIDY).year.max())
+    states_year = int(pd.read_parquet(STATES_TIDY).year.max())
     for series_id, name, updated, frequency, unit, caveats in (
         ("mospi.plfs_youth", "Unemployment among people aged 15-29, by month",
          f"Monthly through {month}", "monthly", "%",
@@ -301,13 +360,19 @@ def register() -> None:
          ["Rupees of each year, not adjusted for price rises.",
           "The survey was redesigned in January 2025, so 2025 onwards is a separate series.",
           "Leaves out casual workers and the self-employed."]),
+        ("mospi.plfs_states", "Labour force, unemployment and regular pay in each state, by year",
+         f"Calendar year {states_year}", "annual", "%; ₹ a month",
+         ["Uses usual work status over a year, so it is not comparable with monthly figures.",
+          "Starts in 2025, when the survey was redesigned. Earlier years are a separate series.",
+          "Figures for small states come from small samples and move more from year to year."]),
     ):
         catalog.register({
             "series_id": series_id, "name": name,
             "pillar": "economy", "source": "MoSPI PLFS API (eSankhyiki)",
             "source_class": "large-survey", "source_url": API_URL,
             "access_date": access, "last_updated": updated,
-            "reporting_lag": "Monthly and annual PLFS releases", "coverage": "national",
+            "reporting_lag": "Monthly and annual PLFS releases",
+            "coverage": "state" if series_id == "mospi.plfs_states" else "national",
             "revision_policy": "API snapshots are content-hashed; later source revisions require review",
             "evidence_strength": catalog.SOURCE_CLASS_RATINGS["large-survey"],
             "caveats": ["Held as unscored evidence; no registered rule reads this series.", *caveats],

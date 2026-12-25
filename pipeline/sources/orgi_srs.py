@@ -29,7 +29,7 @@ FILES = {
     "statistical_2024": {
         "name": "SRS_STAT_2024.pdf",
         "url": "https://censusindia.gov.in/nada/index.php/catalog/47152/download/51396/SRS_STAT_2024.pdf",
-        "sha256": "89247b9e71a09f8acc56bd169aca309fdfc6c4fc73953921a74f21801f6f5e6e",
+        "sha256": "f922a4a817e612c78a7827e4f526f69dc433d68c4af287b76d418337637c946a",
         "pages": 363,
     },
     "mmr_2022_24": {
@@ -268,6 +268,18 @@ def _source_rows() -> list[dict]:
              unit="per 100,000 live births", report="SRS MMR Bulletin 2022-24",
              table="Table 1")
 
+    for page, sex, statement in ((14, "total", "Statement 5"), (15, "male", "Statement 6"),
+                                 (16, "female", "Statement 7")):
+        text = _page("life_2020_24", page, statement)
+        table = text[text.rindex("Expectation of life at selected ages"):].replace("India*", "India")
+        parsed = _entity_values(table, BIG_STATES, 11)
+        assert len(parsed) == 23, f"{statement}: expected India and 22 states"
+        for entity, values in parsed.items():
+            if entity != "India":
+                _add(rows, metric="life_expectancy", entity=entity, period="2020-24",
+                     residence="total", sex=sex, value=values[0], unit="years",
+                     report="SRS Abridged Life Tables 2020-24", table=statement)
+
     # Statement 1 prints the national total, male and female estimates first, followed
     # by the rural and urban splits.
     text = _page("life_2020_24", 8, "Statement 1")
@@ -391,7 +403,8 @@ def register() -> None:
         "caveats": [
             "Every printed source row is retained, but comparisons crossing reorganisation exclude Andhra Pradesh/Telangana and Jammu & Kashmir/Ladakh.",
             "No predecessor geography is split, backcast, added or interpolated; measure-specific state panels are retained.",
+            "Life expectancy covers the bigger states and is a five-year window, 2020-24, which overlaps COVID-19.",
             "The public state comparison uses ORGI's printed 2012-14 and 2022-24 averages and printed percentage changes, not project-calculated averages.",
         ],
-        "unit": "per 1,000 live births; per 100,000 live births; births per woman",
+        "unit": "per 1,000 live births; per 100,000 live births; births per woman; years",
     })
