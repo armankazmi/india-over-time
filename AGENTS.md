@@ -35,7 +35,7 @@ India Over Time is a public dashboard of official statistics about India. Reader
 | `frontend/src/*Model.js` | Turns prepared data into what each page shows |
 | `frontend/src/Chart.jsx` | Charts, using ECharts |
 | `frontend/src/headlines.js` | Picks the figures on the "India today" cards from the data |
-| `frontend/src/content/` | Page text: `measures.js`, `study.js`, and `public.js` for the other pages |
+| `frontend/src/content/` | Page text: `measures.js`, `study.js`, `method.js`, and `public.js` for the other pages |
 | `frontend/src/data/` | Prepared data. Generated, so never edit it by hand |
 | `pipeline/sources/` | One adapter per source |
 | `pipeline/update.py` | Refreshes series and reports what changed |
