@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import { t } from './i18n.jsx'
 import { INSETS, STATES, VIEWBOX } from './indiaStates.js'
 import { dotsInLand, landPath, shareFromReading } from './projection.js'
 
@@ -46,7 +47,7 @@ export default function IndiaMap({
           preserveAspectRatio={values ? 'xMidYMid meet' : 'xMidYMax meet'}
           role="img"
           aria-label={values
-            ? 'Map of India. Each state is coloured by its figure'
+            ? t('Map of India. Each state is coloured by its figure')
             : 'India with the selected national figure projected on the country'}
         >
         <defs>
@@ -73,7 +74,7 @@ export default function IndiaMap({
         {Object.values(INSETS).map((box) => (
           <g key={box.label} className="inset">
             <rect x={box.x} y={box.y} width={box.w} height={box.h} />
-            <text x={box.x + box.w / 2} y={box.y + 11} textAnchor="middle">{box.label}</text>
+            <text x={box.x + box.w / 2} y={box.y + 11} textAnchor="middle">{t(box.label)}</text>
           </g>
         ))}
 
@@ -125,7 +126,7 @@ export default function IndiaMap({
         {values && tip && tipPos && (
           <div className="map-tip" style={{ left: tipPos.x, top: tipPos.y }}>
             <strong>{tip.name}</strong>
-            <span>{tip.value || 'No figure'}</span>
+            <span>{tip.value || t('No figure')}</span>
           </div>
         )}
       </div>

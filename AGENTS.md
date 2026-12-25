@@ -36,6 +36,7 @@ India Over Time is a public dashboard of official statistics about India. Reader
 | `frontend/src/Chart.jsx` | Charts, using ECharts |
 | `frontend/src/headlines.js` | Picks the figures on the "India today" cards from the data |
 | `frontend/src/content/` | Page text: `measures.js`, `study.js`, `method.js`, and `public.js` for the other pages |
+| `frontend/src/i18n.jsx`, `frontend/src/locales/` | The languages, and the translation of each English text |
 | `frontend/src/data/` | Prepared data. Generated, so never edit it by hand |
 | `pipeline/sources/` | One adapter per source |
 | `pipeline/update.py` | Refreshes series and reports what changed |
@@ -54,6 +55,7 @@ Read the [architecture guide](docs/ARCHITECTURE.md) before changing how data mov
 - `dashboard.json` is about 5 MB and the files in `data/world` can be 250 KB, each on a single line. Query them with a script instead of printing them.
 - `pipeline.update` updates the schedule for monthly releases. For any other series, update `pipeline/schedule.toml` and run `python3 -m pipeline.schedule --write-docs`. The tests fail if the schedule and the data disagree.
 - Reserve Bank of India tables come only from files the maintainer supplies. Do not download them by script.
+- Changing an English text drops its translations. Run `node frontend/scripts/translations.js` to see which languages need it again.
 - The hidden RBI page is not linked from the navigation, so the browser tests do not open it.
 
 ## Commands

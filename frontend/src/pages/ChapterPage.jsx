@@ -1,9 +1,9 @@
-import { CHAPTERS } from '../content/study.js'
-import study from '../data/study.json'
-import { formatNumber, longDate } from '../dashboardModel.js'
-import { Bars, Compare, SourceLink } from '../reading.jsx'
+import { formatNumber } from '../dashboardModel.js'
+import { period as localPeriod, t } from '../i18n.jsx'
+import { Bars, Compare, Source } from '../reading.jsx'
 import { usePath } from '../router.jsx'
 import { chapterPath } from '../routes.js'
+import { CHAPTERS, isIndia, study } from '../studyModel.js'
 import { PeriodKey, markClass, StudyChapter } from '../studyParts.jsx'
 
 const onlyAfter = ({ rows }) => rows?.every((row) => row.points.every((point) => point[2]))
@@ -14,7 +14,7 @@ function Table({ head, table }) {
       <thead><tr>{head.map((name) => <th key={name}>{name}</th>)}</tr></thead>
       <tbody>
         {table.map(([name, ...values]) => (
-          <tr key={name} className={name === 'India' ? 'is-highlighted' : undefined}>
+          <tr key={name} className={isIndia(name) ? 'is-highlighted' : undefined}>
             <td>{name}</td>
             {values.map((value, index) => <td key={head[index + 1]}>{formatNumber(value, 1)}</td>)}
           </tr>
@@ -27,9 +27,9 @@ function Table({ head, table }) {
 function Figure({ figure, title, unit, note, label }) {
   const { bars, rows, table, head, period } = figure
   const notes = [
-    bars && [unit, period].filter(Boolean).join(', ').concat('.'),
+    bars && t('{text}.', { text: [unit, localPeriod(period)].filter(Boolean).join(', ') }),
     note,
-    onlyAfter(figure) && 'Both ends of this comparison come after 2014, so it shows recent change and not before against after.',
+    onlyAfter(figure) && t('Both ends of this comparison come after 2014, so it shows recent change and not before against after.'),
   ].filter(Boolean)
   return (
     <>
@@ -50,7 +50,7 @@ export default function ChapterPage() {
     <StudyChapter id={chapter.id} measures={chapter.measures}>
       <h1>{chapter.title}</h1>
       <div className="answer">
-        <h2>The short answer</h2>
+        <h2>{t('The short answer')}</h2>
         <p><strong>{chapter.short}</strong></p>
         {chapter.more && <p>{chapter.more}</p>}
       </div>
@@ -66,24 +66,24 @@ export default function ChapterPage() {
           {part.figures.map(({ key, ...words }) => (
             <Figure key={key} figure={figures[key]} label={words.title ?? part.title} {...words} />
           ))}
-          {part.caution && <p><strong>Be careful:</strong> {part.caution}</p>}
+          {part.caution && <p><strong>{t('Be careful:')}</strong> {part.caution}</p>}
           {part.rule && (
             <details className="judged">
-              <summary>How we decided. Confidence: {findings[part.finding].confidence.toLowerCase()}</summary>
+              <summary>{t('How we decided. Confidence: {level}', { level: findings[part.finding].confidence.toLowerCase() })}</summary>
               <p>{part.rule}</p>
             </details>
           )}
         </section>
       ))}
 
-      <h2>What this cannot tell you</h2>
+      <h2>{t('What this cannot tell you')}</h2>
       <ul>{chapter.limits.map((limit) => <li key={limit}>{limit}</li>)}</ul>
 
-      <h2>Sources</h2>
+      <h2>{t('Sources')}</h2>
       <ul>
         {sources.map((source) => (
           <li key={source.name}>
-            <SourceLink href={source.url}>{source.name}</SourceLink>. Checked on {longDate(source.accessed)}.
+            <Source of="<a>{source}</a>. Checked on {date}." href={source.url} source={source.name} on={source.accessed} />
           </li>
         ))}
       </ul>

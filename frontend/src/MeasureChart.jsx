@@ -1,6 +1,7 @@
 import { useMemo } from 'react'
 import { EChart, axis, tooltip } from './Chart.jsx'
-import { formatNumber, formatValue, unitText } from './dashboardModel.js'
+import { formatNumber, formatValue } from './dashboardModel.js'
+import { t } from './i18n.jsx'
 
 const COLOUR = '#155f45'
 
@@ -18,7 +19,7 @@ export default function MeasureChart({ measure, fromZero = false }) {
         ...tooltip,
         formatter: ([row]) => {
           const [when, value] = row.value
-          return `<b>${formatValue(measure, value)}</b> ${unitText(measure)}<br/>${labels.get(when)}`
+          return `${labels.get(when)}<br/><b>${formatValue(measure, value)}</b><br/>${measure.unit === '%' ? '' : t(measure.unit)}`
         },
       },
       xAxis: {

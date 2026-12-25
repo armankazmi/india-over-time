@@ -1,7 +1,19 @@
 import prepared from './data/states.json'
 import { formatNumber } from './dashboardModel.js'
+import { byName, period, t } from './i18n.jsx'
 
-export const { states: STATES, groups: STATE_GROUPS, measures: STATE_MEASURES } = prepared
+export const STATES = prepared.states.map((state) => ({ ...state, name: t(state.name) })).sort(byName)
+export const STATE_GROUPS = prepared.groups.map((group) => ({ ...group, label: t(group.label) }))
+export const STATE_MEASURES = prepared.measures.map((measure) => ({
+  ...measure,
+  question: t(measure.question),
+  shown: t(measure.shown),
+  note: measure.note && t(measure.note),
+  gap: t(measure.gap),
+  source: t(measure.source),
+  period: period(measure.period),
+  earlierPeriod: period(measure.earlierPeriod),
+}))
 // Totals follow the number of people in a state, so the map does not compare them.
 export const MAP_MEASURES = STATE_MEASURES.filter((measure) => !measure.isTotal)
 
@@ -11,12 +23,12 @@ export const formatFigure = (measure, value) => (
 
 export const askedIn = (group, measures) => measures.filter((measure) => measure.group === group.id)
 
-export const periodOf = (measure, id) => measure.states[id].period ?? measure.period
+export const periodOf = (measure, id) => period(measure.states[id].period) ?? measure.period
 
 export function valuesOf(measure) {
   return STATES.filter(({ id }) => id in measure.states)
-    .map(({ id, name }) => ({ id, name, value: measure.states[id].value, otherPeriod: measure.states[id].period }))
-    .sort((a, b) => b.value - a.value || a.name.localeCompare(b.name))
+    .map(({ id, name }) => ({ id, name, value: measure.states[id].value, otherPeriod: period(measure.states[id].period) }))
+    .sort((a, b) => b.value - a.value || byName(a, b))
 }
 
 // Darker for a higher figure.

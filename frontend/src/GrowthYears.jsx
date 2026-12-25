@@ -1,6 +1,7 @@
 import { useMemo } from 'react'
 import { EChart, axis, tooltip } from './Chart.jsx'
 import { formatNumber } from './dashboardModel.js'
+import { t } from './i18n.jsx'
 
 const BEFORE = '#8f45b5'
 const AFTER = '#0d8ba0'
@@ -24,8 +25,8 @@ export default function GrowthYears({ years, way, newMethodFrom }) {
         formatter: ([row]) => {
           const year = years[row.dataIndex]
           const notes = [
-            isLeftOut(year) && 'Left out of the average',
-            year.label >= newMethodFrom && 'Newer method',
+            isLeftOut(year) && t('Left out of the average'),
+            year.label >= newMethodFrom && t('Newer method'),
           ].filter(Boolean)
           return [`<b>${formatNumber(year.value, 1)}%</b>`, year.label, ...notes].join('<br/>')
         },

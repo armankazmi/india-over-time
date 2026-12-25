@@ -473,6 +473,9 @@ def build() -> dict:
         "generated": max(row["accessed"] for row in measures),
         "groups": [{"id": group, "label": label} for group, label in GROUPS],
         "measures": measures,
+        # Wording that a later figure could need, so that it is translated in time.
+        "otherAnswers": [text for row in QUESTIONS.values() for text in (row.answer, row.almost_all, row.fall)
+                         if text and text not in {measure["answer"]["text"] for measure in measures}],
     }
 
 

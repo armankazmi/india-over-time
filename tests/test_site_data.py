@@ -4,6 +4,7 @@ import sys
 import unittest
 from datetime import date
 from pathlib import Path
+from string import Formatter
 
 from pipeline.catalog import validate_entry
 
@@ -127,7 +128,8 @@ class StatePageTests(unittest.TestCase):
                 self.assertLessEqual(measure["states"].keys(), names)
                 self.assertEqual(measure["india"] is None, measure["isTotal"])
                 for state in measure["states"].values():
-                    self.assertEqual(len(state["answer"]), 3)
+                    fields = {name for _, name, _, _ in Formatter().parse(measure["answer"]) if name}
+                    self.assertEqual(state["answer"].keys() - {"share"}, fields)
 
     def test_missing_figures_are_left_out(self):
         self.assertNotIn("manipur", self.measures["electricity"]["states"])
@@ -154,8 +156,8 @@ class StatePageTests(unittest.TestCase):
 
     def test_shares_close_to_none_or_all_are_worded_with_care(self):
         measure = next(row for row in self.script.MEASURES if row.id == "electricity")
-        for value, words in ((99.7, "Almost all"), (100.0, "100 out of 100"), (0.3, "Fewer than 1 out of 100")):
-            self.assertEqual(self.script.sentence(measure, value, "2025")[1], words)
+        for value, words in ((99.7, "Almost all"), (100.0, None), (0.3, "Fewer than 1 out of 100")):
+            self.assertEqual(self.script.sentence(measure, value, "2025").get("share"), words)
 
 
 class OverviewTests(unittest.TestCase):
@@ -213,7 +215,10 @@ class QuestionTests(unittest.TestCase):
         return {"id": id_, "latest": [2024, "2024", value], "decimals": decimals, "change": change, "unit": unit}
 
     def say(self, *args, **options):
-        return "".join(self.script.answer(self.measure(*args, **options)))
+        said = self.script.answer(self.measure(*args, **options))
+        words = {"about": "about ", "About": "About "}
+        values = {name: (words[name] if value else "") if name in words else value for name, value in said["values"].items()}
+        return said["text"].format(**values).replace("*", "")
 
     def test_every_measure_has_a_question(self):
         ids = {measure["id"] for measure in load("overview.json")["measures"]}

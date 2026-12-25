@@ -42,6 +42,7 @@ change it.
 
 ## Writing page text
 
+- Correct or add a translation in `frontend/src/locales/`. The [architecture guide](docs/ARCHITECTURE.md#languages) explains how.
 - Write for someone who has never studied statistics. Use short sentences and everyday words.
 - Say what a number means before saying how it is calculated.
 - Say what the number does not show.

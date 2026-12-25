@@ -1,15 +1,20 @@
 import { useMemo } from 'react'
 import { EChart, axis, tooltip } from './Chart.jsx'
-import { INDIA, figuresIn, formatFigure, isAverage, isForecast, nameOf } from './worldModel.js'
+import { language, t } from './i18n.jsx'
+import { INDIA, figuresIn, formatFigure, isAverage, isForecast, nameOf, plainNumber } from './worldModel.js'
 
-const FONT = 'Bricolage Grotesque, sans-serif'
+const FONT = ['Bricolage Grotesque', language.font, 'sans-serif'].filter(Boolean).join(', ')
 const INK = '#18201c'
 const FADED = 0.15
 export const YEAR_MS = 600
 
+// ECharts measures joined letters one by one and breaks Indian words in the middle, so lines break here.
+const inLines = (name, length) => name.split(' ').reduce((lines, word) => {
+  const longer = `${lines.at(-1)} ${word}`
+  return lines.length && longer.length <= length ? [...lines.slice(0, -1), longer] : [...lines, word]
+}, []).join('\n')
+
 const labels = { ...axis, axisLabel: { ...axis.axisLabel, fontSize: 13, fontFamily: FONT } }
-const plainNumber = (measure) => (value) => formatFigure({ ...measure, decimals: value % measure.divide ? 1 : 0 }, value)
-  .replace(/ (of GDP|per .*|out of .*|billion|million tonnes|tonnes|years|children|people|pupils|units|crore|kg.*|µg)$/, '')
 
 function lineOption({ measure, data, year, colours, focus, wide }) {
   const until = year ?? Infinity
@@ -37,11 +42,11 @@ function lineOption({ measure, data, year, colours, focus, wide }) {
             `<tr><td><i style="display:inline-block;width:10px;height:10px;border-radius:5px;margin-right:8px;background:${colours[id]}"></i>${nameOf(id)}</td>`
             + `<td style="padding-left:16px;text-align:right"><b>${formatFigure(measure, figures.get(at))}</b></td></tr>`
           ))
-        return rows.length > 0 && `<b>${at}${isForecast(measure, at) ? ', forecast' : ''}</b><table>${rows.join('')}</table>`
+        return rows.length > 0 && `<b>${isForecast(measure, at) ? t('{year}, forecast', { year: at }) : at}</b><table>${rows.join('')}</table>`
       },
     },
     xAxis: { ...labels, type: 'category', boundaryGap: false, data: data.years.map(String) },
-    yAxis: { ...labels, type: 'value', scale: true, axisLabel: { ...labels.axisLabel, formatter: plainNumber(measure) } },
+    yAxis: { ...labels, type: 'value', scale: true, axisLabel: { ...labels.axisLabel, formatter: (value) => plainNumber(measure, value) } },
     animationDuration: 500,
     animationDurationUpdate: 250,
     series: [
@@ -60,7 +65,7 @@ function lineOption({ measure, data, year, colours, focus, wide }) {
         lineStyle: { width: width(line.id), type: isAverage(line.id) ? 'dashed' : 'solid', opacity: opacity(line.id) },
         itemStyle: { color: colours[line.id], opacity: opacity(line.id) },
         endLabel: {
-          show: wide, formatter: nameOf(line.id), color: INK, fontSize: 13, width: 122, overflow: 'break',
+          show: wide, formatter: inLines(nameOf(line.id), 18), color: INK, fontSize: 13,
           fontWeight: line.id === INDIA ? 700 : 500, distance: 8, opacity: opacity(line.id),
         },
         labelLayout: { moveOverlap: 'shiftY' },
@@ -83,7 +88,7 @@ function lineOption({ measure, data, year, colours, focus, wide }) {
           silent: true,
           itemStyle: { color: 'rgba(24, 32, 28, 0.06)' },
           label: { color: '#66706a', fontSize: 13, fontFamily: FONT, position: 'insideTop' },
-          data: [[{ name: 'Forecast', xAxis: String(measure.forecastFrom) }, { xAxis: String(data.years.at(-1)) }]],
+          data: [[{ name: t('Forecast'), xAxis: String(measure.forecastFrom) }, { xAxis: String(data.years.at(-1)) }]],
         } : { data: [] },
       },
     ],
@@ -106,8 +111,8 @@ function barOption({ measure, data, year, colours, focus, wide }) {
     },
     yAxis: {
       ...labels, type: 'category', inverse: true, axisLine: { show: false },
-      data: shown.map(({ id }) => nameOf(id)),
-      axisLabel: { ...labels.axisLabel, color: INK, fontSize: wide ? 15 : 13, width: wide ? 170 : 92, overflow: 'break' },
+      data: shown.map(({ id }) => inLines(nameOf(id), wide ? 22 : 13)),
+      axisLabel: { ...labels.axisLabel, color: INK, fontSize: wide ? 15 : 13 },
       animationDuration: 300,
       animationDurationUpdate: 300,
     },
@@ -126,7 +131,7 @@ function barOption({ measure, data, year, colours, focus, wide }) {
       label: {
         show: true, position: 'right', color: INK, fontSize: wide ? 15 : 13, fontWeight: 600, fontFamily: FONT,
         formatter: ({ dataIndex }) => (
-          shown[dataIndex].value === null ? 'No figure' : formatFigure(measure, shown[dataIndex].value)
+          shown[dataIndex].value === null ? t('No figure') : formatFigure(measure, shown[dataIndex].value)
         ),
       },
     }],

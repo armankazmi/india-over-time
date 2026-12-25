@@ -16,6 +16,12 @@ const WORLD = JSON.parse(readFileSync(new URL('../src/data/world.json', import.m
 const MEASURES = Object.groupBy(measures, (measure) => measure.group)
 for (const group in MEASURES) MEASURES[group] = MEASURES[group].map((measure) => measure.id)
 
+const answerText = ({ text, values }) => {
+  const filled = { ...values, about: values.about ? 'about ' : '', About: values.About ? 'About ' : '' }
+  return text.replace(/\{About\}\*[^*]*\*/, (all) => values.share ?? all)
+    .replace(/\{(\w+)\}/g, (_, name) => filled[name]).replaceAll('*', '')
+}
+
 const MAP_ORDER = MAP_STATES.map((state) => state.name)
 const MAP_IDS = MAP_STATES.map((state) => state.id)
 
@@ -101,7 +107,7 @@ test('a measure opens as a page that explains it', async ({ page }) => {
   await page.goto('/')
   await page.getByRole('link', { name: 'Health', exact: true }).click()
   await page.getByRole('button', { name: /How many babies die/ }).click()
-  await page.getByRole('link', { name: 'Read the full explanation of Infant deaths' }).click()
+  await page.getByRole('link', { name: /^Read the full explanation.*Infant deaths$/ }).click()
   await expect(page).toHaveURL(/\/measure\/infant-deaths$/)
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Infant deaths')
   await expect(page.getByRole('heading', { name: 'How is it calculated?' })).toBeVisible()
@@ -141,7 +147,7 @@ test('the dashboard answers a question for every measure', async ({ page }) => {
     await expect(page.locator('.question h2')).toHaveText(expected.map((measure) => measure.question))
     for (const [row, measure] of expected.entries()) {
       const question = page.locator('.question').nth(row)
-      await expect(question.locator('> p')).toHaveText(measure.answer.join(''))
+      await expect(question.locator('> p')).toHaveText(answerText(measure.answer))
       await question.getByRole('button').click()
       await expect(question.getByRole('link')).toHaveAttribute('href', `/measure/${measure.id}`)
     }
@@ -191,7 +197,7 @@ test('every answer for a state can be opened', async ({ page }) => {
     const row = page.locator('.state-topics li').nth(index)
     await row.getByRole('button').click()
     await expect(row.getByRole('button')).toContainText(measure.question)
-    await expect(row.locator('.state-detail p').first()).toHaveText(measure.states.kerala.answer.join(''))
+    await expect(row.locator('.state-detail p').first()).toHaveText(answerText({ text: measure.answer, values: measure.states.kerala.answer }))
   }
 })
 

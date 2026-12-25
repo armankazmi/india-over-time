@@ -232,15 +232,16 @@ def figures(id_: str) -> Figures:
     }[id_]()
 
 
-def sentence(measure: StateMeasure, value: float, period: str) -> list[str]:
-    template = measure.answer
-    if "{whole} out of 100" in template and value > 0:
+def sentence(measure: StateMeasure, value: float, period: str) -> dict:
+    """The values for the measure's answer. `share` replaces "about 100" and "about 0 out of 100"."""
+    values = fill(measure.answer, value, measure.decimals, period=period)["values"]
+    if "{whole} out of 100" in measure.answer and value > 0:
         whole = rounded(value, 0)
         if whole == 100 > rounded(value, measure.decimals):
-            template = template.replace("{About}*{whole} out of 100*", "*Almost all*")
+            values["share"] = "Almost all"
         elif whole == 0:
-            template = template.replace("{About}*{whole} out of 100*", "*Fewer than 1 out of 100*")
-    return fill(template, value, measure.decimals, period=period)
+            values["share"] = "Fewer than 1 out of 100"
+    return values
 
 
 def prepare(measure: StateMeasure, catalog: dict, explained: set[str]) -> dict:
@@ -262,7 +263,8 @@ def prepare(measure: StateMeasure, catalog: dict, explained: set[str]) -> dict:
     everyone = [exact(value) for value in data.values.values()]
     share = measure.shown == "{}%" and measure.id != "inflation"
     return {
-        "id": measure.id, "group": measure.group, "question": measure.question, "shown": measure.shown,
+        "id": measure.id, "group": measure.group, "question": measure.question,
+        "answer": measure.answer, "shown": measure.shown,
         "decimals": measure.decimals, "period": data.period, "note": measure.note, "gap": data.gap,
         "source": PUBLISHERS.get(publisher) or OTHER_PUBLISHERS[publisher],
         "sourceUrl": entry["source_url"], "accessed": entry["access_date"],
