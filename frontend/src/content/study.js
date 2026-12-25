@@ -14,13 +14,6 @@ export const STUDY = {
   title: 'India before and after 2014',
   lead: 'What changed in people’s lives and in the economy, and what did not? This study compares official figures from the ten years up to 2014 with the years since.',
   why: 'Elections in 2014 brought a new government, and people often argue about whether life improved before or after it. We use the year only as a dividing line. The figures show what changed. They cannot show who caused it.',
-  how: [
-    'We use official figures from the Government of India, the Reserve Bank of India and the World Bank.',
-    'Where a record is long enough, we compare the average of the ten years before with the average of the ten years after.',
-    'Many records are too short for that. We then compare the oldest and newest figures that were measured in the same way, and say so if both come after 2014.',
-    'Where an answer is yes, partly, little change or no, a rule decides it. The chapters state each rule.',
-    'If the figures cannot answer a question fairly, we say that instead of guessing.',
-  ],
   limits: [
     'Who deserves credit or blame. World prices, the pandemic, the weather, state governments and older policies all matter too.',
     'What would have happened with a different government.',

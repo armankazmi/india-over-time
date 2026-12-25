@@ -1,319 +1,86 @@
-import { useMemo, useState } from 'react'
-import {
-  CATALOG,
-  CATALOG_GROUPS,
-  EVIDENCE,
-  METHOD_COPY,
-  METHOD_GLOSSARY,
-  METHOD_RESULTS,
-  OPEN_GAPS,
-  RESOLVED_GAPS,
-  RESULT_GUIDE,
-  SERIES_COUNT,
-  STATE_ROWS,
-  STATE_SUPPORTED,
-  STRUCTURAL_GAPS,
-} from '../methodsModel.js'
-import { Shell, Spine } from '../layout.jsx'
+import { useEffect } from 'react'
+import * as content from '../content/method.js'
+import { Text, t, translated } from '../i18n.jsx'
+import { ReadingPage } from '../reading.jsx'
+import { Link } from '../router.jsx'
+import { AnswerMark } from '../studyParts.jsx'
+
+const { METHOD, PUBLISHERS, STUDY_METHOD } = translated({ ...content })
+const REPOSITORY = 'https://github.com/armankazmi/india-over-time'
+
+function Terms({ rows }) {
+  return (
+    <dl className="method-terms">
+      {rows.map(([term, meaning]) => (
+        <div key={term}><dt>{term}</dt><dd>{meaning}</dd></div>
+      ))}
+    </dl>
+  )
+}
 
 export default function MethodPage() {
-  const [pillar, setPillar] = useState('all')
-  const [query, setQuery] = useState('')
-  const groups = useMemo(() => {
-    const needle = query.trim().toLowerCase()
-    return CATALOG_GROUPS
-      .filter((group) => pillar === 'all' || group.id === pillar)
-      .map((group) => ({
-        ...group,
-        items: group.items.filter((item) => {
-          if (!needle) return true
-          return [item.name, item.source, item.series_id, item.last_updated]
-            .join(' ')
-            .toLowerCase()
-            .includes(needle)
-        }),
-      }))
-      .filter((group) => group.items.length)
-  }, [pillar, query])
-  const visibleCount = groups.reduce((n, group) => n + group.items.length, 0)
-
-  function jump(id) {
-    document.getElementById(`method-${id}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-  }
+  useEffect(() => {
+    if (window.location.hash === '#study') document.getElementById('study').scrollIntoView()
+  }, [])
 
   return (
-    <Shell article>
-      <header className="top">
-        <Spine />
-        <div className="brand">
-          <h1>{METHOD_COPY.title}</h1>
-        </div>
-        <p className="standfirst">{METHOD_COPY.standfirst}</p>
-      </header>
+    <ReadingPage>
+      <h1>{METHOD.title}</h1>
+      <p className="reading-lead">{METHOD.lead}</p>
+      <p><a href="#study">{t('Skip to how we made the study')}</a></p>
 
-      <main className="method-page">
-        <nav className="method-toc" aria-label="On this page">
-          {METHOD_COPY.toc.map(([id, label]) => (
-            <button key={id} type="button" onClick={() => jump(id)}>{label}</button>
-          ))}
-        </nav>
+      <ol className="method-steps">
+        {METHOD.steps.map(([title, detail]) => (
+          <li key={title}><strong>{title}</strong><p>{detail}</p></li>
+        ))}
+      </ol>
 
-        <article className="method-article">
-          <section id="method-made" className="method-block">
-            <p className="kicker">Process</p>
-            <h2>How a finding is made</h2>
-            <p>{METHOD_COPY.madeIntro}</p>
-            <ol className="method-steps">
-              {METHOD_COPY.steps.map(([title, detail], index) => (
-                <li key={title}>
-                  <span>{String(index + 1).padStart(2, '0')}</span>
-                  <div>
-                    <strong>{title}</strong>
-                    <p>{detail}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-            <h3>What a question has to clear</h3>
-            <div className="method-grid">
-              {METHOD_COPY.criteria.map(([title, detail]) => (
-                <div key={title}>
-                  <strong>{title}</strong>
-                  <p>{detail}</p>
-                </div>
-              ))}
-            </div>
-            <h3>What the five areas currently cover</h3>
-            <div className="table-wrap">
-              <table className="method-table">
-                <thead>
-                  <tr><th>Area</th><th>Intended</th><th>Currently covered</th></tr>
-                </thead>
-                <tbody>
-                  {METHOD_COPY.coverage.map(([area, intended, covered]) => (
-                    <tr key={area}>
-                      <td>{area}</td>
-                      <td>{intended}</td>
-                      <td>{covered}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-            <article className="method-callout">
-              <h3>{METHOD_COPY.owners.title}</h3>
-              <p>{METHOD_COPY.owners.body}</p>
-              <p>{METHOD_COPY.owners.why}</p>
-            </article>
-          </section>
+      <h2>{t('How to read the figures')}</h2>
+      <Terms rows={METHOD.reading} />
 
-          <section id="method-words" className="method-block">
-            <p className="kicker">Vocabulary</p>
-            <h2>The five words</h2>
-            <p>{METHOD_RESULTS.resultsIntro}</p>
-            <div className="method-words">
-              {RESULT_GUIDE.map((row) => (
-                <article key={row.verdict}>
-                  <p className="method-word-label">{row.label}</p>
-                  <p>{row.meaning}</p>
-                </article>
-              ))}
-            </div>
-            <div className="method-split">
-              <article>
-                <h3>{METHOD_RESULTS.confidence.title}</h3>
-                <p>{METHOD_RESULTS.confidence.intro}</p>
-                {METHOD_RESULTS.confidence.items.map(([term, detail]) => (
-                  <p key={term}><strong>{term}.</strong> {detail}</p>
-                ))}
-              </article>
-              <article>
-                <h3>{METHOD_RESULTS.counterMetric.title}</h3>
-                <p>{METHOD_RESULTS.counterMetric.body}</p>
-                <h3>{METHOD_RESULTS.attribution.title}</h3>
-                <p>{METHOD_RESULTS.attribution.body}</p>
-              </article>
-            </div>
-          </section>
+      <h2>{t('What we do not do')}</h2>
+      <ul>{METHOD.never.map((rule) => <li key={rule}>{rule}</li>)}</ul>
 
-          <section id="method-rules" className="method-block">
-            <p className="kicker">Safeguards</p>
-            <h2>What is never done</h2>
-            <p>{EVIDENCE.role}</p>
-            <ul className="method-rules">
-              {EVIDENCE.boundaries.items.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-            <div className="method-grid">
-              {METHOD_COPY.safeguards.map(([title, detail]) => (
-                <div key={title}>
-                  <strong>{title}</strong>
-                  <p>{detail}</p>
-                </div>
-              ))}
-            </div>
-            <h3>How source quality is described</h3>
-            <p>{METHOD_COPY.qualityNote}</p>
-            <div className="method-grid">
-              {METHOD_COPY.quality.map(([title, detail]) => (
-                <div key={title}>
-                  <strong>{title}</strong>
-                  <p>{detail}</p>
-                </div>
-              ))}
-            </div>
-          </section>
+      <h2>{t('Where the figures come from')}</h2>
+      <ul className="method-publishers">
+        {PUBLISHERS.map(({ name, url, what }) => (
+          <li key={name}>
+            <a href={url} target="_blank" rel="noopener noreferrer">{name}</a>
+            <span>{what}</span>
+          </li>
+        ))}
+      </ul>
 
-          <section id="method-sources" className="method-block">
-            <p className="kicker">Register</p>
-            <h2>{SERIES_COUNT} documented data series</h2>
-            <p>{METHOD_COPY.catalogIntro}</p>
-            <div className="method-filters">
-              <div className="method-pillars" role="tablist" aria-label="Series by area">
-                <button
-                  type="button"
-                  aria-pressed={pillar === 'all'}
-                  onClick={() => setPillar('all')}
-                >
-                  All <em>{CATALOG.length}</em>
-                </button>
-                {CATALOG_GROUPS.map((group) => (
-                  <button
-                    key={group.id}
-                    type="button"
-                    aria-pressed={pillar === group.id}
-                    onClick={() => setPillar(group.id)}
-                  >
-                    {group.label} <em>{group.items.length}</em>
-                  </button>
-                ))}
-              </div>
-              <label className="method-search">
-                <span>Search the register</span>
-                <input
-                  value={query}
-                  onChange={(event) => setQuery(event.target.value)}
-                  placeholder="Name, publisher or series id"
-                />
-              </label>
-            </div>
-            <p className="method-count">{visibleCount} series shown.</p>
-            {groups.map((group) => (
-              <section key={group.id} className="method-catalog">
-                <h3>{group.label}</h3>
-                <ul>
-                  {group.items.map((item) => (
-                    <li key={item.series_id}>
-                      <details>
-                        <summary>
-                          <span>
-                            <strong>{item.name}</strong>
-                            <em>{item.source}</em>
-                          </span>
-                          <b>{item.strengthLabel}</b>
-                        </summary>
-                        <dl>
-                          <div><dt>Publisher</dt><dd><a href={item.source_url} target="_blank" rel="noreferrer">{item.source}</a></dd></div>
-                          <div><dt>Accessed</dt><dd>{item.access_date}</dd></div>
-                          <div><dt>Period</dt><dd>{item.last_updated}{item.reporting_lag ? ` · ${item.reporting_lag}` : ''}</dd></div>
-                          <div><dt>Coverage</dt><dd>{item.coverage} · {item.frequency} · {item.fy_or_cy} · {item.unit}</dd></div>
-                          <div><dt>Revisions</dt><dd>{item.revision_policy}</dd></div>
-                          {item.reconstructed && <div><dt>Assembly</dt><dd>Combined from more than one official file. The underlying figures remain official.</dd></div>}
-                        </dl>
-                        {item.caveats.length > 0 && (
-                          <ul className="method-notes">
-                            {item.caveats.map((note) => <li key={note}>{note}</li>)}
-                          </ul>
-                        )}
-                      </details>
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            ))}
-          </section>
+      <section id="study" className="method-study">
+        <h2>{t('How we made the study')}</h2>
+        <p>{STUDY_METHOD.lead}</p>
+        <ol>{STUDY_METHOD.steps.map((step) => <li key={step}>{step}</li>)}</ol>
+        <h3>{t('The four answers')}</h3>
+        <Terms rows={Object.entries(STUDY_METHOD.answers).map(([verdict, meaning]) => [<AnswerMark key={verdict} verdict={verdict} />, meaning])} />
+        <h3>{t('How sure we are')}</h3>
+        <Terms rows={STUDY_METHOD.confidence} />
+        <p>
+          <Text
+            of="<study>Read the study</study>, or see <all>every question with its rule and figures</all>."
+            tags={{
+              study: (text) => <Link to="/study">{text}</Link>,
+              all: (text) => <Link to="/findings">{text}</Link>,
+            }}
+          />
+        </p>
+      </section>
 
-          <section id="method-missing" className="method-block">
-            <p className="kicker">Limits</p>
-            <h2>What is still missing</h2>
-            <p>{EVIDENCE.standfirst}</p>
-            <p>{EVIDENCE.role}</p>
-            <h3>{EVIDENCE.structural.title}</h3>
-            <p>{EVIDENCE.structural.intro}</p>
-            <ul className="method-rules">
-              {STRUCTURAL_GAPS.map((item) => <li key={item}>{item}</li>)}
-            </ul>
-            <h3>{EVIDENCE.register.title}</h3>
-            <p>{EVIDENCE.register.intro} {OPEN_GAPS.length} entries remain open.</p>
-            <ul className="method-gaps">
-              {OPEN_GAPS.map((item) => (
-                <li key={item.id}>
-                  <details>
-                    <summary>
-                      <strong>{item.label}</strong>
-                      <em>{item.source}</em>
-                    </summary>
-                    <p>{item.reason}</p>
-                    <p>No replacement value is estimated. Where this source is required for a question, that question stays open.</p>
-                  </details>
-                </li>
-              ))}
-            </ul>
-            <details className="method-fold">
-              <summary>{EVIDENCE.register.resolvedTitle} ({RESOLVED_GAPS.length})</summary>
-              <p>{EVIDENCE.register.resolvedIntro}</p>
-              <ul className="method-gaps">
-                {RESOLVED_GAPS.map((item) => (
-                  <li key={item.id}>
-                    <details>
-                      <summary>
-                        <strong>{item.label}</strong>
-                        <em>{item.source}</em>
-                      </summary>
-                      <p>{item.reason}</p>
-                      {item.resolution && <p>{item.resolution}</p>}
-                    </details>
-                  </li>
-                ))}
-              </ul>
-            </details>
-            <details className="method-fold">
-              <summary>State comparison, question by question ({STATE_SUPPORTED} of {STATE_ROWS.length} can be compared)</summary>
-              <p>{METHOD_COPY.stateIntro}</p>
-              <div className="table-wrap">
-                <table className="method-table">
-                  <thead>
-                    <tr><th>Question</th><th>State comparison</th><th>Coverage or reason</th></tr>
-                  </thead>
-                  <tbody>
-                    {STATE_ROWS.map((row) => (
-                      <tr key={row.id}>
-                        <td>{row.id}</td>
-                        <td>{row.supported ? 'Available' : 'Not available'}</td>
-                        <td>{row.note}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            </details>
-          </section>
+      <h2>{t('Languages')}</h2>
+      <p>{t('We write the site in English. A computer translates it into other languages, and the figures stay the same in each. If a sentence is unclear, the English text decides.')}</p>
 
-          <section id="method-glossary" className="method-block">
-            <p className="kicker">Terms</p>
-            <h2>Glossary</h2>
-            <div className="method-grid">
-              {Object.entries(METHOD_GLOSSARY).map(([term, definition]) => (
-                <div key={term}>
-                  <strong>{term}</strong>
-                  <p>{definition}</p>
-                </div>
-              ))}
-            </div>
-          </section>
-        </article>
-      </main>
-    </Shell>
+      <h2>{t('Check our work')}</h2>
+      <p>
+        <Text
+          of="The figures, the code and the rules are public <a>on GitHub</a>. If you find a mistake, write to {email}."
+          tags={{ a: (text) => <a href={REPOSITORY} target="_blank" rel="noopener noreferrer">{text}</a> }}
+          values={{ email: <a key="email" href="mailto:indiaoutcomes@gmail.com">indiaoutcomes@gmail.com</a> }}
+        />
+      </p>
+    </ReadingPage>
   )
 }

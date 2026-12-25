@@ -1,8 +1,8 @@
-import { ANSWERS, CHAPTERS, STUDY, UNANSWERED } from '../content/study.js'
-import study from '../data/study.json'
+import { t } from '../i18n.jsx'
 import { Compare, ReadingPage } from '../reading.jsx'
 import { Link } from '../router.jsx'
 import { chapterPath } from '../routes.js'
+import { ANSWERS, CHAPTERS, STUDY, UNANSWERED, study } from '../studyModel.js'
 import { AnswerMark, DraftNote, PeriodKey } from '../studyParts.jsx'
 
 const GROWTH = study['economic-growth']
@@ -16,8 +16,8 @@ const growthRow = (id, name) => {
   }
 }
 const GROWTH_COVER = {
-  rows: [growthRow('all', 'Every year counted'), growthRow('crises', 'Without the crisis years')],
-  caption: 'Average economic growth a year',
+  rows: [growthRow('all', t('Every year counted')), growthRow('crises', t('Without the crisis years'))],
+  caption: t('Average economic growth a year'),
 }
 
 function coverOf({ id, cover }) {
@@ -37,7 +37,7 @@ function ChapterCard({ chapter, number }) {
   return (
     <li className="chapter-card">
       <div>
-        <p className="kicker">Chapter {number} · {chapter.topic}</p>
+        <p className="kicker">{t('Chapter {number} · {topic}', { number, topic: chapter.topic })}</p>
         <h3><Link to={chapterPath(chapter.id)}>{chapter.title}</Link></h3>
         <p className="chapter-short">{chapter.short}</p>
         {scored.length > 0 && (
@@ -69,16 +69,16 @@ export default function StudyPage() {
           <p className="reading-lead">{STUDY.lead}</p>
         </div>
         <div className="study-key">
-          <h2>How to read it</h2>
+          <h2>{t('How to read it')}</h2>
           <PeriodKey />
           <p className="answer-key">
             {Object.keys(ANSWERS).map((verdict) => <AnswerMark key={verdict} verdict={verdict} />)}
           </p>
-          <p>Each mark answers the question beside it. The chapter explains the rule behind it.</p>
+          <p>{t('Each mark answers the question beside it. The chapter explains the rule behind it.')}</p>
         </div>
       </header>
 
-      <h2 className="visually-hidden">Chapters</h2>
+      <h2 className="visually-hidden">{t('Chapters')}</h2>
       <ol className="chapters">
         {CHAPTERS.map((chapter, index) => <ChapterCard key={chapter.id} chapter={chapter} number={index + 1} />)}
         <li className="chapter-card is-unanswered">
@@ -95,21 +95,17 @@ export default function StudyPage() {
 
       <div className="study-notes">
         <section>
-          <h2>Why 2014?</h2>
+          <h2>{t('Why 2014?')}</h2>
           <p>{STUDY.why}</p>
-          <h2>See all the details</h2>
+          <h2>{t('See all the details')}</h2>
           <ul>
-            <li><Link to="/findings">Every question</Link>, with its rule, result and figures.</li>
-            <li><Link to="/before-after-2014">Every ten-year comparison</Link>, year by year.</li>
-            <li><Link to="/method">Our method and sources</Link>.</li>
+            <li><Link to="/findings">{t('Every question, with its rule, result and figures')}</Link></li>
+            <li><Link to="/before-after-2014">{t('Every ten-year comparison, year by year')}</Link></li>
+            <li><Link to="/method#study">{t('How we made the study')}</Link></li>
           </ul>
         </section>
         <section>
-          <h2>How we worked it out</h2>
-          <ul>{STUDY.how.map((step) => <li key={step}>{step}</li>)}</ul>
-        </section>
-        <section>
-          <h2>What this cannot tell you</h2>
+          <h2>{t('What this cannot tell you')}</h2>
           <ul>{STUDY.limits.map((limit) => <li key={limit}>{limit}</li>)}</ul>
         </section>
       </div>

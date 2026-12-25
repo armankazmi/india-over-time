@@ -7,15 +7,15 @@ import {
   changeText,
   formatNumber,
   formatValue,
-  longDate,
   measureAt,
   publishedRows,
   quantity,
   startsAtZero,
 } from '../dashboardModel.js'
-import { Bars, DotGrid, ReadingPage, SourceLink } from '../reading.jsx'
+import { Text, listed, period as localPeriod, t, translated } from '../i18n.jsx'
+import { Bars, DotGrid, ReadingPage, Source } from '../reading.jsx'
 import { Link, usePath } from '../router.jsx'
-import { measurePath, topicPath } from '../routes.js'
+import { measurePath, topicPath, worldPath } from '../routes.js'
 
 const MeasureChart = lazy(() => import('../MeasureChart.jsx'))
 
@@ -26,14 +26,16 @@ const ENDS = 5
 const rounded = (value) => (
   formatNumber(value, Math.abs(value) < 10 || (value < 100 && Math.round(value) === 100) ? 1 : 0)
 )
-const unitNote = ({ unit }) => `Unit: ${unit === '%' ? '% change from a year earlier' : unit}`
-const inPeriod = (label) => (/^\d+ [A-Z]/.test(label) ? `on ${label}` : `in ${label}`)
+const unitOf = ({ unit }) => (unit === '%' ? t('% change from a year earlier') : t(unit))
+const unitNote = (measure, period) => t('Unit: {unit}, {period}.', { unit: unitOf(measure), period })
+// A single day starts with its number, such as "31 March 2025".
+const valueIn = (value, period) => t(/^\d{1,2} /.test(period) ? '{value} on {period}' : '{value} in {period}', { value, period })
 
 function Lead({ measure, text }) {
   const [, period, value] = measure.latest
   const fall = value < 0 && text.leadFall
   const shown = fall ? -value : value
-  const parts = (fall || text.lead).replace('{period}', period).split(/(\{value\}|\{number\})/)
+  const parts = (fall || text.lead).replaceAll('{period}', period).split(/(\{value\}|\{number\})/)
   return (
     <p className="reading-lead">
       {parts.map((part) => {
@@ -59,8 +61,8 @@ function Dots({ measure, page, text }) {
       </div>
       <p className="reading-note">
         {page.oneIn
-          ? 'Each dot is one baby out of 1,000 born. The large dark dots are babies who died before turning one.'
-          : `Each dot is ${text.dots}. The number of dark dots is rounded.`}
+          ? t('Each dot is one baby out of 1,000 born. The large dark dots are babies who died before turning one.')
+          : t('Each dot is {what}. The number of dark dots is rounded.', { what: text.dots })}
       </p>
     </>
   )
@@ -75,40 +77,40 @@ function History({ measure }) {
     [latest[1], latest[2]],
   ].filter((point, index, all) => point && all.findIndex((other) => other?.[0] === point[0]) === index)
   if (points.length === 1) {
-    return <p>There is only one figure from the newest survey, so it cannot be compared with an earlier one yet.</p>
+    return <p>{t('There is only one figure from the newest survey, so it cannot be compared with an earlier one yet.')}</p>
   }
-  const said = points.map(([period, value]) => `${quantity(measure, value)} ${inPeriod(period)}`)
+  const said = points.map(([period, value]) => valueIn(quantity(measure, value), period))
   return (
     <p>
-      It was {said.slice(0, -1).join(', ')} and {said.at(-1)}.
-      {change.kind === '%' && ` ${changeText(measure).text}.`}
+      {t('It was {list}.', { list: listed(said) })}
+      {change.kind === '%' && ` ${t('{text}.', { text: changeText(measure).text })}`}
     </p>
   )
 }
 
 function States({ states, measure, text }) {
   const bars = (rows, label) => (
-    <Bars rows={rows} scale={states.rows} decimals={measure.decimals} label={`${measure.title} by state, ${label}`} />
+    <Bars rows={rows} scale={states.rows} decimals={measure.decimals} label={`${t('{measure} by state', { measure: measure.title })}, ${label}`} />
   )
   return (
     <>
-      <h2>Which states have the lowest and highest figures?</h2>
-      {states.rows.length <= LONG_LIST ? bars(states.rows, 'all') : (
+      <h2>{t('Which states have the lowest and highest figures?')}</h2>
+      {states.rows.length <= LONG_LIST ? bars(states.rows, t('all')) : (
         <>
-          <h3>Lowest</h3>
-          {bars(states.rows.slice(0, ENDS), 'lowest')}
-          <h3>Highest</h3>
-          {bars(states.rows.slice(-ENDS), 'highest')}
+          <h3>{t('Lowest')}</h3>
+          {bars(states.rows.slice(0, ENDS), t('lowest'))}
+          <h3>{t('Highest')}</h3>
+          {bars(states.rows.slice(-ENDS), t('highest'))}
           <details>
-            <summary>All {states.rows.length} states and union territories</summary>
-            {bars(states.rows, 'all')}
+            <summary>{t('All {count} states and union territories', { count: states.rows.length })}</summary>
+            {bars(states.rows, t('all'))}
           </details>
         </>
       )}
       <p className="reading-note">
-        {unitNote(measure)}, {states.period}. {text.statesNote}
-        {states.national && ` The survey’s figure for all India was ${formatNumber(states.national, 1)}%.`}
-        {' '}<Link to="/states">See more figures by state</Link>.
+        {unitNote(measure, localPeriod(states.period))} {text.statesNote}
+        {states.national && ` ${t('The survey’s figure for all India was {value}.', { value: `${formatNumber(states.national, 1)}%` })}`}
+        {' '}<Link to="/states">{t('See more figures by state')}</Link>
       </p>
     </>
   )
@@ -118,13 +120,13 @@ function Countries({ countries, measure, text }) {
   const decimals = measure.id === 'infant-deaths' ? 1 : measure.decimals
   return (
     <>
-      <h2>How does India compare?</h2>
-      <Bars rows={countries.rows} decimals={decimals} label={`${measure.title} by country, ${countries.year}`} />
+      <h2>{t('How does India compare?')}</h2>
+      <Bars rows={countries.rows} decimals={decimals} label={`${t('{measure} by country', { measure: measure.title })}, ${countries.year}`} />
       <p className="reading-note">
-        {unitNote(measure)}, {countries.year}. India’s neighbours and a few other large developing countries.
-        {countries.missing.length > 0 && ` No figure for that year: ${countries.missing.join(', ')}.`}
+        {unitNote(measure, countries.year)} {t('India’s neighbours and a few other large developing countries.')}
+        {countries.missing.length > 0 && ` ${t('No figure for that year: {names}.', { names: countries.missing.join(', ') })}`}
         {text.countriesNote && ` ${text.countriesNote}`}
-        {' '}<Link to={`/world?measure=${countries.code}`}>Compare more countries</Link>.
+        {' '}<Link to={worldPath(countries.code)}>{t('Compare more countries')}</Link>
       </p>
     </>
   )
@@ -132,8 +134,8 @@ function Countries({ countries, measure, text }) {
 
 export default function MeasurePage() {
   const measure = measureAt(usePath())
-  const text = MEASURE_TEXT[measure.id]
-  const page = pages[measure.id]
+  const text = translated(MEASURE_TEXT[measure.id])
+  const page = translated(pages[measure.id])
   const { bulletin, groups, states, countries } = page
   const rows = publishedRows(measure)
   const zero = startsAtZero(measure)
@@ -145,38 +147,48 @@ export default function MeasurePage() {
       <Lead measure={measure} text={text} />
       {(text.dots || page.oneIn) && <Dots measure={measure} page={page} text={text} />}
 
-      <h2>What does this tell us?</h2>
+      <h2>{t('What does this tell us?')}</h2>
       <p>{text.tells}</p>
 
-      <h2>How has it changed?</h2>
+      <h2>{t('How has it changed?')}</h2>
       <History measure={measure} />
       <Suspense fallback={<div className="measure-wait" />}>
         <MeasureChart measure={measure} fromZero={zero} />
       </Suspense>
       <p className="reading-note">
-        {unitNote(measure)}. {measure.breakNote && `${measure.breakNote} Do not compare figures from either side of a split. `}
-        {!zero && 'The chart does not start at zero, so small changes look larger. '}
-        {measure.provisional && 'The newest figures may still be revised.'}
+        {[
+          t('Unit: {unit}.', { unit: unitOf(measure) }),
+          measure.breakNote,
+          measure.breakNote && t('Do not compare figures from either side of a split.'),
+          !zero && t('The chart does not start at zero, so small changes look larger.'),
+          measure.provisional && t('The newest figures may still be revised.'),
+        ].filter(Boolean).join(' ')}
       </p>
 
-      <h2>How is it calculated?</h2>
+      <h2>{t('How is it calculated?')}</h2>
       <p className="formula">{text.formula}</p>
       {text.how && <p>{text.how}</p>}
 
-      <h2>Where does the number come from?</h2>
+      <h2>{t('Where does the number come from?')}</h2>
       <p>
         {text.from}
-        {bulletin && ` In ${measure.latest[1]} it covered ${formatNumber(bulletin.peopleCovered / 1e5, 1)} lakh people in ${formatNumber(bulletin.sampleUnits, 0)} sample areas across every state and union territory.`}
+        {bulletin && ` ${t('In {period} it covered {people} lakh people in {areas} sample areas across every state and union territory.', {
+          period: measure.latest[1], people: formatNumber(bulletin.peopleCovered / 1e5, 1), areas: formatNumber(bulletin.sampleUnits, 0),
+        })}`}
       </p>
 
       {bulletin && (
         <>
-          <h2>How exact is it?</h2>
+          <h2>{t('How exact is it?')}</h2>
           <p>
-            A survey cannot be perfectly exact. The Registrar General’s range for {measure.latest[1]} is{' '}
-            <strong>{bulletin.range[0]} to {bulletin.range[1]}</strong>, and the true rate is very likely to be inside it.
-            So a change of 1 from one year to the next may not be a real change. State figures are less exact. The range
-            for {bulletin.stateExample.name}, for example, is {bulletin.stateExample.range[0]} to {bulletin.stateExample.range[1]}.
+            <Text
+              of="A survey cannot be perfectly exact. The Registrar General’s range for {period} is <b>{low} to {high}</b>, and the true rate is very likely to be inside it. So a change of 1 from one year to the next may not be a real change. State figures are less exact. The range for {state}, for example, is {stateLow} to {stateHigh}."
+              tags={{ b: (text) => <strong>{text}</strong> }}
+              values={{
+                period: measure.latest[1], low: bulletin.range[0], high: bulletin.range[1],
+                state: bulletin.stateExample.name, stateLow: bulletin.stateExample.range[0], stateHigh: bulletin.stateExample.range[1],
+              }}
+            />
           </p>
         </>
       )}
@@ -185,48 +197,45 @@ export default function MeasurePage() {
         <>
           <h2>{text.groupsTitle}</h2>
           <p>{text.groupsText}</p>
-          <Bars rows={groups.rows} decimals={measure.decimals} label={`${measure.title} by group, ${groups.period}`} />
+          <Bars rows={groups.rows} decimals={measure.decimals} label={`${t('{measure} by group', { measure: measure.title })}, ${localPeriod(groups.period)}`} />
           <p className="reading-note">
-            {text.groupsNote ?? `${unitNote(measure)}, ${groups.period}.`}
-            {states?.source && ' From the National Family Health Survey.'}
+            {text.groupsNote ?? unitNote(measure, localPeriod(groups.period))}
+            {states?.source && ` ${t('From the National Family Health Survey.')}`}
           </p>
         </>
       )}
       {states && <States states={states} measure={measure} text={text} />}
       {countries && <Countries countries={countries} measure={measure} text={text} />}
 
-      <h2>What does it not tell us?</h2>
+      <h2>{t('What does it not tell us?')}</h2>
       <ul>{text.limits.map((limit) => <li key={limit}>{limit}</li>)}</ul>
       {text.careful && <p>{text.careful}</p>}
 
-      <h2>Sources</h2>
+      <h2>{t('Sources')}</h2>
       <ul>
         <li>
-          <SourceLink href={measure.sourceUrl}>{measure.source}</SourceLink>. Checked on {longDate(measure.accessed)}.
+          <Source of="<a>{source}</a>. Checked on {date}." href={measure.sourceUrl} source={measure.source} on={measure.accessed} />
         </li>
         {bulletin && (
           <li>
-            Survey size and ranges: <SourceLink href={bulletin.url}>Sample Registration System bulletin</SourceLink>.
-            Checked on {longDate(bulletin.accessed)}.
+            <Source of="Survey size and ranges: <a>Sample Registration System bulletin</a>. Checked on {date}." href={bulletin.url} on={bulletin.accessed} />
           </li>
         )}
         {states?.source && states.source.url !== measure.sourceUrl && (
           <li>
-            States: <SourceLink href={states.source.url}>National Family Health Survey</SourceLink>.
-            Checked on {longDate(states.source.accessed)}.
+            <Source of="States: <a>National Family Health Survey</a>. Checked on {date}." href={states.source.url} on={states.source.accessed} />
           </li>
         )}
         {countries && !measure.world && (
           <li>
-            Other countries: <SourceLink href={`https://data.worldbank.org/indicator/${countries.code}`}>World Bank</SourceLink>.
-            Checked on {longDate(countries.accessed)}.
+            <Source of="Other countries: <a>World Bank</a>. Checked on {date}." href={`https://data.worldbank.org/indicator/${countries.code}`} on={countries.accessed} />
           </li>
         )}
       </ul>
       <details>
-        <summary>All {rows.length.toLocaleString('en-IN')} published figures for India</summary>
+        <summary>{t('All {count} published figures for India', { count: formatNumber(rows.length, 0) })}</summary>
         <table>
-          <thead><tr><th>Period</th><th>{measure.unit}</th></tr></thead>
+          <thead><tr><th>{t('Period')}</th><th>{t(measure.unit)}</th></tr></thead>
           <tbody>
             {rows.map((row, index) => (
               <tr key={`${row.run}-${row.label}`} className={rows[index - 1] && rows[index - 1].run !== row.run ? 'is-break' : undefined}>
@@ -237,8 +246,8 @@ export default function MeasurePage() {
         </table>
       </details>
 
-      <nav aria-label="Related measures">
-        <h2>Related measures</h2>
+      <nav aria-label={t('Related measures')}>
+        <h2>{t('Related measures')}</h2>
         <ul className="related">
           {related.map((row) => (
             <li key={row.id}>

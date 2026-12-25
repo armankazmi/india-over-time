@@ -1,4 +1,5 @@
 import { formatNumber } from './dashboardModel.js'
+import { Text, longDate, period as localPeriod, t } from './i18n.jsx'
 import { Shell, Spine } from './layout.jsx'
 
 export function ReadingPage({ children, className = '' }) {
@@ -39,10 +40,10 @@ export function Compare({ rows, label }) {
             {row.points.map(([period, value, isAfter]) => (
               <li key={period} className={isAfter ? 'is-after' : 'is-before'}>
                 <div>
-                  <strong>{formatNumber(value, row.decimals)}<small>{row.unit}</small></strong>
+                  <strong>{formatNumber(value, row.decimals)}<small>{t(row.unit)}</small></strong>
                   <i aria-hidden="true" style={{ '--share': value / largestIn(sameUnit ? rows : [row]) }} />
                 </div>
-                <span>{period}</span>
+                <span>{localPeriod(period)}</span>
               </li>
             ))}
           </ul>
@@ -58,9 +59,11 @@ export function DotGrid({ total, period, value, decimals, oneIn }) {
   return (
     <figure className="dots">
       <figcaption>
-        <strong>{period}</strong> {formatNumber(value, decimals)} in {formatNumber(total, 0)}{oneIn && `, about 1 in ${oneIn}`}
+        <strong>{period}</strong> {t(oneIn ? '{value} in {total}, about 1 in {part}' : '{value} in {total}', {
+          value: formatNumber(value, decimals), total: formatNumber(total, 0), part: oneIn,
+        })}
       </figcaption>
-      <svg viewBox={`0 0 ${columns * 10} ${(total / columns) * 10}`} role="img" aria-label={`${filled} of ${total} dots are filled in for ${period}`}>
+      <svg viewBox={`0 0 ${columns * 10} ${(total / columns) * 10}`} role="img" aria-label={t('{period}: {count} of {total} dots are filled in', { count: filled, total, period })}>
         {Array.from({ length: total }, (_, index) => (
           <circle
             key={index}
@@ -73,6 +76,11 @@ export function DotGrid({ total, period, value, decimals, oneIn }) {
       </svg>
     </figure>
   )
+}
+
+// A source with its link and the day it was read. `of` holds the wording.
+export function Source({ of, href, source, on }) {
+  return <Text of={of} tags={{ a: (text) => <SourceLink href={href}>{text}</SourceLink> }} values={{ source, date: longDate(on) }} />
 }
 
 export function SourceLink({ href, children }) {

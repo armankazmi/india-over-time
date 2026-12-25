@@ -9,6 +9,7 @@ import json
 import math
 from pathlib import Path
 
+import world_data
 from export_overview import SCALES, fiscal_year
 from questions import rounded
 from study_chapters import build_chapters, unanswered
@@ -254,7 +255,7 @@ def economic_growth(dashboard: dict, world: dict) -> dict:
 
 def build() -> dict:
     dashboard = json.loads((DATA / "dashboard.json").read_text())
-    world = json.loads((DATA / "worldSeries.json").read_text())
+    world = world_data.load()
     measures = json.loads((DATA / "overview.json").read_text())["measures"]
     return {
         "measures": {measure["id"]: measure_page(measure, dashboard, world) for measure in measures},

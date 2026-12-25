@@ -57,13 +57,14 @@ class RestoreTests(unittest.TestCase):
         self.verdicts = self.data / "verdicts.json"
         self.write_verdict("supported")
         self.write_comparison("Later period higher")
-        (self.data / "world.json").write_text('{"metrics": {}}')
+        (self.data / "world").mkdir()
+        self.write_world(1.0)
         for name in ("site.json", "overview.json", "pages.json", "schedule.toml", "schedule.md"):
             (self.data / name).write_text("old")
         for target, name, path in (
             (update, "DATA", self.data),
             (update, "SITE_DATA", self.data / "site.json"),
-            (update, "WORLD_DATA", self.data / "world.json"),
+            (update, "WORLD_DATA", self.data / "world"),
             (update, "OVERVIEW_DATA", self.data / "overview.json"),
             (update, "PAGE_DATA", [self.data / "pages.json"]),
             (update.schedule, "SCHEDULE_PATH", self.data / "schedule.toml"),
@@ -72,6 +73,10 @@ class RestoreTests(unittest.TestCase):
             patch = mock.patch.object(target, name, path)
             patch.start()
             self.addCleanup(patch.stop)
+
+    def write_world(self, value):
+        (self.data / "world" / "POP.json").write_text(json.dumps(
+            {"name": "Population", "series": {"IND": [[2025, value]]}}))
 
     def write_verdict(self, verdict):
         self.verdicts.write_text(json.dumps(
@@ -109,6 +114,7 @@ class RestoreTests(unittest.TestCase):
 
         def fail():
             self.table.unlink()
+            self.write_world(2.0)
             raise ConnectionError("no answer")
 
         for change, reason in (

@@ -1,3 +1,5 @@
+import { isEnglish, longDate, t } from './i18n.jsx'
+
 function InstagramIcon() {
   return (
     <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor"
@@ -22,12 +24,12 @@ export function SiteFooter({ generated }) {
     <footer className="site-footer">
       <div>
         <strong>India Over Time</strong>
-        <span>Public evidence, explained with its limits.</span>
+        <span>{t('Public evidence, explained with its limits.')}</span>
       </div>
       <div className="footer-contact">
-        <span>Queries, suggestions or feedback</span>
+        <span>{t('Queries, suggestions or feedback')}</span>
         <a href="mailto:indiaoutcomes@gmail.com">indiaoutcomes@gmail.com</a>
-        <span className="footer-follow-label">Follow</span>
+        <span className="footer-follow-label">{t('Follow')}</span>
         <div className="footer-social">
           <a href="https://instagram.com/india_over_time" target="_blank" rel="noopener noreferrer"
             title="india_over_time on Instagram" aria-label="India Over Time on Instagram">
@@ -40,7 +42,8 @@ export function SiteFooter({ generated }) {
         </div>
       </div>
       <div>
-        {generated && <span>Data updated {generated}</span>}
+        {!isEnglish() && <span>{t('Translated by a computer. Tell us if something reads wrong.')}</span>}
+        {generated && <span>{t('Data updated {date}', { date: longDate(generated) })}</span>}
       </div>
     </footer>
   )

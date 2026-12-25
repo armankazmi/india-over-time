@@ -1,7 +1,7 @@
 """The question each dashboard measure answers, and its answer in plain words.
 
-The part of an answer between asterisks is shown in bold. These fields are filled in from
-the latest figure:
+The part of an answer between asterisks is shown in bold. The site translates the wording
+before it fills in these fields, so keep whole sentences together:
 
 {value}    the figure as published
 {whole}    the figure to the nearest whole number
@@ -9,13 +9,14 @@ the latest figure:
 {rupees}   a percentage as rupees out of every ₹100
 {paise}    the same in paise
 {after}    what 100 became after a rise or fall of this percentage
-{more}     the change since the earlier figure, such as "9.1% more"
+{change}   the size of the change since the earlier figure, as a percentage
 {since}    the period of that earlier figure
 {period}   the period of the latest figure
 """
 from __future__ import annotations
 
 from decimal import ROUND_HALF_UP, Decimal
+from string import Formatter
 from typing import NamedTuple
 
 
@@ -23,6 +24,7 @@ class Question(NamedTuple):
     text: str
     answer: str
     almost_all: str | None = None
+    fall: str | None = None
 
 
 # Listed in the order the dashboard shows them.
@@ -156,7 +158,8 @@ QUESTIONS = {
         "{About}*{whole} out of 100* workers."),
     "farm-wages": Question(
         "Does farm pay buy more than before?",
-        "A day’s farm pay for men buys *{more}* than in {since}."),
+        "A day’s farm pay for men buys *{change}% more* than in {since}.",
+        fall="A day’s farm pay for men buys *{change}% less* than in {since}."),
 
     "electricity": Question(
         "Do homes have electricity?",
@@ -235,27 +238,30 @@ def grouped(value: Decimal) -> str:
     return ",".join([*pairs, tail]) + (f".{fraction}" if fraction else "")
 
 
-def fill(template: str, latest: float, decimals: int, **words) -> list[str]:
-    """The answer as three parts: before the bold words, the bold words, and after them."""
+def fill(template: str, latest: float, decimals: int, **words) -> dict:
+    """The wording of the answer, and the values that go into it."""
     value, whole = rounded(latest, decimals), rounded(latest, 0)
     if value < 0 and "{after}" not in template:
         raise ValueError(f"No wording for a figure below zero: {template}")
-    about = "" if value == whole else "about "
-    return template.format(
-        value=grouped(value), whole=whole, about=about, About=about.capitalize(),
-        rupees=f"{value:.2f}", paise=f"{value * 100:.0f}", after=f"{100 + value:.2f}", **words,
-    ).split("*")
+    fields = {name for _, name, _, _ in Formatter().parse(template) if name}
+    values = {
+        "value": grouped(value), "whole": str(whole), "about": value != whole, "About": value != whole,
+        "rupees": f"{value:.2f}", "paise": f"{value * 100:.0f}", "after": f"{100 + value:.2f}", **words,
+    }
+    return {"text": template, "values": {name: values[name] for name in values if name in fields}}
 
 
-def answer(measure: dict) -> list[str]:
+def answer(measure: dict) -> dict:
     question = QUESTIONS[measure["id"]]
     _, period, latest = measure["latest"]
     change, template = measure["change"], question.answer
     if question.almost_all and rounded(latest, measure["decimals"]) < rounded(latest, 0) == 100:
         template = question.almost_all
+    if question.fall and change["amount"] < 0:
+        template = question.fall
     return fill(
         template, latest, measure["decimals"], period=period, since=change and change["since"],
-        more=change and f"{abs(change['amount'])}% {'less' if change['amount'] < 0 else 'more'}",
+        change=change and str(abs(change["amount"])),
     )
 
 

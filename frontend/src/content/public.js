@@ -702,112 +702,6 @@ export const WORLD = {
 }
 
 // Limits of the data. Explain them here and keep findings in the domain pages.
-export const EVIDENCE = {
-  title: 'Where the evidence is incomplete',
-  standfirst: 'Every finding on this site rests on a rule written down before the answer was known, and on official data that is sometimes missing, sometimes redefined, and sometimes published on a schedule that does not fit the question. This section is the record of what is missing: which questions cannot be answered and why, which official sources were sought and not obtained, and which limitations affect more than one finding.',
-  role: 'It reports what is incomplete. It does not re-argue any finding: where a limit is serious enough to change a result, the change belongs in the rule that produced it, not in an explanation attached afterwards.',
-
-  register: {
-    title: 'Every official source sought and not obtained',
-    intro: 'Each entry names the source that was attempted and what its absence costs. Nothing here is filled in with an estimate, a nearby measure or a press figure — an unobtained source stays unobtained on the record.',
-    resolvedTitle: 'Sources that were missing and now are not',
-    resolvedIntro: 'These stay on the register so the acquisition history remains visible rather than disappearing once solved.',
-  },
-
-  structural: {
-    title: 'Limitations that affect more than one finding',
-    intro: 'These are not gaps in a single series. They are features of India’s statistical system during this period, and each one constrains several questions at once.',
-  },
-
-  assembled: {
-    title: 'Series assembled from more than one official file',
-    intro: 'The underlying data remain official, but combining editions or vintages introduces risks that a single-file series does not carry. Each is listed with exactly how it was built.',
-  },
-
-  triage: {
-    title: 'Not every gap can be closed, and they fail differently',
-    intro: 'The questions with no firm answer are often treated as one category. They are not. Sorting them by what would actually fix them gives a more useful picture — and a more sobering one, because collecting more data fixes only some.',
-    groups: [
-      ['Fixable by acquisition', 'roughly 3.5 of 9', 'A source exists and has not been obtained. The comparable UDISE+ baseline is the clearest case: one acquisition would close two questions at once.'],
-      ['Needs elapsed time or a future publication', 'roughly 2.5 of 9', 'Nothing can be collected today. The 18th Lok Sabha is not over; NFHS-6 did not publish the two anaemia measures a rule requires; an updated poverty round has not been released.'],
-      ['Definitional, and no collection fixes it', '3 of 9', 'The measures do not match and no amount of data makes them match. PM-JAY’s eligibility pools cannot be separated state by state. PM-KISAN’s beneficiary base has no definitionally matched denominator. Administrative claims and survey estimates count different things by construction.'],
-    ],
-    note: 'The counts are approximate because two questions sit between categories, and they are stated as approximate rather than rounded into a cleaner-looking table.',
-  },
-
-  sensitivity: {
-    title: 'Would the answer change under a different reasonable choice?',
-    intro: 'Every scored question publishes the alternative treatments its rule registered in advance, the result each would produce, and whether the published answer survives them. Registering the alternatives before seeing them is what stops this becoming a search for the treatment that gives the preferred answer.',
-    e1: 'One question of the sixteen is not robust: **E1, on economic growth.** Both of its registered alternatives change its answer — including the pandemic years, and excluding the earlier decade’s own crisis year FY2009. Its card says so, in those words, rather than presenting a single figure as settled. Whether its rule should change is an open decision for the rule’s owner, not something this section resolves.',
-  },
-
-  vocabulary: {
-    title: 'Five words, and what each one means',
-    intro: 'The words a finding is reported in are part of the finding. Two in particular are read wrongly by default.',
-    items: [
-      ['Not enough comparable data', 'A limit on the evidence, never a judgement of performance. It means a required input is missing, a period is incomplete, or two figures measure different populations. It is not a poor result, and it is never counted as one.'],
-      ['Little or no change', 'A result inside the question’s own materiality band, registered before the answer was known. It is a finding, not a gap, and it is never counted with the questions above. It is also not a claim of stability — a measure can end where it began having moved a long way in between, and where that happened the full path is published.'],
-      ['Mixed evidence', 'The parts of a two-part rule disagreed. Most rules on this site are conjunctive: they ask two things, and this is what it is called when the answers differ.'],
-      ['Evidence supports this / Evidence does not support this', 'The registered numerical condition was met, or was not. Neither is a verdict on a government, and neither means the level is good or bad — a measure can improve and still sit far from where it should be, which is what each question’s counter-metric is for.'],
-    ],
-  },
-
-  owners: {
-    title: 'Two sets of rules, deliberately kept apart',
-    body: 'This site runs two independent analytical frameworks. The registered questions each test a rule written in advance. The two-decade comparison asks a different thing under its own rules: how two fixed ten-year periods compare, measure by measure. They are never allowed to borrow from each other — no question answer is derived from a period comparison, no period label from a question answer, and their vocabularies are never mapped onto one another.',
-    why: 'The cost is that the same series can carry two different-looking results. That is the point rather than a defect: two rules built for different questions, applied honestly, will sometimes disagree, and a reader is better served seeing both attributed than seeing one silently chosen. Government health spending is the live example, and it appears twice, attributed, in the international section.',
-  },
-
-  boundaries: {
-    title: 'Boundaries that are never crossed',
-    items: [
-      'No missing value is ever estimated. Not from a trend, not from a neighbouring measure, not from a press report.',
-      'A non-equivalent administrative or survey measure is never substituted for a required input, in either direction.',
-      'Fiscal and calendar years, base-year revisions, survey redesigns, successor schemes and eligibility pools stay separate. Growth rates may cross a documented base transition; constant-price levels never join.',
-      'A missing comparison is never presented as a performance result, and a section that cannot be filled says so rather than being omitted.',
-    ],
-  },
-}
-
-// Names for missing data. Every entry in the register needs one.
-export const GAP_LABELS = {
-  nas_quarterly_sectoral: 'Quarterly sector-by-sector national accounts',
-  cpi_core: 'Core inflation, excluding food and fuel',
-  gnpa_ratio: 'Bad loans as a share of bank lending',
-  rbi_cab: 'India’s current account balance, on RBI’s own basis',
-  rbi_investment_intentions: 'Private corporate investment intentions',
-  rural_real_wages: 'Rural wages adjusted for inflation',
-  plfs_labour_disaggregation: 'Employment broken down by sex and by town or village',
-  gst_state_collections: 'GST collected in each state',
-  nrega_year_end_liabilities: 'Unpaid MGNREGA bills at each year end',
-  nrega_fy2014_baseline: 'MGNREGA delivery in FY2014, the year before the comparison starts',
-  pmkisan_longitudinal_exclusions: 'PM-KISAN beneficiaries removed or rejected over time',
-  pmjay_secc_empanelment: 'PM-JAY’s original eligible population, separated from the 70-plus scheme',
-  nfhs6_anaemia: 'Anaemia in children and women, in the latest NFHS round',
-  udise_baseline: 'School facilities and enrolment on a comparable FY2015 basis',
-  njdg_pendency_panel: 'Court backlog, as a consistent national series',
-  parliament_complete_term: 'A complete term of the current Lok Sabha, and ordinances by term',
-  upi_volume: 'UPI transaction volumes',
-  nas_learning: 'National learning assessments on a comparable basis across rounds',
-  prison_occupancy: 'Prison capacity, to set against the number held',
-  cic_disposal_vacancies: 'Information-commission case disposal and vacancies over time',
-  gst_refund_pendency: 'GST refunds still pending',
-  highway_fatalities_per_vkm: 'Road deaths per distance travelled',
-  electricity_hours_discom: 'Hours of electricity actually supplied, and distribution losses',
-  pmjay_empanelment_oop_link: 'Whether PM-JAY reduced what households pay out of pocket',
-  ncap_station_pm25: 'Air quality measured at India’s own monitoring stations',
-  cag_action_taken: 'What was done about the audit findings',
-  union_debt_stock: 'Total outstanding Union government debt',
-  hces_consumption_growth: 'Household consumption growth, comparable across the survey redesign',
-  srs_u5mr: 'Under-five mortality, from the Sample Registration System',
-  srs_state_vitals: 'Mortality and life expectancy for each state',
-  nfhs3_state_tables: 'The 2005-06 NFHS round, broken down by state',
-  state_domestic_product: 'Economic output for each state',
-  pmkisan_instalment_series: 'PM-KISAN payments instalment by instalment',
-  pmjay_annual_utilisation: 'Ayushman Bharat cards and hospital admissions, year by year',
-  health_dynamics_text_layer: 'Health facilities and staff, in a machine-readable form',
-}
-
 // RBI records shown as context on "India today". No finding uses them, so they are
 // not LEVEL_CARDS. Each needs an earlier value to compare with. The trade balance
 // comes from the pipeline.
@@ -957,56 +851,14 @@ export const LONG_RECORD = {
 
 // Methods and sources. Explain every label used on a question card.
 export const METHOD = {
-  resultsIntro: 'Five words, and no others. Each is the output of a rule written down before the answer was known, and each says something about the evidence rather than about a government.',
-  // Keyed by the stored result value.
-  resultMeanings: {
-    Supported: 'The registered numerical condition was met. It does not mean the level is good — a measure can improve and still sit far from where it should be.',
-    'Partially supported': 'The parts of the rule disagreed. Most rules here are conjunctive: they ask two or three things at once, and this is what it is called when the answers differ.',
-    'Not supported': 'The complete comparable evidence was assembled and the registered condition was not met.',
-    'Broadly unchanged': 'The measure ended inside the band the rule itself registered as too small to call a movement. It is a finding, not a gap — and it is not a claim of stability, because a measure can end where it began having travelled a long way in between.',
-    'Data insufficient': 'A required input is missing, a period is incomplete, or two figures measure different populations. This is a limit on the evidence and never a judgement of performance, and it is never counted as a poor result.',
-  },
-  confidence: {
-    title: 'What the confidence rating means',
-    intro: 'Confidence describes how much independent evidence stands behind a finding. It is not a probability, and it is not a measure of how carefully the analysis was done — a single authoritative source is capped at Medium no matter how good it is.',
-    items: [
-      ['High', 'At least two independent kinds of source agree. Independent means genuinely different measurement systems — a continuous administrative count and a household survey, for instance — not two publications compiled from the same underlying accounts.'],
-      ['Medium', 'One kind of source. The figure can be entirely authoritative and still have nothing to check it against. This is the most common rating here, and it is a statement about what India publishes rather than about the measure.'],
-      ['Low', 'A change of method or a reconstruction sits inside an input the finding depends on. The three employment questions are the only Low findings on this site: their comparison crosses the 2017-18 replacement of one labour-force survey by another, and no bridge across it exists.'],
-    ],
-  },
-  counterMetric: {
-    title: 'Why every finding shows a second number that argues with it',
-    body: 'Each scored question publishes a counter-metric beside its headline: a measure chosen in advance to show the strongest thing that can be said against the headline reading. It is registered with the rule, before the answer is known, so it cannot be selected afterwards to soften or sharpen a result. It does not change the finding, and it is not a second finding — it is there so that a single favourable number is never the last word on a question.',
-  },
-  panel: {
-    title: 'How to read the evidence panel on a question',
-    intro: 'Every question card carries the same panel. It is the audit trail behind the sentence at the top of the card.',
-    items: [
-      ['Required evidence', 'Each question registers the inputs it needs before any of them is looked at. This counts how many of those are actually present and usable, so a high-coverage finding and a thin one cannot look alike.'],
-      ['Critical inputs', 'Some inputs are load-bearing: without them the question cannot be answered at all, however much of the rest exists. A question with an incomplete critical input never receives a firm answer, even when its coverage looks high.'],
-      ['Latest evidence', 'The period the newest usable observation refers to, and whether it falls inside the freshness window the question registered in advance.'],
-      ['Responsibility', 'How directly the outcome sits within the Union government’s control. It is context for reading the finding, and it forms no part of the test.'],
-    ],
-  },
   attribution: {
     title: 'What these findings do not say',
     body: 'Nothing here attributes an outcome to a government, a party or a policy. A measure moving after 2014 is not evidence that something done after 2014 caused it: prices, weather, global demand, state governments, earlier decisions and the passage of time all act on the same series. What this site establishes is what the published record shows and how reliably it shows it. Reading a cause into that is a further step, and it is the reader’s to take.',
   },
-  furtherReading: 'Where a question could not be answered, why, and what would fix it, is set out in full under Data gaps — including which findings survive being computed a different way.',
 }
 
 export const PILLAR_LABELS ={ economy: 'Economic performance', schemes: 'Flagship schemes', social: 'Social development', governance: 'Governance', environment: 'Environment and resilience' }
 export const RESULT_LABELS = { Supported: 'Evidence supports this', 'Partially supported': 'Mixed evidence', 'Not supported': 'Evidence does not support this', 'Broadly unchanged': 'Little or no change', 'Data insufficient': 'Not enough comparable data' }
-export const GLOSSARY = {
-  'Administrative data': 'Records produced while a programme or institution operates.',
-  'Survey estimate': 'A population estimate derived from a documented sample.',
-  'Real wage': 'A wage adjusted for changes in prices.',
-  'Fiscal deficit': 'The gap between government spending and non-borrowed receipts.',
-  'Base-year revision': 'A statistical update that changes the reference structure used to measure output or prices.',
-  'Confidence interval': 'A published range expressing uncertainty around an estimate.'
-}
-
 export const PUBLIC_CONTENT = {
   E1: {
     question: 'Has economic growth kept pace with the previous decade?',

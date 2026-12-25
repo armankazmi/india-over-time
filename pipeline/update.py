@@ -28,9 +28,11 @@ from .sources import MODULES
 
 DATA = catalog.ROOT / "data"
 SITE_DATA = catalog.ROOT / "frontend" / "src" / "data" / "dashboard.json"
-WORLD_DATA = SITE_DATA.with_name("worldSeries.json")
+WORLD_DATA = SITE_DATA.with_name("world")
 OVERVIEW_DATA = SITE_DATA.with_name("overview.json")
-PAGE_DATA = [SITE_DATA.with_name(name) for name in ("measurePages.json", "study.json", "states.json")]
+PAGE_DATA = [SITE_DATA.with_name(name) for name in (
+    "measurePages.json", "study.json", "states.json", "world.json", "worldCountries.json",
+)]
 # Number columns that say what a figure is about.
 NUMBERED_LABELS = {
     "year", "month", "month_number", "fy", "end_year", "round_end_year", "round",
@@ -99,9 +101,9 @@ def compare(old: pd.DataFrame, new: pd.DataFrame) -> dict[str, list]:
     }
 
 
-def _world_table(path: Path) -> pd.DataFrame:
-    """Return the figures behind the "India & the world" page as a table."""
-    metrics = json.loads(path.read_text())["metrics"]
+def _world_table(folder: Path) -> pd.DataFrame:
+    """Return the figures behind the World page as a table."""
+    metrics = {path.stem: json.loads(path.read_text()) for path in sorted(folder.glob("*.json"))}
     return pd.DataFrame([
         {"country": country, "measure": metric["name"], "code": code, "year": year, "value": value}
         for code, metric in metrics.items()
@@ -219,15 +221,18 @@ def _update(group: list[dict]) -> None:
     _run("frontend/scripts/export_overview.py")
     _run("frontend/scripts/export_pages.py")
     _run("frontend/scripts/export_states.py")
+    _run("frontend/scripts/export_world.py")
 
 
 def update(group: list[dict], accept_findings: bool = False) -> dict:
     """Update releases that share an adapter. Put everything back if a person needs to look first."""
-    saved_files = [SITE_DATA, WORLD_DATA, OVERVIEW_DATA, *PAGE_DATA, schedule.SCHEDULE_PATH, schedule.DOCS_PATH]
+    folders = [DATA / "tidy", WORLD_DATA]
+    saved_files = [SITE_DATA, OVERVIEW_DATA, *PAGE_DATA, schedule.SCHEDULE_PATH, schedule.DOCS_PATH]
     saved_files += [path for path in DATA.glob("*.json")]
-    with tempfile.TemporaryDirectory() as folder:
-        backup = Path(folder)
-        shutil.copytree(DATA / "tidy", backup / "tidy")
+    with tempfile.TemporaryDirectory() as temporary:
+        backup = Path(temporary)
+        for folder in folders:
+            shutil.copytree(folder, backup / folder.name)
         for path in saved_files:
             shutil.copy(path, backup / path.name)
         findings = _findings()
@@ -251,11 +256,12 @@ def update(group: list[dict], accept_findings: bool = False) -> dict:
                 _update_schedule(group)
             # Publishers often withdraw values for a country, so that is reported, not held.
             if any(world.values()):
-                changes["worldSeries"] = world
+                changes["world"] = world
             return {"releases": group, "changes": changes, "held": None}
         except Exception as error:
-            shutil.rmtree(DATA / "tidy")
-            shutil.copytree(backup / "tidy", DATA / "tidy")
+            for folder in folders:
+                shutil.rmtree(folder)
+                shutil.copytree(backup / folder.name, folder)
             for path in saved_files:
                 shutil.copy(backup / path.name, path)
             changes = error.args[1] if isinstance(error, Held) else {}
@@ -281,7 +287,7 @@ def report(results: list[dict], limit: int = 40) -> str:
             f"- Removed from `{name}`: {figure}: {', '.join(filter(None, key))} ({value:g})"
             for name, change in result["changes"].items()
             for (figure, key), value in sorted(change["removed"], key=str)
-            if name != "worldSeries" or key[0] == "IND"
+            if name != "world" or key[0] == "IND"
         ]
         if removed:
             lines += ["", *removed[:limit]]
@@ -289,7 +295,7 @@ def report(results: list[dict], limit: int = 40) -> str:
                 lines.append(f"- And {len(removed) - limit} more removed figures.")
         revised = [
             (name, *row) for name, change in result["changes"].items() for row in change["revised"]
-            if name != "worldSeries" or row[0][1][0] == "IND"
+            if name != "world" or row[0][1][0] == "IND"
         ]
         if revised:
             lines += ["", "| Table | Figure | Old | New |", "| --- | --- | --- | --- |"]
