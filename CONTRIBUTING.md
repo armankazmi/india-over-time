@@ -24,9 +24,9 @@ python3 -m venv .venv
 ## Make a change
 
 1. Start from an issue for anything larger than a typo.
-2. Branch from an up-to-date `main`. Name it `type/short-description`, such as `fix/map-tooltip`. Types are `feat`, `fix`, `data`, `docs`, `test` and `chore`.
+2. [Fork the repository](https://github.com/armankazmi/india-over-time/fork) and branch from an up-to-date `main`. Name the branch `type/short-description`, such as `fix/map-tooltip`. Types are `feat`, `fix`, `data`, `docs`, `test` and `chore`.
 3. Write the commit subject as an instruction, in 72 characters or fewer.
-4. Run the checks below, open a pull request and fill in the template. The maintainer reviews and merges.
+4. Run the checks below, open a pull request into `main` and fill in the template.
 
 ```sh
 npm --prefix frontend run lint
@@ -35,6 +35,16 @@ npm --prefix frontend test
 .venv/bin/python -m ruff check .
 .venv/bin/python -m unittest discover -s tests
 ```
+
+## Review and approval
+
+Merging to `main` publishes the site, so GitHub blocks a merge until:
+
+- the Python and Frontend checks pass
+- the maintainer, [@armankazmi](https://github.com/armankazmi), approves the latest version. A new commit needs a new approval
+- every review comment is resolved
+
+Only the maintainer merges. A pull request may be declined if its figures cannot be traced to an official source.
 
 ## Rules
 

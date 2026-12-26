@@ -34,8 +34,10 @@ GitHub stops the job after 60 days without activity in the repository. Turn it o
 
 ## Publish and undo
 
-1. Merge when both checks pass. Vercel builds `main` in about a minute.
+1. Review the pull request, approve it, and merge when both checks pass. Vercel builds `main` in about a minute.
 2. Open [indiaovertime.com](https://indiaovertime.com) and check the pages that changed.
 3. If something is wrong, choose an earlier deployment in Vercel and select **Instant Rollback**. Then revert the pull request, so that `main` matches the site. Vercel publishes nothing new until you promote a deployment.
 
-Larger work can be collected on `dev`, which has its own Vercel preview, and merged to `main` in one pull request.
+GitHub does not let you approve your own pull request. As the repository's owner you can merge it by bypassing the rules, which also skips the checks, so wait for them to pass first.
+
+Larger work can be collected on `dev`, which has the same protection and its own Vercel preview, and merged to `main` in one pull request.
