@@ -2456,6 +2456,17 @@ button {
 .reading .reading-back { margin: 0 0 16px; font-size: 14px; }
 .reading .reading-lead { font-size: 21px; line-height: 1.45; }
 .reading .reading-note { font-size: 14px; line-height: 1.5; color: var(--mute); }
+.measure-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 4px 0 8px; }
+.measure-actions button {
+  padding: 8px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 600;
+}
+.measure-actions button:hover { background: var(--green-soft); }
+.measure-actions [role="status"] { color: var(--mute); font-size: 14px; }
 
 .reading table {
   width: 100%;

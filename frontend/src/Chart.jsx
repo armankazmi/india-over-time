@@ -49,6 +49,50 @@ export function EChart({ option, height = 380, fill = false, moving = false }) {
   return <div ref={ref} className="chart-host" style={fill ? { height: '100%' } : { height }} role="img" />
 }
 
+function wrapped(context, text, width) {
+  const lines = ['']
+  for (const word of text.split(' ')) {
+    const tried = lines.at(-1) ? `${lines.at(-1)} ${word}` : word
+    if (lines.at(-1) && context.measureText(tried).width > width) lines.push(word)
+    else lines[lines.length - 1] = tried
+  }
+  return lines
+}
+
+// A PNG of a chart drawn at a fixed size, so it looks the same from a phone or a desktop,
+// with its title above and its notes below.
+export async function chartPicture(option, { title, notes }) {
+  const [width, height, margin, scale] = [900, 420, 36, 2]
+  const holder = document.createElement('div')
+  const chart = echarts.init(holder, 'v5', { width, height })
+  chart.setOption(option)
+  const drawn = new Image()
+  drawn.src = chart.getDataURL({ type: 'png', pixelRatio: scale, backgroundColor: '#fffefa' })
+  await drawn.decode()
+  chart.dispose()
+
+  const family = getComputedStyle(document.body).fontFamily
+  const fonts = { title: `600 26px ${family}`, note: `14px ${family}` }
+  const canvas = document.createElement('canvas')
+  const context = canvas.getContext('2d')
+  context.font = fonts.note
+  const noteLines = notes.flatMap((note) => wrapped(context, note, width))
+  canvas.width = (width + margin * 2) * scale
+  canvas.height = (margin * 2 + 44 + height + 16 + noteLines.length * 21) * scale
+  context.scale(scale, scale)
+  context.fillStyle = '#fffefa'
+  context.fillRect(0, 0, canvas.width, canvas.height)
+  context.fillStyle = INK
+  context.font = fonts.title
+  context.textBaseline = 'top'
+  context.fillText(title, margin, margin)
+  context.drawImage(drawn, margin, margin + 44, width, height)
+  context.fillStyle = MUTED
+  context.font = fonts.note
+  noteLines.forEach((line, index) => context.fillText(line, margin, margin + 44 + height + 16 + index * 21))
+  return new Promise((resolve) => canvas.toBlob(resolve, 'image/png'))
+}
+
 function windowBand(rows, xKey, [from, to], basis) {
   const inside = rows.filter((row) => row[xKey] >= from && row[xKey] <= to)
   if (!inside.length) return null

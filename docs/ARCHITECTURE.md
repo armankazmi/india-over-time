@@ -29,6 +29,8 @@ World figures take a shorter route: `fetch_world.py` downloads them from the Wor
 
 The longer texts are in `frontend/src/content/`.
 
+Each measure page offers its figures as a CSV, built by `frontend/src/downloads.js` from `overview.json`, and its chart as a picture. The CSV is in English in every language. Each run is a separate series, and a missing figure stays empty.
+
 ## Add a measure
 
 **To the dashboard**
