@@ -14,7 +14,7 @@ India Over Time is a public dashboard of official statistics about India. Reader
 
 ## Ask the maintainer first
 
-- Merging a pull request or pushing to `main`. Both publish the live site.
+- Merging a pull request or pushing to `main`. Both publish the live site. Never bypass branch protection without the maintainer's yes.
 - Changing a published value, a finding or a comparison rule.
 - Committing data from a new publisher, or any raw publisher file.
 - Publishing issues, comments or releases on GitHub.
