@@ -93,6 +93,7 @@ for (const { path, from, charts } of OTHER_PAGES) {
 test('every study chapter opens from the cover', async ({ page }) => {
   await page.goto('/study')
   await page.locator('.chapters a').first().waitFor()
+  await expect(page.locator('.byline')).toHaveText('By Arman Kazmi')
   const chapters = await page.locator('.chapters h3 a').evaluateAll((links) => links.map((link) => link.getAttribute('href')))
   expect(chapters.length).toBeGreaterThan(7)
   for (const address of chapters) {

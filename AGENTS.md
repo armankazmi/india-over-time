@@ -43,17 +43,17 @@ India Over Time is a public dashboard of official statistics about India. Reader
 | `analysis/` | Findings, their rules and the comparisons |
 | `data/` | Cleaned tables and calculated results. Generated, so never edit it by hand |
 | `docs/DATA_SOURCES.md` | Publishers, their reuse terms and how to add one |
-| `docs/MAINTAINING.md` | Reviewing data updates, publishing and undoing |
+| `docs/MAINTAINING.md` | Updating the data, publishing and undoing |
 | `pipeline/schedule.toml` | When each series is updated, and the period the site holds |
 | `tests/`, `frontend/tests/` | Python and browser tests |
 
-Read the [architecture guide](docs/ARCHITECTURE.md) before changing how data moves, and check [past decisions](docs/decisions/README.md) before reversing one.
+Read the [architecture guide](docs/ARCHITECTURE.md) before changing how data moves, and its [decisions](docs/ARCHITECTURE.md#decisions) before reversing one.
 
 ## Known traps
 
-- Some explanations in the page text contain figures that a refresh does not change. Check the [list](docs/ARCHITECTURE.md#figures-in-the-page-text) when you update a series.
+- Some explanations in `frontend/src/content/`, `todayModel.js` and `sinceModel.js` contain figures or patterns that a refresh does not change. Read them when you update a series.
 - `dashboard.json` is about 5 MB and the files in `data/world` can be 250 KB, each on a single line. Query them with a script instead of printing them.
-- `pipeline.update` updates the schedule for monthly releases. For any other series, update `pipeline/schedule.toml` and run `python3 -m pipeline.schedule --write-docs`. The tests fail if the schedule and the data disagree.
+- `pipeline.update` updates the schedule for monthly releases. For any other series, update `pipeline/schedule.toml`. The tests fail if the schedule and the data disagree.
 - Reserve Bank of India tables come only from files the maintainer supplies. Do not download them by script.
 - Changing an English text drops its translations. Run `node frontend/scripts/translations.js` to see which languages need it again.
 - The hidden RBI page is not linked from the navigation, so the browser tests do not open it.
@@ -72,7 +72,7 @@ npm --prefix frontend test            # card and browser tests, so build first
 .venv/bin/python -m unittest discover -s tests
 ```
 
-The [setup guide](docs/SETUP.md) explains how to create `.venv` and fix common problems.
+[Contributing](CONTRIBUTING.md#set-up) explains how to create `.venv`.
 
 ## Code and comments
 
@@ -100,7 +100,7 @@ Leave formatting and lint to the automated checks.
 ## How to work
 
 1. Read the issue and its "done when" list. If `ISSUES.local.md` exists, it is the maintainer's private list of planned work: update its status as you go, but never commit it or quote it in public.
-2. Create a branch from an up-to-date `main`. Follow the branch and commit formats in [CONTRIBUTING.md](CONTRIBUTING.md#from-idea-to-live-site).
+2. Create a branch from an up-to-date `main`. Follow the branch and commit formats in [CONTRIBUTING.md](CONTRIBUTING.md#make-a-change).
 3. Make the smallest change that solves the problem. Leave unrelated code alone and mention what you noticed.
 4. Add a test when you fix a bug or add behaviour.
 5. Run the lint, build and tests above. For visible changes, also look at the page at phone and desktop widths.
