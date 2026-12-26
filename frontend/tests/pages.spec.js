@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { expect, test } from '@playwright/test'
 import { STATES as MAP_STATES } from '../src/indiaStates.js'
+import { REPOSITORY } from '../src/links.js'
 
 const PAGES = [
   { name: 'Dashboard' },
@@ -89,6 +90,11 @@ for (const { path, from, charts } of OTHER_PAGES) {
     }
   })
 }
+
+test('the footer links to the code on GitHub', async ({ page }) => {
+  await page.goto('/')
+  await expect(page.getByRole('link', { name: 'India Over Time on GitHub' })).toHaveAttribute('href', REPOSITORY)
+})
 
 test('every study chapter opens from the cover', async ({ page }) => {
   await page.goto('/study')
