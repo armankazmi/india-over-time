@@ -190,7 +190,6 @@ def _update_schedule(group: list[dict]) -> None:
             while following.date() <= date.today():
                 following += pd.DateOffset(months=months)
             _set(release["id"], "next_release", following.date().isoformat())
-    _run("-m", "pipeline.schedule", "--write-docs")
 
 
 def _group(releases: list[dict]) -> list[list[dict]]:
@@ -227,7 +226,7 @@ def _update(group: list[dict]) -> None:
 def update(group: list[dict], accept_findings: bool = False) -> dict:
     """Update releases that share an adapter. Put everything back if a person needs to look first."""
     folders = [DATA / "tidy", WORLD_DATA]
-    saved_files = [SITE_DATA, OVERVIEW_DATA, *PAGE_DATA, schedule.SCHEDULE_PATH, schedule.DOCS_PATH]
+    saved_files = [SITE_DATA, OVERVIEW_DATA, *PAGE_DATA, schedule.SCHEDULE_PATH]
     saved_files += [path for path in DATA.glob("*.json")]
     with tempfile.TemporaryDirectory() as temporary:
         backup = Path(temporary)

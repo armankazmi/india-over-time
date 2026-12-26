@@ -1,22 +1,18 @@
 """List when each published series is due for an update.
 
-    python -m pipeline.schedule               show every release and its status
-    python -m pipeline.schedule --write-docs  rebuild docs/DATA_SCHEDULE.md
+    python -m pipeline.schedule
 
 The schedule is in schedule.toml.
 """
 from __future__ import annotations
 
-import argparse
 import re
 import tomllib
 from calendar import monthrange
 from datetime import date, timedelta
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
 SCHEDULE_PATH = Path(__file__).with_name("schedule.toml")
-DOCS_PATH = ROOT / "docs" / "DATA_SCHEDULE.md"
 
 FREQUENCIES = ("daily", "weekly", "monthly", "quarterly", "yearly", "irregular", "ended")
 METHODS = ("automatic", "supplied", "manual")
@@ -109,52 +105,6 @@ def load(path: Path = SCHEDULE_PATH) -> list[dict]:
     return releases
 
 
-def _expected(release: dict) -> str:
-    if release["frequency"] == "ended":
-        return "No further updates"
-    if "lag_days" in release:
-        days = release["lag_days"]
-        return f"{days} day{'' if days == 1 else 's'} after the period ends"
-    if "check_by" in release:
-        return f"Check by {release['check_by']}"
-    return str(release["next_release"])
-
-
-def docs(releases: list[dict]) -> str:
-    lines = [
-        "# Data schedule",
-        "",
-        "When each series on the site is updated, grouped by how often its publisher releases it.",
-        "",
-        "This page is generated from [`pipeline/schedule.toml`](../pipeline/schedule.toml), so edit that file instead. "
-        "To see what is overdue today, run `python3 -m pipeline.schedule`.",
-        "",
-        "- **On the site:** the newest period or edition shown.",
-        "- **Next update:** when the first edition missing from the site came out or is expected. "
-        "\"Check by\" means there is no known date, or that someone must first decide whether a newer edition is comparable.",
-        "- **Method:** *automatic* sources can be downloaded by an adapter, *supplied* sources arrive as files from "
-        "the maintainer, and *manual* sources need someone to find the publication.",
-    ]
-    for frequency in FREQUENCIES:
-        group = [release for release in releases if release["frequency"] == frequency]
-        count = sum(len(release["series"]) for release in group)
-        lines += ["", f"## {frequency.capitalize()} ({count} series)", ""]
-        if not group:
-            lines.append("None yet.")
-            continue
-        lines += [
-            "| Release | On the site | Next update | Method | Basis | Series |",
-            "| --- | --- | --- | --- | --- | --- |",
-        ]
-        for release in group:
-            series = ", ".join(f"`{name}`" for name in release["series"])
-            lines.append(
-                f"| [{release['title']}]({release['url']}) | {release['holds']} | {_expected(release)} "
-                f"| {release['method']} | {release['timing']} | {series} |"
-            )
-    return "\n".join(lines) + "\n"
-
-
 def report(releases: list[dict], today: date) -> str:
     order = {"overdue": 0, "check": 1, "current": 2, "ended": 3}
     rows = sorted(
@@ -171,15 +121,7 @@ def report(releases: list[dict], today: date) -> str:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Show when each series is due for an update.")
-    parser.add_argument("--write-docs", action="store_true", help="rebuild docs/DATA_SCHEDULE.md")
-    arguments = parser.parse_args()
-    releases = load()
-    if arguments.write_docs:
-        DOCS_PATH.write_text(docs(releases), encoding="utf-8")
-        print(f"wrote {DOCS_PATH.relative_to(ROOT)}")
-    else:
-        print(report(releases, date.today()))
+    print(report(load(), date.today()))
 
 
 if __name__ == "__main__":
