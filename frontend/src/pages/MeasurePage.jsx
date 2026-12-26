@@ -1,4 +1,4 @@
-import { Suspense, lazy, useState } from 'react'
+import { Suspense, lazy } from 'react'
 import { MEASURE_TEXT } from '../content/measures.js'
 import pages from '../data/measurePages.json'
 import overview from '../data/overview.json'
@@ -13,9 +13,10 @@ import {
   quantity,
   startsAtZero,
 } from '../dashboardModel.js'
-import { measureCsv, saveFile } from '../downloads.js'
+import { ShareRow } from '../ShareRow.jsx'
+import { csvFile, measureCsv } from '../downloads.js'
 import {
-  Text, answerParts, isEnglish, language, listed, longDate, period as localPeriod, t, translated,
+  Text, answerParts, listed, longDate, period as localPeriod, t, translated,
 } from '../i18n.jsx'
 import { Bars, DotGrid, ReadingPage, Source } from '../reading.jsx'
 import { Link, usePath } from '../router.jsx'
@@ -94,35 +95,22 @@ function History({ measure }) {
 }
 
 function Actions({ measure, fromZero, notes }) {
-  const [copied, setCopied] = useState(false)
-  const address = `${window.location.origin}${measurePath(measure.id)}`
+  const path = measurePath(measure.id)
   const file = `india-over-time-${measure.id}`
-
-  const share = async () => {
-    const url = isEnglish() ? address : `${address}?lang=${language.code}`
-    const text = `${measure.question} ${answerParts(measure.answer.text, measure.answer.values).join('')}`
-    // Closing the share menu rejects the promise, which is not an error.
-    if (navigator.share) return navigator.share({ title: measure.title, text, url }).catch(() => {})
-    await navigator.clipboard.writeText(url)
-    setCopied(true)
-  }
   const picture = async () => {
     const { measurePicture } = await import('../MeasureChart.jsx')
-    const page = `India Over Time · ${window.location.host}${measurePath(measure.id)}`
-    saveFile(await measurePicture(measure, fromZero, { title: measure.title, notes: [...notes, page] }), `${file}.png`)
+    return measurePicture(measure, fromZero, { title: measure.title, notes: [...notes, `India Over Time · ${window.location.host}${path}`] })
   }
-  const figures = () => {
-    const csv = measureCsv(PUBLISHED[measure.id], address)
-    saveFile(new Blob([csv], { type: 'text/csv;charset=utf-8' }), `${file}.csv`)
-  }
-
   return (
-    <div className="measure-actions">
-      <button type="button" onClick={share}>{t('Share')}</button>
-      <button type="button" onClick={picture}>{t('Download chart')}</button>
-      <button type="button" onClick={figures}>{t('Download figures (CSV)')}</button>
-      <span role="status">{copied && t('Link copied')}</span>
-    </div>
+    <ShareRow
+      title={measure.title}
+      text={`${measure.question} ${answerParts(measure.answer.text, measure.answer.values).join('')}`}
+      path={path}
+      files={[
+        { label: t('Download chart'), name: `${file}.png`, make: picture },
+        { label: t('Download figures (CSV)'), name: `${file}.csv`, make: () => csvFile(measureCsv(PUBLISHED[measure.id], `${window.location.origin}${path}`)) },
+      ]}
+    />
   )
 }
 

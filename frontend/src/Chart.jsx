@@ -61,11 +61,11 @@ function wrapped(context, text, width) {
 
 // A PNG of a chart drawn at a fixed size, so it looks the same from a phone or a desktop,
 // with its title above and its notes below.
-export async function chartPicture(option, { title, notes }) {
-  const [width, height, margin, scale] = [900, 420, 36, 2]
+export async function chartPicture(option, { title, notes, height = 420 }) {
+  const [width, margin, scale] = [900, 36, 2]
   const holder = document.createElement('div')
   const chart = echarts.init(holder, 'v5', { width, height })
-  chart.setOption(option)
+  chart.setOption({ ...option, animation: false })
   const drawn = new Image()
   drawn.src = chart.getDataURL({ type: 'png', pixelRatio: scale, backgroundColor: '#fffefa' })
   await drawn.decode()
