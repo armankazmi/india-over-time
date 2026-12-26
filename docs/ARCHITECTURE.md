@@ -56,6 +56,12 @@ Compare a few figures with the publisher's own page each time.
 
 Write the words in `content/study.js` and prepare the figures in `study_chapters.py`, then run `export_pages.py`. Each part that states an answer names its finding, such as `G3`. The tests fail if the two disagree. Put a question that cannot be answered fairly in `UNANSWERED`.
 
+## Link previews and search
+
+WhatsApp, X and LinkedIn do not run JavaScript, so a shared link shows only what is in the HTML. When the site is built, `frontend/scripts/pageHeads.js` writes a copy of `index.html` for each page, with its own title, description and preview, and writes `sitemap.xml` and `robots.txt`. It finds the measure pages and study chapters in the data and in `content/study.js`. A new page in the menu needs an entry in its `MAIN_PAGES`, with the label used in `routes.js`, or `frontend/tests/previews.spec.js` fails.
+
+Every link shows the picture in `frontend/public/preview.png`. To change it, edit `frontend/scripts/previewImage.js` and run `node frontend/scripts/previewImage.js`.
+
 ## Languages
 
 `frontend/src/locales/<code>.json` lists each English text and its translation. A text without one is shown in English. Figures are filled in afterwards, so a translation must keep the fields, such as `{whole}`, and the bold marks.

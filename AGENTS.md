@@ -32,6 +32,7 @@ India Over Time is a public dashboard of official statistics about India. Reader
 | `frontend/scripts/state_measures.py`, `export_states.py` | The questions on the state pages, and their figures |
 | `frontend/scripts/world_measures.py`, `fetch_world.py` | The questions on the World page, and the download of their figures |
 | `frontend/scripts/export_pages.py`, `study_chapters.py` | The figures on measure pages and study chapters |
+| `frontend/scripts/pageHeads.js` | Each page's title, description and link preview, and the sitemap |
 | `frontend/src/*Model.js` | Turns prepared data into what each page shows |
 | `frontend/src/Chart.jsx` | Charts, using ECharts |
 | `frontend/src/ShareRow.jsx`, `downloads.js` | The Share and download buttons, and the CSV files they offer |
