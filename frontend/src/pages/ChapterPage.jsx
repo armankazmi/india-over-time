@@ -1,4 +1,6 @@
+import prepared from '../data/study.json'
 import { formatNumber } from '../dashboardModel.js'
+import { csvFile, studyCsv } from '../downloads.js'
 import { period as localPeriod, t } from '../i18n.jsx'
 import { Bars, Compare, Source } from '../reading.jsx'
 import { usePath } from '../router.jsx'
@@ -47,7 +49,15 @@ export default function ChapterPage() {
   const chapter = CHAPTERS.find((row) => chapterPath(row.id) === path)
   const { figures, findings, sources } = study.chapters[chapter.id]
   return (
-    <StudyChapter id={chapter.id} measures={chapter.measures}>
+    <StudyChapter
+      id={chapter.id}
+      measures={chapter.measures}
+      files={[{
+        label: t('Download figures (CSV)'),
+        name: `india-over-time-study-${chapter.id}.csv`,
+        make: () => csvFile(studyCsv(chapter.id, prepared.chapters[chapter.id], `${window.location.origin}${path}`)),
+      }]}
+    >
       <h1>{chapter.title}</h1>
       <div className="answer">
         <h2>{t('The short answer')}</h2>

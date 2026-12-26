@@ -14,6 +14,9 @@ export const STATE_MEASURES = prepared.measures.map((measure) => ({
   period: period(measure.period),
   earlierPeriod: period(measure.earlierPeriod),
 }))
+// The publisher's English, for files that are the same in every language.
+export const ENGLISH_STATES = [...prepared.states].sort((a, b) => a.name.localeCompare(b.name, 'en'))
+export const englishMeasure = (id) => prepared.measures.find((measure) => measure.id === id)
 // Totals follow the number of people in a state, so the map does not compare them.
 export const MAP_MEASURES = STATE_MEASURES.filter((measure) => !measure.isTotal)
 

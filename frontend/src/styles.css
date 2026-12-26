@@ -2456,6 +2456,17 @@ button {
 .reading .reading-back { margin: 0 0 16px; font-size: 14px; }
 .reading .reading-lead { font-size: 21px; line-height: 1.45; }
 .reading .reading-note { font-size: 14px; line-height: 1.5; color: var(--mute); }
+.share-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 4px 0 8px; }
+.share-row button {
+  padding: 8px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 600;
+}
+.share-row button:hover { background: var(--green-soft); }
+.share-row [role="status"] { color: var(--mute); font-size: 14px; }
 
 .reading table {
   width: 100%;
@@ -2577,7 +2588,6 @@ button {
 }
 .study-hero h1 { margin: 0 0 16px; font-size: clamp(38px, 6vw, 68px); line-height: 1.02; }
 .study-hero .reading-lead { max-width: 36em; margin: 0; }
-.study-hero .byline { margin: 14px 0 0; font-weight: 600; }
 .study-key { padding-left: 24px; border-left: 1px solid var(--line-strong); font-size: 14px; color: var(--mute); }
 .study-key h2 { margin: 0; font-size: 14px; color: var(--ink); }
 .study-key p { margin: 8px 0; }

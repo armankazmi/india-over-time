@@ -1,6 +1,7 @@
 import { Suspense, lazy } from 'react'
 import { MEASURE_TEXT } from '../content/measures.js'
 import pages from '../data/measurePages.json'
+import overview from '../data/overview.json'
 import {
   GROUPS,
   MEASURES,
@@ -12,13 +13,18 @@ import {
   quantity,
   startsAtZero,
 } from '../dashboardModel.js'
-import { Text, listed, period as localPeriod, t, translated } from '../i18n.jsx'
+import { ShareRow } from '../ShareRow.jsx'
+import { csvFile, measureCsv } from '../downloads.js'
+import {
+  Text, answerParts, listed, longDate, period as localPeriod, t, translated,
+} from '../i18n.jsx'
 import { Bars, DotGrid, ReadingPage, Source } from '../reading.jsx'
 import { Link, usePath } from '../router.jsx'
 import { measurePath, topicPath, worldPath } from '../routes.js'
 
 const MeasureChart = lazy(() => import('../MeasureChart.jsx'))
 
+const PUBLISHED = Object.fromEntries(overview.measures.map((measure) => [measure.id, measure]))
 const LONG_LIST = 22
 const ENDS = 5
 
@@ -88,6 +94,26 @@ function History({ measure }) {
   )
 }
 
+function Actions({ measure, fromZero, notes }) {
+  const path = measurePath(measure.id)
+  const file = `india-over-time-${measure.id}`
+  const picture = async () => {
+    const { measurePicture } = await import('../MeasureChart.jsx')
+    return measurePicture(measure, fromZero, { title: measure.title, notes: [...notes, `India Over Time · ${window.location.host}${path}`] })
+  }
+  return (
+    <ShareRow
+      title={measure.title}
+      text={`${measure.question} ${answerParts(measure.answer.text, measure.answer.values).join('')}`}
+      path={path}
+      files={[
+        { label: t('Download chart'), name: `${file}.png`, make: picture },
+        { label: t('Download figures (CSV)'), name: `${file}.csv`, make: () => csvFile(measureCsv(PUBLISHED[measure.id], `${window.location.origin}${path}`)) },
+      ]}
+    />
+  )
+}
+
 function States({ states, measure, text }) {
   const bars = (rows, label) => (
     <Bars rows={rows} scale={states.rows} decimals={measure.decimals} label={`${t('{measure} by state', { measure: measure.title })}, ${label}`} />
@@ -140,6 +166,14 @@ export default function MeasurePage() {
   const rows = publishedRows(measure)
   const zero = startsAtZero(measure)
   const related = MEASURES.filter((row) => row.group === measure.group && row !== measure)
+  const chartNotes = [
+    t('Unit: {unit}.', { unit: unitOf(measure) }),
+    measure.breakNote,
+    measure.breakNote && t('Do not compare figures from either side of a split.'),
+    !zero && t('The chart does not start at zero, so small changes look larger.'),
+    measure.provisional && t('The newest figures may still be revised.'),
+  ].filter(Boolean)
+  const sourceNote = t('Source: {source}. Checked on {date}.', { source: measure.source, date: longDate(measure.accessed) })
   return (
     <ReadingPage>
       <p className="reading-back"><Link to={topicPath(measure.group)}>← {GROUPS.find((group) => group.id === measure.group).label}</Link></p>
@@ -155,15 +189,8 @@ export default function MeasurePage() {
       <Suspense fallback={<div className="measure-wait" />}>
         <MeasureChart measure={measure} fromZero={zero} />
       </Suspense>
-      <p className="reading-note">
-        {[
-          t('Unit: {unit}.', { unit: unitOf(measure) }),
-          measure.breakNote,
-          measure.breakNote && t('Do not compare figures from either side of a split.'),
-          !zero && t('The chart does not start at zero, so small changes look larger.'),
-          measure.provisional && t('The newest figures may still be revised.'),
-        ].filter(Boolean).join(' ')}
-      </p>
+      <p className="reading-note">{chartNotes.join(' ')}</p>
+      <Actions measure={measure} fromZero={zero} notes={[chartNotes.join(' '), sourceNote]} />
 
       <h2>{t('How is it calculated?')}</h2>
       <p className="formula">{text.formula}</p>

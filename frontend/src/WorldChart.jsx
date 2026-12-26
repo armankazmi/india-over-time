@@ -1,5 +1,5 @@
 import { useMemo } from 'react'
-import { EChart, axis, tooltip } from './Chart.jsx'
+import { EChart, axis, chartPicture, tooltip } from './Chart.jsx'
 import { language, t } from './i18n.jsx'
 import { INDIA, figuresIn, formatFigure, isAverage, isForecast, nameOf, plainNumber } from './worldModel.js'
 
@@ -136,6 +136,12 @@ function barOption({ measure, data, year, colours, focus, wide }) {
       },
     }],
   }
+}
+
+// The picture is drawn as on a wide screen, with no country picked out.
+export function worldPicture(shape, view, words) {
+  const option = (shape === 'bars' ? barOption : lineOption)({ ...view, focus: null, wide: true })
+  return chartPicture(option, { ...words, height: shape === 'bars' ? Math.max(240, 44 * view.data.lines.length) : 420 })
 }
 
 export function WorldChart({ shape, height, ...view }) {

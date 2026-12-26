@@ -29,6 +29,8 @@ World figures take a shorter route: `fetch_world.py` downloads them from the Wor
 
 The longer texts are in `frontend/src/content/`.
 
+The measure, state, world and study pages have a Share button, from `frontend/src/ShareRow.jsx`, and offer their figures as a CSV built by `frontend/src/downloads.js`. Measure and World charts also download as pictures. The CSVs come from the English prepared data, so they are the same in every language. A missing figure stays empty with a note, and runs that cannot be compared are separate series.
+
 ## Add a measure
 
 **To the dashboard**
@@ -53,6 +55,12 @@ Compare a few figures with the publisher's own page each time.
 ## Change a study chapter
 
 Write the words in `content/study.js` and prepare the figures in `study_chapters.py`, then run `export_pages.py`. Each part that states an answer names its finding, such as `G3`. The tests fail if the two disagree. Put a question that cannot be answered fairly in `UNANSWERED`.
+
+## Link previews and search
+
+WhatsApp, X and LinkedIn do not run JavaScript, so a shared link shows only what is in the HTML. When the site is built, `frontend/scripts/pageHeads.js` writes a copy of `index.html` for each page, with its own title, description and preview, and writes `sitemap.xml` and `robots.txt`. It finds the measure pages and study chapters in the data and in `content/study.js`. A new page in the menu needs an entry in its `MAIN_PAGES`, with the label used in `routes.js`, or `frontend/tests/previews.spec.js` fails.
+
+Every link shows the picture in `frontend/public/preview.png`. To change it, edit `frontend/scripts/previewImage.js` and run `node frontend/scripts/previewImage.js`.
 
 ## Languages
 

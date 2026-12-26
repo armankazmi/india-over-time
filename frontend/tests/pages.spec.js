@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { expect, test } from '@playwright/test'
+import { answerText } from '../scripts/pageHeads.js'
 import { STATES as MAP_STATES } from '../src/indiaStates.js'
 import { REPOSITORY } from '../src/links.js'
 
@@ -16,12 +17,6 @@ const { states: STATES, measures: STATE_MEASURES } = JSON.parse(readFileSync(new
 const WORLD = JSON.parse(readFileSync(new URL('../src/data/world.json', import.meta.url), 'utf8'))
 const MEASURES = Object.groupBy(measures, (measure) => measure.group)
 for (const group in MEASURES) MEASURES[group] = MEASURES[group].map((measure) => measure.id)
-
-const answerText = ({ text, values }) => {
-  const filled = { ...values, about: values.about ? 'about ' : '', About: values.About ? 'About ' : '' }
-  return text.replace(/\{About\}\*[^*]*\*/, (all) => values.share ?? all)
-    .replace(/\{(\w+)\}/g, (_, name) => filled[name]).replaceAll('*', '')
-}
 
 const MAP_ORDER = MAP_STATES.map((state) => state.name)
 const MAP_IDS = MAP_STATES.map((state) => state.id)
@@ -99,7 +94,7 @@ test('the footer links to the code on GitHub', async ({ page }) => {
 test('every study chapter opens from the cover', async ({ page }) => {
   await page.goto('/study')
   await page.locator('.chapters a').first().waitFor()
-  await expect(page.locator('.byline')).toHaveText('By Arman Kazmi')
+  await expect(page.locator('main')).not.toContainText('Kazmi')
   const chapters = await page.locator('.chapters h3 a').evaluateAll((links) => links.map((link) => link.getAttribute('href')))
   expect(chapters.length).toBeGreaterThan(7)
   for (const address of chapters) {

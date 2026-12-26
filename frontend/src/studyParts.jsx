@@ -1,5 +1,6 @@
 import { MEASURE_TITLES } from './dashboardModel.js'
 import { t } from './i18n.jsx'
+import { ShareRow } from './ShareRow.jsx'
 import { ReadingPage } from './reading.jsx'
 import { Link } from './router.jsx'
 import { chapterPath, measurePath } from './routes.js'
@@ -33,7 +34,7 @@ export function PeriodKey() {
   )
 }
 
-export function StudyChapter({ id, measures = [], children }) {
+export function StudyChapter({ id, measures = [], files, children }) {
   const place = ALL.findIndex((chapter) => chapter.id === id)
   const [previous, next] = [ALL[place - 1], ALL[place + 1]]
   return (
@@ -53,6 +54,7 @@ export function StudyChapter({ id, measures = [], children }) {
         <DraftNote />
         <p className="kicker">{id === UNANSWERED.id ? ALL[place].topic : t('Chapter {number} · {topic}', { number: place + 1, topic: ALL[place].topic })}</p>
         {children}
+        <ShareRow title={ALL[place].title} text={`${ALL[place].title} ${ALL[place].short}`} path={chapterPath(id)} files={files} />
         {measures.length > 0 && (
           <>
             <h2>{t('Latest figures')}</h2>
