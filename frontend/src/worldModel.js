@@ -33,6 +33,9 @@ const COLOURS = ['#2456d3', '#f24e71', '#539fb1', '#a54391', '#548c03', '#560499
 export const MOST_COUNTRIES = COLOURS.length
 
 export const nameOf = (id) => NAMES[id]
+// The publisher's English, for files that are the same in every language.
+export const englishMeasure = (id) => prepared.measures.find((measure) => measure.id === id)
+export const englishName = (id) => [...prepared.countries, ...prepared.averages].find((row) => row.id === id).name
 export const isAverage = (id) => IS_AVERAGE.has(id)
 export const seriesOf = (id) => FILES[`./data/world/${id}.json`]().then((file) => file.default)
 // The publishers' text has stray control characters where a dash belongs.

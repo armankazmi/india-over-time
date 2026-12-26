@@ -85,7 +85,7 @@ export function sourceTexts() {
     ...textIn(load('data/study.json')),
     ...textIn(MEASURE_TEXT),
     ...textIn({ ...method }),
-    ...textIn({ ...studyText, AUTHOR: null }),
+    ...textIn({ ...studyText }),
   ].filter((text) => text && /[A-Za-z]/.test(text) && !ids.has(text)))
 }
 

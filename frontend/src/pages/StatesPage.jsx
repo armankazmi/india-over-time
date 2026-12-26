@@ -1,11 +1,14 @@
 import { useEffect, useRef, useState } from 'react'
 import IndiaMap from '../IndiaMap.jsx'
+import { ShareRow } from '../ShareRow.jsx'
+import { csvFile, stateCsv, stateMeasureCsv } from '../downloads.js'
 import { TopicPicture } from '../TopicPicture.jsx'
-import { Answer as Sentence, Text, longDate, t } from '../i18n.jsx'
+import { Answer as Sentence, Text, answerParts, longDate, t } from '../i18n.jsx'
 import { Shell, Spine } from '../layout.jsx'
 import { Link, navigate, useQuery } from '../router.jsx'
 import { measurePath, stateMapPath, statePath } from '../routes.js'
 import {
+  ENGLISH_STATES,
   MAP_MEASURES,
   STATES,
   STATE_GROUPS,
@@ -13,6 +16,7 @@ import {
   askedIn,
   colourOf,
   columnsOf,
+  englishMeasure,
   formatFigure,
   gapsOf,
   periodOf,
@@ -84,6 +88,16 @@ function AllStates({ measure }) {
         <p>
           {t('All India, {period}:', { period: measure.period })} <Sentence text={measure.answer} values={measure.indiaAnswer} /> {measure.note}
         </p>
+        <ShareRow
+          title={measure.question}
+          text={`${measure.question} ${t('All India, {period}:', { period: measure.period })} ${answerParts(measure.answer, measure.indiaAnswer).join('')}`}
+          path={stateMapPath(measure.id)}
+          files={[{
+            label: t('Download figures (CSV)'),
+            name: `india-over-time-states-${measure.id}.csv`,
+            make: () => csvFile(stateMeasureCsv(englishMeasure(measure.id), ENGLISH_STATES, `${window.location.origin}${stateMapPath(measure.id)}`)),
+          }]}
+        />
         <ul>
           {rows.map(({ id, name, value, otherPeriod }) => (
             <li key={id}>
@@ -178,6 +192,20 @@ function OneState({ state }) {
           <h1 ref={heading} tabIndex={-1}>{t('How is {state} doing?', { state: state.name })}</h1>
           <p>{t('{count} questions, answered with official figures. Open one to read more.', { count: answered.length })}</p>
           <StateSelect label={t('Change state')} value={state.id} />
+          <ShareRow
+            title={t('How is {state} doing?', { state: state.name })}
+            text={t('{count} questions about {state}, answered with official figures.', { count: answered.length, state: state.name })}
+            path={statePath(state.id)}
+            files={[{
+              label: t('Download figures (CSV)'),
+              name: `india-over-time-${state.id}.csv`,
+              make: () => csvFile(stateCsv(
+                ENGLISH_STATES.find(({ id }) => id === state.id),
+                STATE_MEASURES.map(({ id }) => englishMeasure(id)),
+                `${window.location.origin}${statePath(state.id)}`,
+              )),
+            }]}
+          />
         </div>
         <IndiaMap
           mode="values"

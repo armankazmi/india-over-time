@@ -10,8 +10,6 @@ export const ANSWERS = {
   'Not supported': 'No',
 }
 
-export const AUTHOR = 'Arman Kazmi'
-
 export const STUDY = {
   title: 'India before and after 2014',
   lead: 'What changed in people’s lives and in the economy, and what did not? This study compares official figures from the ten years up to 2014 with the years since.',

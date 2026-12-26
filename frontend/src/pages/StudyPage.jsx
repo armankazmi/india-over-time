@@ -1,8 +1,11 @@
+import { ShareRow } from '../ShareRow.jsx'
+import prepared from '../data/study.json'
+import { csvFile, wholeStudyCsv } from '../downloads.js'
 import { t } from '../i18n.jsx'
 import { Compare, ReadingPage } from '../reading.jsx'
 import { Link } from '../router.jsx'
 import { chapterPath } from '../routes.js'
-import { ANSWERS, AUTHOR, CHAPTERS, STUDY, UNANSWERED, study } from '../studyModel.js'
+import { ANSWERS, CHAPTERS, STUDY, UNANSWERED, study } from '../studyModel.js'
 import { AnswerMark, DraftNote, PeriodKey } from '../studyParts.jsx'
 
 const GROWTH = study['economic-growth']
@@ -67,7 +70,16 @@ export default function StudyPage() {
         <div>
           <h1>{STUDY.title}</h1>
           <p className="reading-lead">{STUDY.lead}</p>
-          <p className="byline">{t('By {name}', { name: AUTHOR })}</p>
+          <ShareRow
+            title={STUDY.title}
+            text={STUDY.lead}
+            path="/study"
+            files={[{
+              label: t('Download all figures (CSV)'),
+              name: 'india-over-time-study.csv',
+              make: () => csvFile(wholeStudyCsv(prepared, window.location.origin)),
+            }]}
+          />
         </div>
         <div className="study-key">
           <h2>{t('How to read it')}</h2>

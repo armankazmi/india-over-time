@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { ShareRow } from '../ShareRow.jsx'
 import { YEAR_MS, WorldChart } from '../WorldChart.jsx'
+import { csvFile, worldCsv } from '../downloads.js'
 import { Text, isEnglish, longDate, t } from '../i18n.jsx'
 import { Shell, Spine } from '../layout.jsx'
 import { Link, navigate, useQuery } from '../router.jsx'
@@ -16,6 +18,8 @@ import {
   chartData,
   chosenFrom,
   coloursFor,
+  englishMeasure,
+  englishName,
   figuresIn,
   formatFigure,
   isAverage,
@@ -48,7 +52,7 @@ function useFigures(measure) {
     let current = true
     setFailed(false)
     seriesOf(measure.id)
-      .then((file) => current && setLoaded({ measure, series: file.series, definition: file.definition }))
+      .then((file) => current && setLoaded({ measure, series: file.series, definition: file.definition, unit: file.unit }))
       .catch(() => current && setFailed(true))
     return () => { current = false }
   }, [measure])
@@ -274,6 +278,41 @@ function Explanation({ measure, definition, countries }) {
   )
 }
 
+function Downloads({ loaded, data, shape, year, colours }) {
+  const { measure, series, unit } = loaded
+  const ids = data.lines.map(({ id }) => id)
+  const path = worldPath(measure.id, ids.slice(1).join() || 'none')
+  const file = `india-over-time-world-${measure.id.toLowerCase().replaceAll('.', '-')}`
+  const picture = async () => {
+    const { worldPicture } = await import('../WorldChart.jsx')
+    const notes = [
+      `${measure.what} ${t('A year without a figure is left empty.')}`,
+      t('Source: {source}. Checked on {date}.', { source: measure.source, date: longDate(measure.accessed) }),
+      `India Over Time · ${window.location.host}${path}`,
+    ]
+    const title = year ? `${measure.question} ${year}` : measure.question
+    return worldPicture(shape, { measure, data, year, colours }, { title, notes })
+  }
+  const figures = () => csvFile(worldCsv({
+    measure: englishMeasure(measure.id),
+    unit,
+    series,
+    countries: ids.map((id) => ({ id, name: englishName(id) })),
+    page: `${window.location.origin}${path}`,
+  }))
+  return (
+    <ShareRow
+      title={measure.question}
+      text={t('{question} India beside other countries.', { question: measure.question })}
+      path={path}
+      files={[
+        { label: t('Download chart'), name: `${file}.png`, make: picture },
+        { label: t('Download figures (CSV)'), name: `${file}.csv`, make: figures },
+      ]}
+    />
+  )
+}
+
 function Board({ loaded, chosen, onChange }) {
   const { measure, series } = loaded
   const wide = useWideScreen()
@@ -327,6 +366,7 @@ function Board({ loaded, chosen, onChange }) {
               height={wide ? 380 : shape === 'bars' ? 44 * data.lines.length : 300}
             />
             <Player key={`${measure.id} ${from}`} years={data.playable} year={drawnYear} onYear={setYear} />
+            <Downloads loaded={loaded} data={data} shape={shape} year={drawnYear} colours={colours} />
           </div>
         ) : <p>{t('These countries have no figure for these years.')}</p>}
         <CountryList

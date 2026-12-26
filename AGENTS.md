@@ -35,6 +35,7 @@ India Over Time is a public dashboard of official statistics about India. Reader
 | `frontend/scripts/pageHeads.js` | Each page's title, description and link preview, and the sitemap |
 | `frontend/src/*Model.js` | Turns prepared data into what each page shows |
 | `frontend/src/Chart.jsx` | Charts, using ECharts |
+| `frontend/src/ShareRow.jsx`, `downloads.js` | The Share and download buttons, and the CSV files they offer |
 | `frontend/src/headlines.js` | Picks the figures on the "India today" cards from the data |
 | `frontend/src/content/` | Page text: `measures.js`, `study.js`, `method.js`, and `public.js` for the other pages |
 | `frontend/src/i18n.jsx`, `frontend/src/locales/` | The languages, and the translation of each English text |

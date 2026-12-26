@@ -29,6 +29,8 @@ World figures take a shorter route: `fetch_world.py` downloads them from the Wor
 
 The longer texts are in `frontend/src/content/`.
 
+The measure, state, world and study pages have a Share button, from `frontend/src/ShareRow.jsx`, and offer their figures as a CSV built by `frontend/src/downloads.js`. Measure and World charts also download as pictures. The CSVs come from the English prepared data, so they are the same in every language. A missing figure stays empty with a note, and runs that cannot be compared are separate series.
+
 ## Add a measure
 
 **To the dashboard**

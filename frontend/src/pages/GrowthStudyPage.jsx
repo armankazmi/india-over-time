@@ -1,5 +1,7 @@
 import { Suspense, lazy, useState } from 'react'
+import prepared from '../data/study.json'
 import { formatNumber } from '../dashboardModel.js'
+import { csvFile, growthCsv } from '../downloads.js'
 import { Text, t } from '../i18n.jsx'
 import { Source, SourceLink } from '../reading.jsx'
 import { study } from '../studyModel.js'
@@ -34,7 +36,15 @@ export default function GrowthStudyPage() {
   const [way, setWay] = useState(ALL)
   const { before, after } = PAGE.typical
   return (
-    <StudyChapter id="economic-growth" measures={['gdp-growth', 'output-per-person']}>
+    <StudyChapter
+      id="economic-growth"
+      measures={['gdp-growth', 'output-per-person']}
+      files={[{
+        label: t('Download figures (CSV)'),
+        name: 'india-over-time-study-economic-growth.csv',
+        make: () => csvFile(growthCsv(prepared['economic-growth'], `${window.location.origin}/study/economic-growth`)),
+      }]}
+    >
       <h1>{t('Did India’s economy grow faster or slower after 2014?')}</h1>
       <div className="answer">
         <h2>{t('The short answer')}</h2>
