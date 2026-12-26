@@ -8,6 +8,10 @@ and date, and gaps are shown rather than filled.
 
 [Visit the live site](https://indiaovertime.com), or read [why I am building this](docs/VISION.md).
 
+[![The dashboard, with eight topics to choose from and questions such as “Are prices rising?” answered in a sentence and two bars](docs/images/dashboard.png)](https://indiaovertime.com)
+
+*The dashboard in December 2026. The live site has the latest figures.*
+
 | Page | What it shows |
 | --- | --- |
 | Dashboard | Everyday questions in eight topics, such as “Are prices rising?”, answered in plain words |
@@ -15,6 +19,9 @@ and date, and gaps are shown rather than filled.
 | World | India beside any country, on charts that play through the years |
 | Study | A draft study of India before and after 2014, and the questions it cannot answer |
 | Method | Where the figures come from and how to read them |
+
+The main pages can be read in English and Hindi. More Indian languages are
+[planned](https://github.com/armankazmi/india-over-time/issues/16).
 
 ## Run it locally
 
