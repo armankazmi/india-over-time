@@ -1146,6 +1146,7 @@ button {
 }
 .footer-social a:hover { background: var(--green-soft); }
 .footer-social svg { flex: none; }
+.site-footer .footer-social .footer-github { display: inline-flex; gap: 5px; width: auto; padding: 0 8px; border-radius: 14px; }
 .site-footer > div:last-child {
   margin-left: auto;
   color: var(--mute);
@@ -1339,7 +1340,7 @@ button {
   }
   .site-footer > div:last-child { margin-left: 0; }
   .site-footer .footer-social a { width: 36px; height: 36px; }
-  .site-footer .footer-contact a { display: inline-block; padding: 6px 0; }
+  .footer-contact > a { display: inline-block; padding: 6px 0; }
   .state-table th,
   .state-table td { white-space: normal; }
 }

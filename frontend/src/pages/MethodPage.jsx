@@ -1,12 +1,12 @@
 import { useEffect } from 'react'
 import * as content from '../content/method.js'
 import { Text, t, translated } from '../i18n.jsx'
+import { REPOSITORY } from '../links.js'
 import { ReadingPage } from '../reading.jsx'
 import { Link } from '../router.jsx'
 import { AnswerMark } from '../studyParts.jsx'
 
 const { METHOD, PUBLISHERS, STUDY_METHOD } = translated({ ...content })
-const REPOSITORY = 'https://github.com/armankazmi/india-over-time'
 
 function Terms({ rows }) {
   return (
