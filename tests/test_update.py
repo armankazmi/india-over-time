@@ -59,7 +59,7 @@ class RestoreTests(unittest.TestCase):
         self.write_comparison("Later period higher")
         (self.data / "world").mkdir()
         self.write_world(1.0)
-        for name in ("site.json", "overview.json", "pages.json", "schedule.toml", "schedule.md"):
+        for name in ("site.json", "overview.json", "pages.json", "schedule.toml"):
             (self.data / name).write_text("old")
         for target, name, path in (
             (update, "DATA", self.data),
@@ -68,7 +68,6 @@ class RestoreTests(unittest.TestCase):
             (update, "OVERVIEW_DATA", self.data / "overview.json"),
             (update, "PAGE_DATA", [self.data / "pages.json"]),
             (update.schedule, "SCHEDULE_PATH", self.data / "schedule.toml"),
-            (update.schedule, "DOCS_PATH", self.data / "schedule.md"),
         ):
             patch = mock.patch.object(target, name, path)
             patch.start()

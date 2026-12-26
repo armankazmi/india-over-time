@@ -4,7 +4,7 @@ import unittest
 
 import pandas as pd
 
-from analysis import hypotheses, rules, two_decades
+from analysis import hypotheses, two_decades
 from pipeline import catalog
 from pipeline.sources import MODULES, mospi_gdp
 
@@ -52,9 +52,6 @@ class PipelineTests(unittest.TestCase):
         for section in built:
             with self.subTest(section=section):
                 self.assertTrue(built[section] == published[section], f"{section} is out of date")
-
-    def test_rules_page_matches_the_registry(self):
-        self.assertEqual(rules.PAGE.read_text(), rules.render())
 
     def test_the_newest_gdp_estimate_is_used_and_forecasts_are_not(self):
         def row(year, revision, value):

@@ -72,12 +72,6 @@ class ScheduleFileTests(unittest.TestCase):
                 expected = f"{year + 1}-Q1" if quarter == 4 else f"{year}-Q{quarter + 1}"
                 self.assertEqual(holds[name], expected)
 
-    def test_docs_page_is_up_to_date(self):
-        self.assertEqual(
-            schedule.DOCS_PATH.read_text(encoding="utf-8"), schedule.docs(self.releases),
-            "run python3 -m pipeline.schedule --write-docs",
-        )
-
 
 class DueDateTests(unittest.TestCase):
     def test_due_date_follows_the_period_after_the_one_held(self):

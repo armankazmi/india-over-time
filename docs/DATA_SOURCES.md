@@ -2,7 +2,7 @@
 
 The code is licensed under [Apache 2.0](../LICENSE). The data is not: each publisher sets its own terms. Read them before you reuse the figures or add a source.
 
-`data/catalog.json` lists every series with its source link, unit, access date and known limits. The [data schedule](DATA_SCHEDULE.md) shows when each one is updated.
+`data/catalog.json` lists every series with its source link, unit, access date and known limits. `pipeline/schedule.toml` records when each one is updated.
 
 | Publisher | Used for | How it arrives | Reuse terms |
 | --- | --- | --- | --- |
@@ -30,5 +30,5 @@ Name the publisher, the publication and the period. If you use this site's calcu
 2. Find its reuse terms and add a row above. If the terms do not allow reuse, do not commit the data.
 3. Ask the maintainer before committing data from a new publisher.
 4. Write an adapter in `pipeline/sources/` with `fetch`, `tidy` and `register`, and add its name to `pipeline/sources/__init__.py`.
-5. Add the release to `pipeline/schedule.toml`, then run `python3 -m pipeline.schedule --write-docs`.
+5. Add the release to `pipeline/schedule.toml`.
 6. Send an honest, generic user agent. Do not work around a site that blocks scripts.

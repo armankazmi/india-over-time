@@ -1,17 +1,17 @@
 """Recalculate the findings, peer benchmarks and data gaps.
 
     python -m analysis
-    python -m analysis --write-docs   # rebuild docs/FINDINGS.md
+
+The rule behind each finding is in data/question_registry.json.
 """
 from __future__ import annotations
 
 import json
-import sys
 from datetime import date
 
 from pipeline import catalog
 
-from . import benchmarks, hypotheses, rules, two_decades
+from . import benchmarks, hypotheses, two_decades
 
 VERDICTS = catalog.ROOT / "data" / "verdicts.json"
 GAPS = catalog.ROOT / "data" / "gaps.json"
@@ -52,7 +52,6 @@ def main() -> None:
     pending = [r["id"] for r in results if not r["computed"]]
     doc = {
         "generated": date.today().isoformat(),
-        "rubrics": "docs/FINDINGS.md",
         "computed": computed,
         "pending": pending,
         "hypotheses": results,
@@ -69,8 +68,5 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    if sys.argv[1:] == ["--write-docs"]:
-        rules.main()
-    else:
-        main()
-        two_decades.main()
+    main()
+    two_decades.main()

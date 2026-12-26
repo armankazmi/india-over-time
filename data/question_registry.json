@@ -127,7 +127,6 @@
    "unit_of_analysis": "India, fiscal year",
    "attribution": "Broader socioeconomic outcome",
    "rubric": {
-    "reference": "docs/FINDINGS.md#e1",
     "summary": "Supported when ex-COVID post-2014 growth is at least the pre-2014 average; mixed when no more than 0.5 percentage points lower.",
     "thresholds": [
      {
@@ -183,7 +182,6 @@
    "unit_of_analysis": "Union government, fiscal year",
    "attribution": "Primarily Union government",
    "rubric": {
-    "reference": "docs/FINDINGS.md#e2",
     "summary": "Both a capex-share rise of at least 5 points and deficit outcomes within 0.3 points of target in at least half the years are required.",
     "thresholds": [
      {
@@ -253,7 +251,6 @@
    "unit_of_analysis": "India, fiscal year",
    "attribution": "Broader socioeconomic outcome",
    "rubric": {
-    "reference": "docs/FINDINGS.md#e3",
     "summary": "Supported when all three measures rise; mixed when exactly two rise.",
     "thresholds": [
      {
@@ -333,7 +330,6 @@
    "unit_of_analysis": "All-India rural occupations, fiscal year",
    "attribution": "Broader socioeconomic outcome",
    "rubric": {
-    "reference": "docs/FINDINGS.md#e4",
     "summary": "Supported when each real-wage growth rate is positive and at least half real per-capita GDP growth; mixed when positive but lower.",
     "thresholds": [
      {
@@ -411,7 +407,6 @@
    "unit_of_analysis": "Union government, fiscal year",
    "attribution": "Primarily Union government",
    "rubric": {
-    "reference": "docs/FINDINGS.md#e7",
     "summary": "Supported when the interest-to-revenue ratio is no more than 2 points above its FY2020 baseline and tax-to-GDP is at or above baseline; mixed when exactly one holds.",
     "thresholds": [
      {
@@ -496,7 +491,6 @@
    "unit_of_analysis": "India, survey round (usual status ps+ss, age 15+)",
    "attribution": "Broader socioeconomic outcome",
    "rubric": {
-    "reference": "docs/FINDINGS.md#e5",
     "summary": "Supported when LFPR and WPR at 15+ are both at or above their 2004-05 levels; partially supported when both are at or above 2011-12 but at least one is below 2004-05; not supported when either is below 2011-12.",
     "thresholds": [
      {
@@ -561,7 +555,6 @@
    "unit_of_analysis": "India, survey round (usual status ps+ss)",
    "attribution": "Broader socioeconomic outcome",
    "rubric": {
-    "reference": "docs/FINDINGS.md#e11",
     "summary": "Supported when the regular salaried share rose against 2011-12 in all four published groups; partially supported when two or three rose.",
     "thresholds": [
      {
@@ -621,7 +614,6 @@
    "unit_of_analysis": "India, survey round (usual status ps+ss)",
    "attribution": "Broader socioeconomic outcome",
    "rubric": {
-    "reference": "docs/FINDINGS.md#e12",
     "summary": "Supported when all three job-security measures improved against 2011-12; partially supported when one or two improved.",
     "thresholds": [
      {
@@ -681,7 +673,6 @@
    "unit_of_analysis": "India, fiscal year (April–March averages of monthly CPI)",
    "attribution": "Broader socioeconomic outcome",
    "rubric": {
-    "reference": "docs/FINDINGS.md#e6",
     "summary": "Supported when essential costs did not systematically outrun headline inflation (at least 3 of 4 sub-indices at or below headline) and nominal rural wages kept pace with every rural essential; mixed when exactly one part holds.",
     "thresholds": [
      {
@@ -802,7 +793,6 @@
    "unit_of_analysis": "India; rural and urban separately for the Gini",
    "attribution": "Broader socioeconomic outcome",
    "rubric": {
-    "reference": "docs/FINDINGS.md#e9",
     "summary": "A finding requires comparable inequality and deprivation evidence spanning a material part of the post-FY2014 window. The available one-year Gini pair and MPI pair ending in 2019-21 are descriptive only.",
     "thresholds": [
      {
@@ -885,7 +875,6 @@
    "unit_of_analysis": "India; Union government, net of devolution",
    "attribution": "Primarily Union government",
    "rubric": {
-    "reference": "docs/FINDINGS.md#e10",
     "summary": "Direct-tax share of net central tax revenue, FY2014 vs FY2025 actuals, with E7's 2-point materiality band.",
     "thresholds": [
      {
@@ -945,7 +934,6 @@
    "unit_of_analysis": "India, scheme fiscal year",
    "attribution": "Shared Union–state responsibility",
    "rubric": {
-    "reference": "docs/FINDINGS.md#s1",
     "summary": "Requires both registered unmet demand at or below 10% each year and non-rising year-end liabilities.",
     "thresholds": [
      {
@@ -1013,7 +1001,6 @@
    "unit_of_analysis": "India and matched states",
    "attribution": "Shared Union–state responsibility",
    "rubric": {
-    "reference": "docs/FINDINGS.md#s2",
     "summary": "Requires a current state-level denominator of PM-KISAN-eligible cultivable-landholding farmer families after scheme exclusions. SAS agricultural households are descriptive context only.",
     "thresholds": [
      {
@@ -1092,7 +1079,6 @@
    "unit_of_analysis": "Implementing states and Union Territories",
    "attribution": "Shared Union–state responsibility",
    "rubric": {
-    "reference": "docs/FINDINGS.md#s3",
     "summary": "Requires comparable cards and admissions per eligible person plus the top-five admissions share.",
     "thresholds": [
      {
@@ -1165,7 +1151,6 @@
    "unit_of_analysis": "Households nationally and by state where definitions align",
    "attribution": "Shared Union–state responsibility",
    "rubric": {
-    "reference": "docs/FINDINGS.md#d1",
     "summary": "Requires comparable administrative and survey measures for electricity, cooking fuel, tap water and sanitation.",
     "thresholds": [
      {
@@ -1259,7 +1244,6 @@
    "unit_of_analysis": "Women and children nationally and by state",
    "attribution": "Shared Union–state responsibility",
    "rubric": {
-    "reference": "docs/FINDINGS.md#d2",
     "summary": "Requires all five registered nutrition measures; support needs at least four to improve at the registered pace.",
     "thresholds": [
      {
@@ -1366,7 +1350,6 @@
    "unit_of_analysis": "India; rural children for ASER",
    "attribution": "Shared Union–state responsibility",
    "rubric": {
-    "reference": "docs/FINDINGS.md#d3a",
     "summary": "Higher-secondary GER direction from a comparable FY2015 baseline.",
     "thresholds": [
      {
@@ -1424,7 +1407,6 @@
    "unit_of_analysis": "India; rural children for ASER",
    "attribution": "Shared Union–state responsibility",
    "rubric": {
-    "reference": "docs/FINDINGS.md#d3b",
     "summary": "Three-indicator UDISE+ infrastructure composite direction, scored as one composite.",
     "thresholds": [
      {
@@ -1483,7 +1465,6 @@
    "unit_of_analysis": "India; rural children",
    "attribution": "Shared Union–state responsibility",
    "rubric": {
-    "reference": "docs/FINDINGS.md#d3c",
     "summary": "Both ASER Std-V measures non-declining vs 2014.",
     "thresholds": [
      {
@@ -1541,7 +1522,6 @@
    "unit_of_analysis": "All-India",
    "attribution": "Shared Union–state responsibility",
    "rubric": {
-    "reference": "docs/FINDINGS.md#d4",
     "summary": "Supported when at least four of five components improve on the FY2014-era baseline: SRS infant mortality, maternal mortality and life expectancy; NFHS institutional births and full child vaccination. The IMR pace-of-decline comparison is the registered counter-metric.",
     "thresholds": [
      {
@@ -1657,7 +1637,6 @@
    "unit_of_analysis": "All-India",
    "attribution": "Shared Union–state responsibility",
    "rubric": {
-    "reference": "docs/FINDINGS.md#d5",
     "summary": "Supported when life expectancy rose for both sexes and all three annualized components — male gain, female gain and the change in the female−male gap — are at least as good as the 2004→2014 period. Partially supported when both rose but at least one component is worse. Not supported if either sex's life expectancy fell. The level of the gap in the latest window is the registered counter-metric.",
     "thresholds": [
      {
@@ -1727,7 +1706,6 @@
    "unit_of_analysis": "All-India, compared with six fixed peers",
    "attribution": "Shared Union–state responsibility",
    "rubric": {
-    "reference": "docs/FINDINGS.md#d6",
     "summary": "Supported when India's annualized increase in government health spending is at least its own 2004→2014 pace and at least the median change of the six fixed peers over the same years. Partially supported when exactly one component passes. Not supported when neither. India's latest level against the peer median level is the registered counter-metric.",
     "thresholds": [
      {
@@ -1797,7 +1775,6 @@
    "unit_of_analysis": "All-India (state comparison prohibited by the registered rule)",
    "attribution": "Shared Union–state responsibility",
    "rubric": {
-    "reference": "docs/FINDINGS.md#d7",
     "summary": "Supported when national coverage rose between NFHS-4 and NFHS-6 and the rural gain in percentage points is at least the urban gain. Partially supported when exactly one component passes. Not supported when neither. The level of out-of-pocket health spending is the registered counter-metric.",
     "thresholds": [
      {
@@ -1869,7 +1846,6 @@
    "unit_of_analysis": "All-India households",
    "attribution": "Shared Union–state responsibility",
    "rubric": {
-    "reference": "docs/FINDINGS.md#d8",
     "summary": "Supported when the share of households whose members do not generally use a government health facility falls by more than 5 percentage points from NFHS-3 to NFHS-5; Broadly unchanged within 5 points; Not supported when it rises by more than 5 points. Long waiting time is the registered counter-metric.",
     "thresholds": [
      {
@@ -1944,7 +1920,6 @@
    "unit_of_analysis": "National institutions",
    "attribution": "Shared Union–state responsibility",
    "rubric": {
-    "reference": "docs/FINDINGS.md#g1",
     "summary": "Supported when at least two of three registered indicators improve.",
     "thresholds": [
      {
@@ -2022,7 +1997,6 @@
    "unit_of_analysis": "Completed Lok Sabha terms",
    "attribution": "Primarily Union government",
    "rubric": {
-    "reference": "docs/FINDINGS.md#g2",
     "summary": "Requires a completed current-term comparison for sitting days, committee referrals and ordinances.",
     "thresholds": [
      {
@@ -2100,7 +2074,6 @@
    "unit_of_analysis": "Country and peer group",
    "attribution": "International comparative indicator",
    "rubric": {
-    "reference": "docs/FINDINGS.md#g3",
     "summary": "Supported when India's shift from the CY2005–14 average to the CY2015–24 average meets or exceeds the fixed-peer median shift on at least four of six dimensions.",
     "thresholds": [
      {
@@ -2162,7 +2135,6 @@
    "unit_of_analysis": "India, national population-weighted; fixed peer group for the relative test",
    "attribution": "Shared Union–state responsibility",
    "rubric": {
-    "reference": "docs/FINDINGS.md#r1",
     "summary": "Exposure at or below its 2014 level, and India's change at or below the peer-median change. Strict direction tests, no materiality band.",
     "thresholds": [
      {

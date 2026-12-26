@@ -621,8 +621,6 @@ def compute() -> dict:
 
     return {
         "generated": date.today().isoformat(),
-        "rules": "docs/FINDINGS.md",
-        "framework": "docs/FINDINGS.md",
         "periods": {
             "earlier": {"label": "FY2005-FY2014", "years": EARLIER},
             "later": {"label": "FY2015-FY2024", "years": LATER},
