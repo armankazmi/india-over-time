@@ -5,7 +5,7 @@
 India Over Time shows how India’s economy, public services and social outcomes
 have changed, using official statistics and plain words. Every figure has its
 source and date, and gaps are shown rather than filled.
-[Visit the live site](https://indiaovertime.com).
+[Visit the live site](https://indiaovertime.com), or read [why I am building this](docs/VISION.md).
 
 | Page | What it shows |
 | --- | --- |
@@ -34,6 +34,7 @@ The [setup guide](docs/SETUP.md) covers the data tools, checks and common proble
 
 | Guide | Use it to |
 | --- | --- |
+| [Vision](docs/VISION.md) | See why the project exists, what data belongs here and what the study asks |
 | [Setup](docs/SETUP.md) | Run the site, data tools and checks |
 | [Contributing](CONTRIBUTING.md) | Take a change from an issue to the live site |
 | [Architecture and data](docs/ARCHITECTURE.md) | See how a number reaches the page |
